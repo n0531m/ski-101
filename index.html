@@ -3767,7 +3767,7 @@
       ctx.fillStyle = '#475569';
       ctx.font = '700 11.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(t('重心', 'CoM'), px + pw / 2, py + 81);
+      ctx.fillText(t('重心', 'Balance'), px + pw / 2, py + 81);
       ctx.font = '800 14.5px "JetBrains Mono", sans-serif';
       ctx.fillStyle = rPct >= 50 ? '#2563A6' : '#64748B';
       ctx.textAlign = 'right';
@@ -3899,7 +3899,7 @@
       // Authentic glide rails & ski-length herringbone imprints
       drawVskateTracks(ctx, cx, cy, u);
 
-      // Evaluate exact kinematics for both feet & CoM
+      // Evaluate exact kinematics for both feet & center of gravity
       const L = evalVskateFoot(u, -1);
       const R = evalVskateFoot(u + 0.5, +1);
       const wR = evalVskateWeightRight(u);
@@ -3968,7 +3968,7 @@
       // Subtle translucent skier shoulders & helmet over hips (legs remain unobstructed)
       drawVskateSkierTorso(ctx, hipX, hipY, wR);
 
-      // Center of Mass (CoM) marker tracking active glide ski
+      // Center of gravity marker tracking active glide ski
       drawPulseRing(ctx, hipX, hipY, state.vskatePhase * 1.4, '#DF4A26', 8, 20);
       ctx.save();
       ctx.fillStyle = '#DF4A26';
@@ -3985,7 +3985,7 @@
       ctx.lineWidth = 4;
       ctx.lineJoin = 'round';
       ctx.strokeStyle = 'rgba(255,255,255,0.94)';
-      const comLabel = t('重心', 'CoM');
+      const comLabel = t('重心', 'Balance');
       ctx.strokeText(comLabel, hipX, hipY + 12);
       ctx.fillStyle = '#DF4A26';
       ctx.fillText(comLabel, hipX, hipY + 12);
