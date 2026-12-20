@@ -1,0 +1,7 @@
+.git
+.gitignore
+.env
+.env.*
+.firebaserc
+.DS_Store
+README.md

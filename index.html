@@ -857,6 +857,208 @@
       margin: 0 auto;
     }
 
+    .pill-btn.btn-gemini {
+      background: linear-gradient(135deg, #1E4E8C 0%, #3154B3 55%, #4F46E5 100%);
+      border-color: #2C4FA5;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(37, 99, 166, 0.25);
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .pill-btn.btn-gemini:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(49, 84, 179, 0.34);
+      color: #FFFFFF;
+      border-color: #1E3A8A;
+    }
+    .pill-btn.btn-gemini:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .ai-status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-status-bar[hidden] {
+      display: none !important;
+    }
+    .ai-status-bar.is-loading {
+      background: var(--primary-soft);
+      border-color: #B8D0EC;
+      color: var(--primary-hover);
+    }
+    .ai-status-bar.is-ok {
+      background: var(--ideal-soft);
+      border-color: #B7DEC9;
+      color: #0F5C3D;
+    }
+    .ai-status-bar.is-error {
+      background: var(--accent-soft);
+      border-color: #F2C4B7;
+      color: #9A2F16;
+    }
+
+    .ai-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(29, 79, 133, 0.25);
+      border-top-color: var(--primary);
+      animation: aiSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes aiSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .ai-result-card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .ai-result-card[hidden] {
+      display: none !important;
+    }
+
+    .ai-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ai-stance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid #C3D8EF;
+    }
+    .ai-stance-badge.is-ideal {
+      background: var(--ideal-soft);
+      color: #0F5C3D;
+      border-color: #B7DEC9;
+    }
+    .ai-stance-badge.is-warn {
+      background: var(--accent-soft);
+      color: #A63317;
+      border-color: #F2C4B7;
+    }
+    .ai-stance-badge.is-mid {
+      background: var(--warn-soft);
+      color: #8A5409;
+      border-color: #EED4A2;
+    }
+    .ai-score-chip {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .ai-model-tag {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+    .ai-summary {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .ai-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ai-pillar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .ai-pillar h4 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-hover);
+    }
+    .ai-pillar p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .ai-coaching {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-coach-row {
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+    .ai-coach-row strong {
+      display: block;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+    .ai-coach-row.working {
+      background: var(--ideal-soft);
+      border-color: #B7DEC9;
+      color: #0F4730;
+    }
+    .ai-coach-row.cause {
+      background: var(--accent-soft);
+      border-color: #F2C4B7;
+      color: #7D2612;
+    }
+    .ai-coach-row.cue {
+      background: var(--primary-soft);
+      border-color: #B8D0EC;
+      color: #163C66;
+    }
+
+    @media (max-width: 760px) {
+      .ai-pillars {
+        grid-template-columns: 1fr;
+      }
+      .ai-model-tag {
+        margin-left: 0;
+      }
+    }
+
     /* Route sources */
     .source-links {
       display: flex;
@@ -1697,9 +1899,9 @@
       <section class="chapter" id="ch09">
         <div class="chapter-head">
           <span class="ch-code">09</span>
-          <h2 data-ja="写真でフォーム解説（ブラウザ内完結アノテーション）" data-en="Photo Form Annotator (100% Local in Browser)">写真でフォーム解説（ブラウザ内完結アノテーション）</h2>
+          <h2 data-ja="写真でフォーム解説（Gemini AI 自動判定＆アノテーション）" data-en="Photo Form Coach (Gemini AI Auto-Diagnosis &amp; Annotation)">写真でフォーム解説（Gemini AI 自動判定＆アノテーション）</h2>
         </div>
-        <p class="chapter-lead" data-ja="写真は外部サーバーへ一切送信されません（FileReader + HTML5 Canvas）。重心線・腰ライン・矢印・スタンプを重ねて PNG 保存し、友達へのフィードバックや AI コーチへの質問にそのまま使えます。" data-en="Your photos never leave your browser (FileReader + HTML5 Canvas). Overlay CoM plumb lines, hip lines, arrows, and coaching stamps, then export a PNG.">写真は外部サーバーへ一切送信されません（FileReader + HTML5 Canvas）。重心線・腰ライン・矢印・スタンプを重ねて PNG 保存し、友達へのフィードバックや AI コーチへの質問にそのまま使えます。</p>
+        <p class="chapter-lead" data-ja="「✨ Gemini で自動判定＆アノテーション」を押すと、写真から重心垂線・改善矢印・コーチングスタンプを自動描画し、3点重心ルールで診断します（送信した画像は保存されません）。手描きでの追記や PNG 保存もそのまま使えます。" data-en="Click &quot;Auto-Diagnose &amp; Annotate (Gemini)&quot; to automatically draw CoM plumb lines, correction arrows, and coaching stamps plus a 3-point CoM diagnosis (images are not stored). You can also draw manually and export a PNG.">「✨ Gemini で自動判定＆アノテーション」を押すと、写真から重心垂線・改善矢印・コーチングスタンプを自動描画し、3点重心ルールで診断します（送信した画像は保存されません）。手描きでの追記や PNG 保存もそのまま使えます。</p>
 
         <div class="annot-toolbar">
           <label class="file-label">
@@ -1707,6 +1909,7 @@
             <input type="file" id="photoInput" accept="image/*" />
           </label>
           <button type="button" class="pill-btn" onclick="loadSampleSkier()" data-ja="サンプル図を表示" data-en="Load Sample Skier">サンプル図を表示</button>
+          <button type="button" class="pill-btn btn-gemini" id="geminiAnalyzeBtn" onclick="analyzePhotoWithGemini()" data-ja="✨ Gemini で自動判定＆アノテーション" data-en="✨ Auto-Diagnose &amp; Annotate (Gemini)">✨ Gemini で自動判定＆アノテーション</button>
           <button type="button" class="pill-btn" onclick="undoAnnot()" data-ja="↩ 1つ戻す" data-en="↩ Undo">↩ 1つ戻す</button>
           <button type="button" class="pill-btn" onclick="clearAnnot()" data-ja="🗑 クリア" data-en="🗑 Clear">🗑 クリア</button>
           <button type="button" class="pill-btn active-ideal" onclick="downloadAnnot()" data-ja="⬇ PNG保存" data-en="⬇ Save PNG">⬇ PNG保存</button>
@@ -1733,6 +1936,8 @@
         <div class="canvas-shell">
           <canvas id="annotCanvas" width="840" height="500"></canvas>
         </div>
+        <div id="aiStatusBar" class="ai-status-bar" hidden aria-live="polite"></div>
+        <div id="aiResultCard" class="ai-result-card" hidden></div>
 
         <div class="info-box primary" id="skillSetupCard" style="margin-top:18px;padding:18px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
@@ -1840,6 +2045,8 @@
       renderDoms(0);
       renderHakuba(0);
       renderSkillGuide();
+      redrawAnnot();
+      renderAiDiagnosis();
       updatePlayButtons();
     }
 
@@ -3345,14 +3552,68 @@
       drawPillCanvas(ctx, 668 * sx, 86 * sy, t('→ 五竜 (15時前戻り)', '→ Goryu (pre-15:00)'), '#475569', 'center', 14);
     }
 
-    /* ================= 09: PHOTO ANNOTATOR ================= */
+    /* ================= 09: PHOTO ANNOTATOR & GEMINI COACH ================= */
+    const REMOTE_ANALYZE_URL = 'https://ski-101-200156779454.asia-northeast1.run.app/api/analyze-form';
+    const ANALYZE_API_URL = (
+      window.location.hostname.endsWith('.run.app') ||
+      window.location.hostname.endsWith('.cloud.run') ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1'
+    ) ? '/api/analyze-form' : REMOTE_ANALYZE_URL;
+
     const canvas = document.getElementById('annotCanvas');
     const ctx = canvas.getContext('2d');
     let bgImage = null;
+    let bgDrawRect = { x: 0, y: 0, w: canvas.width, h: canvas.height };
     let isDrawing = false;
     let startPt = null;
     let currentPt = null;
     const annotHistory = [];
+    let lastAiDiagnosis = null;
+    let lastAiModel = '';
+    let isAnalyzingAi = false;
+
+    function clampNum(v, min, max) {
+      return Math.max(min, Math.min(max, Number(v) || 0));
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setAiStatus(kind, message, showSpinner = false) {
+      const bar = document.getElementById('aiStatusBar');
+      if (!bar) return;
+      if (!message) {
+        bar.hidden = true;
+        bar.textContent = '';
+        bar.className = 'ai-status-bar';
+        return;
+      }
+      bar.hidden = false;
+      bar.className = `ai-status-bar is-${kind}`;
+      if (showSpinner) {
+        bar.innerHTML = `<span class="ai-spinner" aria-hidden="true"></span><span>${escapeHtml(message)}</span>`;
+      } else {
+        bar.textContent = message;
+      }
+    }
+
+    function resetAiPanel() {
+      lastAiDiagnosis = null;
+      lastAiModel = '';
+      setAiStatus('', '');
+      const card = document.getElementById('aiResultCard');
+      if (card) {
+        card.hidden = true;
+        card.innerHTML = '';
+      }
+    }
 
     function drawBackground() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -3362,24 +3623,41 @@
         const scale = Math.min(canvas.width / bgImage.width, canvas.height / bgImage.height);
         const dw = bgImage.width * scale;
         const dh = bgImage.height * scale;
-        ctx.drawImage(bgImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+        const dx = (canvas.width - dw) / 2;
+        const dy = (canvas.height - dh) / 2;
+        bgDrawRect = { x: dx, y: dy, w: dw, h: dh };
+        ctx.drawImage(bgImage, dx, dy, dw, dh);
       } else {
+        bgDrawRect = { x: 0, y: 0, w: canvas.width, h: canvas.height };
         ctx.fillStyle = '#F0F4F9';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = '#6B8094';
         ctx.font = '600 18px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(t('写真をアップロードするか「サンプル図を表示」を押してください', 'Upload a photo or click "Load Sample Skier"'), canvas.width / 2, canvas.height / 2);
       }
     }
 
     function drawItem(item) {
       ctx.save();
-      ctx.strokeStyle = item.color;
-      ctx.fillStyle = item.color;
-      ctx.lineWidth = 4;
       ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const isAi = Boolean(item.ai);
+
       if (item.type === 'plumb') {
+        if (isAi) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 8;
+          ctx.setLineDash([10, 7]);
+          ctx.beginPath();
+          ctx.moveTo(item.x1, item.y1);
+          ctx.lineTo(item.x1, item.y2);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = item.color;
+        ctx.fillStyle = item.color;
+        ctx.lineWidth = 4;
         ctx.setLineDash([10, 7]);
         ctx.beginPath();
         ctx.moveTo(item.x1, item.y1);
@@ -3387,37 +3665,83 @@
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.beginPath();
-        ctx.arc(item.x1, item.y1, 7, 0, Math.PI * 2);
+        ctx.arc(item.x1, item.y1, isAi ? 8 : 7, 0, Math.PI * 2);
         ctx.fill();
+        if (isAi) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
       } else if (item.type === 'line') {
+        if (isAi) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(item.x1, item.y1);
+          ctx.lineTo(item.x2, item.y2);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = item.color;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(item.x1, item.y1);
         ctx.lineTo(item.x2, item.y2);
         ctx.stroke();
       } else if (item.type === 'arrow') {
+        const ang = Math.atan2(item.y2 - item.y1, item.x2 - item.x1);
+        const head = 15;
+        if (isAi) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(item.x1, item.y1);
+          ctx.lineTo(item.x2, item.y2);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = item.color;
+        ctx.fillStyle = item.color;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(item.x1, item.y1);
         ctx.lineTo(item.x2, item.y2);
         ctx.stroke();
-        const ang = Math.atan2(item.y2 - item.y1, item.x2 - item.x1);
-        const head = 15;
         ctx.beginPath();
         ctx.moveTo(item.x2, item.y2);
         ctx.lineTo(item.x2 - head * Math.cos(ang - 0.45), item.y2 - head * Math.sin(ang - 0.45));
         ctx.lineTo(item.x2 - head * Math.cos(ang + 0.45), item.y2 - head * Math.sin(ang + 0.45));
         ctx.closePath();
         ctx.fill();
+        if (isAi) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
       } else if (item.type === 'stamp') {
+        const text = (item.labelJa && item.labelEn) ? t(item.labelJa, item.labelEn) : (item.label || '');
         ctx.font = '700 15px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
-        const w = ctx.measureText(item.label).width + 20;
+        const w = ctx.measureText(text).width + 22;
         const h = 30;
+        const cx = clampNum(item.x1, w / 2 + 8, canvas.width - w / 2 - 8);
+        const cy = clampNum(item.y1, h / 2 + 8, canvas.height - h / 2 - 8);
+        if (isAi) {
+          ctx.shadowColor = 'rgba(20, 36, 54, 0.22)';
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 2;
+        }
+        ctx.fillStyle = item.color;
         ctx.beginPath();
-        ctx.roundRect(item.x1 - w / 2, item.y1 - h / 2, w, h, 7);
+        ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 8);
         ctx.fill();
+        ctx.shadowColor = 'transparent';
+        if (isAi) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
         ctx.fillStyle = '#FFFFFF';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(item.label, item.x1, item.y1);
+        ctx.fillText(text, cx, cy);
       }
       ctx.restore();
     }
@@ -3447,6 +3771,7 @@
 
     function clearAnnot() {
       annotHistory.length = 0;
+      resetAiPanel();
       redrawAnnot();
     }
 
@@ -3459,6 +3784,7 @@
     }
 
     function loadSampleSkier() {
+      resetAiPanel();
       if (spriteReady(SPRITES.comBackseat)) {
         bgImage = SPRITES.comBackseat;
         annotHistory.length = 0;
@@ -3473,6 +3799,248 @@
       };
       img.onerror = () => loadProceduralFallbackSkier();
       img.src = 'assets/illustrations/com-backseat-sprite.webp';
+    }
+
+    function exportBgImageForAi(img) {
+      const natW = img.naturalWidth || img.width || 840;
+      const natH = img.naturalHeight || img.height || 500;
+      const maxSide = 1024;
+      const ratio = Math.min(1, maxSide / Math.max(natW, natH));
+      const tw = Math.max(1, Math.round(natW * ratio));
+      const th = Math.max(1, Math.round(natH * ratio));
+      const tmp = document.createElement('canvas');
+      tmp.width = tw;
+      tmp.height = th;
+      const g = tmp.getContext('2d');
+      g.fillStyle = '#FFFFFF';
+      g.fillRect(0, 0, tw, th);
+      g.drawImage(img, 0, 0, tw, th);
+      return tmp.toDataURL('image/jpeg', 0.86);
+    }
+
+    function applyAiAnnotations(diagnosis) {
+      // Remove any previous AI overlay while keeping manual drawings
+      for (let i = annotHistory.length - 1; i >= 0; i--) {
+        if (annotHistory[i].ai) annotHistory.splice(i, 1);
+      }
+
+      if (!diagnosis || !diagnosis.is_skier_detected || !diagnosis.annotations) {
+        redrawAnnot();
+        return;
+      }
+
+      // Ensure bgDrawRect matches current bgImage
+      drawBackground();
+
+      const toPt = (nx, ny) => ({
+        x: bgDrawRect.x + (clampNum(nx, 0, 1000) / 1000) * bgDrawRect.w,
+        y: bgDrawRect.y + (clampNum(ny, 0, 1000) / 1000) * bgDrawRect.h
+      });
+
+      const { plumb, lines, arrows, stamps } = diagnosis.annotations;
+
+      if (Array.isArray(lines)) {
+        lines.forEach(l => {
+          const p1 = toPt(l.x1, l.y1);
+          const p2 = toPt(l.x2, l.y2);
+          annotHistory.push({
+            ai: true,
+            type: 'line',
+            x1: p1.x,
+            y1: p1.y,
+            x2: p2.x,
+            y2: p2.y,
+            color: l.kind === 'ski_tilt' ? '#C97A10' : '#2563A6'
+          });
+        });
+      }
+
+      if (plumb && Number.isFinite(Number(plumb.x))) {
+        const ptTop = toPt(plumb.x, plumb.y_top);
+        const ptBot = toPt(plumb.x, plumb.y_bottom);
+        annotHistory.push({
+          ai: true,
+          type: 'plumb',
+          x1: ptTop.x,
+          y1: ptTop.y,
+          x2: ptTop.x,
+          y2: ptBot.y,
+          color: plumb.status === 'ideal' ? '#158056' : '#DF4A26'
+        });
+      }
+
+      if (Array.isArray(arrows)) {
+        arrows.forEach(a => {
+          const p1 = toPt(a.x1, a.y1);
+          const p2 = toPt(a.x2, a.y2);
+          annotHistory.push({
+            ai: true,
+            type: 'arrow',
+            x1: p1.x,
+            y1: p1.y,
+            x2: p2.x,
+            y2: p2.y,
+            color: a.color_role === 'ideal' ? '#158056' : '#DF4A26'
+          });
+        });
+      }
+
+      if (Array.isArray(stamps)) {
+        const roleColor = {
+          warn: '#DF4A26',
+          ideal: '#158056',
+          info: '#2563A6'
+        };
+        stamps.forEach(s => {
+          const p = toPt(s.x, s.y);
+          annotHistory.push({
+            ai: true,
+            type: 'stamp',
+            x1: p.x,
+            y1: p.y,
+            color: roleColor[s.color_role] || '#2563A6',
+            label: t(s.label_ja, s.label_en),
+            labelJa: s.label_ja,
+            labelEn: s.label_en
+          });
+        });
+      }
+
+      redrawAnnot();
+    }
+
+    function renderAiDiagnosis() {
+      const card = document.getElementById('aiResultCard');
+      if (!card) return;
+      if (!lastAiDiagnosis) {
+        card.hidden = true;
+        card.innerHTML = '';
+        return;
+      }
+
+      const d = lastAiDiagnosis;
+      const lang = state.lang === 'en' ? 'en' : 'ja';
+      const pick = (base) => (lang === 'en' ? d[`${base}_en`] : d[`${base}_ja`]) || d[`${base}_ja`] || d[`${base}_en`] || '';
+
+      const stanceMeta = {
+        ideal: { ja: '✓ 理想のニュートラル', en: '✓ Ideal Neutral', cls: 'is-ideal' },
+        backseat: { ja: '⚠ 後傾（Backseat）', en: '⚠ Backseat Stance', cls: 'is-warn' },
+        inside_lean: { ja: '⚠ 内倒（Inside Lean）', en: '⚠ Inside Lean', cls: 'is-warn' },
+        flat_skis: { ja: '△ フラット過多（エッジ不足）', en: '△ Flat Skis (Low Edge)', cls: 'is-mid' },
+        unknown: { ja: '？ スキーヤー未検出', en: '？ No Skier Detected', cls: 'is-mid' }
+      };
+      const meta = stanceMeta[d.stance_type] || stanceMeta.unknown;
+      const modelBadge = lastAiModel ? `<span class="ai-model-tag">${escapeHtml(lastAiModel)}</span>` : '';
+
+      if (!d.is_skier_detected) {
+        card.hidden = false;
+        card.innerHTML = `
+          <div class="ai-card-head">
+            <span class="ai-stance-badge ${meta.cls}">${escapeHtml(t(meta.ja, meta.en))}</span>
+            ${modelBadge}
+          </div>
+          <p class="ai-summary">${escapeHtml(pick('summary') || t('人物がはっきり写ったスキー写真をお試しください。', 'Please try a clear photo showing a skier.'))}</p>
+        `;
+        return;
+      }
+
+      card.hidden = false;
+      card.innerHTML = `
+        <div class="ai-card-head">
+          <span class="ai-stance-badge ${meta.cls}">${escapeHtml(t(meta.ja, meta.en))}</span>
+          <span class="ai-score-chip">${escapeHtml(t('重心スコア', 'CoM Score'))}: ${escapeHtml(d.score)} / 100</span>
+          ${modelBadge}
+        </div>
+        <p class="ai-summary">${escapeHtml(pick('summary'))}</p>
+        <div class="ai-pillars">
+          <div class="ai-pillar">
+            <h4>${escapeHtml(t('① 足裏の接地圧', '① Foot Sole Pressure'))}</h4>
+            <p>${escapeHtml(pick('foot_sole'))}</p>
+          </div>
+          <div class="ai-pillar">
+            <h4>${escapeHtml(t('② 腰の位置（CoM）', '② Hip Position (CoM)'))}</h4>
+            <p>${escapeHtml(pick('hip_stack'))}</p>
+          </div>
+          <div class="ai-pillar">
+            <h4>${escapeHtml(t('③ 両手の前方フレーム', '③ Forward Arm Frame'))}</h4>
+            <p>${escapeHtml(pick('arm_frame'))}</p>
+          </div>
+        </div>
+        <div class="ai-coaching">
+          <div class="ai-coach-row working">
+            <strong>${escapeHtml(t('✓ できている点', '✓ What is working'))}</strong>
+            <span>${escapeHtml(pick('what_is_working'))}</span>
+          </div>
+          <div class="ai-coach-row cause">
+            <strong>${escapeHtml(t('⚠ 最大の原因', '⚠ Primary root cause'))}</strong>
+            <span>${escapeHtml(pick('primary_root_cause'))}</span>
+          </div>
+          <div class="ai-coach-row cue">
+            <strong>${escapeHtml(t('🎯 次の1本で意識する1点', '🎯 One immediate cue for your next run'))}</strong>
+            <span>${escapeHtml(pick('one_immediate_cue'))}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    async function analyzePhotoWithGemini() {
+      if (isAnalyzingAi) return;
+      if (!bgImage) {
+        setAiStatus('error', t('先に写真をアップロードするか「サンプル図を表示」を押してください。', 'Please upload a photo or click "Load Sample Skier" first.'));
+        return;
+      }
+
+      const btn = document.getElementById('geminiAnalyzeBtn');
+      isAnalyzingAi = true;
+      if (btn) btn.disabled = true;
+      setAiStatus('loading', t('Gemini が3点重心ルールでフォームを解析中…（数秒かかります）', 'Analyzing stance with Gemini 3-Point CoM coach… (a few seconds)'), true);
+
+      try {
+        const dataUrl = exportBgImageForAi(bgImage);
+        const commaIdx = dataUrl.indexOf(',');
+        const imageBase64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+
+        const resp = await fetch(ANALYZE_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64,
+            mimeType: 'image/jpeg',
+            lang: state.lang
+          })
+        });
+
+        let payload = {};
+        try {
+          payload = await resp.json();
+        } catch {
+          payload = {};
+        }
+
+        if (!resp.ok || !payload.ok || !payload.diagnosis) {
+          const msg = state.lang === 'en'
+            ? (payload.error_en || `Analysis failed (HTTP ${resp.status}). Please try again.`)
+            : (payload.error_ja || `解析に失敗しました（HTTP ${resp.status}）。少し待ってお試しください。`);
+          setAiStatus('error', msg);
+          return;
+        }
+
+        lastAiDiagnosis = payload.diagnosis;
+        lastAiModel = payload.model || '';
+        applyAiAnnotations(lastAiDiagnosis);
+        renderAiDiagnosis();
+
+        if (lastAiDiagnosis.is_skier_detected) {
+          setAiStatus('ok', t('✓ 自動判定とアノテーション描画が完了しました。手描きでの追記や「PNG保存」も可能です。', '✓ Auto-diagnosis and annotations applied! Feel free to add manual marks or save as PNG.'));
+        } else {
+          setAiStatus('error', t('スキーヤーが検出されませんでした。全身と板が見える写真でお試しください。', 'No skier detected. Try a photo showing the skier and skis clearly.'));
+        }
+      } catch {
+        setAiStatus('error', t('通信エラーが発生しました。接続をご確認のうえ再度お試しください。', 'Network error while reaching the AI coach. Please check your connection and retry.'));
+      } finally {
+        isAnalyzingAi = false;
+        if (btn) btn.disabled = false;
+      }
     }
 
     function loadProceduralFallbackSkier() {
@@ -3607,6 +4175,7 @@
         img.onload = () => {
           bgImage = img;
           annotHistory.length = 0;
+          resetAiPanel();
           redrawAnnot();
         };
         img.src = ev.target.result;
