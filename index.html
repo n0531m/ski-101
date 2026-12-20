@@ -941,6 +941,20 @@
       }
     }
 
+    /* Live 60fps animated drawing canvas */
+    .live-canvas-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .live-canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
     /* Hyper-realistic drawing stage + live overlays */
     .art-stage {
       position: relative;
@@ -1122,13 +1136,13 @@
           <div class="stage">
             <div class="stage-title">
               <span data-ja="姿勢と重心線（CoM Plumb Line）" data-en="Posture & CoM Plumb Line">姿勢と重心線（CoM Plumb Line）</span>
-              <span class="tag tag-ideal" id="comStatusBadge">IDEAL</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="tag tag-ideal" id="comStatusBadge">IDEAL</span>
+                <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="comPlayBtn" onclick="toggleComPlay()">⏸ Pause</button>
+              </span>
             </div>
-            <div class="art-stage" id="comStage">
-              <img class="art-bg art-layer active" id="comImgIdeal" src="assets/illustrations/com-ideal.webp" alt="Ideal neutral ski stance technical drawing" decoding="async" />
-              <img class="art-bg art-layer" id="comImgBackseat" src="assets/illustrations/com-backseat.webp" alt="Backseat ski stance technical drawing" decoding="async" />
-              <img class="art-bg art-layer" id="comImgInside" src="assets/illustrations/com-inside.webp" alt="Inside lean ski stance technical drawing" decoding="async" />
-              <svg id="comSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Center of Gravity posture overlay"></svg>
+            <div class="live-canvas-box">
+              <canvas id="comCanvas" width="960" height="540" aria-label="Animated hyper-realistic Center of Gravity drawing"></canvas>
             </div>
           </div>
 
@@ -1248,9 +1262,8 @@
               <span data-ja="上から見た反力キャンセル図" data-en="Top-Down Force Cancellation">上から見た反力キャンセル図</span>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="wedgePlayBtn" onclick="toggleWedgePlay()">⏸ Pause</button>
             </div>
-            <div class="art-stage" id="wedgeArtStage">
-              <img class="art-bg" src="assets/illustrations/wedge-top.webp" alt="Top-down wedge snowplow braking technical drawing" decoding="async" />
-              <svg id="wedgeSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Wedge braking force overlay"></svg>
+            <div class="live-canvas-box">
+              <canvas id="wedgeCanvas" width="960" height="540" aria-label="Animated wedge snowplow braking drawing"></canvas>
             </div>
           </div>
           <div class="stage" style="background:var(--surface);">
@@ -1291,9 +1304,8 @@
               <span data-ja="Sidecut 形状のしなり × ターン弧" data-en="Sidecut Flex × Carved Arc">Sidecut 形状のしなり × ターン弧</span>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="carvePlayBtn" onclick="toggleCarvePlay()">⏸ Pause</button>
             </div>
-            <div class="art-stage" style="margin-bottom:8px;">
-              <img class="art-bg" src="assets/illustrations/carving-arc.webp" alt="Hyper-realistic carving ski turn technical drawing" decoding="async" />
-              <svg id="carveArtOverlay" class="art-overlay" viewBox="0 0 800 450" aria-label="Carving edge angle overlay"></svg>
+            <div class="live-canvas-box" style="margin-bottom:8px;">
+              <canvas id="carveCanvas" width="960" height="540" aria-label="Animated carving turn drawing"></canvas>
             </div>
             <svg id="carveSvg" viewBox="0 0 460 200" aria-label="Sidecut carving trajectory diagram"></svg>
           </div>
@@ -1346,10 +1358,8 @@
         </div>
 
         <div class="stage">
-          <div class="art-stage" id="turnStage">
-            <img class="art-bg art-layer active" id="turnImgBackseat" src="assets/illustrations/com-backseat.webp" alt="Backseat skier technical drawing" decoding="async" />
-            <img class="art-bg art-layer" id="turnImgIdeal" src="assets/illustrations/com-ideal.webp" alt="Neutral athletic skier technical drawing" decoding="async" />
-            <svg id="turnCompareSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Backseat vs neutral steering comparison overlay"></svg>
+          <div class="live-canvas-box">
+            <canvas id="turnCanvas" width="960" height="540" aria-label="Animated backseat vs neutral stance comparison"></canvas>
           </div>
         </div>
 
@@ -1402,9 +1412,8 @@
               <span data-ja="ストック角度 θ と推進成分 F cos θ" data-en="Pole Angle θ & Thrust F cos θ">ストック角度 θ と推進成分 F cos θ</span>
               <span class="tag tag-primary" id="poleModeTag">FLAT / LOW SPEED</span>
             </div>
-            <div class="art-stage">
-              <img class="art-bg" src="assets/illustrations/pole-flat.webp" alt="Skier pushing poles diagonally backward on flat cat-track" decoding="async" />
-              <svg id="poleSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Pole propulsion vector overlay"></svg>
+            <div class="live-canvas-box">
+              <canvas id="poleCanvas" width="960" height="540" aria-label="Animated double-poling propulsion cycle"></canvas>
             </div>
             <div class="ctrl-row" style="margin-top:4px;margin-bottom:4px;">
               <label class="ctrl-label" for="poleAngleRange">
@@ -1435,7 +1444,9 @@
               <span data-ja="V字スケーティング（約18°交互蹴り）" data-en="V-Skating (~18° Alternating Push)">V字スケーティング（約18°交互蹴り）</span>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskatePlayBtn" onclick="toggleVskatePlay()">⏸ Pause</button>
             </div>
-            <svg id="vskateSvg" viewBox="0 0 420 230" aria-label="V-skating top-down animation"></svg>
+            <div class="live-canvas-box">
+              <canvas id="vskateCanvas" width="960" height="540" aria-label="Animated V-skating alternating stride drawing"></canvas>
+            </div>
             <ul class="clean-list">
               <li data-ja="<strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。" data-en="<strong>Ski angle:</strong> Open tips into an ~18° V-shape with heels close together."><strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。</li>
               <li data-ja="<strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。" data-en="<strong>Weight transfer:</strong> Push diagonally back with one inside edge while fully shifting weight onto the gliding ski."><strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。</li>
@@ -1614,9 +1625,8 @@
 
         <div class="grid-asym">
           <div class="stage">
-            <div class="art-stage">
-              <img class="art-bg" src="assets/illustrations/doms-anatomy.webp" alt="Biomechanical anatomical plate of skier legs and quadriceps" decoding="async" />
-              <svg id="domsSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="DOMS muscle stress overlay"></svg>
+            <div class="live-canvas-box">
+              <canvas id="domsCanvas" width="960" height="540" aria-label="Animated anatomical DOMS muscle stress drawing"></canvas>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1654,9 +1664,8 @@
         </div>
 
         <div class="stage">
-          <div class="art-stage">
-            <img class="art-bg" src="assets/illustrations/hakuba47-map.webp" alt="Alpine panoramic engraving relief illustration for Hakuba47" decoding="async" />
-            <svg id="hakubaSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Hakuba47 beginner route overlay"></svg>
+          <div class="live-canvas-box">
+            <canvas id="hakubaCanvas" width="960" height="540" aria-label="Animated Hakuba47 alpine relief route map"></canvas>
           </div>
         </div>
 
@@ -1773,6 +1782,11 @@
       lang: 'ja',
       tab: 'tab1',
       comMode: 'ideal',
+      comPlaying: true,
+      comPhase: 0,
+      polePhase: 0,
+      domsPhase: 0,
+      turnPhase: 0,
       turnMode: 'backseat',
       domsMode: 'skeletal',
       wedgePlaying: true,
@@ -1814,17 +1828,17 @@
       });
 
       // Re-render all dynamic visuals & labels
-      renderCom();
+      renderCom(0);
       updateGlide();
       updateWedge();
       updateCarve();
-      renderTurnCompare();
+      renderTurnCompare(0);
       updatePole();
-      renderVskate();
+      renderVskate(0);
       updateGearCalc();
       updateFatigue();
-      renderDoms();
-      renderHakuba();
+      renderDoms(0);
+      renderHakuba(0);
       renderSkillGuide();
       updatePlayButtons();
     }
@@ -1967,6 +1981,8 @@
     });
 
     function updatePlayButtons() {
+      const cb = document.getElementById('comPlayBtn');
+      if (cb) cb.textContent = state.comPlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
       document.getElementById('wedgePlayBtn').textContent = state.wedgePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
       document.getElementById('carvePlayBtn').textContent = state.carvePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
       document.getElementById('vskatePlayBtn').textContent = state.vskatePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
@@ -1974,154 +1990,393 @@
       document.getElementById('routePlayBtn').textContent = state.routePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
     }
 
-    /* ================= 00: CoM 3-POINT ================= */
-    function pillLabel(x, y, txt, color, anchor = 'middle', size = 14) {
-      let units = 0;
-      for (let i = 0; i < txt.length; i++) {
-        units += txt.charCodeAt(i) > 255 ? 1.06 : 0.62;
+    /* ================= SPRITE LOADER & CANVAS HELPERS ================= */
+    const SPRITE_URLS = {
+      comIdeal: 'assets/illustrations/com-ideal-sprite.webp',
+      comBackseat: 'assets/illustrations/com-backseat-sprite.webp',
+      comInside: 'assets/illustrations/com-inside-sprite.webp',
+      wedgeTop: 'assets/illustrations/wedge-top-sprite.webp',
+      carvingArc: 'assets/illustrations/carving-arc-sprite.webp',
+      poleFlat: 'assets/illustrations/pole-flat-sprite.webp',
+      poleReach: 'assets/illustrations/pole-flat-reach-sprite.webp',
+      vskate: 'assets/illustrations/vskate-stride-sprite.webp',
+      doms: 'assets/illustrations/doms-anatomy-sprite.webp',
+      hakuba: 'assets/illustrations/hakuba47-map.webp'
+    };
+    const SPRITES = {};
+    Object.entries(SPRITE_URLS).forEach(([k, url]) => {
+      const img = new Image();
+      img.onload = () => {
+        if (k === 'comIdeal' || k === 'comBackseat' || k === 'comInside') renderCom(0);
+        if (k === 'wedgeTop') renderWedge(0);
+        if (k === 'carvingArc') renderCarve(0);
+        if (k === 'poleFlat' || k === 'poleReach') renderPole(0);
+        if (k === 'vskate') renderVskate(0);
+        if (k === 'doms') renderDoms(0);
+        if (k === 'hakuba') renderHakuba(0);
+      };
+      img.src = url;
+      SPRITES[k] = img;
+    });
+
+    const spriteReady = (img) => Boolean(img && img.complete && img.naturalWidth > 0);
+
+    function drawPillCanvas(ctx, x, y, txt, color, align = 'center', size = 17) {
+      ctx.save();
+      ctx.font = `700 ${size}px "Plus Jakarta Sans", "Noto Sans JP", sans-serif`;
+      const tw = ctx.measureText(txt).width;
+      const pw = tw + 24;
+      const ph = size + 16;
+      const rx = align === 'center' ? x - pw / 2 : (align === 'right' ? x - pw : x);
+      const ry = y - ph / 2;
+      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, pw, ph, 9);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, rx + pw / 2, ry + ph / 2 + 0.5);
+      ctx.restore();
+    }
+
+    function drawArrowCanvas(ctx, x1, y1, x2, y2, color, lw, dashed = false) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 6) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      if (dashed) ctx.setLineDash([10, 7]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const head = Math.max(10, lw * 2.9);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPulseRing(ctx, x, y, phase, color, baseR = 11, spread = 24) {
+      const u = (phase % 1.4) / 1.4;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = (1 - u) * 0.85;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(x, y, baseR + u * spread, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawDraftingSkyAndSnow(ctx, W, H, snowY, scroll, ridgeShift = 0) {
+      const sky = ctx.createLinearGradient(0, 0, 0, snowY);
+      sky.addColorStop(0, '#FFFFFF');
+      sky.addColorStop(1, '#F3F7FC');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, snowY);
+
+      // Subtle parallax alpine ridge ink line
+      ctx.save();
+      const ox = -((ridgeShift) % 960);
+      ctx.strokeStyle = 'rgba(100,116,139,0.22)';
+      ctx.lineWidth = 1.6;
+      for (let rep = 0; rep < 2; rep++) {
+        const bx = ox + rep * 960;
+        ctx.beginPath();
+        ctx.moveTo(bx, snowY - 95);
+        ctx.lineTo(bx + 150, snowY - 175);
+        ctx.lineTo(bx + 290, snowY - 115);
+        ctx.lineTo(bx + 460, snowY - 210);
+        ctx.lineTo(bx + 640, snowY - 130);
+        ctx.lineTo(bx + 810, snowY - 180);
+        ctx.lineTo(bx + 960, snowY - 95);
+        ctx.stroke();
       }
-      const w = Math.max(64, Math.ceil(units * size + 24));
-      const rx = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
-      const tx = anchor === 'middle' ? x : (anchor === 'end' ? x - 11 : x + 11);
-      return `<g>
-        <rect x="${rx}" y="${y - size - 2}" width="${w}" height="${size + 14}" rx="7" fill="rgba(255,255,255,0.93)" stroke="${color}" stroke-width="1.6"/>
-        <text x="${tx}" y="${y + 2}" fill="${color}" font-size="${size}" font-weight="700" text-anchor="${anchor}" font-family="'Plus Jakarta Sans','Noto Sans JP',sans-serif">${txt}</text>
-      </g>`;
+      ctx.restore();
+
+      // Groomed snow ground
+      const sg = ctx.createLinearGradient(0, snowY, 0, H);
+      sg.addColorStop(0, '#F8FBFF');
+      sg.addColorStop(1, '#E6EEF7');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, snowY, W, H - snowY);
+
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, snowY); ctx.lineTo(W, snowY); ctx.stroke();
+
+      // Scrolling corduroy dashes
+      ctx.strokeStyle = 'rgba(71,85,105,0.2)';
+      ctx.lineWidth = 1.4;
+      const step = 64;
+      const off = ((scroll % step) + step) % step;
+      for (let y = snowY + 14; y < H; y += 20) {
+        const rowShift = ((y - snowY) * 1.4 + off) % step;
+        for (let x = -step; x < W + step; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x - rowShift, y);
+          ctx.lineTo(x - rowShift + 26, y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function stepParticles(arr, dt, spawnFn, ctx) {
+      if (spawnFn) spawnFn();
+      for (let i = arr.length - 1; i >= 0; i--) {
+        const pt = arr[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        if (pt.g) pt.vy += pt.g * dt;
+        pt.life -= dt * (pt.decay || 1.4);
+        if (pt.life <= 0) { arr.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life * (pt.alpha || 0.85));
+        ctx.fillStyle = pt.color || '#E2ECF7';
+        ctx.strokeStyle = pt.stroke || 'rgba(51,65,85,0.45)';
+        ctx.lineWidth = pt.stroke ? 0.9 : 0;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (pt.stroke) ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* ================= 00: CoM 3-POINT (LIVING CANVAS) ================= */
+    const comParticles = [];
+    function toggleComPlay() {
+      state.comPlaying = !state.comPlaying;
+      updatePlayButtons();
     }
 
     function setComMode(mode) {
       state.comMode = mode;
+      comParticles.length = 0;
       document.getElementById('comIdealBtn').className = 'pill-btn' + (mode === 'ideal' ? ' active-ideal' : '');
       document.getElementById('comBackBtn').className = 'pill-btn' + (mode === 'backseat' ? ' active-warn' : '');
       document.getElementById('comInsideBtn').className = 'pill-btn' + (mode === 'inside' ? ' active-warn' : '');
-      renderCom();
+      renderCom(0);
     }
 
-    function renderCom() {
+    function renderCom(dt) {
+      if (state.comPlaying) state.comPhase += dt;
       const m = state.comMode;
+      const ph = state.comPhase;
       const badge = document.getElementById('comStatusBadge');
       const readout = document.getElementById('comReadout');
-      const svg = document.getElementById('comSvg');
       const sole = document.getElementById('soleSvg');
 
-      document.getElementById('comImgIdeal').classList.toggle('active', m === 'ideal');
-      document.getElementById('comImgBackseat').classList.toggle('active', m === 'backseat');
-      document.getElementById('comImgInside').classList.toggle('active', m === 'inside');
-
-      if (m === 'ideal') {
-        badge.className = 'tag tag-ideal';
-        badge.textContent = t('理想', 'IDEAL');
-        readout.className = 'info-box ideal';
-        readout.innerHTML = `<h3>${t('足裏 50/50 中央・腰はブーツ直上', 'Centered Arch · Stacked Hips')}</h3><p>${t('両手が視界に入り、すねがブーツ前面に軽く接地。板のトップ〜テール全体が雪面を噛む。', 'Both hands stay in view and shins rest on boot tongues. Full ski length engages the snow.')}</p>`;
-        svg.innerHTML = `
-          <defs>
-            <marker id="comArGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
-            <marker id="comArRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
-          </defs>
-          <!-- CoM plumb line: hip (368,224) straight down to boot midfoot -->
-          <line x1="368" y1="224" x2="368" y2="386" stroke="#DF4A26" stroke-width="3.5" class="flow-dash" marker-end="url(#comArRed)"/>
-          <circle cx="368" cy="224" r="14" fill="none" stroke="#DF4A26" stroke-width="2.5" class="pulse-ring"/>
-          <circle cx="368" cy="224" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
-          <!-- Forward arm frame highlight -->
-          <circle cx="458" cy="204" r="34" fill="rgba(21,128,86,0.08)" stroke="#158056" stroke-width="2.5" stroke-dasharray="6 4"/>
-          <!-- Full ski tip engagement arrow -->
-          <line x1="538" y1="340" x2="538" y2="384" stroke="#158056" stroke-width="3.5" marker-end="url(#comArGreen)"/>
-          ${pillLabel(230, 56, t('✓ 重心線 → 土踏まず中央', '✓ CoM Plumb → Midfoot'), '#158056', 'middle', 15)}
-          ${pillLabel(338, 224, 'CoM', '#DF4A26', 'end', 14)}
-          ${pillLabel(592, 196, t('両手は視界内フレーム', 'Hands in view frame'), '#158056', 'middle', 14)}
-          ${pillLabel(618, 344, t('トップ全面接地 OK', 'Full tip engaged'), '#158056', 'middle', 14)}
-          ${pillLabel(256, 336, t('すねをブーツ前面へ', 'Shins on tongues'), '#2563A6', 'middle', 13.5)}
-        `;
-      } else if (m === 'backseat') {
-        badge.className = 'tag tag-danger';
-        badge.textContent = t('後傾', 'BACKSEAT');
-        readout.className = 'info-box danger';
-        readout.innerHTML = `<h3>${t('かかと荷重 75%・トップ浮き', '75% Heel Load · Tips Lifted')}</h3><p>${t('腰がかかとより後ろへ落ち、手が低下。前輪が浮いた車のように曲がらず太もも前側が疲弊。', 'Hips drop behind heels and hands sink. Unloaded tips resist turning and spike quad burn.')}</p>`;
-        svg.innerHTML = `
-          <defs>
-            <marker id="comArRed2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
-          </defs>
-          <!-- Ideal midfoot reference line -->
-          <line x1="398" y1="150" x2="398" y2="396" stroke="#158056" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
-          <!-- Dropped CoM plumb line behind heel -->
-          <line x1="316" y1="252" x2="316" y2="386" stroke="#DF4A26" stroke-width="3.8" class="flow-dash" marker-end="url(#comArRed2)"/>
-          <circle cx="316" cy="252" r="15" fill="none" stroke="#DF4A26" stroke-width="2.5" class="pulse-ring"/>
-          <circle cx="316" cy="252" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
-          <!-- Offset gap bracket between hip and ideal midfoot -->
-          <line x1="316" y1="406" x2="398" y2="406" stroke="#DF4A26" stroke-width="3"/>
-          <!-- Unloaded tip arrow UP -->
-          <line x1="576" y1="382" x2="576" y2="336" stroke="#DF4A26" stroke-width="3.5" marker-end="url(#comArRed2)"/>
-          <!-- Quad stress glow -->
-          <ellipse cx="385" cy="256" rx="34" ry="18" fill="rgba(223,74,38,0.22)" stroke="#DF4A26" stroke-width="2" transform="rotate(14 385 256)"/>
-          ${pillLabel(265, 56, t('⚠ 腰がかかと後方へ落下', '⚠ Hips dropped behind heels'), '#DF4A26', 'middle', 15)}
-          ${pillLabel(190, 250, t('手が低い', 'Hands dropped'), '#DF4A26', 'middle', 14)}
-          ${pillLabel(570, 248, t('太もも前側に激負荷', 'Quad overload'), '#DF4A26', 'middle', 14)}
-          ${pillLabel(605, 326, t('トップ荷重抜け！', 'Tip unloaded!'), '#DF4A26', 'middle', 14)}
-          ${pillLabel(357, 434, t('後方ズレ (Backseat)', 'Rearward offset'), '#DF4A26', 'middle', 13)}
-        `;
-      } else {
-        badge.className = 'tag tag-warn';
-        badge.textContent = t('内倒', 'INSIDE LEAN');
-        readout.className = 'info-box warn';
-        readout.innerHTML = `<h3>${t('内足・内側エッジ偏り', 'Inside Ski Overload')}</h3><p>${t('上半身が内側へ倒れ内手が下がる。外足荷重が抜けて横滑り・転倒リスクが上昇。', 'Upper body banks inward and drops the inside hand. Outside edge washes out easily.')}</p>`;
-        svg.innerHTML = `
-          <defs>
-            <marker id="comArAmber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#C97A10"/></marker>
-            <marker id="comArRed3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
-          </defs>
-          <!-- CoM plumb falling far inside turn -->
-          <line x1="358" y1="224" x2="358" y2="386" stroke="#C97A10" stroke-width="3.8" class="flow-dash" marker-end="url(#comArAmber)"/>
-          <circle cx="358" cy="224" r="15" fill="none" stroke="#C97A10" stroke-width="2.5" class="pulse-ring"/>
-          <circle cx="358" cy="224" r="9" fill="#C97A10" stroke="#FFFFFF" stroke-width="2.5"/>
-          <!-- Dropped inside hand ring -->
-          <circle cx="212" cy="316" r="26" fill="rgba(223,74,38,0.12)" stroke="#DF4A26" stroke-width="2.5" stroke-dasharray="5 4"/>
-          <!-- Slipping outside ski vector -->
-          <line x1="598" y1="352" x2="672" y2="332" stroke="#DF4A26" stroke-width="3.5" marker-end="url(#comArRed3)"/>
-          ${pillLabel(260, 56, t('⚠ 内側へ倒れすぎ（内倒）', '⚠ Banking inside the turn'), '#C97A10', 'middle', 15)}
-          ${pillLabel(132, 268, t('内手が下がる', 'Inside hand low'), '#DF4A26', 'middle', 14)}
-          ${pillLabel(680, 290, t('外エッジが抜ける！', 'Outside edge slips!'), '#DF4A26', 'middle', 13.5)}
-          ${pillLabel(574, 130, t('外足荷重できない', 'Unloaded outside ski'), '#C97A10', 'middle', 13.5)}
-        `;
+      if (dt === 0) {
+        if (m === 'ideal') {
+          badge.className = 'tag tag-ideal';
+          badge.textContent = t('理想', 'IDEAL');
+          readout.className = 'info-box ideal';
+          readout.innerHTML = `<h3>${t('足裏 50/50 中央・腰はブーツ直上', 'Centered Arch · Stacked Hips')}</h3><p>${t('両手が視界に入り、すねがブーツ前面に軽く接地。板のトップ〜テール全体が雪面を噛む。', 'Both hands stay in view and shins rest on boot tongues. Full ski length engages the snow.')}</p>`;
+        } else if (m === 'backseat') {
+          badge.className = 'tag tag-danger';
+          badge.textContent = t('後傾', 'BACKSEAT');
+          readout.className = 'info-box danger';
+          readout.innerHTML = `<h3>${t('かかと荷重 75%・トップ浮き', '75% Heel Load · Tips Lifted')}</h3><p>${t('腰がかかとより後ろへ落ち、手が低下。前輪が浮いた車のように曲がらず太もも前側が疲弊。', 'Hips drop behind heels and hands sink. Unloaded tips resist turning and spike quad burn.')}</p>`;
+        } else {
+          badge.className = 'tag tag-warn';
+          badge.textContent = t('内倒', 'INSIDE LEAN');
+          readout.className = 'info-box warn';
+          readout.innerHTML = `<h3>${t('内足・内側エッジ偏り', 'Inside Ski Overload')}</h3><p>${t('上半身が内側へ倒れ内手が下がる。外足荷重が抜けて横滑り・転倒リスクが上昇。', 'Upper body banks inward and drops the inside hand. Outside edge washes out easily.')}</p>`;
+        }
       }
 
-      // Upgraded graphite-shaded anatomical Foot Sole Pressure Map
-      const L = m === 'ideal' ? { mid: 0.9, heel: 0.2, toe: 0.38, in: 0.1 }
-              : m === 'backseat' ? { mid: 0.2, heel: 0.96, toe: 0.06, in: 0.1 }
-              : { mid: 0.34, heel: 0.34, toe: 0.15, in: 0.95 };
-      const footShape = (cx, isLeft) => {
-        const insideX = isLeft ? cx + 18 : cx - 18;
-        const fillMain = m === 'ideal' ? '#158056' : m === 'backseat' ? '#DF4A26' : '#C97A10';
-        const showInside = m === 'inside' && isLeft;
-        const dimOpacity = m === 'inside' && !isLeft ? 0.28 : 1;
-        const pulseY = m === 'ideal' ? 108 : m === 'backseat' ? 154 : 108;
-        const pulseX = showInside ? insideX : cx;
-        return `
-          <g opacity="${dimOpacity}">
-            <path d="M${cx-22},40 C${cx-25},20 ${cx+25},20 ${cx+22},40 L${cx+20},120 C${cx+20},152 ${cx+18},176 ${cx},178 C${cx-18},176 ${cx-20},152 ${cx-20},120 Z" fill="url(#soleGrad)" stroke="#475569" stroke-width="2"/>
-            <path d="M${cx-12},52 L${cx+12},52 M${cx-14},104 L${cx+14},104 M${cx-10},150 L${cx+10},150" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
-            <ellipse cx="${cx}" cy="64" rx="16" ry="18" fill="${fillMain}" opacity="${L.toe}"/>
-            <ellipse cx="${cx}" cy="108" rx="17" ry="24" fill="${fillMain}" opacity="${L.mid}"/>
-            <ellipse cx="${cx}" cy="154" rx="15" ry="17" fill="${fillMain}" opacity="${L.heel}"/>
-            ${showInside ? `<ellipse cx="${insideX}" cy="108" rx="9" ry="52" fill="#DF4A26" opacity="0.88"/>` : ''}
-            ${dimOpacity > 0.5 ? `<circle cx="${pulseX}" cy="${pulseY}" r="14" fill="none" stroke="${fillMain}" stroke-width="2" class="pulse-ring"/>` : ''}
-            <text x="${cx}" y="198" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">${isLeft ? t('左足 (内)', 'Left (In)') : t('右足 (外)', 'Right (Out)')}</text>
-          </g>`;
-      };
-      sole.innerHTML = `
-        <defs>
-          <linearGradient id="soleGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#F8FAFC"/>
-            <stop offset="100%" stop-color="#DCE4EE"/>
-          </linearGradient>
-        </defs>
-        <text x="150" y="18" font-size="11" font-weight="700" fill="#64748B" text-anchor="middle">${t('つま先 ↑  /  かかと ↓', 'Toes ↑  /  Heels ↓')}</text>
-        ${footShape(102, true)}
-        ${footShape(198, false)}
-        ${m === 'inside' ? `<text x="198" y="108" font-size="11" font-weight="700" fill="#DF4A26" text-anchor="middle">${t('抜け', 'Unloaded')}</text>` : ''}
-      `;
+      const c = document.getElementById('comCanvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        const W = c.width, H = c.height;
+        const speed = m === 'ideal' ? 110 : m === 'backseat' ? 215 : 145;
+        const snowY = 472;
+        drawDraftingSkyAndSnow(ctx, W, H, snowY, ph * speed, ph * (speed * 0.12));
+
+        // Ambient drifting flurries
+        ctx.save();
+        ctx.fillStyle = 'rgba(148,163,184,0.32)';
+        for (let i = 0; i < 16; i++) {
+          const fx = ((i * 97 - ph * (speed * 0.5)) % W + W) % W;
+          const fy = ((i * 53 + ph * 22) % (snowY - 20));
+          ctx.beginPath(); ctx.arc(fx, fy, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        if (m === 'ideal') {
+          const bob = Math.sin(ph * 3.1) * 5.5;
+          const img = SPRITES.comIdeal;
+          if (spriteReady(img)) {
+            ctx.save();
+            ctx.translate(480, snowY);
+            ctx.scale(1, 1 + Math.sin(ph * 3.1) * 0.012);
+            ctx.drawImage(img, -480, -snowY + bob * 0.5, W, H);
+            ctx.restore();
+          }
+          stepParticles(comParticles, dt, () => {
+            if (comParticles.length < 36 && Math.random() < 0.55) {
+              comParticles.push({
+                x: 295 + Math.random() * 40, y: snowY - 4,
+                vx: -95 - Math.random() * 75, vy: -18 - Math.random() * 28,
+                r: 2 + Math.random() * 3, life: 0.9, decay: 1.5, color: '#DCE7F3', stroke: 'rgba(100,116,139,0.35)'
+              });
+            }
+          }, ctx);
+
+          const hx = 442, hy = 268 + bob * 0.5;
+          drawArrowCanvas(ctx, hx, hy, hx, 464, '#DF4A26', 4.5, true);
+          drawPulseRing(ctx, hx, hy, ph, '#DF4A26', 10, 22);
+          ctx.fillStyle = '#DF4A26';
+          ctx.beginPath(); ctx.arc(hx, hy, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5; ctx.stroke();
+
+          ctx.save();
+          ctx.fillStyle = 'rgba(21,128,86,0.09)';
+          ctx.strokeStyle = '#158056'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
+          ctx.beginPath(); ctx.arc(548, 245 + bob * 0.5, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+          drawArrowCanvas(ctx, 645, 405, 645, 460, '#158056', 4.5);
+
+          drawPillCanvas(ctx, 255, 64, t('✓ 重心線 → 土踏まず中央', '✓ CoM Plumb → Midfoot'), '#158056', 'center', 18);
+          drawPillCanvas(ctx, 738, 232, t('両手は視界内フレーム', 'Hands in view frame'), '#158056', 'center', 16.5);
+          drawPillCanvas(ctx, 760, 412, t('トップ全面接地 OK', 'Full tip engaged'), '#158056', 'center', 16);
+          drawPillCanvas(ctx, 290, 398, t('すねをブーツ前面へ', 'Shins on tongues'), '#2563A6', 'center', 16);
+        } else if (m === 'backseat') {
+          const rock = (-3.5 - Math.sin(ph * 4.8) * 3.0) * Math.PI / 180;
+          const chatter = Math.sin(ph * 24) * 1.8;
+          const img = SPRITES.comBackseat;
+          if (spriteReady(img)) {
+            ctx.save();
+            // Pivot backward around the boot heel (460, 456) so tips visibly bounce/lift!
+            ctx.translate(460, 456);
+            ctx.rotate(rock);
+            ctx.translate(-460, -456 + chatter);
+            ctx.drawImage(img, 0, 0, W, H);
+            ctx.restore();
+          }
+          stepParticles(comParticles, dt, () => {
+            if (comParticles.length < 48 && Math.random() < 0.7) {
+              comParticles.push({
+                x: 340 + Math.random() * 90, y: snowY - 2,
+                vx: -190 - Math.random() * 120, vy: -30 - Math.random() * 55,
+                r: 2 + Math.random() * 4, life: 0.9, decay: 1.6, color: '#CBD5E1', stroke: 'rgba(71,85,105,0.45)'
+              });
+            }
+          }, ctx);
+
+          // Ideal midfoot dashed reference
+          ctx.save();
+          ctx.strokeStyle = 'rgba(21,128,86,0.6)'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.moveTo(478, 175); ctx.lineTo(478, 470); ctx.stroke();
+          ctx.restore();
+
+          const hx = 374, hy = 300;
+          drawArrowCanvas(ctx, hx, hy, hx, 464, '#DF4A26', 4.8, true);
+          drawPulseRing(ctx, hx, hy, ph * 1.4, '#DF4A26', 12, 26);
+          ctx.fillStyle = '#DF4A26';
+          ctx.beginPath(); ctx.arc(hx, hy, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5; ctx.stroke();
+
+          // Quad overload pulsing glow
+          drawPulseRing(ctx, 456, 304, ph * 1.7, '#DF4A26', 16, 28);
+          // Tip lifted arrow UP
+          const tipLift = Math.sin(ph * 4.8) * 10;
+          drawArrowCanvas(ctx, 690, 444 + tipLift, 690, 384 + tipLift, '#DF4A26', 4.8);
+
+          drawPillCanvas(ctx, 290, 64, t('⚠ 腰がかかと後方へ落下', '⚠ Hips dropped behind heels'), '#DF4A26', 'center', 18);
+          drawPillCanvas(ctx, 200, 300, t('手が低い', 'Hands dropped'), '#DF4A26', 'center', 16.5);
+          drawPillCanvas(ctx, 682, 290, t('太もも前側に激負荷', 'Quad overload'), '#DF4A26', 'center', 16.5);
+          drawPillCanvas(ctx, 735, 368, t('トップ浮き・暴走！', 'Tips float!'), '#DF4A26', 'center', 16.5);
+          drawPillCanvas(ctx, 426, 512, t('後方ズレ (Backseat)', 'Rearward offset'), '#DF4A26', 'center', 15);
+        } else {
+          const skidX = Math.sin(ph * 2.2) * 26;
+          const bank = (-2.2 + Math.sin(ph * 2.2) * 2.4) * Math.PI / 180;
+          const img = SPRITES.comInside;
+          if (spriteReady(img)) {
+            ctx.save();
+            ctx.translate(480 + skidX, 420);
+            ctx.rotate(bank);
+            ctx.drawImage(img, -480, -420, W, H);
+            ctx.restore();
+          }
+          stepParticles(comParticles, dt, () => {
+            if (comParticles.length < 70 && Math.random() < 0.85) {
+              comParticles.push({
+                x: 685 + skidX + Math.random() * 55, y: 405 + Math.random() * 25,
+                vx: 90 + Math.random() * 140, vy: -85 - Math.random() * 110,
+                g: 220, r: 2.2 + Math.random() * 4.5, life: 1, decay: 1.3,
+                color: '#DCE7F3', stroke: 'rgba(51,65,85,0.4)'
+              });
+            }
+          }, ctx);
+
+          const hx = 430 + skidX, hy = 266;
+          drawArrowCanvas(ctx, hx, hy, hx, 456, '#C97A10', 4.8, true);
+          drawPulseRing(ctx, hx, hy, ph * 1.2, '#C97A10', 12, 26);
+          ctx.fillStyle = '#C97A10';
+          ctx.beginPath(); ctx.arc(hx, hy, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5; ctx.stroke();
+
+          drawArrowCanvas(ctx, 706 + skidX, 416, 816 + skidX, 386, '#DF4A26', 4.8);
+          drawPillCanvas(ctx, 290, 64, t('⚠ 内側へ倒れすぎ（内倒）', '⚠ Banking inside the turn'), '#C97A10', 'center', 18);
+          drawPillCanvas(ctx, 165, 326, t('内手が下がる', 'Inside hand low'), '#DF4A26', 'center', 16.5);
+          drawPillCanvas(ctx, 812, 336, t('外エッジが抜ける！', 'Outside edge slips!'), '#DF4A26', 'center', 16);
+          drawPillCanvas(ctx, 690, 152, t('外足荷重できない', 'Unloaded outside ski'), '#C97A10', 'center', 16);
+        }
+      }
+
+      if (dt === 0) {
+        const L = m === 'ideal' ? { mid: 0.9, heel: 0.2, toe: 0.38, in: 0.1 }
+                : m === 'backseat' ? { mid: 0.2, heel: 0.96, toe: 0.06, in: 0.1 }
+                : { mid: 0.34, heel: 0.34, toe: 0.15, in: 0.95 };
+        const footShape = (cx, isLeft) => {
+          const insideX = isLeft ? cx + 18 : cx - 18;
+          const fillMain = m === 'ideal' ? '#158056' : m === 'backseat' ? '#DF4A26' : '#C97A10';
+          const showInside = m === 'inside' && isLeft;
+          const dimOpacity = m === 'inside' && !isLeft ? 0.28 : 1;
+          const pulseY = m === 'ideal' ? 108 : m === 'backseat' ? 154 : 108;
+          const pulseX = showInside ? insideX : cx;
+          return `
+            <g opacity="${dimOpacity}">
+              <path d="M${cx-22},40 C${cx-25},20 ${cx+25},20 ${cx+22},40 L${cx+20},120 C${cx+20},152 ${cx+18},176 ${cx},178 C${cx-18},176 ${cx-20},152 ${cx-20},120 Z" fill="url(#soleGrad)" stroke="#475569" stroke-width="2"/>
+              <path d="M${cx-12},52 L${cx+12},52 M${cx-14},104 L${cx+14},104 M${cx-10},150 L${cx+10},150" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
+              <ellipse cx="${cx}" cy="64" rx="16" ry="18" fill="${fillMain}" opacity="${L.toe}"/>
+              <ellipse cx="${cx}" cy="108" rx="17" ry="24" fill="${fillMain}" opacity="${L.mid}"/>
+              <ellipse cx="${cx}" cy="154" rx="15" ry="17" fill="${fillMain}" opacity="${L.heel}"/>
+              ${showInside ? `<ellipse cx="${insideX}" cy="108" rx="9" ry="52" fill="#DF4A26" opacity="0.88"/>` : ''}
+              ${dimOpacity > 0.5 ? `<circle cx="${pulseX}" cy="${pulseY}" r="14" fill="none" stroke="${fillMain}" stroke-width="2" class="pulse-ring"/>` : ''}
+              <text x="${cx}" y="198" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">${isLeft ? t('左足 (内)', 'Left (In)') : t('右足 (外)', 'Right (Out)')}</text>
+            </g>`;
+        };
+        sole.innerHTML = `
+          <defs>
+            <linearGradient id="soleGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#DCE4EE"/>
+            </linearGradient>
+          </defs>
+          <text x="150" y="18" font-size="11" font-weight="700" fill="#64748B" text-anchor="middle">${t('つま先 ↑  /  かかと ↓', 'Toes ↑  /  Heels ↓')}</text>
+          ${footShape(102, true)}
+          ${footShape(198, false)}
+          ${m === 'inside' ? `<text x="198" y="108" font-size="11" font-weight="700" fill="#DF4A26" text-anchor="middle">${t('抜け', 'Unloaded')}</text>` : ''}
+        `;
+      }
     }
 
-    /* ================= 01: WHY SKIS GLIDE (LIVE GRAPHITE CANVAS) ================= */
+    /* ================= 01: WHY SKIS GLIDE (LIVING SKIER ON TILTING SLOPE) ================= */
     const glideParticles = [];
     let glideScroll = 0;
 
@@ -2168,29 +2423,6 @@
       renderGlideCanvas(0.016);
     }
 
-    function drawArrowCanvas(ctx, x1, y1, x2, y2, color, lw) {
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      const len = Math.hypot(x2 - x1, y2 - y1);
-      if (len < 6) return;
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = lw;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      const head = Math.max(9, lw * 3.1);
-      ctx.beginPath();
-      ctx.moveTo(x2, y2);
-      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
-      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
     function renderGlideCanvas(dt) {
       const c = document.getElementById('glideCanvas');
       if (!c) return;
@@ -2207,241 +2439,163 @@
       const fRes = (0.04 + 0.68 * Math.pow(Math.sin(edgeRad), 1.7)) * fCos;
       const net = fSin - fRes;
 
-      glideScroll += dt * Math.max(25, Math.min(260, 120 + net * 36));
+      glideScroll += dt * Math.max(22, Math.min(290, 128 + net * 42));
 
       ctx.clearRect(0, 0, W, H);
-      // Fine warm-white drafting paper backdrop
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
       // Distant alpine ridge ink sketch
       ctx.save();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)';
       ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(0, 150);
-      ctx.lineTo(130, 96);
-      ctx.lineTo(255, 134);
-      ctx.lineTo(405, 68);
-      ctx.lineTo(540, 122);
-      ctx.lineTo(680, 88);
-      ctx.lineTo(920, 165);
-      ctx.stroke();
+      const rOff = -((glideScroll * 0.08) % W);
+      for (let rep = 0; rep < 2; rep++) {
+        const bx = rOff + rep * W;
+        ctx.beginPath();
+        ctx.moveTo(bx, 150); ctx.lineTo(bx + 160, 88); ctx.lineTo(bx + 310, 134);
+        ctx.lineTo(bx + 480, 62); ctx.lineTo(bx + 650, 122); ctx.lineTo(bx + 920, 165);
+        ctx.stroke();
+      }
       ctx.restore();
 
-      const cx = 370, cy = 262;
+      const cx = 360, cy = 326;
       const dx = Math.cos(rad), dy = Math.sin(rad);
       const nx = -dy, ny = dx;
 
-      // Snow slope body with fine graphite crosshatching
       const sx1 = 0, sy1 = cy - cx * Math.tan(rad);
       const sx2 = W, sy2 = cy + (W - cx) * Math.tan(rad);
       ctx.save();
       const snowGrad = ctx.createLinearGradient(0, Math.min(sy1, sy2), 0, H);
-      snowGrad.addColorStop(0, '#F1F5FA');
+      snowGrad.addColorStop(0, '#F3F7FC');
       snowGrad.addColorStop(1, '#DCE5F0');
       ctx.fillStyle = snowGrad;
       ctx.beginPath();
-      ctx.moveTo(sx1, sy1);
-      ctx.lineTo(sx2, sy2);
-      ctx.lineTo(W, H);
-      ctx.lineTo(0, H);
+      ctx.moveTo(sx1, sy1); ctx.lineTo(sx2, sy2); ctx.lineTo(W, H); ctx.lineTo(0, H);
       ctx.closePath();
       ctx.fill();
-
-      // Clipped crosshatch lines scrolling downhill for speed impression
       ctx.clip();
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.14)';
+      ctx.strokeStyle = 'rgba(51,65,85,0.14)';
       ctx.lineWidth = 1.2;
-      const spacing = 28;
-      const off = glideScroll % spacing;
+      const spacing = 28, off = glideScroll % spacing;
       for (let i = -H; i < W + H; i += spacing) {
-        const px = i - off;
         ctx.beginPath();
-        ctx.moveTo(px, sy1 - 60);
-        ctx.lineTo(px + 130, H + 40);
-        ctx.stroke();
-      }
-      // Subtle snow strata lines parallel to slope
-      ctx.strokeStyle = 'rgba(37, 99, 166, 0.12)';
-      ctx.lineWidth = 1.4;
-      for (let d = 18; d < 190; d += 26) {
-        ctx.beginPath();
-        ctx.moveTo(sx1, sy1 + d);
-        ctx.lineTo(sx2, sy2 + d);
+        ctx.moveTo(i - off, sy1 - 60);
+        ctx.lineTo(i - off + 130, H + 40);
         ctx.stroke();
       }
       ctx.restore();
 
-      // Crisp slope top ink contour
-      ctx.strokeStyle = '#1E293B';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(sx1, sy1);
-      ctx.lineTo(sx2, sy2);
-      ctx.stroke();
+      ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(sx2, sy2); ctx.stroke();
 
-      // Shimmering melt-water film highlight under ski when flat
-      const filmStrength = Math.max(0.12, 1 - edgeDeg / 45);
-      const bounce = Math.sin(glideScroll * 0.08) * (edgeDeg > 20 ? 1.8 : 0.7);
+      // Melt-water film shimmer + ACTUAL HYPER-REALISTIC SKIER SPRITE tilted to slope!
+      const filmStrength = Math.max(0.15, 1 - edgeDeg / 45);
+      const bounce = Math.sin(glideScroll * 0.065) * (edgeDeg > 20 ? 2.6 : 1.1);
       ctx.save();
       ctx.translate(cx, cy + bounce);
       ctx.rotate(rad);
-      ctx.fillStyle = `rgba(56, 189, 248, ${0.72 * filmStrength})`;
-      ctx.fillRect(-105, -2, 210, 5.5);
+      ctx.fillStyle = `rgba(56,189,248,${0.82 * filmStrength})`;
+      ctx.fillRect(-135, -3, 270, 6);
 
-      // Detailed graphite-shaded ski + binding + boot
-      ctx.fillStyle = '#142436';
-      ctx.beginPath();
-      ctx.moveTo(-108, -10);
-      ctx.lineTo(96, -10);
-      ctx.quadraticCurveTo(122, -10, 134, -28);
-      ctx.lineTo(138, -22);
-      ctx.quadraticCurveTo(124, -1, 96, -1);
-      ctx.lineTo(-108, -1);
-      ctx.closePath();
-      ctx.fill();
-      // Ski glacier blue stripe
-      ctx.fillStyle = '#3B82F6';
-      ctx.fillRect(-82, -8, 168, 2.5);
-      // Binding plates
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(-52, -19, 32, 9);
-      ctx.fillRect(16, -19, 28, 9);
-      // Detailed ski boot shell + buckles
-      ctx.fillStyle = '#E2E8F0';
-      ctx.strokeStyle = '#142436';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(-36, -18);
-      ctx.lineTo(-42, -72);
-      ctx.lineTo(-10, -76);
-      ctx.lineTo(-2, -38);
-      ctx.lineTo(30, -34);
-      ctx.lineTo(34, -18);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      // Boot shin cuff tilt line & buckles
-      ctx.strokeStyle = '#2563A6';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(-32, -56);
-      ctx.lineTo(-10, -58);
-      ctx.moveTo(-28, -42);
-      ctx.lineTo(-4, -44);
-      ctx.stroke();
-      // Lower calf shading
-      ctx.fillStyle = 'rgba(20,36,54,0.18)';
-      ctx.beginPath();
-      ctx.moveTo(-42, -72);
-      ctx.lineTo(-50, -108);
-      ctx.lineTo(-14, -110);
-      ctx.lineTo(-10, -76);
-      ctx.closePath();
-      ctx.fill();
+      const sp = SPRITES.comIdeal;
+      if (spriteReady(sp)) {
+        // Draw com-ideal-sprite centered with ski bottom touching (0, 0); slight lean back when braking hard
+        const edgeLean = -Math.min(0.05, (edgeDeg / 55) * 0.04);
+        ctx.rotate(edgeLean);
+        const dw = 540, dh = 304; // scaled cleanly
+        ctx.drawImage(sp, -dw * 0.49, -dh * 0.885, dw, dh);
+      }
       ctx.restore();
 
-      // Dynamic snow-spray & melt-water particles
-      const spawnCount = edgeDeg > 10 ? Math.min(6, Math.ceil(edgeDeg / 10)) : 2;
+      // Snow-spray & melt-water particles
+      const spawnCount = edgeDeg > 10 ? Math.min(7, Math.ceil(edgeDeg / 8)) : 2;
       for (let i = 0; i < spawnCount; i++) {
-        if (glideParticles.length > 90) break;
+        if (glideParticles.length > 95) break;
         const isSpray = edgeDeg > 12;
         glideParticles.push({
-          x: cx - dx * (20 + Math.random() * 80),
-          y: cy - dy * (20 + Math.random() * 80),
-          vx: -dx * (60 + Math.random() * 140) + (isSpray ? nx * -(50 + Math.random() * 90) : 0),
-          vy: -dy * (60 + Math.random() * 140) - (isSpray ? 45 + Math.random() * 85 : 5 + Math.random() * 10),
-          r: isSpray ? 2 + Math.random() * 4.2 : 1.5 + Math.random() * 2.2,
-          life: 1,
-          spray: isSpray
+          x: cx - dx * (20 + Math.random() * 100),
+          y: cy - dy * (20 + Math.random() * 100),
+          vx: -dx * (65 + Math.random() * 155) + (isSpray ? nx * -(55 + Math.random() * 95) : 0),
+          vy: -dy * (65 + Math.random() * 155) - (isSpray ? 45 + Math.random() * 90 : 6 + Math.random() * 12),
+          r: isSpray ? 2.2 + Math.random() * 4.2 : 1.6 + Math.random() * 2.2,
+          life: 1, spray: isSpray
         });
       }
       for (let i = glideParticles.length - 1; i >= 0; i--) {
         const pt = glideParticles[i];
-        pt.x += pt.vx * dt;
-        pt.y += pt.vy * dt;
+        pt.x += pt.vx * dt; pt.y += pt.vy * dt;
         if (pt.spray) pt.vy += 170 * dt;
-        pt.life -= dt * (pt.spray ? 1.5 : 2.2);
+        pt.life -= dt * (pt.spray ? 1.45 : 2.1);
         if (pt.life <= 0) { glideParticles.splice(i, 1); continue; }
-        ctx.fillStyle = pt.spray
-          ? `rgba(203, 213, 225, ${pt.life * 0.85})`
-          : `rgba(56, 189, 248, ${pt.life * 0.75})`;
-        ctx.strokeStyle = pt.spray ? `rgba(71,85,105,${pt.life * 0.5})` : 'transparent';
+        ctx.fillStyle = pt.spray ? `rgba(203,213,225,${pt.life * 0.85})` : `rgba(56,189,248,${pt.life * 0.78})`;
+        ctx.strokeStyle = pt.spray ? `rgba(71,85,105,${pt.life * 0.45})` : 'transparent';
         ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
         if (pt.spray) ctx.stroke();
       }
 
-      // Physics Force Vectors
-      const gLen = 152;
-      const sinLen = gLen * Math.sin(rad) * 1.48;
-      const cosLen = gLen * Math.cos(rad) * 0.74;
-      const resLen = Math.min(185, (fRes / 5.5) * 175);
-      const ox = cx, oy = cy - 42;
+      // Physics Force Vectors from skier CoM
+      const gLen = 148;
+      const sinLen = gLen * Math.sin(rad) * 1.42;
+      const cosLen = gLen * Math.cos(rad) * 0.72;
+      const resLen = Math.min(180, (fRes / 5.5) * 172);
+      const ox = cx - nx * -90, oy = cy - ny * 96;
 
       drawArrowCanvas(ctx, ox, oy, ox, oy + gLen, '#142436', 4.5);
       drawArrowCanvas(ctx, ox, oy, ox + nx * cosLen, oy + ny * cosLen, '#2563A6', 4);
       drawArrowCanvas(ctx, ox, oy, ox + dx * sinLen, oy + dy * sinLen, '#DF4A26', 5);
-      drawArrowCanvas(ctx, ox, oy + 24, ox - dx * resLen, oy + 24 - dy * resLen, '#158056', 5);
+      drawArrowCanvas(ctx, ox, oy + 20, ox - dx * resLen, oy + 20 - dy * resLen, '#158056', 5);
 
-      ctx.font = '700 20px "JetBrains Mono", "Plus Jakarta Sans", monospace';
-      ctx.fillStyle = '#142436';
-      ctx.fillText('mg', ox + 12, oy + gLen - 6);
-      ctx.fillStyle = '#2563A6';
-      ctx.fillText('mg cos θ', ox + nx * cosLen - 105, oy + ny * cosLen + 20);
-      ctx.fillStyle = '#DF4A26';
-      ctx.fillText('mg sin θ', ox + dx * sinLen + 12, oy + dy * sinLen + 8);
-      ctx.fillStyle = '#158056';
-      ctx.textAlign = 'right';
-      ctx.fillText(t('エッジ抵抗', 'Edge Resist'), ox - dx * resLen - 10, oy + 12 - dy * resLen);
-      ctx.textAlign = 'left';
+      const drawHaloText = (txt, x, y, color, align = 'left') => {
+        ctx.save();
+        ctx.font = '700 19px "JetBrains Mono", "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        ctx.textAlign = align;
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+        ctx.strokeText(txt, x, y);
+        ctx.fillStyle = color;
+        ctx.fillText(txt, x, y);
+        ctx.restore();
+      };
+      drawHaloText('mg', ox + 12, oy + gLen - 4, '#142436');
+      drawHaloText('mg cos θ', ox + nx * cosLen - 102, oy + ny * cosLen + 20, '#2563A6');
+      drawHaloText('mg sin θ', ox + dx * sinLen + 12, oy + dy * sinLen + 8, '#DF4A26');
+      drawHaloText(t('エッジ抵抗', 'Edge Resist'), ox - dx * resLen - 10, oy + 8 - dy * resLen, '#158056', 'right');
 
-      // Slope angle indicator bottom-left
       ctx.fillStyle = '#334155';
       ctx.font = '700 21px "JetBrains Mono", monospace';
-      ctx.fillText(`θ = ${slopeDeg}°`, 32, H - 28);
+      ctx.fillText(`θ = ${slopeDeg}°`, 30, H - 26);
 
       // Magnified Microscopic Snow-Contact Inset (top-right)
-      const ix = 640, iy = 26, iw = 252, ih = 186;
+      const ix = 640, iy = 24, iw = 254, ih = 186;
       ctx.save();
       ctx.fillStyle = 'rgba(255,255,255,0.95)';
-      ctx.strokeStyle = '#64748B';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(ix, iy, iw, ih, 12);
-      ctx.fill();
-      ctx.stroke();
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 12); ctx.fill(); ctx.stroke();
 
       ctx.fillStyle = '#142436';
       ctx.font = '700 17px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(t(`ミクロ断面  α = ${edgeDeg}°`, `Micro View  α = ${edgeDeg}°`), ix + iw / 2, iy + 28);
 
-      // Snow bed with fine crystalline stipple
       const bedY = iy + 120;
       ctx.fillStyle = '#E2ECF7';
       ctx.fillRect(ix + 18, bedY, iw - 36, 44);
-      ctx.strokeStyle = '#94A3B8';
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(ix + 18, bedY); ctx.lineTo(ix + iw - 18, bedY); ctx.stroke();
 
-      // Melt-water shimmering layer
       const filmH = Math.max(1.5, 11 - edgeDeg * 0.22);
-      ctx.fillStyle = `rgba(14, 165, 233, ${edgeDeg > 25 ? 0.3 : 0.85})`;
+      ctx.fillStyle = `rgba(14,165,233,${edgeDeg > 25 ? 0.3 : 0.85})`;
       ctx.fillRect(ix + 18, bedY - filmH, iw - 36, filmH);
 
-      // Tilted ski cross-section biting snow
       const bite = Math.min(28, (edgeDeg / 55) * 28);
       ctx.save();
       ctx.translate(ix + iw / 2, bedY - 12 + bite * 0.55);
       ctx.rotate(-edgeDeg * 0.65 * Math.PI / 180);
-      ctx.fillStyle = '#142436';
-      ctx.fillRect(-58, -14, 116, 16);
-      ctx.fillStyle = '#94A3B8';
-      ctx.fillRect(-58, -2, 116, 4);
+      ctx.fillStyle = '#142436'; ctx.fillRect(-58, -14, 116, 16);
+      ctx.fillStyle = '#94A3B8'; ctx.fillRect(-58, -2, 116, 4);
       ctx.restore();
 
       ctx.fillStyle = edgeDeg > 20 ? '#158056' : '#0369A1';
@@ -2450,10 +2604,10 @@
       ctx.restore();
     }
 
-    /* ================= 01B: WEDGE BRAKING ================= */
+    /* ================= 01B: WEDGE BRAKING (LIVING CANVAS) ================= */
+    const wedgeParticles = [];
     function toggleWedgePlay() {
       state.wedgePlaying = !state.wedgePlaying;
-      document.getElementById('wedgeArtStage').classList.toggle('paused', !state.wedgePlaying);
       updatePlayButtons();
     }
 
@@ -2463,47 +2617,93 @@
       const pct = Math.min(100, Math.round((deg / 36) * 95 + 5));
       document.getElementById('wedgeBrakePct').textContent = `${pct}%`;
       document.getElementById('wedgeBrakeBar').style.width = `${pct}%`;
-      renderWedge();
+      renderWedge(0);
     }
 
-    function renderWedge() {
+    function renderWedge(dt) {
       const deg = Number(document.getElementById('wedgeWidthRange').value);
-      const svg = document.getElementById('wedgeSvg');
-      const pulse = 1 + 0.08 * Math.sin(state.wedgePhase * 2.4);
-      const scale = 0.55 + (deg / 36) * 0.72;
-      const lat = 85 * scale * pulse;
-      const up = 76 * scale * pulse;
-      const dashOff = (state.wedgePhase * 32) % 32;
+      const speedFactor = Math.max(0.25, 1.45 - (deg / 36) * 1.15); // wider wedge = slower!
+      if (state.wedgePlaying) state.wedgePhase += dt * speedFactor;
 
-      svg.innerHTML = `
-        <defs>
-          <marker id="wGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
-          <marker id="wRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
-          <marker id="wSlate" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker>
-        </defs>
-        <!-- Animated Fall line streaks -->
-        <line x1="120" y1="${dashOff}" x2="120" y2="430" stroke="#94A3B8" stroke-width="2" stroke-dasharray="14 18" opacity="0.5"/>
-        <line x1="680" y1="${dashOff}" x2="680" y2="430" stroke="#94A3B8" stroke-width="2" stroke-dasharray="14 18" opacity="0.5"/>
-        <!-- Bilateral reaction vectors aligned to actual inside ski edges (325,305) & (475,305) -->
-        <line x1="325" y1="305" x2="${325 + lat}" y2="${305 - up}" stroke="#158056" stroke-width="4.5" marker-end="url(#wGreen)"/>
-        <line x1="475" y1="305" x2="${475 - lat}" y2="${305 - up}" stroke="#158056" stroke-width="4.5" marker-end="url(#wGreen)"/>
-        <!-- Lateral cancellation arrows -->
-        <line x1="325" y1="305" x2="380" y2="305" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#wSlate)"/>
-        <line x1="475" y1="305" x2="420" y2="305" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#wSlate)"/>
-        <circle cx="400" cy="305" r="14" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
-        <text x="400" y="311" fill="#475569" font-size="16" font-weight="800" text-anchor="middle">×</text>
-        <!-- Combined uphill braking resultant -->
-        <line x1="400" y1="286" x2="400" y2="${Math.max(54, 286 - up * 1.95)}" stroke="#DF4A26" stroke-width="6" marker-end="url(#wRed)"/>
-        <!-- Tip gap bracket -->
-        <line x1="382" y1="426" x2="418" y2="426" stroke="#2563A6" stroke-width="3"/>
-        ${pillLabel(400, 38, t('合力ブレーキ（斜面の上向き）', 'Resultant Uphill Braking Force'), '#DF4A26', 'middle', 15)}
-        ${pillLabel(145, 290, t('左インエッジ反力', 'L edge reaction'), '#158056', 'middle', 14)}
-        ${pillLabel(655, 290, t('右インエッジ反力', 'R edge reaction'), '#158056', 'middle', 14)}
-        ${pillLabel(400, 441, t('つま先は拳1つ分（重ねない）', 'Fist-width gap'), '#2563A6', 'middle', 12.5)}
-      `;
+      const c = document.getElementById('wedgeCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      // Crisp overhead snow piste scrolling upward (skier moving downhill toward bottom)
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#FFFFFF');
+      bg.addColorStop(1, '#F1F6FC');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      const scrollY = (state.wedgePhase * 150) % 48;
+      ctx.strokeStyle = 'rgba(148,163,184,0.34)'; ctx.lineWidth = 2;
+      for (let x of [110, 170, 790, 850]) {
+        for (let y = -48; y < H + 48; y += 48) {
+          ctx.beginPath(); ctx.moveTo(x, y - scrollY); ctx.lineTo(x, y - scrollY + 22); ctx.stroke();
+        }
+      }
+
+      // Dynamic plowed wedge trenches receding upward
+      const wide = 0.88 + (deg / 36) * 0.24;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 14 + deg * 0.45;
+      ctx.beginPath(); ctx.moveTo(395, 390); ctx.lineTo(255 - deg * 2.5, -20); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(565, 390); ctx.lineTo(705 + deg * 2.5, -20); ctx.stroke();
+      ctx.restore();
+
+      // Billowing snow spray off both plowing inside edges
+      stepParticles(wedgeParticles, state.wedgePlaying ? dt : 0, () => {
+        if (state.wedgePlaying && wedgeParticles.length < 75 && Math.random() < 0.72) {
+          const side = Math.random() < 0.5 ? -1 : 1;
+          const intensity = 0.4 + (deg / 36) * 0.9;
+          wedgeParticles.push({
+            x: 480 + side * (86 + Math.random() * 55) * wide,
+            y: 350 - Math.random() * 95,
+            vx: side * (55 + Math.random() * 95) * intensity,
+            vy: -70 - Math.random() * 110,
+            r: 3 + Math.random() * (6 * intensity),
+            life: 1, decay: 1.25, color: '#E2ECF7', stroke: 'rgba(100,116,139,0.32)'
+          });
+        }
+      }, ctx);
+
+      // Draw actual wedge-top-sprite gently breathing/widening with slider!
+      const sp = SPRITES.wedgeTop;
+      if (spriteReady(sp)) {
+        const vib = state.wedgePlaying ? Math.sin(state.wedgePhase * 9) * (deg > 20 ? 1.5 : 0.7) : 0;
+        ctx.save();
+        ctx.translate(480 + vib, 270);
+        ctx.scale(wide, 0.96 + Math.sin(state.wedgePhase * 2.4) * 0.015);
+        ctx.drawImage(sp, -480, -270, W, H);
+        ctx.restore();
+      }
+
+      // Live bilateral force vectors & lateral cancel ×
+      const pulse = 1 + 0.08 * Math.sin(state.wedgePhase * 3.0);
+      const scale = 0.58 + (deg / 36) * 0.72;
+      const lat = 104 * scale * pulse;
+      const up = 92 * scale * pulse;
+
+      drawArrowCanvas(ctx, 390, 366, 390 + lat, 366 - up, '#158056', 5.5);
+      drawArrowCanvas(ctx, 570, 366, 570 - lat, 366 - up, '#158056', 5.5);
+      drawArrowCanvas(ctx, 390, 366, 456, 366, '#475569', 2.8, true);
+      drawArrowCanvas(ctx, 570, 366, 504, 366, '#475569', 2.8, true);
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(480, 366, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.font = '800 19px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('×', 480, 367);
+
+      drawArrowCanvas(ctx, 480, 342, 480, Math.max(66, 342 - up * 2.1), '#DF4A26', 7);
+
+      drawPillCanvas(ctx, 480, 42, t('合力ブレーキ（斜面の上向き）', 'Resultant Uphill Braking Force'), '#DF4A26', 'center', 17.5);
+      drawPillCanvas(ctx, 168, 348, t('左インエッジ反力', 'L edge reaction'), '#158056', 'center', 16);
+      drawPillCanvas(ctx, 792, 348, t('右インエッジ反力', 'R edge reaction'), '#158056', 'center', 16);
+      drawPillCanvas(ctx, 480, 514, t('つま先は拳1つ分（重ねない）', 'Fist-width gap'), '#2563A6', 'center', 15.5);
     }
 
-    /* ================= 02: CARVING & SIDECUT ================= */
+    /* ================= 02: CARVING & SIDECUT (LIVING CANVAS) ================= */
+    const carveParticles = [];
     function toggleCarvePlay() {
       state.carvePlaying = !state.carvePlaying;
       updatePlayButtons();
@@ -2517,30 +2717,67 @@
       const radius = Math.max(6.5, (28 * (50 / Math.max(edge, 6)) * (70 / outLoad)) * 0.55);
       document.getElementById('turnRadiusVal').textContent = `${radius.toFixed(1)} m`;
       document.getElementById('loadSplitVal').textContent = `${outLoad} / ${100 - outLoad}`;
-      renderCarve();
+      renderCarve(0);
     }
 
-    function renderCarve() {
+    function renderCarve(dt) {
+      if (state.carvePlaying) state.carvePhase += dt;
       const edge = Number(document.getElementById('carveEdgeRange').value);
       const outLoad = Number(document.getElementById('outsideLoadRange').value);
-      const artO = document.getElementById('carveArtOverlay');
-      if (artO) {
-        artO.innerHTML = `
-          <defs>
-            <marker id="cvGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
-          </defs>
-          <!-- Highlighted curved flexed outside ski rail -->
-          <path d="M 176,320 Q 225,382 304,404" fill="none" stroke="#158056" stroke-width="5" class="flow-dash"/>
-          <line x1="255" y1="312" x2="255" y2="352" stroke="#158056" stroke-width="3.5" marker-end="url(#cvGreen)"/>
-          ${pillLabel(152, 114, t(`エッジ角 ${edge}°`, `Edge ${edge}°`), '#2563A6', 'middle', 15)}
-          ${pillLabel(170, 290, t(`外足荷重 ${outLoad}%`, `Outside ${outLoad}%`), '#158056', 'middle', 14.5)}
-          ${pillLabel(635, 396, t(`内足 ${100 - outLoad}%`, `Inside ${100 - outLoad}%`), '#2563A6', 'middle', 14)}
-        `;
+      const ph = state.carvePhase;
+
+      const c = document.getElementById('carveCanvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        const W = c.width, H = c.height;
+        drawDraftingSkyAndSnow(ctx, W, H, 370, ph * 165, ph * 22);
+
+        // Twin carved snow rail tracks flowing behind the skier
+        const sweepX = Math.sin(ph * 1.15) * (20 + edge * 0.8);
+        const tilt = ((edge - 25) * 0.22 + Math.sin(ph * 1.15) * 4.5) * Math.PI / 180;
+        const bobY = Math.cos(ph * 2.3) * 6;
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(37,99,166,0.34)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(W + 20, 326); ctx.quadraticCurveTo(540, 400, 320 + sweepX, 444 + bobY); ctx.stroke();
+        ctx.strokeStyle = 'rgba(21,128,86,0.45)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(W + 20, 356); ctx.quadraticCurveTo(500, 434, 240 + sweepX, 468 + bobY); ctx.stroke();
+        ctx.restore();
+
+        // Draw actual carving-arc-sprite sweeping dynamically along carved arc!
+        const sp = SPRITES.carvingArc;
+        if (spriteReady(sp)) {
+          ctx.save();
+          ctx.translate(480 + sweepX, 432 + bobY);
+          ctx.rotate(tilt * 0.55);
+          ctx.scale(1, 0.98 + (outLoad - 65) * 0.0012);
+          ctx.drawImage(sp, -480, -432, W, H);
+          ctx.restore();
+        }
+
+        // Dramatic roostertail of snow crystals erupting off outside edge
+        stepParticles(carveParticles, state.carvePlaying ? dt : 0, () => {
+          if (state.carvePlaying && carveParticles.length < 95 && Math.random() < 0.88) {
+            const pwr = 0.55 + (edge / 50) * 1.15;
+            carveParticles.push({
+              x: 245 + sweepX + Math.random() * 65,
+              y: 418 + bobY + Math.random() * 26,
+              vx: (-90 - Math.random() * 140) * pwr,
+              vy: (-110 - Math.random() * 135) * pwr,
+              g: 250, r: 2 + Math.random() * 4.5,
+              life: 1, decay: 1.25, color: '#E2ECF7', stroke: 'rgba(51,65,85,0.4)'
+            });
+          }
+        }, ctx);
+
+        drawPillCanvas(ctx, 182, 86, t(`エッジ角 ${edge}°`, `Edge ${edge}°`), '#2563A6', 'center', 17.5);
+        drawPillCanvas(ctx, 196, 336, t(`外足荷重 ${outLoad}%`, `Outside ${outLoad}%`), '#158056', 'center', 17);
+        drawPillCanvas(ctx, 768, 468, t(`内足 ${100 - outLoad}%`, `Inside ${100 - outLoad}%`), '#2563A6', 'center', 16.5);
       }
 
       const svg = document.getElementById('carveSvg');
       const bend = 8 + (edge / 50) * 44 * (outLoad / 75);
-      const tPos = (Math.sin(state.carvePhase * 0.9) + 1) / 2;
+      const tPos = (Math.sin(ph * 0.9) + 1) / 2;
       const p0x = 240, p0y = 175;
       const pcx = 240 + 130 + bend * 1.15, pcy = 100;
       const p2x = 240, p2y = 25;
@@ -2562,9 +2799,7 @@
         <rect x="66" y="102" width="76" height="16" rx="4" fill="rgba(255,255,255,0.92)"/>
         <text x="104" y="114" fill="#DF4A26" font-size="9.5" font-weight="700" text-anchor="middle">${t('細い (Waist)', 'Waist')}</text>
         <path d="M48,184 Q104,${184 - bend * 0.4} 160,184" fill="none" stroke="#158056" stroke-width="3.2"/>
-
         <line x1="196" y1="12" x2="196" y2="188" stroke="#E2E8F0" stroke-width="1.5"/>
-
         <text x="334" y="20" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">${t('エッジが描く円弧レール', 'Carved Snow Rail Arc')}</text>
         <line x1="240" y1="25" x2="240" y2="175" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
         <path d="M${p0x},${p0y} Q${pcx},${pcy} ${p2x},${p2y}" fill="none" stroke="#2563A6" stroke-width="3"/>
@@ -2573,46 +2808,63 @@
       `;
     }
 
-    /* ================= 03: TURN COMPARE ================= */
+    /* ================= 03: TURN COMPARE (LIVING CANVAS) ================= */
     function setTurnMode(mode) {
       state.turnMode = mode;
       document.getElementById('turnBackBtn').className = 'pill-btn' + (mode === 'backseat' ? ' active-warn' : '');
       document.getElementById('turnNeutralBtn').className = 'pill-btn' + (mode === 'neutral' ? ' active-ideal' : '');
-      renderTurnCompare();
+      renderTurnCompare(0);
     }
 
-    function renderTurnCompare() {
-      const svg = document.getElementById('turnCompareSvg');
+    function renderTurnCompare(dt) {
+      state.turnPhase += dt;
+      const ph = state.turnPhase;
       const isBack = state.turnMode === 'backseat';
-      document.getElementById('turnImgBackseat').classList.toggle('active', isBack);
-      document.getElementById('turnImgIdeal').classList.toggle('active', !isBack);
+      const c = document.getElementById('turnCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const snowY = 472;
+      drawDraftingSkyAndSnow(ctx, W, H, snowY, ph * (isBack ? 210 : 105), ph * (isBack ? 25 : 12));
 
       if (isBack) {
-        svg.innerHTML = `
-          <defs>
-            <marker id="tcRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
-          </defs>
-          <line x1="316" y1="250" x2="316" y2="390" stroke="#DF4A26" stroke-width="3.5" class="flow-dash" marker-end="url(#tcRed)"/>
-          <line x1="578" y1="382" x2="578" y2="334" stroke="#DF4A26" stroke-width="3.5" marker-end="url(#tcRed)"/>
-          ${pillLabel(265, 58, t('✕ 後傾：前輪が浮いた車と同じ状態', '✕ Backseat: Like Front Wheels Off the Road'), '#DF4A26', 'middle', 15)}
-          ${pillLabel(606, 316, t('トップが浮いて舵が効かない！', 'Tips float — no steering!'), '#DF4A26', 'middle', 14)}
-          ${pillLabel(190, 260, t('腰と手が後方へ', 'Hips & hands back'), '#DF4A26', 'middle', 13.5)}
-        `;
+        const rock = (-3.8 - Math.sin(ph * 5) * 2.8) * Math.PI / 180;
+        const chatter = Math.sin(ph * 22) * 1.6;
+        const sp = SPRITES.comBackseat;
+        if (spriteReady(sp)) {
+          ctx.save();
+          ctx.translate(460, 456); ctx.rotate(rock); ctx.translate(-460, -456 + chatter);
+          ctx.drawImage(sp, 0, 0, W, H);
+          ctx.restore();
+        }
+        drawArrowCanvas(ctx, 378, 300, 378, 464, '#DF4A26', 4.5, true);
+        const tipLift = Math.sin(ph * 5) * 10;
+        drawArrowCanvas(ctx, 692, 446 + tipLift, 692, 384 + tipLift, '#DF4A26', 4.8);
+        drawPillCanvas(ctx, 315, 68, t('✕ 後傾：前輪が浮いた車と同じ状態', '✕ Backseat: Like Front Wheels Off the Road'), '#DF4A26', 'center', 17.5);
+        drawPillCanvas(ctx, 730, 366, t('トップが浮いて舵が効かない！', 'Tips float — no steering!'), '#DF4A26', 'center', 16);
+        drawPillCanvas(ctx, 210, 314, t('腰と手が後方へ', 'Hips & hands back'), '#DF4A26', 'center', 15.5);
       } else {
-        svg.innerHTML = `
-          <defs>
-            <marker id="tcGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
-          </defs>
-          <line x1="368" y1="224" x2="368" y2="386" stroke="#158056" stroke-width="3.5" class="flow-dash" marker-end="url(#tcGreen)"/>
-          <line x1="538" y1="336" x2="538" y2="382" stroke="#158056" stroke-width="3.5" marker-end="url(#tcGreen)"/>
-          ${pillLabel(280, 58, t('✓ 基本姿勢：前後輪が接地して自在に旋回', '✓ Neutral Stance: Balanced Grip & Effortless Turn'), '#158056', 'middle', 15)}
-          ${pillLabel(600, 322, t('トップが雪を噛みターン開始', 'Tips engage snow to carve'), '#158056', 'middle', 14)}
-          ${pillLabel(585, 200, t('すねをブーツ前面へ軽く預ける', 'Shins press boot tongues'), '#2563A6', 'middle', 13.5)}
-        `;
+        const bob = Math.sin(ph * 3.0) * 5;
+        const sp = SPRITES.comIdeal;
+        if (spriteReady(sp)) {
+          ctx.save();
+          ctx.translate(480, snowY);
+          ctx.scale(1, 1 + Math.sin(ph * 3.0) * 0.012);
+          ctx.drawImage(sp, -480, -snowY + bob * 0.45, W, H);
+          ctx.restore();
+        }
+        drawArrowCanvas(ctx, 442, 268 + bob * 0.45, 442, 464, '#158056', 4.5, true);
+        drawArrowCanvas(ctx, 645, 404, 645, 460, '#158056', 4.5);
+        drawPillCanvas(ctx, 330, 68, t('✓ 基本姿勢：前後輪が接地して自在に旋回', '✓ Neutral Stance: Balanced Grip & Effortless Turn'), '#158056', 'center', 17.5);
+        drawPillCanvas(ctx, 735, 388, t('トップが雪を噛みターン開始', 'Tips engage snow to carve'), '#158056', 'center', 16);
+        drawPillCanvas(ctx, 725, 240, t('すねをブーツ前面へ軽く預ける', 'Shins press boot tongues'), '#2563A6', 'center', 15.5);
       }
     }
 
-    /* ================= 04: POLE PROPULSION & V-SKATE ================= */
+    /* ================= 04: POLE PROPULSION (2-KEYFRAME ANIMATION) & V-SKATING ================= */
+    const poleParticles = [];
+    let poleScroll = 0;
+
     function updatePole() {
       const deg = Number(document.getElementById('poleAngleRange').value);
       document.getElementById('poleAngleVal').textContent = `${deg}°`;
@@ -2635,89 +2887,155 @@
         tag.textContent = t('高速：リズム保持', 'FAST: RHYTHM PLANT');
         tip.textContent = t('高速滑走ではストックを立てて軽く突き、ターンのタイミング取りとバランス保持に集中します（雪への引っかかり防止）。', 'At higher speeds, plant poles upright purely for turn timing and balance without snagging the snow.');
       }
-
-      const svg = document.getElementById('poleSvg');
-      // Aligned to pole-flat.webp hand grip (358, 288) and snow line y=398
-      const hx = 358, hy = 288;
-      const snowY = 398;
-      const pLen = (snowY - hy) / Math.max(0.28, Math.sin(rad));
-      const tipX = hx - Math.cos(rad) * pLen;
-      const thrustLen = 195 * Math.cos(rad);
-      const vertLen = 135 * Math.sin(rad);
-
-      svg.innerHTML = `
-        <defs>
-          <marker id="pGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
-          <marker id="pBlue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#2563A6"/></marker>
-        </defs>
-        <!-- Pivoting reference pole guide for slider angle θ -->
-        <line x1="${hx}" y1="${hy}" x2="${Math.max(40, tipX)}" y2="${snowY}" stroke="#DF4A26" stroke-width="4" stroke-dasharray="9 6"/>
-        <circle cx="${Math.max(40, tipX)}" cy="${snowY}" r="7" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
-        <!-- Angle arc indicator -->
-        <path d="M ${Math.max(40, tipX) + 38},${snowY} A 38 38 0 0 0 ${Math.max(40, tipX) + 38 * Math.cos(rad)},${snowY - 38 * Math.sin(rad)}" fill="none" stroke="#DF4A26" stroke-width="2.5"/>
-        <!-- Horizontal thrust F cos θ (shifted clearly ahead of skier) -->
-        <line x1="528" y1="272" x2="${Math.min(765, 528 + thrustLen)}" y2="272" stroke="#158056" stroke-width="6" marker-end="url(#pGreen)"/>
-        <!-- Vertical support F sin θ (clears skier helmet & face) -->
-        <line x1="528" y1="272" x2="528" y2="${272 - vertLen}" stroke="#2563A6" stroke-width="4.5" stroke-dasharray="7 5" marker-end="url(#pBlue)"/>
-        ${pillLabel(Math.max(92, Math.min(340, tipX)), 430, `θ = ${deg}°`, '#DF4A26', 'middle', 15)}
-        ${pillLabel(630, 314, `F cos θ (${cosPct}%)`, '#158056', 'middle', 14.5)}
-        ${pillLabel(628, Math.max(96, 272 - vertLen + 6), `F sin θ (${sinPct}%)`, '#2563A6', 'middle', 14)}
-      `;
+      renderPole(0);
     }
+
+    function renderPole(dt) {
+      const deg = Number(document.getElementById('poleAngleRange').value);
+      const rad = deg * Math.PI / 180;
+      const cosPct = Math.round(Math.cos(rad) * 100);
+      const sinPct = Math.round(Math.sin(rad) * 100);
+      const isFlat = deg <= 50;
+
+      // Double-poling cycle speed: steady rhythmic on flats, quick rhythm tap at high angle
+      state.polePhase += dt * (isFlat ? 1.55 : 2.1);
+      const cyc = (Math.sin(state.polePhase * Math.PI) + 1) / 2; // 0 = reach/plant, 1 = push back
+      const surge = isFlat ? Math.cos(rad) * (100 + 180 * Math.pow(cyc, 1.5)) : 165;
+      poleScroll += dt * surge;
+
+      const c = document.getElementById('poleCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const snowY = 478;
+      drawDraftingSkyAndSnow(ctx, W, H, snowY, poleScroll, poleScroll * 0.12);
+
+      // Blend smoothly between pole-flat-reach-sprite (forward plant) & pole-flat-sprite (drive back)
+      const reachAlpha = Math.max(0, Math.min(1, 1 - cyc * 1.4 + 0.15));
+      const pushAlpha = Math.max(0, Math.min(1, cyc * 1.4 - 0.15));
+      const shiftX = (cyc - 0.5) * (isFlat ? 18 : 6);
+      const bobY = Math.sin(cyc * Math.PI) * (isFlat ? 7 : 3);
+
+      const spReach = SPRITES.poleReach;
+      const spPush = SPRITES.poleFlat;
+      if (spriteReady(spReach)) {
+        ctx.save();
+        ctx.globalAlpha = reachAlpha;
+        ctx.drawImage(spReach, shiftX, bobY, W, H);
+        ctx.restore();
+      }
+      if (spriteReady(spPush)) {
+        ctx.save();
+        ctx.globalAlpha = pushAlpha;
+        ctx.drawImage(spPush, shiftX, bobY, W, H);
+        ctx.restore();
+      }
+
+      // Puff of snow when poles push off behind boots
+      stepParticles(poleParticles, dt, () => {
+        if (cyc > 0.65 && poleParticles.length < 30 && Math.random() < 0.6) {
+          poleParticles.push({
+            x: 252 + shiftX, y: snowY - 4,
+            vx: -95 - Math.random() * 60, vy: -22 - Math.random() * 28,
+            r: 2.2 + Math.random() * 3.5, life: 0.85, decay: 1.9, color: '#DCE7F3', stroke: 'rgba(100,116,139,0.35)'
+          });
+        }
+      }, ctx);
+
+      // Pivoting θ guide anchored at pole hand zone
+      const hx = 430 + shiftX, hy = 345;
+      const pLen = (snowY - hy) / Math.max(0.28, Math.sin(rad));
+      const tipX = Math.max(48, hx - Math.cos(rad) * pLen);
+      ctx.save();
+      ctx.strokeStyle = '#DF4A26'; ctx.lineWidth = 4; ctx.setLineDash([10, 7]);
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tipX, snowY); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#DF4A26'; ctx.beginPath(); ctx.arc(tipX, snowY, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const thrustLen = 205 * Math.cos(rad);
+      const vertLen = 148 * Math.sin(rad);
+      drawArrowCanvas(ctx, 642, 326, Math.min(912, 642 + thrustLen), 326, '#158056', 6.5);
+      drawArrowCanvas(ctx, 642, 326, 642, 326 - vertLen, '#2563A6', 4.8, true);
+
+      drawPillCanvas(ctx, Math.max(96, Math.min(390, tipX)), 512, `θ = ${deg}°`, '#DF4A26', 'center', 17);
+      drawPillCanvas(ctx, 760, 376, `F cos θ (${cosPct}%)`, '#158056', 'center', 16.5);
+      drawPillCanvas(ctx, 762, Math.max(108, 326 - vertLen + 6), `F sin θ (${sinPct}%)`, '#2563A6', 'center', 16);
+    }
+
+    const vskateParticles = [];
+    let vskateScroll = 0;
 
     function toggleVskatePlay() {
       state.vskatePlaying = !state.vskatePlaying;
       updatePlayButtons();
     }
 
-    function renderVskate() {
-      const svg = document.getElementById('vskateSvg');
-      const leftActive = Math.sin(state.vskatePhase * 1.4) >= 0;
-      const shiftX = leftActive ? -14 : 14;
-      const advance = (state.vskatePhase * 18) % 30;
+    function renderVskate(dt) {
+      if (state.vskatePlaying) state.vskatePhase += dt;
+      const ph = state.vskatePhase;
+      vskateScroll += dt * (state.vskatePlaying ? 155 : 0);
 
-      svg.innerHTML = `
-        <defs>
-          <marker id="vsGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
-          <marker id="vsBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
-          <linearGradient id="vsPaper" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#F8FAFC"/>
-            <stop offset="100%" stop-color="#EDF2F7"/>
-          </linearGradient>
-        </defs>
-        <rect x="0" y="0" width="420" height="230" fill="url(#vsPaper)"/>
-        <!-- Etched herringbone snow tracks scrolling down -->
-        <g stroke="#CBD5E1" stroke-width="2" opacity="0.8">
-          <line x1="158" y1="${110 + advance}" x2="128" y2="${175 + advance}"/>
-          <line x1="262" y1="${110 + advance}" x2="292" y2="${175 + advance}"/>
-          <line x1="168" y1="${60 + advance}" x2="140" y2="${125 + advance}"/>
-          <line x1="252" y1="${60 + advance}" x2="280" y2="${125 + advance}"/>
-        </g>
-        <line x1="210" y1="${220 - advance}" x2="210" y2="12" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 8"/>
-        <text x="210" y="20" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">${t('進行方向 ↑（約18°のV字）', 'Forward ↑ (~18° V-angle)')}</text>
+      const c = document.getElementById('vskateCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
 
-        <!-- Contoured hourglass skis with bindings -->
-        <g transform="translate(178,136) rotate(-18)">
-          <path d="M-9,-64 C-6,-15 -6,15 -9,56 L9,56 C6,15 6,-15 9,-64 Q0,-74 -9,-64 Z" fill="${leftActive ? '#158056' : '#1E293B'}" stroke="#0F172A" stroke-width="1.2"/>
-          <rect x="-5" y="-12" width="10" height="26" rx="3" fill="#F8FAFC" stroke="#0F172A" stroke-width="1"/>
-        </g>
-        <g transform="translate(242,136) rotate(18)">
-          <path d="M-9,-64 C-6,-15 -6,15 -9,56 L9,56 C6,15 6,-15 9,-64 Q0,-74 -9,-64 Z" fill="${!leftActive ? '#158056' : '#1E293B'}" stroke="#0F172A" stroke-width="1.2"/>
-          <rect x="-5" y="-12" width="10" height="26" rx="3" fill="#F8FAFC" stroke="#0F172A" stroke-width="1"/>
-        </g>
+      // Crisp top-down snow canvas
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(1, '#EFF5FC');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-        ${leftActive
-          ? `<line x1="168" y1="158" x2="122" y2="196" stroke="#158056" stroke-width="3.2" marker-end="url(#vsGreen)"/>
-             <text x="108" y="212" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('左インエッジ蹴り', 'L edge push')}</text>
-             <line x1="246" y1="88" x2="264" y2="42" stroke="#2563A6" stroke-width="3.2" marker-end="url(#vsBlue)"/>
-             <text x="314" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('右足へ体重移動', 'Glide on R')}</text>`
-          : `<line x1="252" y1="158" x2="298" y2="196" stroke="#158056" stroke-width="3.2" marker-end="url(#vsGreen)"/>
-             <text x="314" y="212" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('右インエッジ蹴り', 'R edge push')}</text>
-             <line x1="174" y1="88" x2="156" y2="42" stroke="#2563A6" stroke-width="3.2" marker-end="url(#vsBlue)"/>
-             <text x="108" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('左足へ体重移動', 'Glide on L')}</text>`}
+      // Scrolling etched herringbone V-tracks receding behind skier
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148,163,184,0.34)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      const step = 88, off = vskateScroll % step;
+      for (let y = -step; y < H + step; y += step) {
+        ctx.beginPath(); ctx.moveTo(455, y + off); ctx.lineTo(355, y + off - 72); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(505, y + off + 44); ctx.lineTo(605, y + off - 28); ctx.stroke();
+      }
+      ctx.restore();
 
-        <circle cx="${210 - shiftX}" cy="132" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.2"/>
-      `;
+      // Alternating Left ↔ Right push cycle using mirrored vskate-stride-sprite!
+      const sVal = Math.sin(ph * 2.5); // >0: Left push (original), <0: Right push (mirrored)
+      const leftActive = sVal >= 0;
+      const shiftX = -sVal * 26;
+      const surgeY = -Math.abs(sVal) * 14;
+      const sp = SPRITES.vskate;
+      if (spriteReady(sp)) {
+        ctx.save();
+        ctx.translate(480 + shiftX, 276 + surgeY);
+        if (!leftActive) ctx.scale(-1, 1);
+        ctx.drawImage(sp, -480, -270, W, H);
+        ctx.restore();
+      }
+
+      // Live snow spray puffs off the active kicking edge
+      stepParticles(vskateParticles, state.vskatePlaying ? dt : 0, () => {
+        if (state.vskatePlaying && vskateParticles.length < 48 && Math.random() < 0.72) {
+          const sx = leftActive ? 295 : 665;
+          const dir = leftActive ? -1 : 1;
+          vskateParticles.push({
+            x: sx + shiftX, y: 280 + Math.random() * 60,
+            vx: dir * (70 + Math.random() * 90), vy: 70 + Math.random() * 85,
+            r: 2.5 + Math.random() * 4.5, life: 0.9, decay: 1.5, color: '#DCE7F3', stroke: 'rgba(100,116,139,0.4)'
+          });
+        }
+      }, ctx);
+
+      if (leftActive) {
+        drawArrowCanvas(ctx, 342 + shiftX, 348, 224 + shiftX, 428, '#158056', 5.5);
+        drawArrowCanvas(ctx, 622 + shiftX, 190, 676 + shiftX, 82, '#2563A6', 5.5);
+        drawPillCanvas(ctx, 185, 456, t('左インエッジ蹴り', 'L edge push'), '#158056', 'center', 16);
+        drawPillCanvas(ctx, 780, 108, t('右足へ体重移動', 'Glide on R'), '#2563A6', 'center', 16);
+      } else {
+        drawArrowCanvas(ctx, 618 + shiftX, 348, 736 + shiftX, 428, '#158056', 5.5);
+        drawArrowCanvas(ctx, 338 + shiftX, 190, 284 + shiftX, 82, '#2563A6', 5.5);
+        drawPillCanvas(ctx, 775, 456, t('右インエッジ蹴り', 'R edge push'), '#158056', 'center', 16);
+        drawPillCanvas(ctx, 180, 108, t('左足へ体重移動', 'Glide on L'), '#2563A6', 'center', 16);
+      }
+
+      drawPillCanvas(ctx, 480, 38, t('進行方向 ↑（約18°のV字）', 'Forward ↑ (~18° V-angle)'), '#142436', 'center', 16);
     }
 
     /* ================= 05: GEAR CALC ================= */
@@ -2814,50 +3132,95 @@
       `;
     }
 
-    /* ================= 07: DOMS ================= */
+    /* ================= 07: DOMS ANATOMY (LIVING BIOMECHANICAL PLATE) ================= */
     function setDomsMode(mode) {
       state.domsMode = mode;
       document.getElementById('domsSkeletalBtn').className = 'pill-btn' + (mode === 'skeletal' ? ' active-ideal' : '');
       document.getElementById('domsBackBtn').className = 'pill-btn' + (mode === 'backseat' ? ' active-warn' : '');
-      renderDoms();
+      renderDoms(0);
     }
 
-    function renderDoms() {
+    function renderDoms(dt) {
+      state.domsPhase += dt;
+      const ph = state.domsPhase;
       const isSk = state.domsMode === 'skeletal';
-      const svg = document.getElementById('domsSvg');
+      const c = document.getElementById('domsCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      // Subtle scientific plate border lines
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(18, 18, W - 36, H - 36);
+
+      const sp = SPRITES.doms;
+      if (spriteReady(sp)) {
+        ctx.save();
+        if (isSk) {
+          const flex = Math.sin(ph * 2.4) * 3.5;
+          ctx.translate(480, 476);
+          ctx.scale(1, 1 + Math.sin(ph * 2.4) * 0.014);
+          ctx.drawImage(sp, -480, -476 + flex * 0.5, W, H);
+        } else {
+          // Fatigued eccentric leg sag + subtle muscular quiver
+          const quiver = Math.sin(ph * 32) * 1.4;
+          const sag = Math.sin(ph * 2.2) * 4;
+          ctx.translate(465 + quiver, 470);
+          ctx.rotate(-0.045 + Math.sin(ph * 2.2) * 0.015);
+          ctx.drawImage(sp, -465, -470 + sag, W, H);
+        }
+        ctx.restore();
+      }
+
       if (isSk) {
-        svg.innerHTML = `
-          <!-- Skeletal load flow line aligned to femur (355,112) -> knee (472,200) -> ankle (448,360) -->
-          <polyline points="355,112 472,200 448,360" fill="none" stroke="#158056" stroke-width="5.5" stroke-linejoin="round" class="flow-dash"/>
-          <circle cx="355" cy="112" r="10" fill="#158056" stroke="#FFFFFF" stroke-width="2.5"/>
-          <circle cx="472" cy="200" r="10" fill="#158056" stroke="#FFFFFF" stroke-width="2.5"/>
-          <circle cx="448" cy="360" r="10" fill="#158056" stroke="#FFFFFF" stroke-width="2.5"/>
-          ${pillLabel(195, 58, t('✓ 骨格支持：骨の柱で体重を伝達', '✓ Skeletal Support: Bones Carry Load'), '#158056', 'middle', 15)}
-          ${pillLabel(635, 162, t('大腿四頭筋ストレス：低', 'Quad Strain: LOW'), '#158056', 'middle', 14.5)}
-          ${pillLabel(635, 340, t('ブーツへ垂直に荷重', 'Load stacks into boot'), '#2563A6', 'middle', 13.5)}
-        `;
+        // Streaming emerald load beads along hip -> knee -> ankle
+        const pts = [[426, 134], [566, 240], [538, 432]];
+        ctx.save();
+        ctx.strokeStyle = '#158056'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.setLineDash([12, 8]);
+        ctx.lineDashOffset = -ph * 55;
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke();
+        ctx.restore();
+        for (const [x, y] of pts) {
+          ctx.fillStyle = '#158056'; ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
+        }
+        drawPillCanvas(ctx, 250, 62, t('✓ 骨格支持：骨の柱で体重を伝達', '✓ Skeletal Support: Bones Carry Load'), '#158056', 'center', 17.5);
+        drawPillCanvas(ctx, 760, 194, t('大腿四頭筋ストレス：低', 'Quad Strain: LOW'), '#158056', 'center', 16.5);
+        drawPillCanvas(ctx, 756, 404, t('ブーツへ垂直に荷重', 'Load stacks into boot'), '#2563A6', 'center', 16);
       } else {
-        svg.innerHTML = `
-          <!-- Eccentric quadriceps overload highlight on front thigh -->
-          <ellipse cx="424" cy="134" rx="68" ry="26" fill="rgba(223,74,38,0.28)" stroke="#DF4A26" stroke-width="3" transform="rotate(34 424 134)"/>
-          <circle cx="424" cy="134" r="18" fill="none" stroke="#DF4A26" stroke-width="3" class="pulse-ring"/>
-          <circle cx="424" cy="134" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
-          <circle cx="472" cy="200" r="14" fill="none" stroke="#C97A10" stroke-width="2.5" class="pulse-ring"/>
-          ${pillLabel(215, 58, t('⚠ 後傾：大腿四頭筋が常時ブレーキ', '⚠ Backseat: Constant Quad Braking'), '#DF4A26', 'middle', 15)}
-          ${pillLabel(630, 134, t('エキセントリック負荷 MAX!', 'Eccentric DOMS Load MAX!'), '#DF4A26', 'middle', 14)}
-          ${pillLabel(630, 212, t('膝関節への負担も上昇', 'Knee joint stress rises'), '#C97A10', 'middle', 13.5)}
-        `;
+        // Pulsing eccentric quadriceps strain wave glow
+        const pulseA = 0.22 + 0.14 * Math.sin(ph * 6);
+        ctx.save();
+        ctx.translate(496, 166);
+        ctx.rotate(34 * Math.PI / 180);
+        ctx.fillStyle = `rgba(223,74,38,${pulseA})`;
+        ctx.strokeStyle = '#DF4A26'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(0, 0, 82, 32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        drawPulseRing(ctx, 496, 166, ph * 1.9, '#DF4A26', 18, 36);
+        drawPulseRing(ctx, 560, 240, ph * 1.4, '#C97A10', 14, 24);
+        drawPillCanvas(ctx, 265, 62, t('⚠ 後傾：大腿四頭筋が常時ブレーキ', '⚠ Backseat: Constant Quad Braking'), '#DF4A26', 'center', 17.5);
+        drawPillCanvas(ctx, 765, 160, t('エキセントリック負荷 MAX!', 'Eccentric DOMS Load MAX!'), '#DF4A26', 'center', 16);
+        drawPillCanvas(ctx, 760, 254, t('膝関節への負担も上昇', 'Knee joint stress rises'), '#C97A10', 'center', 15.5);
       }
     }
 
-    /* ================= 08: HAKUBA47 ROUTE ================= */
+    /* ================= 08: HAKUBA47 ROUTE (LIVING ALPINE RELIEF MAP) ================= */
+    const hakubaSnow = Array.from({ length: 42 }, () => ({
+      x: Math.random() * 960, y: Math.random() * 540,
+      r: 1.3 + Math.random() * 2.5, vy: 18 + Math.random() * 26, ph: Math.random() * 6.28
+    }));
+    const hakubaTrail = [];
+
     function setRouteStep(step) {
       state.routeStep = step;
+      hakubaTrail.length = 0;
       [1, 2, 3].forEach(i => {
         document.getElementById(`stepBtn${i}`).className = 'pill-btn' + (i === step ? ' active-primary' : '');
         document.getElementById(`routeCard${i}`).className = 'info-box' + (i === step ? (step === 1 ? ' primary' : step === 2 ? ' ideal' : ' warn') : '');
       });
-      renderHakuba();
+      renderHakuba(0);
     }
 
     function toggleRoutePlay() {
@@ -2865,55 +3228,121 @@
       updatePlayButtons();
     }
 
-    function renderHakuba() {
-      const svg = document.getElementById('hakubaSvg');
-      const s = state.routeStep;
-      const p = (state.routePhase * 0.3) % 1;
+    function renderHakuba(dt) {
+      if (state.routePlaying) state.routePhase += dt;
+      const c = document.getElementById('hakubaCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const sx = W / 800, sy = H / 450;
 
-      let mx = 215, my = 370;
-      if (s === 1) {
-        mx = 215 + (395 - 215) * p;
-        my = 370 + (148 - 370) * p;
-      } else if (s === 2) {
-        const loopPts = [[395,148],[468,188],[496,248],[442,276],[404,212],[395,148]];
-        const seg = Math.min(loopPts.length - 2, Math.floor(p * (loopPts.length - 1)));
-        const lu = (p * (loopPts.length - 1)) - seg;
-        mx = loopPts[seg][0] + (loopPts[seg+1][0] - loopPts[seg][0]) * lu;
-        my = loopPts[seg][1] + (loopPts[seg+1][1] - loopPts[seg][1]) * lu;
-      } else {
-        const r7Pts = [[522,184],[548,214],[524,250],[494,288],[418,324],[318,348],[215,370]];
-        const seg = Math.min(r7Pts.length - 2, Math.floor(p * (r7Pts.length - 1)));
-        const lu = (p * (r7Pts.length - 1)) - seg;
-        mx = r7Pts[seg][0] + (r7Pts[seg+1][0] - r7Pts[seg][0]) * lu;
-        my = r7Pts[seg][1] + (r7Pts[seg+1][1] - r7Pts[seg][1]) * lu;
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      if (spriteReady(SPRITES.hakuba)) {
+        ctx.drawImage(SPRITES.hakuba, 0, 0, W, H);
       }
 
-      svg.innerHTML = `
-        <!-- Step 1: Gondola Line 8 aligned to village (215,370) -> alpine plateau hub (395,148) -->
-        <line x1="215" y1="370" x2="395" y2="148" stroke="#2563A6" stroke-width="${s === 1 ? 5.5 : 3}" stroke-dasharray="${s === 1 ? '10 6' : '6 6'}" class="${s === 1 ? 'flow-dash' : ''}" opacity="${s === 1 ? 1 : 0.65}"/>
-        <!-- Step 2: R-5 & R-6 gentle loops in open upper bowl -->
-        <path d="M395,148 Q478,184 496,248 Q425,286 395,152" fill="none" stroke="#158056" stroke-width="${s === 2 ? 5.5 : 3}" opacity="${s === 2 ? 0.95 : 0.6}"/>
-        <path d="M395,148 Q518,144 548,212 Q475,218 398,150" fill="none" stroke="#158056" stroke-width="${s === 2 ? 4.5 : 2.5}" opacity="${s === 2 ? 0.9 : 0.55}"/>
-        <!-- Step 3: R-7 sweeping forested valley trail back to base lodge -->
-        <path d="M522,184 Q568,224 522,254 Q482,306 410,328 Q310,350 215,370" fill="none" stroke="#C97A10" stroke-width="${s === 3 ? 6 : 3.2}" class="${s === 3 ? 'flow-dash' : ''}" opacity="${s === 3 ? 1 : 0.65}"/>
+      const s = state.routeStep;
+      const p = (state.routePhase * 0.24) % 1;
 
-        <!-- Base & Alpine Hub Nodes -->
-        <circle cx="215" cy="370" r="10" fill="#142436" stroke="#FFFFFF" stroke-width="2.5"/>
-        <circle cx="395" cy="148" r="10" fill="#142436" stroke="#FFFFFF" stroke-width="2.5"/>
+      // Gondola Line 8
+      ctx.save();
+      ctx.strokeStyle = s === 1 ? '#2563A6' : 'rgba(37,99,166,0.55)';
+      ctx.lineWidth = s === 1 ? 5.5 : 3;
+      ctx.setLineDash([12, 8]);
+      if (s === 1) ctx.lineDashOffset = -state.routePhase * 52;
+      ctx.beginPath(); ctx.moveTo(215 * sx, 370 * sy); ctx.lineTo(395 * sx, 148 * sy); ctx.stroke();
+      ctx.restore();
 
-        <!-- Moving Gondola / Skier Marker (underneath pill labels for crisp legibility) -->
-        <circle cx="${mx}" cy="${my}" r="14" fill="none" stroke="#DF4A26" stroke-width="2.5" class="pulse-ring"/>
-        <circle cx="${mx}" cy="${my}" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
+      // R-5 & R-6 loops
+      ctx.save();
+      ctx.strokeStyle = s === 2 ? '#158056' : 'rgba(21,128,86,0.55)';
+      ctx.lineWidth = s === 2 ? 5.5 : 3;
+      ctx.beginPath(); ctx.moveTo(395 * sx, 148 * sy); ctx.quadraticCurveTo(478 * sx, 184 * sy, 496 * sx, 248 * sy); ctx.quadraticCurveTo(425 * sx, 286 * sy, 395 * sx, 152 * sy); ctx.stroke();
+      ctx.lineWidth = s === 2 ? 4.5 : 2.5;
+      ctx.beginPath(); ctx.moveTo(395 * sx, 148 * sy); ctx.quadraticCurveTo(518 * sx, 144 * sy, 548 * sx, 212 * sy); ctx.quadraticCurveTo(475 * sx, 218 * sy, 398 * sx, 150 * sy); ctx.stroke();
+      ctx.restore();
 
-        <!-- Clean Pill Labels -->
-        ${pillLabel(215, 412, t('ベース', 'Base Lodge'), '#142436', 'middle', 13)}
-        ${pillLabel(395, 114, t('山上拠点', 'Alpine Hub'), '#142436', 'middle', 13)}
-        ${pillLabel(192, 234, t('Line 8 (1,456m)・下山可', 'Line 8 · Download OK'), '#2563A6', 'middle', 12.5)}
-        ${pillLabel(420, 260, 'R-5 (800m)', '#158056', 'middle', 12.5)}
-        ${pillLabel(554, 152, 'R-6 (850m)', '#158056', 'middle', 12.5)}
-        ${pillLabel(630, 286, t('R-7 (3,600m) 林間', 'R-7 Forest (3,600m)'), '#C97A10', 'middle', 13)}
-        ${pillLabel(668, 88, t('→ 五竜 (15時前戻り)', '→ Goryu (pre-15:00)'), '#475569', 'middle', 12)}
-      `;
+      // R-7 forest trail
+      ctx.save();
+      ctx.strokeStyle = s === 3 ? '#C97A10' : 'rgba(201,122,16,0.6)';
+      ctx.lineWidth = s === 3 ? 6.5 : 3.2;
+      ctx.setLineDash([12, 8]);
+      if (s === 3) ctx.lineDashOffset = -state.routePhase * 62;
+      ctx.beginPath();
+      ctx.moveTo(522 * sx, 184 * sy);
+      ctx.quadraticCurveTo(568 * sx, 224 * sy, 522 * sx, 254 * sy);
+      ctx.quadraticCurveTo(482 * sx, 306 * sy, 410 * sx, 328 * sy);
+      ctx.quadraticCurveTo(310 * sx, 350 * sy, 215 * sx, 370 * sy);
+      ctx.stroke();
+      ctx.restore();
+
+      // Compute moving gondola/skier position
+      let mx = 215 * sx, my = 370 * sy;
+      if (s === 1) {
+        mx = (215 + (395 - 215) * p) * sx;
+        my = (370 + (148 - 370) * p) * sy;
+      } else if (s === 2) {
+        const pts = [[395,148],[468,188],[496,248],[442,276],[404,212],[395,148]];
+        const seg = Math.min(pts.length - 2, Math.floor(p * (pts.length - 1)));
+        const lu = p * (pts.length - 1) - seg;
+        mx = (pts[seg][0] + (pts[seg+1][0] - pts[seg][0]) * lu) * sx;
+        my = (pts[seg][1] + (pts[seg+1][1] - pts[seg][1]) * lu) * sy;
+      } else {
+        const pts = [[522,184],[548,214],[524,250],[494,288],[418,324],[318,348],[215,370]];
+        const seg = Math.min(pts.length - 2, Math.floor(p * (pts.length - 1)));
+        const lu = p * (pts.length - 1) - seg;
+        mx = (pts[seg][0] + (pts[seg+1][0] - pts[seg][0]) * lu) * sx + Math.sin(state.routePhase * 9) * 5;
+        my = (pts[seg][1] + (pts[seg+1][1] - pts[seg][1]) * lu) * sy;
+      }
+
+      // Fading snow trail behind moving skier
+      if (s > 1 && state.routePlaying) {
+        hakubaTrail.push({ x: mx, y: my, life: 1 });
+        if (hakubaTrail.length > 26) hakubaTrail.shift();
+      }
+      for (let i = hakubaTrail.length - 1; i >= 0; i--) {
+        const tr = hakubaTrail[i];
+        tr.life -= dt * 0.9;
+        if (tr.life <= 0) { hakubaTrail.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(255,255,255,${tr.life * 0.9})`;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, 4.5 * tr.life, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Gentle drifting alpine snow flurries over the relief engraving
+      for (const f of hakubaSnow) {
+        if (state.routePlaying) {
+          f.y += f.vy * dt;
+          f.x += Math.sin(state.routePhase * 0.8 + f.ph) * 14 * dt;
+          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Draw Base & Alpine Hub nodes
+      for (const [bx, by] of [[215 * sx, 370 * sy], [395 * sx, 148 * sy]]) {
+        ctx.fillStyle = '#142436'; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      // Draw animated gondola cabin (STEP 1) or skier dot (STEP 2/3) UNDERNEATH pill labels
+      drawPulseRing(ctx, mx, my, state.routePhase * 1.3, '#DF4A26', 11, 22);
+      if (s === 1) {
+        ctx.fillStyle = '#DF4A26'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(mx - 12, my - 9, 24, 18, 5); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#DF4A26'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+
+      // Crisp CJK-aware Pill Labels on top
+      drawPillCanvas(ctx, 215 * sx, 412 * sy, t('ベース', 'Base Lodge'), '#142436', 'center', 15);
+      drawPillCanvas(ctx, 395 * sx, 114 * sy, t('山上拠点', 'Alpine Hub'), '#142436', 'center', 15);
+      drawPillCanvas(ctx, 192 * sx, 234 * sy, t('Line 8 (1,456m)・下山可', 'Line 8 · Download OK'), '#2563A6', 'center', 14.5);
+      drawPillCanvas(ctx, 418 * sx, 260 * sy, 'R-5 (800m)', '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 554 * sx, 152 * sy, 'R-6 (850m)', '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 634 * sx, 286 * sy, t('R-7 (3,600m) 林間', 'R-7 Forest (3,600m)'), '#C97A10', 'center', 15);
+      drawPillCanvas(ctx, 668 * sx, 86 * sy, t('→ 五竜 (15時前戻り)', '→ Goryu (pre-15:00)'), '#475569', 'center', 14);
     }
 
     /* ================= 09: PHOTO ANNOTATOR ================= */
@@ -3030,6 +3459,12 @@
     }
 
     function loadSampleSkier() {
+      if (spriteReady(SPRITES.comBackseat)) {
+        bgImage = SPRITES.comBackseat;
+        annotHistory.length = 0;
+        redrawAnnot();
+        return;
+      }
       const img = new Image();
       img.onload = () => {
         bgImage = img;
@@ -3037,7 +3472,7 @@
         redrawAnnot();
       };
       img.onerror = () => loadProceduralFallbackSkier();
-      img.src = 'assets/illustrations/com-backseat.webp';
+      img.src = 'assets/illustrations/com-backseat-sprite.webp';
     }
 
     function loadProceduralFallbackSkier() {
@@ -3186,28 +3621,24 @@
       lastTs = ts;
       renderSnow(dt, ts / 1000);
       if (state.tab === 'tab1') {
+        renderCom(dt);
         renderGlideCanvas(dt);
-        if (state.wedgePlaying) {
-          state.wedgePhase += dt;
-          renderWedge();
+        renderWedge(dt);
+        renderCarve(dt);
+        renderTurnCompare(dt);
+        renderPole(dt);
+        renderVskate(dt);
+      } else if (state.tab === 'tab2') {
+        renderDoms(dt);
+        if (state.fatiguePlaying) {
+          const el = document.getElementById('timeRange');
+          let v = Number(el.value) + dt * 55;
+          if (v > 480) v = 0;
+          el.value = Math.round(v / 15) * 15;
+          updateFatigue();
         }
-        if (state.carvePlaying) {
-          state.carvePhase += dt;
-          renderCarve();
-        }
-        if (state.vskatePlaying) {
-          state.vskatePhase += dt;
-          renderVskate();
-        }
-      } else if (state.tab === 'tab2' && state.fatiguePlaying) {
-        const el = document.getElementById('timeRange');
-        let v = Number(el.value) + dt * 55;
-        if (v > 480) v = 0;
-        el.value = Math.round(v / 15) * 15;
-        updateFatigue();
-      } else if (state.tab === 'tab3' && state.routePlaying) {
-        state.routePhase += dt;
-        renderHakuba();
+      } else if (state.tab === 'tab3') {
+        renderHakuba(dt);
       }
       requestAnimationFrame(tick);
     }
@@ -3349,17 +3780,17 @@ cp skills/adult-ski-coach/SKILL.md .gemini/skills/adult-ski-coach/SKILL.md</pre>
     }
 
     /* ================= INIT ================= */
-    renderCom();
+    renderCom(0);
     updateGlide();
     updateWedge();
     updateCarve();
-    renderTurnCompare();
+    renderTurnCompare(0);
     updatePole();
-    renderVskate();
+    renderVskate(0);
     updateGearCalc();
     updateFatigue();
-    renderDoms();
-    renderHakuba();
+    renderDoms(0);
+    renderHakuba(0);
     renderSkillGuide();
     document.getElementById('skillRawPre').textContent = SKILL_MD;
     updatePlayButtons();
