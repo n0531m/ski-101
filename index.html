@@ -1321,7 +1321,7 @@
     <div class="tab-bar-inner">
       <button type="button" class="tab-btn active" id="tabBtn1" data-tab="tab1" onclick="switchTab('tab1')">
         <span class="tab-num">01</span>
-        <span data-ja="重心と滑走物理" data-en="CoM & Physics">重心と滑走物理</span>
+        <span data-ja="重心と滑走物理" data-en="Balance & Physics">重心と滑走物理</span>
       </button>
       <button type="button" class="tab-btn" id="tabBtn2" data-tab="tab2" onclick="switchTab('tab2')">
         <span class="tab-num">02</span>
@@ -1340,18 +1340,18 @@
 
   <main class="container">
 
-    <!-- ===================== TAB 01: CoM & Physics ===================== -->
+    <!-- ===================== TAB 01: Balance & Physics ===================== -->
     <div id="tab1" class="tab-panel active">
 
-      <!-- 00: 3-Point CoM -->
+      <!-- 00: 3-Point Balance -->
       <section class="chapter" id="ch00">
         <div class="chapter-head">
           <span class="ch-code">00</span>
-          <h2 data-ja="すべての鍵は「重心（Center of Gravity）」——足裏・腰・両手の3点連動" data-en="Everything Starts With Center of Gravity (CoM) — The 3-Point Anchor">すべての鍵は「重心（Center of Gravity）」——足裏・腰・両手の3点連動</h2>
+          <h2 data-ja="すべての鍵は「重心」——足裏・腰・両手の3点連動" data-en="Everything Starts With Center of Gravity — The 3-Point Anchor">すべての鍵は「重心」——足裏・腰・両手の3点連動</h2>
         </div>
-        <p class="chapter-lead" data-ja="重心は目に見えにくく体感しづらいため、①足裏の圧 ②腰の位置 ③両手の前方フレーム の3点で管理します。モードを切り替えて姿勢と足裏接地圧の連動を確認しましょう。" data-en="Because CoM is invisible, manage it with 3 anchors: (1) Foot sole pressure, (2) Hip stack position, and (3) Forward arm frame. Toggle modes to see posture and sole pressure linked live.">重心は目に見えにくく体感しづらいため、①足裏の圧 ②腰の位置 ③両手の前方フレーム の3点で管理します。モードを切り替えて姿勢と足裏接地圧の連動を確認しましょう。</p>
+        <p class="chapter-lead" data-ja="重心は目に見えにくく体感しづらいため、①足裏の圧 ②腰の位置 ③両手の前方フレーム の3点で管理します。モードを切り替えて姿勢と足裏接地圧の連動を確認しましょう。" data-en="Because your center of gravity is invisible, manage it with 3 anchors: (1) Foot sole pressure, (2) Hip stack position, and (3) Forward arm frame. Toggle modes to see posture and sole pressure linked live.">重心は目に見えにくく体感しづらいため、①足裏の圧 ②腰の位置 ③両手の前方フレーム の3点で管理します。モードを切り替えて姿勢と足裏接地圧の連動を確認しましょう。</p>
 
-        <div class="btn-group" role="group" aria-label="CoM stance mode">
+        <div class="btn-group" role="group" aria-label="Balance stance mode">
           <button type="button" class="pill-btn active-ideal" id="comIdealBtn" onclick="setComMode('ideal')" data-ja="✓ 理想（ニュートラル）" data-en="✓ Ideal (Neutral)">✓ 理想（ニュートラル）</button>
           <button type="button" class="pill-btn" id="comBackBtn" onclick="setComMode('backseat')" data-ja="⚠ 悪い例①：後傾 (Backseat)" data-en="⚠ Error 1: Backseat">⚠ 悪い例①：後傾 (Backseat)</button>
           <button type="button" class="pill-btn" id="comInsideBtn" onclick="setComMode('inside')" data-ja="⚠ 悪い例②：内倒 (Inside lean)" data-en="⚠ Error 2: Inside lean">⚠ 悪い例②：内倒 (Inside lean)</button>
@@ -1360,7 +1360,7 @@
         <div class="grid-asym">
           <div class="stage">
             <div class="stage-title">
-              <span data-ja="姿勢と重心線（CoM Plumb Line）" data-en="Posture & CoM Plumb Line">姿勢と重心線（CoM Plumb Line）</span>
+              <span data-ja="姿勢と重心線" data-en="Posture & Balance Line">姿勢と重心線</span>
               <span style="display:inline-flex;align-items:center;gap:6px;">
                 <span class="tag tag-ideal" id="comStatusBadge">IDEAL</span>
                 <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="comPlayBtn" onclick="toggleComPlay()">⏸ Pause</button>
@@ -1391,7 +1391,7 @@
           </div>
           <div class="info-box">
             <h3><span class="tag tag-primary">③</span> <span data-ja="両手の前方フレーム" data-en="Forward Arm Frame">両手の前方フレーム</span></h3>
-            <p data-ja="お盆を持つように視界の端に両手が入る位置を保つだけで、重心が自然に前へ引き出される。" data-en="Keep both hands visible like holding a tray to naturally pull CoM forward and calm the upper body.">お盆を持つように視界の端に両手が入る位置を保つだけで、重心が自然に前へ引き出される。</p>
+            <p data-ja="お盆を持つように視界の端に両手が入る位置を保つだけで、重心が自然に前へ引き出される。" data-en="Keep both hands visible like holding a tray to naturally bring your center of gravity forward and calm the upper body.">お盆を持つように視界の端に両手が入る位置を保つだけで、重心が自然に前へ引き出される。</p>
           </div>
         </div>
 
@@ -1910,7 +1910,7 @@
           </div>
           <div class="info-box" id="routeCard2">
             <h3><span class="tag tag-ideal">STEP 2</span> <span data-ja="基礎反復" data-en="Drill Loops">基礎反復</span></h3>
-            <p data-ja="初級の R-5（800m）と R-6（850m）を中心に、停止・ハの字ターン・重心の3点管理を繰り返し固める。" data-en="Focus on beginner runs R-5 (800m) and R-6 (850m) to lock in braking, wedge turns, and the 3-point CoM anchor.">初級の R-5（800m）と R-6（850m）を中心に、停止・ハの字ターン・重心の3点管理を繰り返し固める。</p>
+            <p data-ja="初級の R-5（800m）と R-6（850m）を中心に、停止・ハの字ターン・重心の3点管理を繰り返し固める。" data-en="Focus on beginner runs R-5 (800m) and R-6 (850m) to lock in braking, wedge turns, and the 3-point balance anchor.">初級の R-5（800m）と R-6（850m）を中心に、停止・ハの字ターン・重心の3点管理を繰り返し固める。</p>
           </div>
           <div class="info-box" id="routeCard3">
             <h3><span class="tag tag-warn">STEP 3</span> <span data-ja="ロング滑走＆撤退" data-en="Long Run & Exit">ロング滑走＆撤退</span></h3>
@@ -1933,7 +1933,7 @@
           <span class="ch-code">09</span>
           <h2 data-ja="写真でフォーム解説（Gemini AI 自動判定＆アノテーション）" data-en="Photo Form Coach (Gemini AI Auto-Diagnosis &amp; Annotation)">写真でフォーム解説（Gemini AI 自動判定＆アノテーション）</h2>
         </div>
-        <p class="chapter-lead" data-ja="「✨ Gemini で自動判定＆アノテーション」を押すと、写真から重心垂線・改善矢印・コーチングスタンプを自動描画し、3点重心ルールで診断します（送信した画像は保存されません）。手描きでの追記や PNG 保存もそのまま使えます。" data-en="Click &quot;Auto-Diagnose &amp; Annotate (Gemini)&quot; to automatically draw CoM plumb lines, correction arrows, and coaching stamps plus a 3-point CoM diagnosis (images are not stored). You can also draw manually and export a PNG.">「✨ Gemini で自動判定＆アノテーション」を押すと、写真から重心垂線・改善矢印・コーチングスタンプを自動描画し、3点重心ルールで診断します（送信した画像は保存されません）。手描きでの追記や PNG 保存もそのまま使えます。</p>
+        <p class="chapter-lead" data-ja="「✨ Gemini で自動判定＆アノテーション」を押すと、写真から重心線・改善矢印・コーチングスタンプを自動描画し、3点重心ルールで診断します（送信した画像は保存されません）。手描きでの追記や PNG 保存もそのまま使えます。" data-en="Click &quot;Auto-Diagnose &amp; Annotate (Gemini)&quot; to automatically draw balance lines, correction arrows, and coaching stamps plus a 3-point balance diagnosis (images are not stored). You can also draw manually and export a PNG.">「✨ Gemini で自動判定＆アノテーション」を押すと、写真から重心線・改善矢印・コーチングスタンプを自動描画し、3点重心ルールで診断します（送信した画像は保存されません）。手描きでの追記や PNG 保存もそのまま使えます。</p>
 
         <div class="annot-toolbar">
           <label class="file-label">
@@ -1955,10 +1955,10 @@
         </div>
 
         <div class="btn-group" id="annotToolGroup" role="group" aria-label="Annotation tools">
-          <button type="button" class="pill-btn active" data-tool="plumb" onclick="setAnnotTool(this,'plumb')" data-ja="│ 重心線 (CoM Plumb)" data-en="│ CoM Plumb Line">│ 重心線 (CoM Plumb)</button>
+          <button type="button" class="pill-btn active" data-tool="plumb" onclick="setAnnotTool(this,'plumb')" data-ja="│ 重心線" data-en="│ Balance Line">│ 重心線</button>
           <button type="button" class="pill-btn" data-tool="line" onclick="setAnnotTool(this,'line')" data-ja="／ 腰・肩ライン" data-en="／ Hip/Shoulder Line">／ 腰・肩ライン</button>
           <button type="button" class="pill-btn" data-tool="arrow" onclick="setAnnotTool(this,'arrow')" data-ja="↗ 矢印" data-en="↗ Arrow">↗ 矢印</button>
-          <button type="button" class="pill-btn" data-tool="stamp:CoM" onclick="setAnnotTool(this,'stamp:CoM')">● CoM</button>
+          <button type="button" class="pill-btn" data-tool="stamp:Balance" onclick="setAnnotTool(this,'stamp:Balance')" data-ja="● 重心" data-en="● Balance">● 重心</button>
           <button type="button" class="pill-btn" data-tool="stamp:OK" onclick="setAnnotTool(this,'stamp:OK')">✓ OK</button>
           <button type="button" class="pill-btn" data-tool="stamp:Backseat" onclick="setAnnotTool(this,'stamp:Backseat')" data-ja="⚠ 後傾 Backseat" data-en="⚠ Backseat">⚠ 後傾 Backseat</button>
           <button type="button" class="pill-btn" data-tool="stamp:Hands Fwd" onclick="setAnnotTool(this,'stamp:Hands Fwd')" data-ja="→ 手を前へ" data-en="→ Hands Fwd">→ 手を前へ</button>
@@ -1976,7 +1976,7 @@
             <h3 style="margin:0;font-size:15.5px;" data-ja="🤖 AIスキーコーチスキル導入ガイド（adult-ski-coach）" data-en="🤖 AI Ski Coach Skill Setup (adult-ski-coach)">🤖 AIスキーコーチスキル導入ガイド（adult-ski-coach）</h3>
             <a class="source-link" href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/README.md" target="_blank" rel="noopener" style="background:#FFFFFF;" data-ja="↗ 詳細ドキュメント (GitHub)" data-en="↗ Full Setup Guide (GitHub)">↗ 詳細ドキュメント (GitHub)</a>
           </div>
-          <p style="margin:0 0 12px;" data-ja="写真や動画を Gemini / Claude / ChatGPT へ送り、SKILL.md を登録・添付すると、「足裏 → 腰 → 両手」の3点から改善キューを1つに絞って診断します。まずは下のボタンでコピーまたはダウンロードしてください。" data-en="Install or attach SKILL.md in Gemini, Claude, ChatGPT, or CLI to get focused 3-point CoM diagnosis (Foot Sole → Hips → Hands) from photos or videos.">写真や動画を Gemini / Claude / ChatGPT へ送り、SKILL.md を登録・添付すると、「足裏 → 腰 → 両手」の3点から改善キューを1つに絞って診断します。まずは下のボタンでコピーまたはダウンロードしてください。</p>
+          <p style="margin:0 0 12px;" data-ja="写真や動画を Gemini / Claude / ChatGPT へ送り、SKILL.md を登録・添付すると、「足裏 → 腰 → 両手」の3点から改善キューを1つに絞って診断します。まずは下のボタンでコピーまたはダウンロードしてください。" data-en="Install or attach SKILL.md in Gemini, Claude, ChatGPT, or CLI to get focused 3-point balance diagnosis (Foot Sole → Hips → Hands) from photos or videos.">写真や動画を Gemini / Claude / ChatGPT へ送り、SKILL.md を登録・添付すると、「足裏 → 腰 → 両手」の3点から改善キューを1つに絞って診断します。まずは下のボタンでコピーまたはダウンロードしてください。</p>
 
           <div class="btn-group" style="margin-bottom:14px;">
             <button type="button" class="pill-btn active-primary" id="copySkillBtn" onclick="copySkillMd()" data-ja="📋 SKILL.md をコピー" data-en="📋 Copy SKILL.md">📋 SKILL.md をコピー</button>
@@ -2399,7 +2399,7 @@
       }
     }
 
-    /* ================= 00: CoM 3-POINT (LIVING CANVAS) ================= */
+    /* ================= 00: 3-POINT BALANCE (LIVING CANVAS) ================= */
     const comParticles = [];
     function toggleComPlay() {
       state.comPlaying = !state.comPlaying;
@@ -2494,7 +2494,7 @@
           ctx.restore();
           drawArrowCanvas(ctx, 645, 405, 645, 460, '#158056', 4.5);
 
-          drawPillCanvas(ctx, 255, 64, t('✓ 重心線 → 土踏まず中央', '✓ CoM Plumb → Midfoot'), '#158056', 'center', 18);
+          drawPillCanvas(ctx, 255, 64, t('✓ 重心線 → 土踏まず中央', '✓ Balance Line → Midfoot'), '#158056', 'center', 18);
           drawPillCanvas(ctx, 738, 232, t('両手は視界内フレーム', 'Hands in view frame'), '#158056', 'center', 16.5);
           drawPillCanvas(ctx, 760, 412, t('トップ全面接地 OK', 'Full tip engaged'), '#158056', 'center', 16);
           drawPillCanvas(ctx, 290, 398, t('すねをブーツ前面へ', 'Shins on tongues'), '#2563A6', 'center', 16);
@@ -2779,7 +2779,7 @@
         if (pt.spray) ctx.stroke();
       }
 
-      // Physics Force Vectors from skier CoM
+      // Physics Force Vectors from skier center of gravity
       const gLen = 148;
       const sinLen = gLen * Math.sin(rad) * 1.42;
       const cosLen = gLen * Math.cos(rad) * 0.72;
@@ -4118,7 +4118,7 @@
         status.innerHTML = `<p><strong>${clock} — ${t('長めの昼食＆水分・電解質補給', 'Unhurried Lunch & Hydration')}</strong>: ${t('昼食時の飲酒は厳禁。炭水化物と電解質を補給して午後の集中力を回復します。', 'No alcohol at lunch. Refuel with carbs and electrolytes for safe afternoon turns.')}</p>`;
       } else {
         status.className = 'info-box ideal';
-        status.innerHTML = `<p><strong>${clock} — ${t('良好な集中ゾーン（1.5〜2時間ごとに小休憩）', 'Fresh Focus Zone (Take breaks every 1.5–2h)')}</strong>: ${t('足裏中央・腰高・両手前の3点管理を意識し、基礎ターンを固めましょう。', 'Lock in your 3-point CoM anchor while legs are fresh.')}</p>`;
+        status.innerHTML = `<p><strong>${clock} — ${t('良好な集中ゾーン（1.5〜2時間ごとに小休憩）', 'Fresh Focus Zone (Take breaks every 1.5–2h)')}</strong>: ${t('足裏中央・腰高・両手前の3点管理を意識し、基礎ターンを固めましょう。', 'Lock in your 3-point balance anchor while legs are fresh.')}</p>`;
       }
 
       const svg = document.getElementById('fatigueSvg');
@@ -4768,7 +4768,7 @@
       card.innerHTML = `
         <div class="ai-card-head">
           <span class="ai-stance-badge ${meta.cls}">${escapeHtml(t(meta.ja, meta.en))}</span>
-          <span class="ai-score-chip">${escapeHtml(t('重心スコア', 'CoM Score'))}: ${escapeHtml(d.score)} / 100</span>
+          <span class="ai-score-chip">${escapeHtml(t('重心スコア', 'Balance Score'))}: ${escapeHtml(d.score)} / 100</span>
           ${modelBadge}
         </div>
         <p class="ai-summary">${escapeHtml(pick('summary'))}</p>
@@ -4778,7 +4778,7 @@
             <p>${escapeHtml(pick('foot_sole'))}</p>
           </div>
           <div class="ai-pillar">
-            <h4>${escapeHtml(t('② 腰の位置（CoM）', '② Hip Position (CoM)'))}</h4>
+            <h4>${escapeHtml(t('② 腰の位置（重心）', '② Hip Position (Balance)'))}</h4>
             <p>${escapeHtml(pick('hip_stack'))}</p>
           </div>
           <div class="ai-pillar">
@@ -4813,7 +4813,7 @@
       const btn = document.getElementById('geminiAnalyzeBtn');
       isAnalyzingAi = true;
       if (btn) btn.disabled = true;
-      setAiStatus('loading', t('Gemini が3点重心ルールでフォームを解析中…（数秒かかります）', 'Analyzing stance with Gemini 3-Point CoM coach… (a few seconds)'), true);
+      setAiStatus('loading', t('Gemini が3点重心ルールでフォームを解析中…（数秒かかります）', 'Analyzing stance with Gemini 3-Point Balance coach… (a few seconds)'), true);
 
       try {
         const dataUrl = exportBgImageForAi(bgImage);
@@ -4940,7 +4940,12 @@
       const pt = getCanvasPt(e);
       if (state.annotTool.startsWith('stamp:')) {
         const label = state.annotTool.split(':')[1];
-        annotHistory.push({ type: 'stamp', x1: pt.x, y1: pt.y, color: state.annotColor, label });
+        const stamp = { type: 'stamp', x1: pt.x, y1: pt.y, color: state.annotColor, label };
+        if (label === 'Balance') {
+          stamp.labelJa = '重心';
+          stamp.labelEn = 'Balance';
+        }
+        annotHistory.push(stamp);
         redrawAnnot();
         return;
       }
@@ -5033,7 +5038,7 @@
     }
 
     /* ================= AI SKILL SETUP GUIDE ================= */
-    const SKILL_MD = "---\nname: adult-ski-coach\ndescription: Logical, physics-first ski coach for adult beginners (Japanese and English). Use when the user uploads ski photos or videos for form feedback, asks how to improve stance, turning, braking, flat-terrain gliding, or pole technique, or asks about adult beginner ski gear, rentals, injury/muscle soreness prevention, alcohol safety, or beginner slope strategy.\n---\n\n# Adult Ski Coach\n\nProvide clear, logical, physics-based ski coaching tailored to adult beginners, avoiding vague advice like \"bend your knees more\" or \"don't be scared.\" Match the user's language (Japanese or English) and keep explanations concrete, actionable, and grounded in biomechanics.\n\n## When to Use\n\n- The user uploads a photo or video of skiing and asks for form feedback, stance diagnosis, or annotation cues.\n- The user asks why skis glide, carve, brake, or fail to turn.\n- The user asks for tips on flat terrain, cat-tracks, V-skating, or pole planting angles.\n- The user asks about adult beginner injury prevention, next-day muscle soreness (DOMS), alcohol and skiing, or gear/rental selection.\n\n## Steps\n\n### 1. Diagnose Photos or Videos Using the 3-Point Center of Gravity (CoM) Anchor\n\nWhen the user shares a ski photo or video, evaluate posture in this exact order before suggesting drills:\n\n1. **Foot Sole Pressure:** Estimate whether weight sits centered over midfoot/arch (ideal) or collapsed onto heels (backseat) or inside edge alone.\n2. **Hip Position (CoM Stack):** Check whether hips sit stacked over the boots or dropped behind the heels (backseat) or banked excessively inside the turn (inside lean).\n3. **Forward Arm Frame:** Check whether both hands stay visible in front of the torso to stabilize balance, or drop low/behind the hips.\n\nGive feedback in 3 concise parts:\n\n- **What is working:** 1 specific positive cue observed in the photo.\n- **Primary root cause:** Name the single biggest mechanical leak (usually backseat unloading ski tips, flat skis without edge angle, or inside lean washing out the outside ski).\n- **One immediate cue for the next run:** Give a single physical action they can feel immediately (for example, \"lightly press shins against boot tongues\" or \"keep both hands in view like holding a tray\").\n\n### 2. Explain Technique Through Physics, Not Guesswork\n\n- **Gliding:** Downhill gravity component (mg sin theta) drives speed over a microscopic melt-water film; tipping onto edges increases snow resistance to brake.\n- **Wedge (Snowplow) Braking:** Opening tails while keeping tips a fist-width apart and rolling knees slightly inward turns bilateral snow reaction into an uphill braking force.\n- **Carving & Turning:** Modern skis have an hourglass sidecut. Tipping the ski on edge and loading 70-80% onto the outside ski flexes the ski into a natural arc without twisting ankles.\n- **Flat Terrain & Pole Propulsion:** Angle poles backward on flats (small angle theta from snow) to maximize horizontal thrust (F cos theta) using core weight, not just arms. At high speed, plant poles upright (large theta) purely for turn rhythm without snagging.\n\n### 3. Protect Adult Beginners From Fatigue, Soreness, and Collisions\n\n- **Muscle Soreness (DOMS):** Explain that next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Recommend skeletal stacking over boots, 5-minute dynamic warm-ups before run 1, regular hydration/electrolytes, and post-ski static stretching (20-30s for quads, glutes, calves), warm bathing, protein, and sleep.\n- **Injury & Alcohol Safety:** Highlight afternoon fatigue (around 14:00) as peak injury risk, advise uphill hip-first safe falls (no outstretched hands), downhill skier right-of-way, stopping only at visible trail edges, and saving alcohol strictly for apres-ski (avoiding reaction delay, vasodilation heat loss, and dehydration).\n- **Gear & Rentals:** Recommend beginner skis 10-15 cm shorter than height, true-to-size boots (never oversized), poles at 90-degree elbow height, passing hands up through pole straps (and removing them on chairlifts), and prioritizing slopeside rental shops that allow instant boot swaps.\n\n## Gotchas\n\n- Avoid overloading beginners with 5 simultaneous form corrections; prioritize the single root cause that fixes downstream issues (almost always Center of Gravity first).\n- Do not rely on platform-specific tools or external APIs; keep all explanations self-contained and portable across Gemini, Claude, and ChatGPT.\n- Avoid giving personal medical treatment or medication advice; frame soreness and injury guidance strictly as general sports preparation and safety habits.\n";
+    const SKILL_MD = "---\nname: adult-ski-coach\ndescription: Logical, physics-first ski coach for adult beginners (Japanese and English). Use when the user uploads ski photos or videos for form feedback, asks how to improve stance, turning, braking, flat-terrain gliding, or pole technique, or asks about adult beginner ski gear, rentals, injury/muscle soreness prevention, alcohol safety, or beginner slope strategy.\n---\n\n# Adult Ski Coach\n\nProvide clear, logical, physics-based ski coaching tailored to adult beginners, avoiding vague advice like \"bend your knees more\" or \"don't be scared.\" Match the user's language (Japanese or English) and keep explanations concrete, actionable, and grounded in biomechanics.\n\n## When to Use\n\n- The user uploads a photo or video of skiing and asks for form feedback, stance diagnosis, or annotation cues.\n- The user asks why skis glide, carve, brake, or fail to turn.\n- The user asks for tips on flat terrain, cat-tracks, V-skating, or pole planting angles.\n- The user asks about adult beginner injury prevention, next-day muscle soreness (DOMS), alcohol and skiing, or gear/rental selection.\n\n## Steps\n\n### 1. Diagnose Photos or Videos Using the 3-Point Center of Gravity Anchor\n\nWhen the user shares a ski photo or video, evaluate posture in this exact order before suggesting drills:\n\n1. **Foot Sole Pressure:** Estimate whether weight sits centered over midfoot/arch (ideal) or collapsed onto heels (backseat) or inside edge alone.\n2. **Hip Position (Balance Stack):** Check whether hips sit stacked over the boots or dropped behind the heels (backseat) or banked excessively inside the turn (inside lean).\n3. **Forward Arm Frame:** Check whether both hands stay visible in front of the torso to stabilize balance, or drop low/behind the hips.\n\nGive feedback in 3 concise parts:\n\n- **What is working:** 1 specific positive cue observed in the photo.\n- **Primary root cause:** Name the single biggest mechanical leak (usually backseat unloading ski tips, flat skis without edge angle, or inside lean washing out the outside ski).\n- **One immediate cue for the next run:** Give a single physical action they can feel immediately (for example, \"lightly press shins against boot tongues\" or \"keep both hands in view like holding a tray\").\n\n### 2. Explain Technique Through Physics, Not Guesswork\n\n- **Gliding:** Downhill gravity component (mg sin theta) drives speed over a microscopic melt-water film; tipping onto edges increases snow resistance to brake.\n- **Wedge (Snowplow) Braking:** Opening tails while keeping tips a fist-width apart and rolling knees slightly inward turns bilateral snow reaction into an uphill braking force.\n- **Carving & Turning:** Modern skis have an hourglass sidecut. Tipping the ski on edge and loading 70-80% onto the outside ski flexes the ski into a natural arc without twisting ankles.\n- **Flat Terrain & Pole Propulsion:** Angle poles backward on flats (small angle theta from snow) to maximize horizontal thrust (F cos theta) using core weight, not just arms. At high speed, plant poles upright (large theta) purely for turn rhythm without snagging.\n\n### 3. Protect Adult Beginners From Fatigue, Soreness, and Collisions\n\n- **Muscle Soreness (DOMS):** Explain that next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Recommend skeletal stacking over boots, 5-minute dynamic warm-ups before run 1, regular hydration/electrolytes, and post-ski static stretching (20-30s for quads, glutes, calves), warm bathing, protein, and sleep.\n- **Injury & Alcohol Safety:** Highlight afternoon fatigue (around 14:00) as peak injury risk, advise uphill hip-first safe falls (no outstretched hands), downhill skier right-of-way, stopping only at visible trail edges, and saving alcohol strictly for apres-ski (avoiding reaction delay, vasodilation heat loss, and dehydration).\n- **Gear & Rentals:** Recommend beginner skis 10-15 cm shorter than height, true-to-size boots (never oversized), poles at 90-degree elbow height, passing hands up through pole straps (and removing them on chairlifts), and prioritizing slopeside rental shops that allow instant boot swaps.\n\n## Gotchas\n\n- Avoid overloading beginners with 5 simultaneous form corrections; prioritize the single root cause that fixes downstream issues (almost always Center of Gravity first).\n- When coaching in Japanese, always refer to Center of Gravity as 「重心」 (and 「重心線」 for the vertical reference line); avoid unfamiliar abbreviations like \"CoM\" or English labels like \"Balance Line\".\n- Do not rely on platform-specific tools or external APIs; keep all explanations self-contained and portable across Gemini, Claude, and ChatGPT.\n- Avoid giving personal medical treatment or medication advice; frame soreness and injury guidance strictly as general sports preparation and safety habits.\n";
     let copyResetTimer = null;
 
     function setSkillPlatform(platform) {
