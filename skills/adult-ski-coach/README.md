@@ -1,6 +1,6 @@
 # `adult-ski-coach` スキル導入ガイド / Setup Guide
 
-`SKILL.md` を各 AI プラットフォームに登録すると、スキーの写真や動画を送るだけで **「①足裏の圧 → ②腰の位置 → ③両手の前方フレーム」の3点** に基づいた論理的フォーム診断と、次の1本で試すべき改善キューを返してくれます。
+`SKILL.md` を各 AI プラットフォームに登録すると、スキーの写真や動画を送るだけで **「①足裏の圧 → ②腰の位置 → ③両手の前方フレーム」の3点** に基づいた論理的フォーム診断と、次の1本で試すべき改善ポイントを返してくれます。
 
 Attach or install [`SKILL.md`](SKILL.md) in any AI platform below to get concise, physics-first ski coaching grounded in the 3-point Center of Gravity anchor.
 
@@ -121,16 +121,16 @@ cd skills && zip -r adult-ski-coach.zip adult-ski-coach/SKILL.md
 ## 6. すぐ試せるプロンプト例 / Sample Test Prompts
 
 ### 写真・動画のフォーム診断 / Photo & Video Diagnosis
-- **JP:** 「この滑走写真を `adult-ski-coach` の手順（足裏→腰→両手）で診断して、次の1本で意識するキューを1つだけ教えてください。」
+- **JP:** 「この滑走写真を `adult-ski-coach` の手順（足裏→腰→両手）で診断して、次の1本で意識するポイントを1つだけ教えてください。」
 - **EN:** "Diagnose this ski photo using the 3-point balance anchor (foot sole → hip stack → forward arm frame) and give me just one cue for my next run."
 
 ### 物理・理論の質問 / Physics Questions
-- **JP:** 「緩い連絡コース（Cat-track）で止まらないようにするストックの角度と体重の掛け方を物理で説明してください。」
+- **JP:** 「緩やかな連絡コースで止まらないようにするストックの角度と体重の掛け方を物理で説明してください。」
 - **EN:** "Explain with physics how pole angle `θ` affects thrust on a flat cat-track and when to keep poles upright."
 
-### 道具・筋肉痛・白馬47 / Gear, DOMS & Hakuba47
-- **JP:** 「身長170cm・靴26.0cmの大人初心者です。レンタルで申告すべきサイズと、翌日の太もも筋肉痛（DOMS）を防ぐ滑り方・アフターケアをまとめて。」
-- **EN:** "I'm a 170 cm adult beginner (26.0 cm shoes). What rental sizes should I request, and how do I minimize next-day quad DOMS?"
+### 道具・筋肉痛・白馬47 / Gear, Soreness & Hakuba47
+- **JP:** 「身長170cm・靴26.0cmの大人初心者です。レンタルで申告すべきサイズと、翌日の太ももの筋肉痛を防ぐ滑り方・アフターケアをまとめて。」
+- **EN:** "I'm a 170 cm adult beginner (26.0 cm shoes). What rental sizes should I request, and how do I minimize next-day quad soreness?"
 
 ---
 
