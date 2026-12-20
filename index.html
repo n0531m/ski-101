@@ -837,6 +837,76 @@
       }
     }
 
+    /* Hyper-realistic drawing stage + live overlays */
+    .art-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .art-stage img.art-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      opacity: 1;
+      transition: opacity 0.35s ease;
+      display: block;
+    }
+    .art-stage img.art-bg.art-layer {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .art-stage img.art-bg.art-layer.active {
+      opacity: 1;
+      animation: artBreathe 4.8s ease-in-out infinite;
+    }
+    .art-stage.paused img.art-bg.art-layer.active {
+      animation-play-state: paused;
+    }
+    .art-stage svg.art-overlay,
+    .art-stage canvas.art-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      pointer-events: none;
+    }
+    .art-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 460 / 270;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .art-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    @keyframes artBreathe {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.008) translateY(-1.5px); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.7s ease-out infinite;
+    }
     /* Animated SVG keyframes */
     @keyframes dashMove {
       from { stroke-dashoffset: 24; }
@@ -931,7 +1001,12 @@
               <span data-ja="姿勢と重心線（CoM Plumb Line）" data-en="Posture & CoM Plumb Line">姿勢と重心線（CoM Plumb Line）</span>
               <span class="tag tag-ideal" id="comStatusBadge">IDEAL</span>
             </div>
-            <svg id="comSvg" viewBox="0 0 460 280" aria-label="Center of Gravity posture diagram"></svg>
+            <div class="art-stage" id="comStage">
+              <img class="art-bg art-layer active" id="comImgIdeal" src="assets/illustrations/com-ideal.webp" alt="Ideal neutral ski stance technical drawing" decoding="async" />
+              <img class="art-bg art-layer" id="comImgBackseat" src="assets/illustrations/com-backseat.webp" alt="Backseat ski stance technical drawing" decoding="async" />
+              <img class="art-bg art-layer" id="comImgInside" src="assets/illustrations/com-inside.webp" alt="Inside lean ski stance technical drawing" decoding="async" />
+              <svg id="comSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Center of Gravity posture overlay"></svg>
+            </div>
           </div>
 
           <div class="stage">
@@ -984,7 +1059,9 @@
               <span data-ja="力ベクトル & 雪面マイクロ断面" data-en="Force Vectors & Microscopic Snow Contact">力ベクトル & 雪面マイクロ断面</span>
               <span class="tag tag-primary" id="glideStateTag">ACCEL</span>
             </div>
-            <svg id="glideSvg" viewBox="0 0 460 280" aria-label="Slope gravity and edge resistance diagram"></svg>
+            <div class="art-canvas-wrap">
+              <canvas id="glideCanvas" width="920" height="540" aria-label="Slope gravity and melt-water film live physics canvas"></canvas>
+            </div>
           </div>
 
           <div class="stage" style="background:var(--surface);">
@@ -1048,7 +1125,10 @@
               <span data-ja="上から見た反力キャンセル図" data-en="Top-Down Force Cancellation">上から見た反力キャンセル図</span>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="wedgePlayBtn" onclick="toggleWedgePlay()">⏸ Pause</button>
             </div>
-            <svg id="wedgeSvg" viewBox="0 0 460 280" aria-label="Wedge braking force diagram"></svg>
+            <div class="art-stage" id="wedgeArtStage">
+              <img class="art-bg" src="assets/illustrations/wedge-top.webp" alt="Top-down wedge snowplow braking technical drawing" decoding="async" />
+              <svg id="wedgeSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Wedge braking force overlay"></svg>
+            </div>
           </div>
           <div class="stage" style="background:var(--surface);">
             <div class="ctrl-row">
@@ -1088,7 +1168,11 @@
               <span data-ja="Sidecut 形状のしなり × ターン弧" data-en="Sidecut Flex × Carved Arc">Sidecut 形状のしなり × ターン弧</span>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="carvePlayBtn" onclick="toggleCarvePlay()">⏸ Pause</button>
             </div>
-            <svg id="carveSvg" viewBox="0 0 460 270" aria-label="Sidecut carving trajectory diagram"></svg>
+            <div class="art-stage" style="margin-bottom:8px;">
+              <img class="art-bg" src="assets/illustrations/carving-arc.webp" alt="Hyper-realistic carving ski turn technical drawing" decoding="async" />
+              <svg id="carveArtOverlay" class="art-overlay" viewBox="0 0 800 450" aria-label="Carving edge angle overlay"></svg>
+            </div>
+            <svg id="carveSvg" viewBox="0 0 460 200" aria-label="Sidecut carving trajectory diagram"></svg>
           </div>
           <div class="stage" style="background:var(--surface);">
             <div class="ctrl-row">
@@ -1139,7 +1223,11 @@
         </div>
 
         <div class="stage">
-          <svg id="turnCompareSvg" viewBox="0 0 760 220" aria-label="Backseat vs neutral steering comparison"></svg>
+          <div class="art-stage" id="turnStage">
+            <img class="art-bg art-layer active" id="turnImgBackseat" src="assets/illustrations/com-backseat.webp" alt="Backseat skier technical drawing" decoding="async" />
+            <img class="art-bg art-layer" id="turnImgIdeal" src="assets/illustrations/com-ideal.webp" alt="Neutral athletic skier technical drawing" decoding="async" />
+            <svg id="turnCompareSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Backseat vs neutral steering comparison overlay"></svg>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -1191,7 +1279,10 @@
               <span data-ja="ストック角度 θ と推進成分 F cos θ" data-en="Pole Angle θ & Thrust F cos θ">ストック角度 θ と推進成分 F cos θ</span>
               <span class="tag tag-primary" id="poleModeTag">FLAT / LOW SPEED</span>
             </div>
-            <svg id="poleSvg" viewBox="0 0 420 230" aria-label="Pole propulsion vector diagram"></svg>
+            <div class="art-stage">
+              <img class="art-bg" src="assets/illustrations/pole-flat.webp" alt="Skier pushing poles diagonally backward on flat cat-track" decoding="async" />
+              <svg id="poleSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Pole propulsion vector overlay"></svg>
+            </div>
             <div class="ctrl-row" style="margin-top:4px;margin-bottom:4px;">
               <label class="ctrl-label" for="poleAngleRange">
                 <span data-ja="雪面との角度 θ（寝かせる ⇄ 立てる）" data-en="Angle from Snow θ (Low ⇄ Upright)">雪面との角度 θ（寝かせる ⇄ 立てる）</span>
@@ -1400,7 +1491,10 @@
 
         <div class="grid-asym">
           <div class="stage">
-            <svg id="domsSvg" viewBox="0 0 460 250" aria-label="DOMS muscle stress comparison"></svg>
+            <div class="art-stage">
+              <img class="art-bg" src="assets/illustrations/doms-anatomy.webp" alt="Biomechanical anatomical plate of skier legs and quadriceps" decoding="async" />
+              <svg id="domsSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="DOMS muscle stress overlay"></svg>
+            </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div class="info-box primary">
@@ -1437,7 +1531,10 @@
         </div>
 
         <div class="stage">
-          <svg id="hakubaSvg" viewBox="0 0 760 360" aria-label="Hakuba47 beginner route schematic map"></svg>
+          <div class="art-stage">
+            <img class="art-bg" src="assets/illustrations/hakuba47-map.webp" alt="Alpine panoramic engraving relief illustration for Hakuba47" decoding="async" />
+            <svg id="hakubaSvg" class="art-overlay" viewBox="0 0 800 450" aria-label="Hakuba47 beginner route overlay"></svg>
+          </div>
         </div>
 
         <div class="grid-3" style="margin-top:16px;">
@@ -1628,6 +1725,20 @@
     }
 
     /* ================= 00: CoM 3-POINT ================= */
+    function pillLabel(x, y, txt, color, anchor = 'middle', size = 14) {
+      let units = 0;
+      for (let i = 0; i < txt.length; i++) {
+        units += txt.charCodeAt(i) > 255 ? 1.06 : 0.62;
+      }
+      const w = Math.max(64, Math.ceil(units * size + 24));
+      const rx = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+      const tx = anchor === 'middle' ? x : (anchor === 'end' ? x - 11 : x + 11);
+      return `<g>
+        <rect x="${rx}" y="${y - size - 2}" width="${w}" height="${size + 14}" rx="7" fill="rgba(255,255,255,0.93)" stroke="${color}" stroke-width="1.6"/>
+        <text x="${tx}" y="${y + 2}" fill="${color}" font-size="${size}" font-weight="700" text-anchor="${anchor}" font-family="'Plus Jakarta Sans','Noto Sans JP',sans-serif">${txt}</text>
+      </g>`;
+    }
+
     function setComMode(mode) {
       state.comMode = mode;
       document.getElementById('comIdealBtn').className = 'pill-btn' + (mode === 'ideal' ? ' active-ideal' : '');
@@ -1643,156 +1754,127 @@
       const svg = document.getElementById('comSvg');
       const sole = document.getElementById('soleSvg');
 
+      document.getElementById('comImgIdeal').classList.toggle('active', m === 'ideal');
+      document.getElementById('comImgBackseat').classList.toggle('active', m === 'backseat');
+      document.getElementById('comImgInside').classList.toggle('active', m === 'inside');
+
       if (m === 'ideal') {
         badge.className = 'tag tag-ideal';
         badge.textContent = t('理想', 'IDEAL');
         readout.className = 'info-box ideal';
         readout.innerHTML = `<h3>${t('足裏 50/50 中央・腰はブーツ直上', 'Centered Arch · Stacked Hips')}</h3><p>${t('両手が視界に入り、すねがブーツ前面に軽く接地。板のトップ〜テール全体が雪面を噛む。', 'Both hands stay in view and shins rest on boot tongues. Full ski length engages the snow.')}</p>`;
+        svg.innerHTML = `
+          <defs>
+            <marker id="comArGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
+            <marker id="comArRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
+          </defs>
+          <!-- CoM plumb line: hip (368,224) straight down to boot midfoot -->
+          <line x1="368" y1="224" x2="368" y2="386" stroke="#DF4A26" stroke-width="3.5" class="flow-dash" marker-end="url(#comArRed)"/>
+          <circle cx="368" cy="224" r="14" fill="none" stroke="#DF4A26" stroke-width="2.5" class="pulse-ring"/>
+          <circle cx="368" cy="224" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
+          <!-- Forward arm frame highlight -->
+          <circle cx="458" cy="204" r="34" fill="rgba(21,128,86,0.08)" stroke="#158056" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <!-- Full ski tip engagement arrow -->
+          <line x1="538" y1="340" x2="538" y2="384" stroke="#158056" stroke-width="3.5" marker-end="url(#comArGreen)"/>
+          ${pillLabel(230, 56, t('✓ 重心線 → 土踏まず中央', '✓ CoM Plumb → Midfoot'), '#158056', 'middle', 15)}
+          ${pillLabel(338, 224, 'CoM', '#DF4A26', 'end', 14)}
+          ${pillLabel(592, 196, t('両手は視界内フレーム', 'Hands in view frame'), '#158056', 'middle', 14)}
+          ${pillLabel(618, 344, t('トップ全面接地 OK', 'Full tip engaged'), '#158056', 'middle', 14)}
+          ${pillLabel(256, 336, t('すねをブーツ前面へ', 'Shins on tongues'), '#2563A6', 'middle', 13.5)}
+        `;
       } else if (m === 'backseat') {
         badge.className = 'tag tag-danger';
         badge.textContent = t('後傾', 'BACKSEAT');
         readout.className = 'info-box danger';
         readout.innerHTML = `<h3>${t('かかと荷重 75%・トップ浮き', '75% Heel Load · Tips Lifted')}</h3><p>${t('腰がかかとより後ろへ落ち、手が低下。前輪が浮いた車のように曲がらず太もも前側が疲弊。', 'Hips drop behind heels and hands sink. Unloaded tips resist turning and spike quad burn.')}</p>`;
+        svg.innerHTML = `
+          <defs>
+            <marker id="comArRed2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
+          </defs>
+          <!-- Ideal midfoot reference line -->
+          <line x1="398" y1="150" x2="398" y2="396" stroke="#158056" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
+          <!-- Dropped CoM plumb line behind heel -->
+          <line x1="316" y1="252" x2="316" y2="386" stroke="#DF4A26" stroke-width="3.8" class="flow-dash" marker-end="url(#comArRed2)"/>
+          <circle cx="316" cy="252" r="15" fill="none" stroke="#DF4A26" stroke-width="2.5" class="pulse-ring"/>
+          <circle cx="316" cy="252" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
+          <!-- Offset gap bracket between hip and ideal midfoot -->
+          <line x1="316" y1="406" x2="398" y2="406" stroke="#DF4A26" stroke-width="3"/>
+          <!-- Unloaded tip arrow UP -->
+          <line x1="576" y1="382" x2="576" y2="336" stroke="#DF4A26" stroke-width="3.5" marker-end="url(#comArRed2)"/>
+          <!-- Quad stress glow -->
+          <ellipse cx="385" cy="256" rx="34" ry="18" fill="rgba(223,74,38,0.22)" stroke="#DF4A26" stroke-width="2" transform="rotate(14 385 256)"/>
+          ${pillLabel(265, 56, t('⚠ 腰がかかと後方へ落下', '⚠ Hips dropped behind heels'), '#DF4A26', 'middle', 15)}
+          ${pillLabel(190, 250, t('手が低い', 'Hands dropped'), '#DF4A26', 'middle', 14)}
+          ${pillLabel(570, 248, t('太もも前側に激負荷', 'Quad overload'), '#DF4A26', 'middle', 14)}
+          ${pillLabel(605, 326, t('トップ荷重抜け！', 'Tip unloaded!'), '#DF4A26', 'middle', 14)}
+          ${pillLabel(357, 434, t('後方ズレ (Backseat)', 'Rearward offset'), '#DF4A26', 'middle', 13)}
+        `;
       } else {
         badge.className = 'tag tag-warn';
         badge.textContent = t('内倒', 'INSIDE LEAN');
         readout.className = 'info-box warn';
         readout.innerHTML = `<h3>${t('内足・内側エッジ偏り', 'Inside Ski Overload')}</h3><p>${t('上半身が内側へ倒れ内手が下がる。外足荷重が抜けて横滑り・転倒リスクが上昇。', 'Upper body banks inward and drops the inside hand. Outside edge washes out easily.')}</p>`;
-      }
-
-      // Skier posture SVG
-      if (m === 'ideal') {
         svg.innerHTML = `
-          <line x1="20" y1="242" x2="440" y2="242" stroke="#CBD5E1" stroke-width="2"/>
-          <path d="M90 232 L355 232 Q378 232 390 218" fill="none" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
-          <!-- Boot -->
-          <rect x="200" y="198" width="54" height="32" rx="6" fill="#2563A6"/>
-          <rect x="208" y="176" width="24" height="34" rx="4" fill="#1E4E84" transform="rotate(14 220 210)"/>
-          <!-- Legs -->
-          <line x1="218" y1="196" x2="236" y2="146" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
-          <line x1="236" y1="146" x2="206" y2="108" stroke="#142436" stroke-width="12" stroke-linecap="round"/>
-          <!-- Torso -->
-          <line x1="206" y1="108" x2="236" y2="62" stroke="#2563A6" stroke-width="16" stroke-linecap="round"/>
-          <!-- Head -->
-          <circle cx="246" cy="40" r="14" fill="#142436"/>
-          <rect x="247" y="34" width="12" height="7" rx="3" fill="#BAE6FD"/>
-          <!-- Forward arm frame -->
-          <polyline points="234,74 268,94 294,88" fill="none" stroke="#158056" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="298" cy="87" r="5" fill="#142436"/>
-          <line x1="298" y1="87" x2="245" y2="165" stroke="#4A6075" stroke-width="2.5"/>
-          <!-- CoM plumb line -->
-          <line x1="224" y1="108" x2="224" y2="226" stroke="#DF4A26" stroke-width="2.5" stroke-dasharray="5 4"/>
-          <circle cx="224" cy="108" r="8" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
-          <polygon points="224,232 218,220 230,220" fill="#DF4A26"/>
-          <!-- Tip pressure arrows -->
-          <line x1="335" y1="200" x2="335" y2="222" stroke="#158056" stroke-width="2.5"/>
-          <polygon points="335,228 330,218 340,218" fill="#158056"/>
-          <!-- Annotations -->
-          <text x="26" y="42" fill="#142436" font-size="13" font-weight="700">${t('重心線 → 足裏中央（土踏まず）', 'CoM Plumb → Midfoot')}</text>
-          <text x="312" y="84" fill="#158056" font-size="11.5" font-weight="700">${t('両手は視界内', 'Hands in view')}</text>
-          <text x="256" y="182" fill="#2563A6" font-size="11.5" font-weight="700">${t('すねをブーツ前面へ', 'Shins on tongues')}</text>
-          <text x="292" y="194" fill="#158056" font-size="11" font-weight="700">${t('トップ接地OK', 'Tip engaged')}</text>
-          <text x="200" y="122" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="end">CoM</text>
-        `;
-      } else if (m === 'backseat') {
-        svg.innerHTML = `
-          <line x1="20" y1="242" x2="440" y2="242" stroke="#CBD5E1" stroke-width="2"/>
-          <path d="M90 232 L340 220 Q368 216 382 198" fill="none" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
-          <!-- Gap under tip -->
-          <rect x="298" y="226" width="84" height="14" fill="#FDF0EC" opacity="0.9"/>
-          <text x="340" y="237" fill="#DF4A26" font-size="10.5" font-weight="700" text-anchor="middle">${t('トップ浮き！', 'Tip lifted!')}</text>
-          <!-- Boot -->
-          <rect x="200" y="198" width="54" height="32" rx="6" fill="#2563A6"/>
-          <rect x="206" y="176" width="24" height="34" rx="4" fill="#1E4E84" transform="rotate(-6 218 210)"/>
-          <!-- Legs backseat -->
-          <line x1="210" y1="196" x2="212" y2="148" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
-          <line x1="212" y1="148" x2="150" y2="122" stroke="#142436" stroke-width="12" stroke-linecap="round"/>
-          <!-- Torso leaning back -->
-          <line x1="150" y1="122" x2="138" y2="70" stroke="#2563A6" stroke-width="16" stroke-linecap="round"/>
-          <!-- Head -->
-          <circle cx="136" cy="48" r="14" fill="#142436"/>
-          <rect x="140" y="42" width="12" height="7" rx="3" fill="#BAE6FD"/>
-          <!-- Arms dropped back -->
-          <polyline points="144,82 152,118 164,148" fill="none" stroke="#DF4A26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="164" cy="152" r="5" fill="#142436"/>
-          <!-- CoM plumb behind heel -->
-          <line x1="150" y1="122" x2="150" y2="226" stroke="#DF4A26" stroke-width="2.5" stroke-dasharray="5 4"/>
-          <circle cx="150" cy="122" r="8" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
-          <polygon points="150,232 144,220 156,220" fill="#DF4A26"/>
-          <!-- Warning highlight quad -->
-          <line x1="204" y1="144" x2="158" y2="124" stroke="#DF4A26" stroke-width="4" stroke-linecap="round"/>
-          <!-- Labels -->
-          <text x="190" y="42" fill="#DF4A26" font-size="13" font-weight="700">${t('腰がかかとより後方へ落下', 'Hips dropped behind heels')}</text>
-          <text x="22" y="162" fill="#DF4A26" font-size="11.5" font-weight="700">${t('手が下がる', 'Hands dropped')}</text>
-          <text x="226" y="150" fill="#DF4A26" font-size="11" font-weight="700">${t('太もも前側に激負荷', 'Quad overload')}</text>
-          <text x="134" y="218" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="end">${t('かかと荷重', 'Heel heavy')}</text>
-        `;
-      } else {
-        // Front view inside lean
-        svg.innerHTML = `
-          <line x1="20" y1="242" x2="440" y2="242" stroke="#CBD5E1" stroke-width="2"/>
-          <text x="24" y="34" fill="#C97A10" font-size="13" font-weight="700">${t('正面ビュー：ターン内側へ傾きすぎ（内倒）', 'Front View: Banking Inside Turn (Inside lean)')}</text>
-          <!-- Turn arc arrow -->
-          <path d="M90 120 Q70 150 90 180" fill="none" stroke="#4A6075" stroke-width="2" stroke-dasharray="4 3"/>
-          <text x="36" y="154" fill="#4A6075" font-size="11" font-weight="600">${t('ターン内側', 'Inside')}</text>
-          <!-- Skis -->
-          <rect x="172" y="226" width="28" height="10" rx="3" fill="#142436"/>
-          <rect x="260" y="226" width="28" height="10" rx="3" fill="#142436"/>
-          <!-- Washout sparks -->
-          <path d="M294 234 L318 228 M296 238 L322 238" stroke="#DF4A26" stroke-width="2.5" stroke-linecap="round"/>
-          <text x="328" y="232" fill="#DF4A26" font-size="11" font-weight="700">${t('外エッジが抜ける！', 'Outside ski slips!')}</text>
-          <!-- Legs banked inward -->
-          <line x1="186" y1="226" x2="176" y2="162" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
-          <line x1="274" y1="226" x2="230" y2="162" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
-          <!-- Torso leaning sharply left (inside) -->
-          <line x1="202" y1="162" x2="162" y2="96" stroke="#2563A6" stroke-width="22" stroke-linecap="round"/>
-          <!-- Head -->
-          <circle cx="152" cy="70" r="14" fill="#142436"/>
-          <rect x="142" y="65" width="20" height="7" rx="3" fill="#BAE6FD"/>
-          <!-- Inside hand dropped -->
-          <line x1="158" y1="104" x2="122" y2="162" stroke="#DF4A26" stroke-width="7" stroke-linecap="round"/>
-          <text x="108" y="182" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="middle">${t('内手が下がる', 'Inside hand drops')}</text>
-          <!-- Outside arm up -->
-          <line x1="184" y1="100" x2="246" y2="90" stroke="#4A6075" stroke-width="7" stroke-linecap="round"/>
-          <!-- CoM plumb falling inside -->
-          <line x1="182" y1="126" x2="182" y2="226" stroke="#C97A10" stroke-width="2.5" stroke-dasharray="5 4"/>
-          <circle cx="182" cy="126" r="8" fill="#C97A10" stroke="#FFFFFF" stroke-width="2"/>
-          <polygon points="182,232 176,220 188,220" fill="#C97A10"/>
-          <text x="260" y="132" fill="#4A6075" font-size="11.5" font-weight="600">${t('外足に荷重できない', 'Cannot load outside ski')}</text>
+          <defs>
+            <marker id="comArAmber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#C97A10"/></marker>
+            <marker id="comArRed3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
+          </defs>
+          <!-- CoM plumb falling far inside turn -->
+          <line x1="358" y1="224" x2="358" y2="386" stroke="#C97A10" stroke-width="3.8" class="flow-dash" marker-end="url(#comArAmber)"/>
+          <circle cx="358" cy="224" r="15" fill="none" stroke="#C97A10" stroke-width="2.5" class="pulse-ring"/>
+          <circle cx="358" cy="224" r="9" fill="#C97A10" stroke="#FFFFFF" stroke-width="2.5"/>
+          <!-- Dropped inside hand ring -->
+          <circle cx="212" cy="316" r="26" fill="rgba(223,74,38,0.12)" stroke="#DF4A26" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <!-- Slipping outside ski vector -->
+          <line x1="598" y1="352" x2="672" y2="332" stroke="#DF4A26" stroke-width="3.5" marker-end="url(#comArRed3)"/>
+          ${pillLabel(260, 56, t('⚠ 内側へ倒れすぎ（内倒）', '⚠ Banking inside the turn'), '#C97A10', 'middle', 15)}
+          ${pillLabel(132, 268, t('内手が下がる', 'Inside hand low'), '#DF4A26', 'middle', 14)}
+          ${pillLabel(680, 290, t('外エッジが抜ける！', 'Outside edge slips!'), '#DF4A26', 'middle', 13.5)}
+          ${pillLabel(574, 130, t('外足荷重できない', 'Unloaded outside ski'), '#C97A10', 'middle', 13.5)}
         `;
       }
 
-      // Foot sole pressure map
-      const L = m === 'ideal' ? { mid: 0.9, heel: 0.2, toe: 0.35, in: 0.1 }
-              : m === 'backseat' ? { mid: 0.2, heel: 0.95, toe: 0.05, in: 0.1 }
-              : { mid: 0.35, heel: 0.35, toe: 0.15, in: 0.95 };
+      // Upgraded graphite-shaded anatomical Foot Sole Pressure Map
+      const L = m === 'ideal' ? { mid: 0.9, heel: 0.2, toe: 0.38, in: 0.1 }
+              : m === 'backseat' ? { mid: 0.2, heel: 0.96, toe: 0.06, in: 0.1 }
+              : { mid: 0.34, heel: 0.34, toe: 0.15, in: 0.95 };
       const footShape = (cx, isLeft) => {
         const insideX = isLeft ? cx + 18 : cx - 18;
         const fillMain = m === 'ideal' ? '#158056' : m === 'backseat' ? '#DF4A26' : '#C97A10';
         const showInside = m === 'inside' && isLeft;
         const dimOpacity = m === 'inside' && !isLeft ? 0.28 : 1;
+        const pulseY = m === 'ideal' ? 108 : m === 'backseat' ? 154 : 108;
+        const pulseX = showInside ? insideX : cx;
         return `
           <g opacity="${dimOpacity}">
-            <path d="M${cx-22},40 C${cx-24},22 ${cx+24},22 ${cx+22},40 L${cx+20},120 C${cx+20},152 ${cx+18},176 ${cx},178 C${cx-18},176 ${cx-20},152 ${cx-20},120 Z" fill="#F0F4F9" stroke="#94A3B8" stroke-width="2"/>
-            <!-- Toe / ball -->
+            <path d="M${cx-22},40 C${cx-25},20 ${cx+25},20 ${cx+22},40 L${cx+20},120 C${cx+20},152 ${cx+18},176 ${cx},178 C${cx-18},176 ${cx-20},152 ${cx-20},120 Z" fill="url(#soleGrad)" stroke="#475569" stroke-width="2"/>
+            <path d="M${cx-12},52 L${cx+12},52 M${cx-14},104 L${cx+14},104 M${cx-10},150 L${cx+10},150" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
             <ellipse cx="${cx}" cy="64" rx="16" ry="18" fill="${fillMain}" opacity="${L.toe}"/>
-            <!-- Midfoot -->
             <ellipse cx="${cx}" cy="108" rx="17" ry="24" fill="${fillMain}" opacity="${L.mid}"/>
-            <!-- Heel -->
             <ellipse cx="${cx}" cy="154" rx="15" ry="17" fill="${fillMain}" opacity="${L.heel}"/>
             ${showInside ? `<ellipse cx="${insideX}" cy="108" rx="9" ry="52" fill="#DF4A26" opacity="0.88"/>` : ''}
-            <text x="${cx}" y="198" font-size="11" font-weight="700" fill="#4A6075" text-anchor="middle">${isLeft ? t('左足(内)', 'L (In)') : t('右足(外)', 'R (Out)')}</text>
+            ${dimOpacity > 0.5 ? `<circle cx="${pulseX}" cy="${pulseY}" r="14" fill="none" stroke="${fillMain}" stroke-width="2" class="pulse-ring"/>` : ''}
+            <text x="${cx}" y="198" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">${isLeft ? t('左足 (内)', 'Left (In)') : t('右足 (外)', 'Right (Out)')}</text>
           </g>`;
       };
       sole.innerHTML = `
-        <text x="150" y="18" font-size="11" font-weight="700" fill="#6B8094" text-anchor="middle">${t('つま先 ↑  /  かかと ↓', 'Toes ↑  /  Heels ↓')}</text>
+        <defs>
+          <linearGradient id="soleGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#DCE4EE"/>
+          </linearGradient>
+        </defs>
+        <text x="150" y="18" font-size="11" font-weight="700" fill="#64748B" text-anchor="middle">${t('つま先 ↑  /  かかと ↓', 'Toes ↑  /  Heels ↓')}</text>
         ${footShape(102, true)}
         ${footShape(198, false)}
         ${m === 'inside' ? `<text x="198" y="108" font-size="11" font-weight="700" fill="#DF4A26" text-anchor="middle">${t('抜け', 'Unloaded')}</text>` : ''}
       `;
     }
 
-    /* ================= 01: WHY SKIS GLIDE ================= */
+    /* ================= 01: WHY SKIS GLIDE (LIVE GRAPHITE CANVAS) ================= */
+    const glideParticles = [];
+    let glideScroll = 0;
+
     function updateGlide() {
       const slopeDeg = Number(document.getElementById('slopeRange').value);
       const edgeDeg = Number(document.getElementById('edgeRange').value);
@@ -1803,7 +1885,6 @@
       const rad = slopeDeg * Math.PI / 180;
       const fSin = g * Math.sin(rad);
       const fCos = g * Math.cos(rad);
-      // Simplified friction model: melt-water film base (0.04) + snow edge shear (~sin²(edge)*0.7)
       const edgeRad = edgeDeg * Math.PI / 180;
       const mu = 0.04 + 0.68 * Math.pow(Math.sin(edgeRad), 1.7);
       const fRes = mu * fCos;
@@ -1834,71 +1915,295 @@
         note.className = 'info-box primary';
         note.innerHTML = `<p>${t('推進力とエッジ抵抗がつり合い、安定したコントロール速度を保てます。', 'Gravity drive and edge resistance balance for steady, controlled cruising.')}</p>`;
       }
+      renderGlideCanvas(0.016);
+    }
 
-      // Draw slope vector SVG
-      const svg = document.getElementById('glideSvg');
-      const cx = 175, cy = 126;
-      const gLen = 84;
+    function drawArrowCanvas(ctx, x1, y1, x2, y2, color, lw) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 6) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      const head = Math.max(9, lw * 3.1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderGlideCanvas(dt) {
+      const c = document.getElementById('glideCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      const slopeDeg = Number(document.getElementById('slopeRange').value);
+      const edgeDeg = Number(document.getElementById('edgeRange').value);
+      const rad = slopeDeg * Math.PI / 180;
+      const edgeRad = edgeDeg * Math.PI / 180;
+      const g = 9.81;
+      const fSin = g * Math.sin(rad);
+      const fCos = g * Math.cos(rad);
+      const fRes = (0.04 + 0.68 * Math.pow(Math.sin(edgeRad), 1.7)) * fCos;
+      const net = fSin - fRes;
+
+      glideScroll += dt * Math.max(25, Math.min(260, 120 + net * 36));
+
+      ctx.clearRect(0, 0, W, H);
+      // Fine warm-white drafting paper backdrop
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      // Distant alpine ridge ink sketch
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, 150);
+      ctx.lineTo(130, 96);
+      ctx.lineTo(255, 134);
+      ctx.lineTo(405, 68);
+      ctx.lineTo(540, 122);
+      ctx.lineTo(680, 88);
+      ctx.lineTo(920, 165);
+      ctx.stroke();
+      ctx.restore();
+
+      const cx = 370, cy = 262;
       const dx = Math.cos(rad), dy = Math.sin(rad);
-      const nx = -dy, ny = dx; // downward perpendicular into slope
-      const sinLen = gLen * Math.sin(rad) * 1.45;
-      const cosLen = gLen * Math.cos(rad) * 0.72;
-      const resLen = Math.min(95, (fRes / 5.5) * 90);
-      const skiX1 = 40, skiY1 = 126 - (cx - skiX1) * Math.tan(rad);
-      const skiX2 = 340, skiY2 = 126 + (skiX2 - cx) * Math.tan(rad);
+      const nx = -dy, ny = dx;
 
-      const filmThickness = Math.max(1, 5 - edgeDeg / 12);
-      const biteDepth = Math.min(18, (edgeDeg / 55) * 18);
+      // Snow slope body with fine graphite crosshatching
+      const sx1 = 0, sy1 = cy - cx * Math.tan(rad);
+      const sx2 = W, sy2 = cy + (W - cx) * Math.tan(rad);
+      ctx.save();
+      const snowGrad = ctx.createLinearGradient(0, Math.min(sy1, sy2), 0, H);
+      snowGrad.addColorStop(0, '#F1F5FA');
+      snowGrad.addColorStop(1, '#DCE5F0');
+      ctx.fillStyle = snowGrad;
+      ctx.beginPath();
+      ctx.moveTo(sx1, sy1);
+      ctx.lineTo(sx2, sy2);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
 
-      svg.innerHTML = `
-        <defs>
-          <marker id="arRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#DF4A26"/></marker>
-          <marker id="arBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
-          <marker id="arGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
-          <marker id="arDark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#142436"/></marker>
-        </defs>
-        <!-- Snow wedge -->
-        <polygon points="${skiX1},${skiY1} ${skiX2},${skiY2} ${skiX2},265 ${skiX1},265" fill="#EBF2FA" stroke="#94A3B8" stroke-width="1.5"/>
-        <!-- Slope angle label -->
-        <text x="58" y="252" fill="#4A6075" font-size="12" font-weight="700">θ = ${slopeDeg}°</text>
-        <!-- Ski block on slope -->
-        <g transform="translate(${cx},${cy}) rotate(${slopeDeg})">
-          <rect x="-36" y="-8" width="72" height="8" rx="3" fill="#142436"/>
-          <circle cx="0" cy="-16" r="10" fill="#2563A6"/>
-        </g>
-        <!-- Gravity mg -->
-        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + gLen}" stroke="#142436" stroke-width="2.5" marker-end="url(#arDark)"/>
-        <text x="${cx + 8}" y="${cy + gLen - 2}" fill="#142436" font-size="12" font-weight="700">mg</text>
-        <!-- Normal mg cos θ -->
-        <line x1="${cx}" y1="${cy}" x2="${cx + nx * cosLen}" y2="${cy + ny * cosLen}" stroke="#2563A6" stroke-width="2.2" marker-end="url(#arBlue)"/>
-        <text x="${cx + nx * cosLen - 54}" y="${cy + ny * cosLen + 14}" fill="#2563A6" font-size="11" font-weight="700">mg cos θ</text>
-        <!-- Drive mg sin θ -->
-        <line x1="${cx}" y1="${cy}" x2="${cx + dx * sinLen}" y2="${cy + dy * sinLen}" stroke="#DF4A26" stroke-width="2.8" marker-end="url(#arRed)"/>
-        <text x="${cx + dx * sinLen + 6}" y="${cy + dy * sinLen + 4}" fill="#DF4A26" font-size="11.5" font-weight="700">mg sin θ</text>
-        <!-- Resistance -->
-        <line x1="${cx}" y1="${cy - 8}" x2="${cx - dx * resLen}" y2="${cy - 8 - dy * resLen}" stroke="#158056" stroke-width="2.8" marker-end="url(#arGreen)"/>
-        <text x="${cx - dx * resLen - 6}" y="${cy - 18 - dy * resLen}" fill="#158056" font-size="11" font-weight="700" text-anchor="end">${t('抵抗', 'Resist')}</text>
-        <!-- Micro zoom inset -->
-        <g transform="translate(332,16)">
-          <rect x="0" y="0" width="116" height="92" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
-          <text x="58" y="16" font-size="10" font-weight="700" fill="#4A6075" text-anchor="middle">${t('ミクロ断面 α=' + edgeDeg + '°', 'Micro α=' + edgeDeg + '°')}</text>
-          <rect x="10" y="58" width="96" height="24" rx="2" fill="#DCE7F3"/>
-          <!-- Melt-water layer -->
-          <rect x="10" y="${58 - filmThickness}" width="96" height="${filmThickness}" fill="#38BDF8" opacity="0.8"/>
-          <!-- Tilted ski base -->
-          <g transform="translate(58,${54 + biteDepth * 0.45}) rotate(${-edgeDeg * 0.6})">
-            <rect x="-26" y="-8" width="52" height="8" rx="1.5" fill="#142436"/>
-          </g>
-          <text x="58" y="76" font-size="9.5" font-weight="700" fill="${edgeDeg > 20 ? '#158056' : '#0369A1'}" text-anchor="middle">
-            ${edgeDeg > 20 ? t('雪を削る抵抗↑', 'Shear bite ↑') : t('極薄水膜（低摩擦）', 'Melt-water film')}
-          </text>
-        </g>
-      `;
+      // Clipped crosshatch lines scrolling downhill for speed impression
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.14)';
+      ctx.lineWidth = 1.2;
+      const spacing = 28;
+      const off = glideScroll % spacing;
+      for (let i = -H; i < W + H; i += spacing) {
+        const px = i - off;
+        ctx.beginPath();
+        ctx.moveTo(px, sy1 - 60);
+        ctx.lineTo(px + 130, H + 40);
+        ctx.stroke();
+      }
+      // Subtle snow strata lines parallel to slope
+      ctx.strokeStyle = 'rgba(37, 99, 166, 0.12)';
+      ctx.lineWidth = 1.4;
+      for (let d = 18; d < 190; d += 26) {
+        ctx.beginPath();
+        ctx.moveTo(sx1, sy1 + d);
+        ctx.lineTo(sx2, sy2 + d);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Crisp slope top ink contour
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(sx1, sy1);
+      ctx.lineTo(sx2, sy2);
+      ctx.stroke();
+
+      // Shimmering melt-water film highlight under ski when flat
+      const filmStrength = Math.max(0.12, 1 - edgeDeg / 45);
+      const bounce = Math.sin(glideScroll * 0.08) * (edgeDeg > 20 ? 1.8 : 0.7);
+      ctx.save();
+      ctx.translate(cx, cy + bounce);
+      ctx.rotate(rad);
+      ctx.fillStyle = `rgba(56, 189, 248, ${0.72 * filmStrength})`;
+      ctx.fillRect(-105, -2, 210, 5.5);
+
+      // Detailed graphite-shaded ski + binding + boot
+      ctx.fillStyle = '#142436';
+      ctx.beginPath();
+      ctx.moveTo(-108, -10);
+      ctx.lineTo(96, -10);
+      ctx.quadraticCurveTo(122, -10, 134, -28);
+      ctx.lineTo(138, -22);
+      ctx.quadraticCurveTo(124, -1, 96, -1);
+      ctx.lineTo(-108, -1);
+      ctx.closePath();
+      ctx.fill();
+      // Ski glacier blue stripe
+      ctx.fillStyle = '#3B82F6';
+      ctx.fillRect(-82, -8, 168, 2.5);
+      // Binding plates
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(-52, -19, 32, 9);
+      ctx.fillRect(16, -19, 28, 9);
+      // Detailed ski boot shell + buckles
+      ctx.fillStyle = '#E2E8F0';
+      ctx.strokeStyle = '#142436';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-36, -18);
+      ctx.lineTo(-42, -72);
+      ctx.lineTo(-10, -76);
+      ctx.lineTo(-2, -38);
+      ctx.lineTo(30, -34);
+      ctx.lineTo(34, -18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Boot shin cuff tilt line & buckles
+      ctx.strokeStyle = '#2563A6';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-32, -56);
+      ctx.lineTo(-10, -58);
+      ctx.moveTo(-28, -42);
+      ctx.lineTo(-4, -44);
+      ctx.stroke();
+      // Lower calf shading
+      ctx.fillStyle = 'rgba(20,36,54,0.18)';
+      ctx.beginPath();
+      ctx.moveTo(-42, -72);
+      ctx.lineTo(-50, -108);
+      ctx.lineTo(-14, -110);
+      ctx.lineTo(-10, -76);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Dynamic snow-spray & melt-water particles
+      const spawnCount = edgeDeg > 10 ? Math.min(6, Math.ceil(edgeDeg / 10)) : 2;
+      for (let i = 0; i < spawnCount; i++) {
+        if (glideParticles.length > 90) break;
+        const isSpray = edgeDeg > 12;
+        glideParticles.push({
+          x: cx - dx * (20 + Math.random() * 80),
+          y: cy - dy * (20 + Math.random() * 80),
+          vx: -dx * (60 + Math.random() * 140) + (isSpray ? nx * -(50 + Math.random() * 90) : 0),
+          vy: -dy * (60 + Math.random() * 140) - (isSpray ? 45 + Math.random() * 85 : 5 + Math.random() * 10),
+          r: isSpray ? 2 + Math.random() * 4.2 : 1.5 + Math.random() * 2.2,
+          life: 1,
+          spray: isSpray
+        });
+      }
+      for (let i = glideParticles.length - 1; i >= 0; i--) {
+        const pt = glideParticles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        if (pt.spray) pt.vy += 170 * dt;
+        pt.life -= dt * (pt.spray ? 1.5 : 2.2);
+        if (pt.life <= 0) { glideParticles.splice(i, 1); continue; }
+        ctx.fillStyle = pt.spray
+          ? `rgba(203, 213, 225, ${pt.life * 0.85})`
+          : `rgba(56, 189, 248, ${pt.life * 0.75})`;
+        ctx.strokeStyle = pt.spray ? `rgba(71,85,105,${pt.life * 0.5})` : 'transparent';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (pt.spray) ctx.stroke();
+      }
+
+      // Physics Force Vectors
+      const gLen = 152;
+      const sinLen = gLen * Math.sin(rad) * 1.48;
+      const cosLen = gLen * Math.cos(rad) * 0.74;
+      const resLen = Math.min(185, (fRes / 5.5) * 175);
+      const ox = cx, oy = cy - 42;
+
+      drawArrowCanvas(ctx, ox, oy, ox, oy + gLen, '#142436', 4.5);
+      drawArrowCanvas(ctx, ox, oy, ox + nx * cosLen, oy + ny * cosLen, '#2563A6', 4);
+      drawArrowCanvas(ctx, ox, oy, ox + dx * sinLen, oy + dy * sinLen, '#DF4A26', 5);
+      drawArrowCanvas(ctx, ox, oy + 24, ox - dx * resLen, oy + 24 - dy * resLen, '#158056', 5);
+
+      ctx.font = '700 20px "JetBrains Mono", "Plus Jakarta Sans", monospace';
+      ctx.fillStyle = '#142436';
+      ctx.fillText('mg', ox + 12, oy + gLen - 6);
+      ctx.fillStyle = '#2563A6';
+      ctx.fillText('mg cos θ', ox + nx * cosLen - 105, oy + ny * cosLen + 20);
+      ctx.fillStyle = '#DF4A26';
+      ctx.fillText('mg sin θ', ox + dx * sinLen + 12, oy + dy * sinLen + 8);
+      ctx.fillStyle = '#158056';
+      ctx.textAlign = 'right';
+      ctx.fillText(t('エッジ抵抗', 'Edge Resist'), ox - dx * resLen - 10, oy + 12 - dy * resLen);
+      ctx.textAlign = 'left';
+
+      // Slope angle indicator bottom-left
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 21px "JetBrains Mono", monospace';
+      ctx.fillText(`θ = ${slopeDeg}°`, 32, H - 28);
+
+      // Magnified Microscopic Snow-Contact Inset (top-right)
+      const ix = 640, iy = 26, iw = 252, ih = 186;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(ix, iy, iw, ih, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#142436';
+      ctx.font = '700 17px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(t(`ミクロ断面  α = ${edgeDeg}°`, `Micro View  α = ${edgeDeg}°`), ix + iw / 2, iy + 28);
+
+      // Snow bed with fine crystalline stipple
+      const bedY = iy + 120;
+      ctx.fillStyle = '#E2ECF7';
+      ctx.fillRect(ix + 18, bedY, iw - 36, 44);
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(ix + 18, bedY); ctx.lineTo(ix + iw - 18, bedY); ctx.stroke();
+
+      // Melt-water shimmering layer
+      const filmH = Math.max(1.5, 11 - edgeDeg * 0.22);
+      ctx.fillStyle = `rgba(14, 165, 233, ${edgeDeg > 25 ? 0.3 : 0.85})`;
+      ctx.fillRect(ix + 18, bedY - filmH, iw - 36, filmH);
+
+      // Tilted ski cross-section biting snow
+      const bite = Math.min(28, (edgeDeg / 55) * 28);
+      ctx.save();
+      ctx.translate(ix + iw / 2, bedY - 12 + bite * 0.55);
+      ctx.rotate(-edgeDeg * 0.65 * Math.PI / 180);
+      ctx.fillStyle = '#142436';
+      ctx.fillRect(-58, -14, 116, 16);
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillRect(-58, -2, 116, 4);
+      ctx.restore();
+
+      ctx.fillStyle = edgeDeg > 20 ? '#158056' : '#0369A1';
+      ctx.font = '700 16px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(edgeDeg > 20 ? t('雪を削る抵抗 ↑', 'Shear Resistance ↑') : t('極薄水膜（低摩擦）', 'Melt-Water Film'), ix + iw / 2, iy + 150);
+      ctx.restore();
     }
 
     /* ================= 01B: WEDGE BRAKING ================= */
     function toggleWedgePlay() {
       state.wedgePlaying = !state.wedgePlaying;
+      document.getElementById('wedgeArtStage').classList.toggle('paused', !state.wedgePlaying);
       updatePlayButtons();
     }
 
@@ -1914,50 +2219,37 @@
     function renderWedge() {
       const deg = Number(document.getElementById('wedgeWidthRange').value);
       const svg = document.getElementById('wedgeSvg');
-      const pulse = 1 + 0.08 * Math.sin(state.wedgePhase * 2);
-      const len = 35 + (deg / 36) * 60;
-      const lat = Math.sin(deg * Math.PI / 180) * len * 1.1;
-      const up = Math.cos(deg * Math.PI / 180) * len * 0.9;
-      const offset = (state.wedgePhase * 22) % 30;
+      const pulse = 1 + 0.08 * Math.sin(state.wedgePhase * 2.4);
+      const scale = 0.55 + (deg / 36) * 0.72;
+      const lat = 85 * scale * pulse;
+      const up = 76 * scale * pulse;
+      const dashOff = (state.wedgePhase * 32) % 32;
 
       svg.innerHTML = `
         <defs>
-          <marker id="wGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
-          <marker id="wRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#DF4A26"/></marker>
-          <marker id="wSlate" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748B"/></marker>
+          <marker id="wGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
+          <marker id="wRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
+          <marker id="wSlate" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker>
         </defs>
-        <!-- Fall line scrolling dashed background -->
-        <line x1="230" y1="${offset - 20}" x2="230" y2="270" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 10"/>
-        <text x="242" y="256" fill="#64748B" font-size="11" font-weight="700">${t('フォールライン ↓', 'Fall line ↓')}</text>
-        <!-- Snow spray marks -->
-        <circle cx="${165 - deg}" cy="${120 + offset * 0.4}" r="3" fill="#93C5FD" opacity="0.7"/>
-        <circle cx="${295 + deg}" cy="${120 + offset * 0.4}" r="3" fill="#93C5FD" opacity="0.7"/>
-        <!-- Left ski (tips bottom pointing downhill, fist width apart) -->
-        <g transform="translate(212,188) rotate(${deg})">
-          <rect x="-8" y="-110" width="16" height="120" rx="7" fill="#142436"/>
-          <rect x="-3" y="-62" width="6" height="22" rx="2" fill="#2563A6"/>
-        </g>
-        <!-- Right ski -->
-        <g transform="translate(248,188) rotate(${-deg})">
-          <rect x="-8" y="-110" width="16" height="120" rx="7" fill="#142436"/>
-          <rect x="-3" y="-62" width="6" height="22" rx="2" fill="#2563A6"/>
-        </g>
-        <!-- Fist gap indicator -->
-        <line x1="214" y1="205" x2="246" y2="205" stroke="#2563A6" stroke-width="2"/>
-        <text x="230" y="220" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('拳1つ分（重ねない）', 'Fist-width gap')}</text>
-        <!-- Bilateral reaction vectors (inward + uphill) -->
-        <line x1="${184 - deg * 0.7}" y1="142" x2="${184 - deg * 0.7 + lat * pulse}" y2="${142 - up * pulse}" stroke="#158056" stroke-width="2.6" marker-end="url(#wGreen)"/>
-        <line x1="${276 + deg * 0.7}" y1="142" x2="${276 + deg * 0.7 - lat * pulse}" y2="${142 - up * pulse}" stroke="#158056" stroke-width="2.6" marker-end="url(#wGreen)"/>
-        <!-- Lateral cancel indicator -->
-        <line x1="${190 - deg * 0.5}" y1="142" x2="220" y2="142" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#wSlate)"/>
-        <line x1="${270 + deg * 0.5}" y1="142" x2="240" y2="142" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#wSlate)"/>
-        <circle cx="230" cy="142" r="9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
-        <text x="230" y="146" fill="#64748B" font-size="11" font-weight="700" text-anchor="middle">×</text>
+        <!-- Animated Fall line streaks -->
+        <line x1="120" y1="${dashOff}" x2="120" y2="430" stroke="#94A3B8" stroke-width="2" stroke-dasharray="14 18" opacity="0.5"/>
+        <line x1="680" y1="${dashOff}" x2="680" y2="430" stroke="#94A3B8" stroke-width="2" stroke-dasharray="14 18" opacity="0.5"/>
+        <!-- Bilateral reaction vectors aligned to actual inside ski edges (325,305) & (475,305) -->
+        <line x1="325" y1="305" x2="${325 + lat}" y2="${305 - up}" stroke="#158056" stroke-width="4.5" marker-end="url(#wGreen)"/>
+        <line x1="475" y1="305" x2="${475 - lat}" y2="${305 - up}" stroke="#158056" stroke-width="4.5" marker-end="url(#wGreen)"/>
+        <!-- Lateral cancellation arrows -->
+        <line x1="325" y1="305" x2="380" y2="305" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#wSlate)"/>
+        <line x1="475" y1="305" x2="420" y2="305" stroke="#475569" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#wSlate)"/>
+        <circle cx="400" cy="305" r="14" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+        <text x="400" y="311" fill="#475569" font-size="16" font-weight="800" text-anchor="middle">×</text>
         <!-- Combined uphill braking resultant -->
-        <line x1="230" y1="126" x2="230" y2="${Math.max(24, 126 - up * 1.45 * pulse)}" stroke="#DF4A26" stroke-width="4" marker-end="url(#wRed)"/>
-        <text x="230" y="18" fill="#DF4A26" font-size="12" font-weight="700" text-anchor="middle">${t('合力ブレーキ（斜面の上向き）', 'Resultant Uphill Braking Force')}</text>
-        <text x="72" y="88" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('左板への反力', 'L reaction')}</text>
-        <text x="388" y="88" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('右板への反力', 'R reaction')}</text>
+        <line x1="400" y1="286" x2="400" y2="${Math.max(54, 286 - up * 1.95)}" stroke="#DF4A26" stroke-width="6" marker-end="url(#wRed)"/>
+        <!-- Tip gap bracket -->
+        <line x1="382" y1="426" x2="418" y2="426" stroke="#2563A6" stroke-width="3"/>
+        ${pillLabel(400, 38, t('合力ブレーキ（斜面の上向き）', 'Resultant Uphill Braking Force'), '#DF4A26', 'middle', 15)}
+        ${pillLabel(145, 290, t('左インエッジ反力', 'L edge reaction'), '#158056', 'middle', 14)}
+        ${pillLabel(655, 290, t('右インエッジ反力', 'R edge reaction'), '#158056', 'middle', 14)}
+        ${pillLabel(400, 441, t('つま先は拳1つ分（重ねない）', 'Fist-width gap'), '#2563A6', 'middle', 12.5)}
       `;
     }
 
@@ -1981,46 +2273,53 @@
     function renderCarve() {
       const edge = Number(document.getElementById('carveEdgeRange').value);
       const outLoad = Number(document.getElementById('outsideLoadRange').value);
-      const svg = document.getElementById('carveSvg');
-      const bend = 6 + (edge / 50) * 34 * (outLoad / 75);
-      const tPos = (Math.sin(state.carvePhase * 0.9) + 1) / 2; // 0..1
+      const artO = document.getElementById('carveArtOverlay');
+      if (artO) {
+        artO.innerHTML = `
+          <defs>
+            <marker id="cvGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
+          </defs>
+          <!-- Highlighted curved flexed outside ski rail -->
+          <path d="M 176,320 Q 225,382 304,404" fill="none" stroke="#158056" stroke-width="5" class="flow-dash"/>
+          <line x1="255" y1="312" x2="255" y2="352" stroke="#158056" stroke-width="3.5" marker-end="url(#cvGreen)"/>
+          ${pillLabel(152, 114, t(`エッジ角 ${edge}°`, `Edge ${edge}°`), '#2563A6', 'middle', 15)}
+          ${pillLabel(170, 290, t(`外足荷重 ${outLoad}%`, `Outside ${outLoad}%`), '#158056', 'middle', 14.5)}
+          ${pillLabel(635, 396, t(`内足 ${100 - outLoad}%`, `Inside ${100 - outLoad}%`), '#2563A6', 'middle', 14)}
+        `;
+      }
 
-      // Quadratic arc path points
-      const p0x = 235, p0y = 235;
-      const pcx = 235 + 150 + bend * 1.1, pcy = 135;
-      const p2x = 235, p2y = 35;
+      const svg = document.getElementById('carveSvg');
+      const bend = 8 + (edge / 50) * 44 * (outLoad / 75);
+      const tPos = (Math.sin(state.carvePhase * 0.9) + 1) / 2;
+      const p0x = 240, p0y = 175;
+      const pcx = 240 + 130 + bend * 1.15, pcy = 100;
+      const p2x = 240, p2y = 25;
       const mt = 1 - tPos;
       const sx = mt * mt * p0x + 2 * mt * tPos * pcx + tPos * tPos * p2x;
       const sy = mt * mt * p0y + 2 * mt * tPos * pcy + tPos * tPos * p2y;
 
       svg.innerHTML = `
-        <!-- Left panel: hourglass sidecut geometry -->
-        <text x="102" y="24" fill="#4A6075" font-size="11.5" font-weight="700" text-anchor="middle">${t('くびれ形状（Sidecut）', 'Hourglass Sidecut')}</text>
-        <path d="M84,42 C96,105 96,165 84,228 L120,228 C108,165 108,105 120,42 Z" fill="#EBF2FA" stroke="#142436" stroke-width="2.2"/>
-        <!-- Width callouts -->
-        <line x1="78" y1="54" x2="126" y2="54" stroke="#2563A6" stroke-width="1.5"/>
-        <text x="102" y="70" fill="#2563A6" font-size="10" font-weight="700" text-anchor="middle">${t('太い (Top)', 'Wide Tip')}</text>
-        <line x1="92" y1="135" x2="112" y2="135" stroke="#DF4A26" stroke-width="2"/>
-        <text x="102" y="152" fill="#DF4A26" font-size="10" font-weight="700" text-anchor="middle">${t('細い', 'Waist')}</text>
-        <text x="102" y="218" fill="#2563A6" font-size="10" font-weight="700" text-anchor="middle">${t('太い (Tail)', 'Wide Tail')}</text>
-        <!-- Flex mini-curve -->
-        <path d="M52,250 Q102,${250 - bend * 0.55} 152,250" fill="none" stroke="#158056" stroke-width="3"/>
-        <text x="102" y="264" fill="#158056" font-size="10" font-weight="700" text-anchor="middle">${t('エッジ傾きでしなる', 'Edge flexes into arc')}</text>
+        <defs>
+          <linearGradient id="skiGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#DCE5F0"/>
+            <stop offset="50%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#CBD5E1"/>
+          </linearGradient>
+        </defs>
+        <text x="104" y="20" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">${t('くびれ形状（Sidecut）', 'Hourglass Sidecut')}</text>
+        <path d="M84,32 C98,80 98,120 84,166 L124,166 C110,120 110,80 124,32 Z" fill="url(#skiGrad)" stroke="#142436" stroke-width="2.2"/>
+        <line x1="90" y1="99" x2="118" y2="99" stroke="#DF4A26" stroke-width="2"/>
+        <rect x="66" y="102" width="76" height="16" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="104" y="114" fill="#DF4A26" font-size="9.5" font-weight="700" text-anchor="middle">${t('細い (Waist)', 'Waist')}</text>
+        <path d="M48,184 Q104,${184 - bend * 0.4} 160,184" fill="none" stroke="#158056" stroke-width="3.2"/>
 
-        <line x1="196" y1="16" x2="196" y2="254" stroke="#E2E8F0" stroke-width="1.5"/>
+        <line x1="196" y1="12" x2="196" y2="188" stroke="#E2E8F0" stroke-width="1.5"/>
 
-        <!-- Right panel: carved arc track -->
-        <text x="330" y="24" fill="#4A6075" font-size="11.5" font-weight="700" text-anchor="middle">${t('エッジが描く円弧レール', 'Carved Snow Rail Arc')}</text>
-        <!-- Straight flat comparison -->
-        <line x1="235" y1="35" x2="235" y2="235" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
-        <!-- Carved parallel tracks -->
+        <text x="334" y="20" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">${t('エッジが描く円弧レール', 'Carved Snow Rail Arc')}</text>
+        <line x1="240" y1="25" x2="240" y2="175" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
         <path d="M${p0x},${p0y} Q${pcx},${pcy} ${p2x},${p2y}" fill="none" stroke="#2563A6" stroke-width="3"/>
         <path d="M${p0x + 12},${p0y} Q${pcx + 12},${pcy} ${p2x + 12},${p2y}" fill="none" stroke="#158056" stroke-width="3.5"/>
-        <!-- Animated skier dot -->
         <circle cx="${sx + 6}" cy="${sy}" r="8" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
-        <!-- Outside vs Inside bars -->
-        <text x="235" y="255" fill="#158056" font-size="10.5" font-weight="700">${t('外足 ' + outLoad + '%', 'Out ' + outLoad + '%')}</text>
-        <text x="352" y="255" fill="#2563A6" font-size="10.5" font-weight="700">${t('内足 ' + (100 - outLoad) + '%', 'In ' + (100 - outLoad) + '%')}</text>
       `;
     }
 
@@ -2035,29 +2334,32 @@
     function renderTurnCompare() {
       const svg = document.getElementById('turnCompareSvg');
       const isBack = state.turnMode === 'backseat';
-      svg.innerHTML = `
-        <!-- Left: Car analogy -->
-        <rect x="20" y="18" width="335" height="184" rx="10" fill="${isBack ? '#FDF0EC' : '#EAF6F0'}" stroke="${isBack ? '#F2C4B7' : '#B7DEC9'}"/>
-        <text x="40" y="46" fill="${isBack ? '#DF4A26' : '#158056'}" font-size="13.5" font-weight="700">${isBack ? t('車のたとえ：前輪が浮いてハンドルが効かない', 'Car Analogy: Front Wheels Off the Road') : t('車のたとえ：前輪がしっかり接地して曲がる', 'Car Analogy: Front Wheels Grip & Steer')}</text>
-        <line x1="45" y1="168" x2="330" y2="168" stroke="#64748B" stroke-width="2"/>
-        <g transform="translate(188,136) rotate(${isBack ? -10 : 0})">
-          <rect x="-82" y="-12" width="164" height="34" rx="10" fill="#142436"/>
-          <path d="M-45,-12 L-22,-36 L34,-36 L58,-12 Z" fill="#2563A6"/>
-          <circle cx="-48" cy="24" r="14" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="48" cy="24" r="14" fill="${isBack ? '#DF4A26' : '#158056'}" stroke="#FFFFFF" stroke-width="2"/>
-        </g>
-        <text x="188" y="191" fill="#4A6075" font-size="11.5" font-weight="600" text-anchor="middle">${isBack ? t('後輪ばかり重く、前輪に荷重ゼロ → 直進暴走', 'Zero front-wheel load → Straight runaway') : t('前後輪が接地 → ハンドル操作で自在に旋回', 'Balanced contact → Effortless steering')}</text>
+      document.getElementById('turnImgBackseat').classList.toggle('active', isBack);
+      document.getElementById('turnImgIdeal').classList.toggle('active', !isBack);
 
-        <!-- Right: Ski equivalent -->
-        <rect x="385" y="18" width="355" height="184" rx="10" fill="${isBack ? '#FDF0EC' : '#EAF6F0'}" stroke="${isBack ? '#F2C4B7' : '#B7DEC9'}"/>
-        <text x="405" y="46" fill="${isBack ? '#DF4A26' : '#158056'}" font-size="13.5" font-weight="700">${isBack ? t('スキー：後傾でトップが浮き舵が効かない', 'Ski: Backseat Unloads Ski Tips') : t('スキー：すねでブーツを押すとトップが雪を噛む', 'Ski: Shins on Tongues Engage Tips')}</text>
-        <line x1="415" y1="168" x2="710" y2="168" stroke="#64748B" stroke-width="2"/>
-        <path d="${isBack ? 'M430,164 L620,152 Q650,149 664,132' : 'M430,164 L638,164 Q664,164 676,148'}" fill="none" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
-        <rect x="520" y="${isBack ? 128 : 134}" width="44" height="28" rx="5" fill="#2563A6"/>
-        <line x1="${isBack ? 526 : 540}" y1="132" x2="${isBack ? 496 : 554}" y2="74" stroke="#142436" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="${isBack ? 496 : 554}" cy="74" r="7" fill="${isBack ? '#DF4A26' : '#158056'}"/>
-        <text x="562" y="191" fill="#4A6075" font-size="11.5" font-weight="600" text-anchor="middle">${isBack ? t('腰を後ろへ引かず、まず両手を前フレームへ', 'Stop pulling hips back — bring hands forward') : t('板全体が雪面に密着し、軽い傾きでターン開始', 'Full ski contact initiates turns cleanly')}</text>
-      `;
+      if (isBack) {
+        svg.innerHTML = `
+          <defs>
+            <marker id="tcRed" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#DF4A26"/></marker>
+          </defs>
+          <line x1="316" y1="250" x2="316" y2="390" stroke="#DF4A26" stroke-width="3.5" class="flow-dash" marker-end="url(#tcRed)"/>
+          <line x1="578" y1="382" x2="578" y2="334" stroke="#DF4A26" stroke-width="3.5" marker-end="url(#tcRed)"/>
+          ${pillLabel(265, 58, t('✕ 後傾：前輪が浮いた車と同じ状態', '✕ Backseat: Like Front Wheels Off the Road'), '#DF4A26', 'middle', 15)}
+          ${pillLabel(606, 316, t('トップが浮いて舵が効かない！', 'Tips float — no steering!'), '#DF4A26', 'middle', 14)}
+          ${pillLabel(190, 260, t('腰と手が後方へ', 'Hips & hands back'), '#DF4A26', 'middle', 13.5)}
+        `;
+      } else {
+        svg.innerHTML = `
+          <defs>
+            <marker id="tcGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
+          </defs>
+          <line x1="368" y1="224" x2="368" y2="386" stroke="#158056" stroke-width="3.5" class="flow-dash" marker-end="url(#tcGreen)"/>
+          <line x1="538" y1="336" x2="538" y2="382" stroke="#158056" stroke-width="3.5" marker-end="url(#tcGreen)"/>
+          ${pillLabel(280, 58, t('✓ 基本姿勢：前後輪が接地して自在に旋回', '✓ Neutral Stance: Balanced Grip & Effortless Turn'), '#158056', 'middle', 15)}
+          ${pillLabel(600, 322, t('トップが雪を噛みターン開始', 'Tips engage snow to carve'), '#158056', 'middle', 14)}
+          ${pillLabel(585, 200, t('すねをブーツ前面へ軽く預ける', 'Shins press boot tongues'), '#2563A6', 'middle', 13.5)}
+        `;
+      }
     }
 
     /* ================= 04: POLE PROPULSION & V-SKATE ================= */
@@ -2084,38 +2386,32 @@
         tip.textContent = t('高速滑走ではストックを立てて軽く突き、ターンのタイミング取りとバランス保持に集中します（雪への引っかかり防止）。', 'At higher speeds, plant poles upright purely for turn timing and balance without snagging the snow.');
       }
 
-      // Draw pole vector SVG
       const svg = document.getElementById('poleSvg');
-      const handX = 250, handY = 92;
-      const poleLen = 112;
-      const tipX = handX - Math.cos(rad) * poleLen;
-      const tipY = Math.min(200, handY + Math.sin(rad) * poleLen);
-      const thrustLen = 120 * Math.cos(rad);
-      const vertLen = 82 * Math.sin(rad);
+      // Aligned to pole-flat.webp hand grip (358, 288) and snow line y=398
+      const hx = 358, hy = 288;
+      const snowY = 398;
+      const pLen = (snowY - hy) / Math.max(0.28, Math.sin(rad));
+      const tipX = hx - Math.cos(rad) * pLen;
+      const thrustLen = 195 * Math.cos(rad);
+      const vertLen = 135 * Math.sin(rad);
 
       svg.innerHTML = `
         <defs>
-          <marker id="pGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
-          <marker id="pBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
+          <marker id="pGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#158056"/></marker>
+          <marker id="pBlue" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#2563A6"/></marker>
         </defs>
-        <line x1="20" y1="200" x2="400" y2="200" stroke="#94A3B8" stroke-width="2"/>
-        <!-- Angle label below snow line -->
-        <text x="${Math.max(60, Math.min(240, tipX))}" y="218" fill="#4A6075" font-size="11.5" font-weight="700" text-anchor="middle">θ = ${deg}°</text>
-        <!-- Simple skier silhouette -->
-        <path d="M170 192 L282 192 Q294 192 300 183" fill="none" stroke="#142436" stroke-width="5" stroke-linecap="round"/>
-        <line x1="216" y1="186" x2="208" y2="132" stroke="#142436" stroke-width="9" stroke-linecap="round"/>
-        <line x1="208" y1="132" x2="224" y2="74" stroke="#2563A6" stroke-width="13" stroke-linecap="round"/>
-        <circle cx="230" cy="54" r="11" fill="#142436"/>
-        <line x1="222" y1="84" x2="${handX - 10}" y2="${handY}" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
-        <!-- Pole -->
-        <line x1="${handX - 10}" y1="${handY}" x2="${tipX - 10}" y2="${tipY}" stroke="#142436" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="${tipX - 10 + Math.cos(rad)*10}" cy="${tipY - Math.sin(rad)*10}" r="5" fill="none" stroke="#4A6075" stroke-width="2"/>
-        <!-- Forward thrust F cos θ -->
-        <line x1="256" y1="134" x2="${256 + thrustLen}" y2="134" stroke="#158056" stroke-width="3.5" marker-end="url(#pGreen)"/>
-        <text x="256" y="152" fill="#158056" font-size="11.5" font-weight="700" text-anchor="start">F cos θ (${cosPct}%)</text>
-        <!-- Vertical support F sin θ -->
-        <line x1="256" y1="134" x2="256" y2="${134 - vertLen}" stroke="#2563A6" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#pBlue)"/>
-        <text x="266" y="${134 - vertLen + 6}" fill="#2563A6" font-size="10.5" font-weight="700">F sin θ (${sinPct}%)</text>
+        <!-- Pivoting reference pole guide for slider angle θ -->
+        <line x1="${hx}" y1="${hy}" x2="${Math.max(40, tipX)}" y2="${snowY}" stroke="#DF4A26" stroke-width="4" stroke-dasharray="9 6"/>
+        <circle cx="${Math.max(40, tipX)}" cy="${snowY}" r="7" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+        <!-- Angle arc indicator -->
+        <path d="M ${Math.max(40, tipX) + 38},${snowY} A 38 38 0 0 0 ${Math.max(40, tipX) + 38 * Math.cos(rad)},${snowY - 38 * Math.sin(rad)}" fill="none" stroke="#DF4A26" stroke-width="2.5"/>
+        <!-- Horizontal thrust F cos θ (shifted clearly ahead of skier) -->
+        <line x1="528" y1="272" x2="${Math.min(765, 528 + thrustLen)}" y2="272" stroke="#158056" stroke-width="6" marker-end="url(#pGreen)"/>
+        <!-- Vertical support F sin θ (clears skier helmet & face) -->
+        <line x1="528" y1="272" x2="528" y2="${272 - vertLen}" stroke="#2563A6" stroke-width="4.5" stroke-dasharray="7 5" marker-end="url(#pBlue)"/>
+        ${pillLabel(Math.max(92, Math.min(340, tipX)), 430, `θ = ${deg}°`, '#DF4A26', 'middle', 15)}
+        ${pillLabel(630, 314, `F cos θ (${cosPct}%)`, '#158056', 'middle', 14.5)}
+        ${pillLabel(628, Math.max(96, 272 - vertLen + 6), `F sin θ (${sinPct}%)`, '#2563A6', 'middle', 14)}
       `;
     }
 
@@ -2128,40 +2424,49 @@
       const svg = document.getElementById('vskateSvg');
       const leftActive = Math.sin(state.vskatePhase * 1.4) >= 0;
       const shiftX = leftActive ? -14 : 14;
-      const advance = (state.vskatePhase * 14) % 26;
+      const advance = (state.vskatePhase * 18) % 30;
 
       svg.innerHTML = `
         <defs>
           <marker id="vsGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
           <marker id="vsBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
+          <linearGradient id="vsPaper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#EDF2F7"/>
+          </linearGradient>
         </defs>
-        <line x1="210" y1="${220 - advance}" x2="210" y2="12" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 10"/>
-        <text x="210" y="20" fill="#4A6075" font-size="11" font-weight="700" text-anchor="middle">${t('進行方向 ↑（約18°のV字）', 'Forward ↑ (~18° V-angle)')}</text>
+        <rect x="0" y="0" width="420" height="230" fill="url(#vsPaper)"/>
+        <!-- Etched herringbone snow tracks scrolling down -->
+        <g stroke="#CBD5E1" stroke-width="2" opacity="0.8">
+          <line x1="158" y1="${110 + advance}" x2="128" y2="${175 + advance}"/>
+          <line x1="262" y1="${110 + advance}" x2="292" y2="${175 + advance}"/>
+          <line x1="168" y1="${60 + advance}" x2="140" y2="${125 + advance}"/>
+          <line x1="252" y1="${60 + advance}" x2="280" y2="${125 + advance}"/>
+        </g>
+        <line x1="210" y1="${220 - advance}" x2="210" y2="12" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 8"/>
+        <text x="210" y="20" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">${t('進行方向 ↑（約18°のV字）', 'Forward ↑ (~18° V-angle)')}</text>
 
-        <!-- Left ski -->
+        <!-- Contoured hourglass skis with bindings -->
         <g transform="translate(178,136) rotate(-18)">
-          <rect x="-8" y="-64" width="16" height="120" rx="7" fill="${leftActive ? '#158056' : '#142436'}"/>
-          <rect x="-4" y="-8" width="8" height="22" rx="2" fill="#FFFFFF" opacity="0.8"/>
+          <path d="M-9,-64 C-6,-15 -6,15 -9,56 L9,56 C6,15 6,-15 9,-64 Q0,-74 -9,-64 Z" fill="${leftActive ? '#158056' : '#1E293B'}" stroke="#0F172A" stroke-width="1.2"/>
+          <rect x="-5" y="-12" width="10" height="26" rx="3" fill="#F8FAFC" stroke="#0F172A" stroke-width="1"/>
         </g>
-        <!-- Right ski -->
         <g transform="translate(242,136) rotate(18)">
-          <rect x="-8" y="-64" width="16" height="120" rx="7" fill="${!leftActive ? '#158056' : '#142436'}"/>
-          <rect x="-4" y="-8" width="8" height="22" rx="2" fill="#FFFFFF" opacity="0.8"/>
+          <path d="M-9,-64 C-6,-15 -6,15 -9,56 L9,56 C6,15 6,-15 9,-64 Q0,-74 -9,-64 Z" fill="${!leftActive ? '#158056' : '#1E293B'}" stroke="#0F172A" stroke-width="1.2"/>
+          <rect x="-5" y="-12" width="10" height="26" rx="3" fill="#F8FAFC" stroke="#0F172A" stroke-width="1"/>
         </g>
 
-        <!-- Push & Glide arrows -->
         ${leftActive
-          ? `<line x1="168" y1="158" x2="122" y2="196" stroke="#158056" stroke-width="3" marker-end="url(#vsGreen)"/>
-             <text x="108" y="210" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('左インエッジ蹴り', 'L edge push')}</text>
-             <line x1="246" y1="88" x2="264" y2="42" stroke="#2563A6" stroke-width="3" marker-end="url(#vsBlue)"/>
-             <text x="310" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('右足へ体重移動', 'Glide on R')}</text>`
-          : `<line x1="252" y1="158" x2="298" y2="196" stroke="#158056" stroke-width="3" marker-end="url(#vsGreen)"/>
-             <text x="312" y="210" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('右インエッジ蹴り', 'R edge push')}</text>
-             <line x1="174" y1="88" x2="156" y2="42" stroke="#2563A6" stroke-width="3" marker-end="url(#vsBlue)"/>
-             <text x="110" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('左足へ体重移動', 'Glide on L')}</text>`}
+          ? `<line x1="168" y1="158" x2="122" y2="196" stroke="#158056" stroke-width="3.2" marker-end="url(#vsGreen)"/>
+             <text x="108" y="212" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('左インエッジ蹴り', 'L edge push')}</text>
+             <line x1="246" y1="88" x2="264" y2="42" stroke="#2563A6" stroke-width="3.2" marker-end="url(#vsBlue)"/>
+             <text x="314" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('右足へ体重移動', 'Glide on R')}</text>`
+          : `<line x1="252" y1="158" x2="298" y2="196" stroke="#158056" stroke-width="3.2" marker-end="url(#vsGreen)"/>
+             <text x="314" y="212" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('右インエッジ蹴り', 'R edge push')}</text>
+             <line x1="174" y1="88" x2="156" y2="42" stroke="#2563A6" stroke-width="3.2" marker-end="url(#vsBlue)"/>
+             <text x="108" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('左足へ体重移動', 'Glide on L')}</text>`}
 
-        <!-- Center of mass shift dot -->
-        <circle cx="${210 - shiftX}" cy="132" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="${210 - shiftX}" cy="132" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.2"/>
       `;
     }
 
@@ -2179,11 +2484,10 @@
 
     /* ================= 06: FATIGUE CURVE ================= */
     function fatigueRisk(mins) {
-      // mins from 08:30 (0..480 -> 16:30). Peaks around 14:00 (330 min).
       const h = 8.5 + mins / 60;
       let risk = 18;
       if (h < 12) risk = 20 + (h - 8.5) * 11;
-      else if (h < 13) risk = 58 - (h - 12) * 18; // lunch dip
+      else if (h < 13) risk = 58 - (h - 12) * 18;
       else if (h <= 14.5) risk = 40 + Math.pow((h - 13) / 1.5, 1.3) * 52;
       else risk = 92 - (h - 14.5) * 5;
       return Math.max(15, Math.min(96, risk));
@@ -2222,7 +2526,6 @@
         status.innerHTML = `<p><strong>${clock} — ${t('良好な集中ゾーン（1.5〜2時間ごとに小休憩）', 'Fresh Focus Zone (Take breaks every 1.5–2h)')}</strong>: ${t('足裏中央・腰高・両手前の3点管理を意識し、基礎ターンを固めましょう。', 'Lock in your 3-point CoM anchor while legs are fresh.')}</p>`;
       }
 
-      // Draw SVG curve
       const svg = document.getElementById('fatigueSvg');
       const padL = 56, padR = 24, padT = 26, padB = 34;
       const w = 740 - padL - padR, h = 240 - padT - padB;
@@ -2237,19 +2540,27 @@
       const cx = xOf(mins), cy = yOf(risk);
 
       svg.innerHTML = `
-        <rect x="${xOf(300)}" y="${padT}" width="${xOf(390) - xOf(300)}" height="${h}" fill="#FDF0EC"/>
+        <defs>
+          <pattern id="dangerHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#FDF0EC"/>
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#F4B7A7" stroke-width="2"/>
+          </pattern>
+        </defs>
+        ${[25, 50, 75].map(r => `<line x1="${padL}" y1="${yOf(r)}" x2="${padL+w}" y2="${yOf(r)}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 4"/>`).join('')}
+        <rect x="${xOf(300)}" y="${padT}" width="${xOf(390) - xOf(300)}" height="${h}" fill="url(#dangerHatch)"/>
         <text x="${(xOf(300)+xOf(390))/2}" y="${padT+15}" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="middle">${t('14時ピーク帯', '14:00 Peak')}</text>
         <line x1="${xOf(390)}" y1="${padT}" x2="${xOf(390)}" y2="${padT+h}" stroke="#C97A10" stroke-width="2" stroke-dasharray="5 4"/>
         <text x="${xOf(390)+6}" y="${padT+30}" fill="#C97A10" font-size="10.5" font-weight="700">${t('15:00 撤退目安', '15:00 Cutoff')}</text>
-        <line x1="${padL}" y1="${padT+h}" x2="${padL+w}" y2="${padT+h}" stroke="#94A3B8" stroke-width="1.5"/>
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+h}" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT+h}" x2="${padL+w}" y2="${padT+h}" stroke="#475569" stroke-width="1.6"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+h}" stroke="#475569" stroke-width="1.6"/>
         <path d="${area}" fill="#2563A6" opacity="0.1"/>
-        <path d="${d}" fill="none" stroke="#2563A6" stroke-width="3"/>
+        <path d="${d}" fill="none" stroke="#142436" stroke-width="3"/>
         <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT+h}" stroke="#DF4A26" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="#DF4A26" stroke-width="2" class="pulse-ring"/>
         <circle cx="${cx}" cy="${cy}" r="7.5" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
-        <text x="${padL - 8}" y="${padT + 10}" fill="#64748B" font-size="10.5" font-weight="700" text-anchor="end">${t('高', 'High')}</text>
-        <text x="${padL - 8}" y="${padT + h}" fill="#64748B" font-size="10.5" font-weight="700" text-anchor="end">${t('低', 'Low')}</text>
-        ${[0, 120, 210, 330, 390, 480].map(m => `<text x="${xOf(m)}" y="${padT+h+20}" fill="#4A6075" font-size="11" font-weight="600" text-anchor="middle">${formatClock(m)}</text>`).join('')}
+        <text x="${padL - 8}" y="${padT + 10}" fill="#475569" font-size="10.5" font-weight="700" text-anchor="end">${t('高', 'High')}</text>
+        <text x="${padL - 8}" y="${padT + h}" fill="#475569" font-size="10.5" font-weight="700" text-anchor="end">${t('低', 'Low')}</text>
+        ${[0, 120, 210, 330, 390, 480].map(m => `<text x="${xOf(m)}" y="${padT+h+20}" fill="#334155" font-size="11" font-weight="600" text-anchor="middle">${formatClock(m)}</text>`).join('')}
       `;
     }
 
@@ -2264,29 +2575,29 @@
     function renderDoms() {
       const isSk = state.domsMode === 'skeletal';
       const svg = document.getElementById('domsSvg');
-      svg.innerHTML = `
-        <line x1="24" y1="218" x2="436" y2="218" stroke="#CBD5E1" stroke-width="2"/>
-        <text x="24" y="28" fill="${isSk ? '#158056' : '#DF4A26'}" font-size="13" font-weight="700">${isSk ? t('骨格支持：骨の柱で体重を支える（筋肉痛 極小）', 'Skeletal Support: Bones Carry Load (Low DOMS)') : t('後傾姿勢：太もも前側で常時ブレーキ（激しいDOMS）', 'Backseat Braking: Constant Eccentric Quad Strain')}</text>
-        <g transform="translate(80,0)">
-          <path d="M50 212 L195 212 Q212 212 220 202" fill="none" stroke="#142436" stroke-width="5" stroke-linecap="round"/>
-          <rect x="96" y="182" width="44" height="28" rx="5" fill="#2563A6"/>
-          ${isSk
-            ? `<line x1="112" y1="184" x2="128" y2="126" stroke="#158056" stroke-width="11" stroke-linecap="round"/>
-               <line x1="128" y1="126" x2="108" y2="76" stroke="#158056" stroke-width="12" stroke-linecap="round"/>
-               <line x1="112" y1="68" x2="112" y2="206" stroke="#158056" stroke-width="2.2" stroke-dasharray="5 4"/>
-               <text x="172" y="110" fill="#158056" font-size="12" font-weight="700">${t('骨の真上に体重が乗る', 'Vertical bone alignment')}</text>
-               <text x="172" y="130" fill="#4A6075" font-size="11">${t('大腿四頭筋ストレス：低', 'Quad strain: LOW')}</text>`
-            : `<line x1="106" y1="184" x2="112" y2="128" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
-               <line x1="112" y1="128" x2="54" y2="96" stroke="#DF4A26" stroke-width="14" stroke-linecap="round"/>
-               <ellipse cx="83" cy="112" rx="30" ry="12" fill="#DF4A26" opacity="0.28" transform="rotate(28 83 112)"/>
-               <text x="160" y="108" fill="#DF4A26" font-size="12" font-weight="700">${t('エキセントリック負荷MAX!', 'Eccentric quad overload!')}</text>
-               <text x="160" y="128" fill="#4A6075" font-size="11">${t('引き伸ばされながら踏ん張り続ける', 'Muscle fights gravity while stretched')}</text>`}
-          <circle cx="${isSk ? 114 : 46}" cy="${isSk ? 56 : 74}" r="12" fill="#142436"/>
-        </g>
-        <!-- Stress meter bar -->
-        <rect x="28" y="228" width="404" height="10" rx="5" fill="#E2E8F0"/>
-        <rect x="28" y="228" width="${isSk ? 110 : 380}" height="10" rx="5" fill="${isSk ? '#158056' : '#DF4A26'}"/>
-      `;
+      if (isSk) {
+        svg.innerHTML = `
+          <!-- Skeletal load flow line aligned to femur (355,112) -> knee (472,200) -> ankle (448,360) -->
+          <polyline points="355,112 472,200 448,360" fill="none" stroke="#158056" stroke-width="5.5" stroke-linejoin="round" class="flow-dash"/>
+          <circle cx="355" cy="112" r="10" fill="#158056" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="472" cy="200" r="10" fill="#158056" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="448" cy="360" r="10" fill="#158056" stroke="#FFFFFF" stroke-width="2.5"/>
+          ${pillLabel(195, 58, t('✓ 骨格支持：骨の柱で体重を伝達', '✓ Skeletal Support: Bones Carry Load'), '#158056', 'middle', 15)}
+          ${pillLabel(635, 162, t('大腿四頭筋ストレス：低', 'Quad Strain: LOW'), '#158056', 'middle', 14.5)}
+          ${pillLabel(635, 340, t('ブーツへ垂直に荷重', 'Load stacks into boot'), '#2563A6', 'middle', 13.5)}
+        `;
+      } else {
+        svg.innerHTML = `
+          <!-- Eccentric quadriceps overload highlight on front thigh -->
+          <ellipse cx="424" cy="134" rx="68" ry="26" fill="rgba(223,74,38,0.28)" stroke="#DF4A26" stroke-width="3" transform="rotate(34 424 134)"/>
+          <circle cx="424" cy="134" r="18" fill="none" stroke="#DF4A26" stroke-width="3" class="pulse-ring"/>
+          <circle cx="424" cy="134" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="472" cy="200" r="14" fill="none" stroke="#C97A10" stroke-width="2.5" class="pulse-ring"/>
+          ${pillLabel(215, 58, t('⚠ 後傾：大腿四頭筋が常時ブレーキ', '⚠ Backseat: Constant Quad Braking'), '#DF4A26', 'middle', 15)}
+          ${pillLabel(630, 134, t('エキセントリック負荷 MAX!', 'Eccentric DOMS Load MAX!'), '#DF4A26', 'middle', 14)}
+          ${pillLabel(630, 212, t('膝関節への負担も上昇', 'Knee joint stress rises'), '#C97A10', 'middle', 13.5)}
+        `;
+      }
     }
 
     /* ================= 08: HAKUBA47 ROUTE ================= */
@@ -2307,60 +2618,51 @@
     function renderHakuba() {
       const svg = document.getElementById('hakubaSvg');
       const s = state.routeStep;
-      const p = (state.routePhase * 0.35) % 1;
+      const p = (state.routePhase * 0.3) % 1;
 
-      // Skier marker position along active step
-      let mx = 140, my = 290;
+      let mx = 215, my = 370;
       if (s === 1) {
-        mx = 120 + (345 - 120) * p;
-        my = 300 + (98 - 300) * p;
+        mx = 215 + (395 - 215) * p;
+        my = 370 + (148 - 370) * p;
       } else if (s === 2) {
-        mx = 355 + 95 * Math.sin(p * Math.PI * 2);
-        my = 104 + 62 * (p < 0.5 ? p * 2 : (1 - p) * 2);
+        const loopPts = [[395,148],[468,188],[496,248],[442,276],[404,212],[395,148]];
+        const seg = Math.min(loopPts.length - 2, Math.floor(p * (loopPts.length - 1)));
+        const lu = (p * (loopPts.length - 1)) - seg;
+        mx = loopPts[seg][0] + (loopPts[seg+1][0] - loopPts[seg][0]) * lu;
+        my = loopPts[seg][1] + (loopPts[seg+1][1] - loopPts[seg][1]) * lu;
       } else {
-        // R-7 sweeping forest trail back to base
-        const u = p;
-        const pts = [[465,108],[600,152],[500,206],[315,244],[190,278],[120,300]];
-        const seg = Math.min(pts.length - 2, Math.floor(u * (pts.length - 1)));
-        const lu = (u * (pts.length - 1)) - seg;
-        mx = pts[seg][0] + (pts[seg+1][0] - pts[seg][0]) * lu;
-        my = pts[seg][1] + (pts[seg+1][1] - pts[seg][1]) * lu;
+        const r7Pts = [[522,184],[548,214],[524,250],[494,288],[418,324],[318,348],[215,370]];
+        const seg = Math.min(r7Pts.length - 2, Math.floor(p * (r7Pts.length - 1)));
+        const lu = (p * (r7Pts.length - 1)) - seg;
+        mx = r7Pts[seg][0] + (r7Pts[seg+1][0] - r7Pts[seg][0]) * lu;
+        my = r7Pts[seg][1] + (r7Pts[seg+1][1] - r7Pts[seg][1]) * lu;
       }
 
       svg.innerHTML = `
-        <!-- Mountain silhouette -->
-        <path d="M0,340 L180,145 L335,62 L495,58 L660,155 L760,250 L760,360 L0,360 Z" fill="#EBF2FA"/>
-        <path d="M180,145 L335,62 L410,92 L290,175 Z" fill="#FFFFFF" opacity="0.65"/>
-        <path d="M335,62 L495,58 L555,112 L420,104 Z" fill="#FFFFFF" opacity="0.8"/>
+        <!-- Step 1: Gondola Line 8 aligned to village (215,370) -> alpine plateau hub (395,148) -->
+        <line x1="215" y1="370" x2="395" y2="148" stroke="#2563A6" stroke-width="${s === 1 ? 5.5 : 3}" stroke-dasharray="${s === 1 ? '10 6' : '6 6'}" class="${s === 1 ? 'flow-dash' : ''}" opacity="${s === 1 ? 1 : 0.65}"/>
+        <!-- Step 2: R-5 & R-6 gentle loops in open upper bowl -->
+        <path d="M395,148 Q478,184 496,248 Q425,286 395,152" fill="none" stroke="#158056" stroke-width="${s === 2 ? 5.5 : 3}" opacity="${s === 2 ? 0.95 : 0.6}"/>
+        <path d="M395,148 Q518,144 548,212 Q475,218 398,150" fill="none" stroke="#158056" stroke-width="${s === 2 ? 4.5 : 2.5}" opacity="${s === 2 ? 0.9 : 0.55}"/>
+        <!-- Step 3: R-7 sweeping forested valley trail back to base lodge -->
+        <path d="M522,184 Q568,224 522,254 Q482,306 410,328 Q310,350 215,370" fill="none" stroke="#C97A10" stroke-width="${s === 3 ? 6 : 3.2}" class="${s === 3 ? 'flow-dash' : ''}" opacity="${s === 3 ? 1 : 0.65}"/>
 
-        <!-- Step 1: Gondola Line 8 -->
-        <line x1="120" y1="300" x2="345" y2="98" stroke="#2563A6" stroke-width="${s === 1 ? 5 : 2.5}" stroke-dasharray="${s === 1 ? 'none' : '6 5'}" opacity="${s === 1 ? 1 : 0.45}"/>
-        <circle cx="120" cy="300" r="8" fill="#142436"/>
-        <text x="120" y="324" fill="#142436" font-size="11.5" font-weight="700" text-anchor="middle">${t('ベース', 'Base')}</text>
-        <text x="180" y="182" fill="#2563A6" font-size="12" font-weight="700" transform="rotate(-42 180 182)">Line 8 (1,456m) · ${t('下山可', 'Download OK')}</text>
+        <!-- Base & Alpine Hub Nodes -->
+        <circle cx="215" cy="370" r="10" fill="#142436" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="395" cy="148" r="10" fill="#142436" stroke="#FFFFFF" stroke-width="2.5"/>
 
-        <!-- Alpine Hub -->
-        <rect x="330" y="84" width="32" height="22" rx="5" fill="#142436"/>
-        <text x="346" y="74" fill="#142436" font-size="11.5" font-weight="700" text-anchor="middle">${t('山上拠点', 'Alpine Hub')}</text>
+        <!-- Moving Gondola / Skier Marker (underneath pill labels for crisp legibility) -->
+        <circle cx="${mx}" cy="${my}" r="14" fill="none" stroke="#DF4A26" stroke-width="2.5" class="pulse-ring"/>
+        <circle cx="${mx}" cy="${my}" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
 
-        <!-- Step 2: R-5 & R-6 loops -->
-        <path d="M356,96 Q430,130 450,170 Q395,180 356,100" fill="none" stroke="#158056" stroke-width="${s === 2 ? 5 : 2.5}" opacity="${s === 2 ? 1 : 0.45}"/>
-        <path d="M362,92 Q470,96 472,138 Q418,136 362,96" fill="none" stroke="#158056" stroke-width="${s === 2 ? 4 : 2}" opacity="${s === 2 ? 0.9 : 0.4}"/>
-        <rect x="406" y="172" width="76" height="19" rx="5" fill="#FFFFFF" opacity="0.9"/>
-        <text x="444" y="186" fill="#158056" font-size="11.5" font-weight="700" text-anchor="middle">R-5 (800m)</text>
-        <rect x="434" y="68" width="76" height="19" rx="5" fill="#FFFFFF" opacity="0.9"/>
-        <text x="472" y="82" fill="#158056" font-size="11.5" font-weight="700" text-anchor="middle">R-6 (850m)</text>
-
-        <!-- Step 3: R-7 Forest long trail -->
-        <path d="M465,108 Q630,145 500,206 Q310,245 120,300" fill="none" stroke="#C97A10" stroke-width="${s === 3 ? 5.5 : 2.8}" opacity="${s === 3 ? 1 : 0.45}"/>
-        <text x="580" y="216" fill="#C97A10" font-size="12" font-weight="700">R-7 (3,600m)</text>
-        <text x="580" y="232" fill="#64748B" font-size="10.5" font-weight="600">${t('初級林間ロング', 'Beginner forest')}</text>
-
-        <!-- Goryu direction marker -->
-        <text x="645" y="90" fill="#4A6075" font-size="11" font-weight="700" text-anchor="middle">${t('→ 五竜側（15時前戻り）', '→ Goryu (return pre-15:00)')}</text>
-
-        <!-- Active moving marker -->
-        <circle cx="${mx}" cy="${my}" r="10" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
+        <!-- Clean Pill Labels -->
+        ${pillLabel(215, 412, t('ベース', 'Base Lodge'), '#142436', 'middle', 13)}
+        ${pillLabel(395, 114, t('山上拠点', 'Alpine Hub'), '#142436', 'middle', 13)}
+        ${pillLabel(192, 234, t('Line 8 (1,456m)・下山可', 'Line 8 · Download OK'), '#2563A6', 'middle', 12.5)}
+        ${pillLabel(420, 260, 'R-5 (800m)', '#158056', 'middle', 12.5)}
+        ${pillLabel(554, 152, 'R-6 (850m)', '#158056', 'middle', 12.5)}
+        ${pillLabel(630, 286, t('R-7 (3,600m) 林間', 'R-7 Forest (3,600m)'), '#C97A10', 'middle', 13)}
+        ${pillLabel(668, 88, t('→ 五竜 (15時前戻り)', '→ Goryu (pre-15:00)'), '#475569', 'middle', 12)}
       `;
     }
 
@@ -2478,6 +2780,17 @@
     }
 
     function loadSampleSkier() {
+      const img = new Image();
+      img.onload = () => {
+        bgImage = img;
+        annotHistory.length = 0;
+        redrawAnnot();
+      };
+      img.onerror = () => loadProceduralFallbackSkier();
+      img.src = 'assets/illustrations/com-backseat.webp';
+    }
+
+    function loadProceduralFallbackSkier() {
       const tmp = document.createElement('canvas');
       tmp.width = 840;
       tmp.height = 500;
@@ -2622,6 +2935,7 @@
       const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
       lastTs = ts;
       if (state.tab === 'tab1') {
+        renderGlideCanvas(dt);
         if (state.wedgePlaying) {
           state.wedgePhase += dt;
           renderWedge();
