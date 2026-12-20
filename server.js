@@ -315,7 +315,7 @@ Rules:
 - Always provide BOTH concise Japanese (*_ja) and English (*_en) text for every text field.
 - If no skier is visible in the image, set is_skier_detected=false, stance_type="unknown", score=0, and return a helpful message asking for a clear skier photo.
 - Keep stamp labels very short (<= 12 characters), punchy, and readable on a canvas (e.g. "⚠ 後傾", "● 重心" / "● Balance", "→ 手を前へ", "✓ OK", "◢ エッジ").
-- Avoid unfamiliar abbreviations like "CoM" or "CoG". In Japanese fields (*_ja), always use "重心" / "重心線" (do not use "CoM", "Balance", or "バランス" for center of gravity). In English fields (*_en), use "Center of Gravity" or "Balance" / "Balance Line".
+- Avoid unfamiliar abbreviations like "CoM", "CoG", or "DOMS". In Japanese fields (*_ja), always use natural everyday Japanese: "重心", "重心線", "後傾", "内倒", "くびれ", "筋肉痛", "連絡コース", "斜面の下方向", "ブレーキ負荷", "改善ポイント" (never output English jargon like "CoM", "Balance", "Backseat", "Inside lean", "Sidecut", "Cat-track", "DOMS" or obscure katakana like "エキセントリック", "アノテーション", "改善キュー" in Japanese text). In English fields (*_en), use "Center of Gravity" or "Balance" / "Balance Line".
 - COORDINATE SYSTEM (CRITICAL):
   Return ALL coordinates normalized to integers on a 0..1000 scale where:
   * x = HORIZONTAL position from left edge (0) to right edge (1000)
