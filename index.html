@@ -1505,9 +1505,32 @@
           <canvas id="annotCanvas" width="840" height="500"></canvas>
         </div>
 
-        <div class="info-box primary" style="margin-top:14px;">
-          <h3 data-ja="AIチャットで詳細フォーム診断を受けるには" data-en="Want Automated AI Form Feedback?">AIチャットで詳細フォーム診断を受けるには</h3>
-          <p><span data-ja="写真や動画を Gemini / Claude / ChatGPT へ送り、同梱のスキル定義（" data-en="Upload your photo or video to Gemini, Claude, or ChatGPT with the included skill definition (">写真や動画を Gemini / Claude / ChatGPT へ送り、同梱のスキル定義（</span><a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">skills/adult-ski-coach/SKILL.md</a><span data-ja="）を読み込ませると、足裏・腰・両手の3点から具体的な改善キューを1つに絞って返します。" data-en=") to receive a focused 3-point CoM diagnosis and one immediate cue for your next run.">）を読み込ませると、足裏・腰・両手の3点から具体的な改善キューを1つに絞って返します。</span></p>
+        <div class="info-box primary" id="skillSetupCard" style="margin-top:18px;padding:18px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15.5px;" data-ja="🤖 AIスキーコーチスキル導入ガイド（adult-ski-coach）" data-en="🤖 AI Ski Coach Skill Setup (adult-ski-coach)">🤖 AIスキーコーチスキル導入ガイド（adult-ski-coach）</h3>
+            <a class="source-link" href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/README.md" target="_blank" rel="noopener" style="background:#FFFFFF;" data-ja="↗ 詳細ドキュメント (GitHub)" data-en="↗ Full Setup Guide (GitHub)">↗ 詳細ドキュメント (GitHub)</a>
+          </div>
+          <p style="margin:0 0 12px;" data-ja="写真や動画を Gemini / Claude / ChatGPT へ送り、SKILL.md を登録・添付すると、「足裏 → 腰 → 両手」の3点から改善キューを1つに絞って診断します。まずは下のボタンでコピーまたはダウンロードしてください。" data-en="Install or attach SKILL.md in Gemini, Claude, ChatGPT, or CLI to get focused 3-point CoM diagnosis (Foot Sole → Hips → Hands) from photos or videos.">写真や動画を Gemini / Claude / ChatGPT へ送り、SKILL.md を登録・添付すると、「足裏 → 腰 → 両手」の3点から改善キューを1つに絞って診断します。まずは下のボタンでコピーまたはダウンロードしてください。</p>
+
+          <div class="btn-group" style="margin-bottom:14px;">
+            <button type="button" class="pill-btn active-primary" id="copySkillBtn" onclick="copySkillMd()" data-ja="📋 SKILL.md をコピー" data-en="📋 Copy SKILL.md">📋 SKILL.md をコピー</button>
+            <button type="button" class="pill-btn" id="downloadSkillBtn" onclick="downloadSkillMd()" data-ja="⬇ SKILL.md をダウンロード" data-en="⬇ Download SKILL.md">⬇ SKILL.md をダウンロード</button>
+            <a class="pill-btn" href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener" style="text-decoration:none;" data-ja="↗ SKILL.md を開く" data-en="↗ View SKILL.md">↗ SKILL.md を開く</a>
+          </div>
+
+          <div class="btn-group" id="skillPlatformGroup" role="tablist" aria-label="AI platform setup tabs" style="margin-bottom:10px;">
+            <button type="button" class="pill-btn active" role="tab" aria-selected="true" data-platform="gemini" onclick="setSkillPlatform('gemini')">Gemini</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-platform="claude" onclick="setSkillPlatform('claude')">Claude</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-platform="chatgpt" onclick="setSkillPlatform('chatgpt')">ChatGPT</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-platform="cli" onclick="setSkillPlatform('cli')">Antigravity / CLI</button>
+          </div>
+
+          <div id="skillGuideSteps" style="background:#FFFFFF;border:1px solid #C3D8EF;border-radius:8px;padding:13px 15px;font-size:13.5px;color:var(--muted);"></div>
+
+          <details style="margin-top:12px;background:#FFFFFF;border:1px solid var(--border);border-radius:8px;padding:10px 13px;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);" data-ja="SKILL.md の全文を表示 / 手動コピー" data-en="Preview raw SKILL.md / Manual copy">SKILL.md の全文を表示 / 手動コピー</summary>
+            <pre id="skillRawPre" style="margin:10px 0 0;padding:12px;background:var(--surface-alt);border:1px solid var(--border);border-radius:7px;font-family:var(--font-mono);font-size:12px;line-height:1.55;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:var(--ink);"></pre>
+          </details>
         </div>
       </section>
     </div>
@@ -1543,7 +1566,8 @@
       routePlaying: true,
       routePhase: 0,
       annotTool: 'plumb',
-      annotColor: '#DF4A26'
+      annotColor: '#DF4A26',
+      skillPlatform: 'gemini'
     };
 
     const t = (ja, en) => (state.lang === 'ja' ? ja : en);
@@ -1580,6 +1604,7 @@
       updateFatigue();
       renderDoms();
       renderHakuba();
+      renderSkillGuide();
       updatePlayButtons();
     }
 
@@ -2622,6 +2647,142 @@
       requestAnimationFrame(tick);
     }
 
+    /* ================= AI SKILL SETUP GUIDE ================= */
+    const SKILL_MD = "---\nname: adult-ski-coach\ndescription: Logical, physics-first ski coach for adult beginners (Japanese and English). Use when the user uploads ski photos or videos for form feedback, asks how to improve stance, turning, braking, flat-terrain gliding, or pole technique, or asks about adult beginner ski gear, rentals, injury/muscle soreness prevention, alcohol safety, or beginner slope strategy.\n---\n\n# Adult Ski Coach\n\nProvide clear, logical, physics-based ski coaching tailored to adult beginners, avoiding vague advice like \"bend your knees more\" or \"don't be scared.\" Match the user's language (Japanese or English) and keep explanations concrete, actionable, and grounded in biomechanics.\n\n## When to Use\n\n- The user uploads a photo or video of skiing and asks for form feedback, stance diagnosis, or annotation cues.\n- The user asks why skis glide, carve, brake, or fail to turn.\n- The user asks for tips on flat terrain, cat-tracks, V-skating, or pole planting angles.\n- The user asks about adult beginner injury prevention, next-day muscle soreness (DOMS), alcohol and skiing, or gear/rental selection.\n\n## Steps\n\n### 1. Diagnose Photos or Videos Using the 3-Point Center of Gravity (CoM) Anchor\n\nWhen the user shares a ski photo or video, evaluate posture in this exact order before suggesting drills:\n\n1. **Foot Sole Pressure:** Estimate whether weight sits centered over midfoot/arch (ideal) or collapsed onto heels (backseat) or inside edge alone.\n2. **Hip Position (CoM Stack):** Check whether hips sit stacked over the boots or dropped behind the heels (backseat) or banked excessively inside the turn (inside lean).\n3. **Forward Arm Frame:** Check whether both hands stay visible in front of the torso to stabilize balance, or drop low/behind the hips.\n\nGive feedback in 3 concise parts:\n\n- **What is working:** 1 specific positive cue observed in the photo.\n- **Primary root cause:** Name the single biggest mechanical leak (usually backseat unloading ski tips, flat skis without edge angle, or inside lean washing out the outside ski).\n- **One immediate cue for the next run:** Give a single physical action they can feel immediately (for example, \"lightly press shins against boot tongues\" or \"keep both hands in view like holding a tray\").\n\n### 2. Explain Technique Through Physics, Not Guesswork\n\n- **Gliding:** Downhill gravity component (mg sin theta) drives speed over a microscopic melt-water film; tipping onto edges increases snow resistance to brake.\n- **Wedge (Snowplow) Braking:** Opening tails while keeping tips a fist-width apart and rolling knees slightly inward turns bilateral snow reaction into an uphill braking force.\n- **Carving & Turning:** Modern skis have an hourglass sidecut. Tipping the ski on edge and loading 70-80% onto the outside ski flexes the ski into a natural arc without twisting ankles.\n- **Flat Terrain & Pole Propulsion:** Angle poles backward on flats (small angle theta from snow) to maximize horizontal thrust (F cos theta) using core weight, not just arms. At high speed, plant poles upright (large theta) purely for turn rhythm without snagging.\n\n### 3. Protect Adult Beginners From Fatigue, Soreness, and Collisions\n\n- **Muscle Soreness (DOMS):** Explain that next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Recommend skeletal stacking over boots, 5-minute dynamic warm-ups before run 1, regular hydration/electrolytes, and post-ski static stretching (20-30s for quads, glutes, calves), warm bathing, protein, and sleep.\n- **Injury & Alcohol Safety:** Highlight afternoon fatigue (around 14:00) as peak injury risk, advise uphill hip-first safe falls (no outstretched hands), downhill skier right-of-way, stopping only at visible trail edges, and saving alcohol strictly for apres-ski (avoiding reaction delay, vasodilation heat loss, and dehydration).\n- **Gear & Rentals:** Recommend beginner skis 10-15 cm shorter than height, true-to-size boots (never oversized), poles at 90-degree elbow height, passing hands up through pole straps (and removing them on chairlifts), and prioritizing slopeside rental shops that allow instant boot swaps.\n\n## Gotchas\n\n- Avoid overloading beginners with 5 simultaneous form corrections; prioritize the single root cause that fixes downstream issues (almost always Center of Gravity first).\n- Do not rely on platform-specific tools or external APIs; keep all explanations self-contained and portable across Gemini, Claude, and ChatGPT.\n- Avoid giving personal medical treatment or medication advice; frame soreness and injury guidance strictly as general sports preparation and safety habits.\n";
+    let copyResetTimer = null;
+
+    function setSkillPlatform(platform) {
+      state.skillPlatform = platform;
+      document.querySelectorAll('#skillPlatformGroup .pill-btn').forEach(btn => {
+        const active = btn.getAttribute('data-platform') === platform;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderSkillGuide();
+    }
+
+    function renderSkillGuide() {
+      const el = document.getElementById('skillGuideSteps');
+      if (!el) return;
+      const p = state.skillPlatform;
+      if (p === 'gemini') {
+        el.innerHTML = t(
+          `<strong style="color:var(--ink);">Gemini Apps（Web / モバイル）</strong>
+          <ol class="clean-list" style="margin:6px 0 10px;">
+            <li><strong>Skills（スキル）</strong> ページを開き、新規スキルを作成します。</li>
+            <li>名前に <code>adult-ski-coach</code>、<strong>Instructions（指示）</strong> にコピーした <code>SKILL.md</code> を貼り付けて保存します。</li>
+            <li>関連質問で自動適用されます。明示的に呼ぶ場合はチャット欄で <code>@adult-ski-coach</code> と入力します。</li>
+          </ol>
+          <strong style="color:var(--ink);">Gemini Enterprise (Web)</strong>
+          <p style="margin:4px 0 0;">左メニュー <strong>Skills → ＋ → Upload skill</strong> から <code>SKILL.md</code>（または ZIP）をアップロードして <strong>Import</strong> します。</p>`,
+          `<strong style="color:var(--ink);">Gemini Apps (Web / Mobile)</strong>
+          <ol class="clean-list" style="margin:6px 0 10px;">
+            <li>Open the <strong>Skills</strong> page and create a new skill.</li>
+            <li>Set Name to <code>adult-ski-coach</code>, paste <code>SKILL.md</code> into <strong>Instructions</strong>, and save.</li>
+            <li>Gemini applies it automatically when relevant, or invoke explicitly with <code>@adult-ski-coach</code>.</li>
+          </ol>
+          <strong style="color:var(--ink);">Gemini Enterprise (Web)</strong>
+          <p style="margin:4px 0 0;">Go to <strong>Skills → + → Upload skill</strong>, drop <code>SKILL.md</code> (or a ZIP), and click <strong>Import</strong>.</p>`
+        );
+      } else if (p === 'claude') {
+        el.innerHTML = t(
+          `<strong style="color:var(--ink);">Claude.ai（Custom Skills / Plugins）</strong>
+          <ol class="clean-list" style="margin:6px 0 10px;">
+            <li><code>adult-ski-coach/SKILL.md</code> 構造のまま ZIP 化します（フォルダ名と <code>name:</code> を一致させること）。<br><code style="display:inline-block;margin-top:4px;font-size:12px;">cd skills &amp;&amp; zip -r adult-ski-coach.zip adult-ski-coach/SKILL.md</code></li>
+            <li><strong>Plugins</strong>（<code>claude.ai/plugins</code>）→ <strong>Add → Upload plugin</strong> から ZIP をアップロードします（<strong>Customize → Skills → ＋ Create skill → Upload a skill</strong> の環境もあります）。</li>
+          </ol>
+          <strong style="color:var(--ink);">Claude Projects / Claude Code</strong>
+          <p style="margin:4px 0 0;">Projects の <strong>Project Instructions</strong> へ貼り付け、または Claude Code で <code>.claude/skills/adult-ski-coach/SKILL.md</code>（グローバルは <code>~/.claude/skills/...</code>）へ配置し <code>/adult-ski-coach</code> で呼び出します。</p>`,
+          `<strong style="color:var(--ink);">Claude.ai (Custom Skills / Plugins)</strong>
+          <ol class="clean-list" style="margin:6px 0 10px;">
+            <li>Zip the <code>adult-ski-coach/</code> folder (folder name must match <code>name: adult-ski-coach</code>).<br><code style="display:inline-block;margin-top:4px;font-size:12px;">cd skills &amp;&amp; zip -r adult-ski-coach.zip adult-ski-coach/SKILL.md</code></li>
+            <li>Open <strong>Plugins</strong> (<code>claude.ai/plugins</code>) → <strong>Add → Upload plugin</strong> (or <strong>Customize → Skills → + Create skill → Upload a skill</strong>).</li>
+          </ol>
+          <strong style="color:var(--ink);">Claude Projects / Claude Code</strong>
+          <p style="margin:4px 0 0;">Paste into <strong>Project Instructions</strong>, or save to <code>.claude/skills/adult-ski-coach/SKILL.md</code> (global: <code>~/.claude/skills/...</code>) and invoke with <code>/adult-ski-coach</code>.</p>`
+        );
+      } else if (p === 'chatgpt') {
+        el.innerHTML = t(
+          `<strong style="color:var(--ink);">ChatGPT Projects（推奨）</strong>
+          <ol class="clean-list" style="margin:6px 0 10px;">
+            <li>新規 Project（例：<code>Ski 101 Coach</code>）を作成します。</li>
+            <li><strong>Project Instructions</strong> にコピーした <code>SKILL.md</code> を貼り付けて保存します（ファイル添付でも可）。</li>
+          </ol>
+          <strong style="color:var(--ink);">Custom Instructions / Custom GPTs</strong>
+          <p style="margin:4px 0 0;">アカウント全体へ適用する場合は <strong>Settings → Personalization → Custom instructions</strong>。Custom GPTs が利用可能な環境では <strong>Explore GPTs → ＋ Create → Configure → Instructions</strong> へ貼り付けます（新規作成は Projects 推奨）。</p>`,
+          `<strong style="color:var(--ink);">ChatGPT Projects (Recommended)</strong>
+          <ol class="clean-list" style="margin:6px 0 10px;">
+            <li>Create a new Project (e.g., <code>Ski 101 Coach</code>).</li>
+            <li>Paste <code>SKILL.md</code> into <strong>Project Instructions</strong> (or upload as a project file).</li>
+          </ol>
+          <strong style="color:var(--ink);">Custom Instructions / Custom GPTs</strong>
+          <p style="margin:4px 0 0;">For account-wide setup: <strong>Settings → Personalization → Custom instructions</strong>. Where Custom GPTs remain available: <strong>Explore GPTs → + Create → Configure → Instructions</strong> (Projects recommended long-term).</p>`
+        );
+      } else {
+        el.innerHTML = t(
+          `<strong style="color:var(--ink);">Google Antigravity</strong>
+          <pre style="margin:6px 0 10px;padding:9px 11px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:12px;overflow:auto;">mkdir -p ~/.gemini/config/skills/adult-ski-coach
+cp skills/adult-ski-coach/SKILL.md ~/.gemini/config/skills/adult-ski-coach/SKILL.md</pre>
+          <strong style="color:var(--ink);">Gemini CLI</strong>
+          <pre style="margin:6px 0 0;padding:9px 11px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:12px;overflow:auto;">mkdir -p .gemini/skills/adult-ski-coach
+cp skills/adult-ski-coach/SKILL.md .gemini/skills/adult-ski-coach/SKILL.md</pre>
+          <p style="margin:8px 0 0;">Antigravity のワークスペース限定にする場合は <code>.agents/skills/adult-ski-coach/SKILL.md</code> に配置します。</p>`,
+          `<strong style="color:var(--ink);">Google Antigravity</strong>
+          <pre style="margin:6px 0 10px;padding:9px 11px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:12px;overflow:auto;">mkdir -p ~/.gemini/config/skills/adult-ski-coach
+cp skills/adult-ski-coach/SKILL.md ~/.gemini/config/skills/adult-ski-coach/SKILL.md</pre>
+          <strong style="color:var(--ink);">Gemini CLI</strong>
+          <pre style="margin:6px 0 0;padding:9px 11px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:12px;overflow:auto;">mkdir -p .gemini/skills/adult-ski-coach
+cp skills/adult-ski-coach/SKILL.md .gemini/skills/adult-ski-coach/SKILL.md</pre>
+          <p style="margin:8px 0 0;">For workspace-scoped Antigravity skills, place it at <code>.agents/skills/adult-ski-coach/SKILL.md</code>.</p>`
+        );
+      }
+    }
+
+    function copySkillMd() {
+      const btn = document.getElementById('copySkillBtn');
+      const showCopied = () => {
+        if (!btn) return;
+        btn.classList.remove('active-primary');
+        btn.classList.add('active-ideal');
+        btn.textContent = t('✓ コピーしました', '✓ Copied');
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          btn.classList.remove('active-ideal');
+          btn.classList.add('active-primary');
+          btn.textContent = t('📋 SKILL.md をコピー', '📋 Copy SKILL.md');
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SKILL_MD).then(showCopied).catch(() => fallbackCopy(showCopied));
+      } else {
+        fallbackCopy(showCopied);
+      }
+    }
+
+    function fallbackCopy(onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = SKILL_MD;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      onDone();
+    }
+
+    function downloadSkillMd() {
+      const blob = new Blob([SKILL_MD], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'SKILL.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     /* ================= INIT ================= */
     renderCom();
     updateGlide();
@@ -2634,6 +2795,8 @@
     updateFatigue();
     renderDoms();
     renderHakuba();
+    renderSkillGuide();
+    document.getElementById('skillRawPre').textContent = SKILL_MD;
     updatePlayButtons();
     drawBackground();
     requestAnimationFrame(tick);
