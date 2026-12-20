@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ski 101 — 大人向けスキー初心者ロジカル図解ガイド | Logical Ski Guide</title>
+  <meta name="description" content="物理とバイオメカニクスで学ぶ大人向けスキー初心者図解ガイド。重心3点管理、滑走物理、ハの字ブレーキ、カービング、ストック推進、道具選び、怪我・筋肉痛対策、白馬47攻略ルート、写真アノテーションを日英切替で収録。" />
+  <meta property="og:title" content="Ski 101 — 大人向けスキー初心者ロジカル図解ガイド" />
+  <meta property="og:description" content="物理と重心で論理的に理解する大人向けスキー入門（JP/EN切替・インタラクティブ図解・白馬47攻略・写真フォーム解説）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://n0531m.github.io/ski-101/" />
+  <meta property="og:image" content="https://n0531m.github.io/ski-101/assets/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ski 101 — 大人向けスキー初心者ロジカル図解ガイド" />
+  <meta name="twitter:description" content="Physics-first interactive ski guide for adult beginners (JP/EN)." />
+  <meta name="twitter:image" content="https://n0531m.github.io/ski-101/assets/ogp.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142436'/%3E%3Cpath d='M8 23 L16 8 L24 23' stroke='%23FFFFFF' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='18' r='3' fill='%23DF4A26'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F9FC;
+      --surface: #FFFFFF;
+      --surface-alt: #F0F4F9;
+      --border: #D9E2EC;
+      --border-strong: #B8C7D9;
+      --ink: #142436;
+      --muted: #4A6075;
+      --subtle: #6B8094;
+      --primary: #2563A6;
+      --primary-hover: #1D4F85;
+      --primary-soft: #EBF2FA;
+      --accent: #DF4A26;
+      --accent-soft: #FDF0EC;
+      --ideal: #158056;
+      --ideal-soft: #EAF6F0;
+      --warn: #C97A10;
+      --warn-soft: #FDF6E8;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 3px rgba(20, 36, 54, 0.05), 0 4px 14px rgba(20, 36, 54, 0.04);
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Sticky Tabs */
+    .tab-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .tab-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .tab-btn.active .tab-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Container & Hero */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 29px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 68ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 185px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Chapter Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 12px;
+      margin-bottom: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ch-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .chapter-head h2 {
+      margin: 0;
+      font-size: clamp(18px, 2.2vw, 21px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .chapter-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-asym {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Visual stage */
+    .stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #FFFFFF;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    /* Controls */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.active-ideal {
+      background: var(--ideal);
+      border-color: var(--ideal);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.active-warn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pill-btn.active-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      gap: 8px;
+    }
+
+    .ctrl-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Info panels / callouts */
+    .info-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .info-box.ideal {
+      background: var(--ideal-soft);
+      border-color: #B7DEC9;
+    }
+
+    .info-box.danger {
+      background: var(--accent-soft);
+      border-color: #F2C4B7;
+    }
+
+    .info-box.warn {
+      background: var(--warn-soft);
+      border-color: #EED4A2;
+    }
+
+    .info-box.primary {
+      background: var(--primary-soft);
+      border-color: #C3D8EF;
+    }
+
+    /* Metrics & Bars */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .bar-row {
+      margin-bottom: 9px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #E2E9F2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    /* Bullet lists */
+    .clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.8px;
+    }
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+    .clean-list strong {
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13.5px;
+      background: var(--surface);
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 12.5px;
+    }
+
+    tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--muted);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+    }
+    .tag-ideal { background: var(--ideal-soft); color: var(--ideal); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--accent-soft); color: var(--accent); }
+    .tag-primary { background: var(--primary-soft); color: var(--primary); }
+
+    /* Calc outputs */
+    .calc-result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .calc-card {
+      background: var(--primary-soft);
+      border: 1px solid #C3D8EF;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .calc-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-card-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .calc-card-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Annotator */
+    .annot-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .file-label:hover {
+      background: var(--primary-hover);
+    }
+    .file-label input {
+      display: none;
+    }
+
+    .swatch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+    }
+    .swatch.active {
+      border-color: var(--ink);
+      transform: scale(1.1);
+    }
+
+    .canvas-shell {
+      background: #EBF0F6;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #annotCanvas {
+      max-width: 100%;
+      height: auto;
+      background: #FFFFFF;
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Route sources */
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+    .source-link:hover {
+      background: var(--primary-soft);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+      border-top: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 18px 18px;
+      }
+      .grid-2, .grid-3, .grid-4, .grid-asym, .calc-result-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter {
+        padding: 18px 16px;
+      }
+      .swatch-group {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .container {
+        padding: 18px 12px 48px;
+      }
+      .metric-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pill-btn {
+        font-size: 12.5px;
+        padding: 6px 11px;
+      }
+    }
+
+    /* Animated SVG keyframes */
+    @keyframes dashMove {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .flow-dash {
+      stroke-dasharray: 6 6;
+      animation: dashMove 1.1s linear infinite;
+    }
+    .paused .flow-dash {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 19 L12 5 L19 19" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="14" r="2.8" fill="#DF4A26"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Ski 101</span>
+          <span class="brand-sub" data-ja="大人向けスキー初心者ロジカル図解ガイド" data-en="Logical Physics-First Ski Guide">大人向けスキー初心者ロジカル図解ガイド</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="langJa" onclick="setLang('ja')">JP</button>
+          <button type="button" class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-bar" aria-label="Guide sections">
+      <div class="tab-bar-inner">
+        <button type="button" class="tab-btn active" id="tabBtn1" data-tab="tab1" onclick="switchTab('tab1')">
+          <span class="tab-num">01</span>
+          <span data-ja="重心と滑走物理" data-en="CoM & Physics">重心と滑走物理</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn2" data-tab="tab2" onclick="switchTab('tab2')">
+          <span class="tab-num">02</span>
+          <span data-ja="準備・安全・筋肉痛" data-en="Prep, Safety & DOMS">準備・安全・筋肉痛</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn3" data-tab="tab3" onclick="switchTab('tab3')">
+          <span class="tab-num">03</span>
+          <span data-ja="白馬47攻略ルート" data-en="Hakuba47 Route">白馬47攻略ルート</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn4" data-tab="tab4" onclick="switchTab('tab4')">
+          <span class="tab-num">04</span>
+          <span data-ja="写真でフォーム解説" data-en="Photo Annotator">写真でフォーム解説</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div>
+        <h1 data-ja="感覚ではなく「物理と重心」でわかる、大人のスキー入門。" data-en="Learn Skiing Through Physics & Balance — Not Guesswork.">感覚ではなく「物理と重心」でわかる、大人のスキー入門。</h1>
+        <p data-ja="「もっと膝を曲げて」「怖がらずに」といった曖昧な表現を外し、重心（Center of Gravity）・エッジ角・力の成分からスキーの動きを分解したインタラクティブ図解ガイドです。右上の JP / EN でいつでも日英を切り替えられます。" data-en="No vague cues like 'bend your knees more' or 'don't be scared.' Explore interactive diagrams grounded in Center of Gravity (CoM), edging, and force vectors. Switch JP / EN anytime in the top right.">「もっと膝を曲げて」「怖がらずに」といった曖昧な表現を外し、重心（Center of Gravity）・エッジ角・力の成分からスキーの動きを分解したインタラクティブ図解ガイドです。右上の JP / EN でいつでも日英を切り替えられます。</p>
+      </div>
+      <div class="hero-meta">
+        <div><strong data-ja="構成" data-en="FORMAT">構成</strong>: <span data-ja="全4タブ / インタラクティブ図解" data-en="4 tabs / Interactive diagrams">全4タブ / インタラクティブ図解</span></div>
+        <div><strong data-ja="動作" data-en="PRIVACY">動作</strong>: <span data-ja="ブラウザ内完結・外部送信なし" data-en="100% client-side, no upload">ブラウザ内完結・外部送信なし</span></div>
+        <div><strong data-ja="AIコーチ" data-en="SKILL">AIコーチ</strong>: <a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">adult-ski-coach</a></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 01: CoM & Physics ===================== -->
+    <div id="tab1" class="tab-panel active">
+
+      <!-- 00: 3-Point CoM -->
+      <section class="chapter" id="ch00">
+        <div class="chapter-head">
+          <span class="ch-code">00</span>
+          <h2 data-ja="すべての鍵は「重心（Center of Gravity）」——足裏・腰・両手の3点連動" data-en="Everything Starts With Center of Gravity (CoM) — The 3-Point Anchor">すべての鍵は「重心（Center of Gravity）」——足裏・腰・両手の3点連動</h2>
+        </div>
+        <p class="chapter-lead" data-ja="重心は目に見えにくく体感しづらいため、①足裏の圧 ②腰の位置 ③両手の前方フレーム の3点で管理します。モードを切り替えて姿勢と足裏接地圧の連動を確認しましょう。" data-en="Because CoM is invisible, manage it with 3 anchors: (1) Foot sole pressure, (2) Hip stack position, and (3) Forward arm frame. Toggle modes to see posture and sole pressure linked live.">重心は目に見えにくく体感しづらいため、①足裏の圧 ②腰の位置 ③両手の前方フレーム の3点で管理します。モードを切り替えて姿勢と足裏接地圧の連動を確認しましょう。</p>
+
+        <div class="btn-group" role="group" aria-label="CoM stance mode">
+          <button type="button" class="pill-btn active-ideal" id="comIdealBtn" onclick="setComMode('ideal')" data-ja="✓ 理想（ニュートラル）" data-en="✓ Ideal (Neutral)">✓ 理想（ニュートラル）</button>
+          <button type="button" class="pill-btn" id="comBackBtn" onclick="setComMode('backseat')" data-ja="⚠ 悪い例①：後傾 (Backseat)" data-en="⚠ Error 1: Backseat">⚠ 悪い例①：後傾 (Backseat)</button>
+          <button type="button" class="pill-btn" id="comInsideBtn" onclick="setComMode('inside')" data-ja="⚠ 悪い例②：内倒 (Inside lean)" data-en="⚠ Error 2: Inside lean">⚠ 悪い例②：内倒 (Inside lean)</button>
+        </div>
+
+        <div class="grid-asym">
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="姿勢と重心線（CoM Plumb Line）" data-en="Posture & CoM Plumb Line">姿勢と重心線（CoM Plumb Line）</span>
+              <span class="tag tag-ideal" id="comStatusBadge">IDEAL</span>
+            </div>
+            <svg id="comSvg" viewBox="0 0 460 280" aria-label="Center of Gravity posture diagram"></svg>
+          </div>
+
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="足裏接地圧マップ（Foot Sole Pressure）" data-en="Foot Sole Pressure Map">足裏接地圧マップ（Foot Sole Pressure）</span>
+            </div>
+            <svg id="soleSvg" viewBox="0 0 300 220" aria-label="Foot sole pressure heatmap"></svg>
+            <div id="comReadout" class="info-box ideal"></div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="info-box">
+            <h3><span class="tag tag-primary">①</span> <span data-ja="足裏（Foot Sole）" data-en="Foot Sole">足裏（Foot Sole）</span></h3>
+            <p data-ja="土踏まず〜母指球の中央に均等な圧を乗せる。かかとが重くなったら後傾のサイン。" data-en="Keep balanced pressure across midfoot and arch. Heavy heels immediately signal backseat.">土踏まず〜母指球の中央に均等な圧を乗せる。かかとが重くなったら後傾のサイン。</p>
+          </div>
+          <div class="info-box">
+            <h3><span class="tag tag-primary">②</span> <span data-ja="腰の位置（Hip Stack）" data-en="Hip Stack">腰の位置（Hip Stack）</span></h3>
+            <p data-ja="ブーツの真上に高く保ち、ターンごとに斜面下方向（Fall line）へ運ぶ。" data-en="Stack hips tall directly over boots and move them down the Fall line through each turn.">ブーツの真上に高く保ち、ターンごとに斜面下方向（Fall line）へ運ぶ。</p>
+          </div>
+          <div class="info-box">
+            <h3><span class="tag tag-primary">③</span> <span data-ja="両手の前方フレーム" data-en="Forward Arm Frame">両手の前方フレーム</span></h3>
+            <p data-ja="お盆を持つように視界の端に両手が入る位置を保つだけで、重心が自然に前へ引き出される。" data-en="Keep both hands visible like holding a tray to naturally pull CoM forward and calm the upper body.">お盆を持つように視界の端に両手が入る位置を保つだけで、重心が自然に前へ引き出される。</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="info-box danger">
+            <h3 data-ja="悪い例①：後傾（Backseat）" data-en="Error 1: Backseat">悪い例①：後傾（Backseat）</h3>
+            <p data-ja="腰がかかとより後ろへ落ち、手が下がる。板の先端（トップ）が浮いて曲がらなくなり、暴走と太ももの激しい筋肉痛を招く。" data-en="Hips drop behind heels and hands fall low. Ski tips unload and refuse to turn, causing runaway speed and severe quad burn.">腰がかかとより後ろへ落ち、手が下がる。板の先端（トップ）が浮いて曲がらなくなり、暴走と太ももの激しい筋肉痛を招く。</p>
+          </div>
+          <div class="info-box warn">
+            <h3 data-ja="悪い例②：内倒（Inside lean）" data-en="Error 2: Inside lean">悪い例②：内倒（Inside lean）</h3>
+            <p data-ja="上半身がターン内側へ倒れ、内側の手が下がる。外足に荷重できず外エッジが抜けて横滑り・転倒しやすい。" data-en="Upper body banks into the turn and the inside hand drops. Outside ski unloads, washing out the edge into a slide or fall.">上半身がターン内側へ倒れ、内側の手が下がる。外足に荷重できず外エッジが抜けて横滑り・転倒しやすい。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01: Why Skis Glide -->
+      <section class="chapter" id="ch01">
+        <div class="chapter-head">
+          <span class="ch-code">01</span>
+          <h2 data-ja="なぜスキーは滑るのか——重力成分と極薄の水膜" data-en="Why Skis Glide — Gravity Components & Melt-Water Film">なぜスキーは滑るのか——重力成分と極薄の水膜</h2>
+        </div>
+        <p class="chapter-lead" data-ja="斜面方向の重力成分（mg sin θ）が推進力を生み、極薄の融解水膜が摩擦を激減させます。減速は筋力で踏ん張るのではなく、エッジ角を立てて雪を削る抵抗（せん断抵抗）を増やします。" data-en="The downhill gravity component (mg sin θ) drives acceleration over a microscopic melt-water film. Slow down not by fighting with muscle, but by tilting edges to add snow shear resistance.">斜面方向の重力成分（mg sin θ）が推進力を生み、極薄の融解水膜が摩擦を激減させます。減速は筋力で踏ん張るのではなく、エッジ角を立てて雪を削る抵抗（せん断抵抗）を増やします。</p>
+
+        <div class="grid-asym">
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="力ベクトル & 雪面マイクロ断面" data-en="Force Vectors & Microscopic Snow Contact">力ベクトル & 雪面マイクロ断面</span>
+              <span class="tag tag-primary" id="glideStateTag">ACCEL</span>
+            </div>
+            <svg id="glideSvg" viewBox="0 0 460 280" aria-label="Slope gravity and edge resistance diagram"></svg>
+          </div>
+
+          <div class="stage" style="background:var(--surface);">
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="slopeRange">
+                <span data-ja="斜度 θ（Slope Angle）" data-en="Slope Angle θ">斜度 θ（Slope Angle）</span>
+                <span class="ctrl-val" id="slopeVal">14°</span>
+              </label>
+              <input type="range" id="slopeRange" min="5" max="30" value="14" oninput="updateGlide()" />
+            </div>
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="edgeRange">
+                <span data-ja="エッジ角 α（Edging）" data-en="Edge Angle α">エッジ角 α（Edging）</span>
+                <span class="ctrl-val" id="edgeVal">6°</span>
+              </label>
+              <input type="range" id="edgeRange" min="0" max="55" value="6" oninput="updateGlide()" />
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric">
+                <div class="metric-label" data-ja="推進力 mg sin θ" data-en="Drive mg sin θ">推進力 mg sin θ</div>
+                <div class="metric-value" id="mSin">2.37 m/s²</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label" data-ja="垂直抗力 mg cos θ" data-en="Normal mg cos θ">垂直抗力 mg cos θ</div>
+                <div class="metric-value" id="mCos">9.51 m/s²</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-ja="斜面推進力 (mg sin θ)" data-en="Downhill Gravity Drive">斜面推進力 (mg sin θ)</span>
+                <span id="driveBarLabel" class="mono">2.37</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="driveBar" style="width:45%;background:var(--accent);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-ja="雪面抵抗（水膜→せん断）" data-en="Snow Resistance (Film → Shear)">雪面抵抗（水膜→せん断）</span>
+                <span id="resistBarLabel" class="mono">0.62</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="resistBar" style="width:15%;background:var(--primary);"></div></div>
+            </div>
+
+            <div class="info-box primary" id="glideNote" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01B: Wedge Braking -->
+      <section class="chapter" id="ch01b">
+        <div class="chapter-head">
+          <span class="ch-code">01B</span>
+          <h2 data-ja="なぜ「ハの字（Wedge / Snowplow）」で止まれるのか" data-en="Why Wedge (Snowplow) Braking Stops You">なぜ「ハの字（Wedge / Snowplow）」で止まれるのか</h2>
+        </div>
+        <p class="chapter-lead" data-ja="つま先は拳1つ分ほど離して重ねず、かかとを外へ押し広げてインエッジを軽く立てます。左右の板が雪を外へ押す反力の横成分は打ち消し合い、斜面の上向きへの合力ブレーキになります。" data-en="Keep tips a fist-width apart (never crossed), push tails outward, and lightly roll knees inward onto inside edges. Sideways snow reaction forces cancel out, leaving a strong uphill braking resultant.">つま先は拳1つ分ほど離して重ねず、かかとを外へ押し広げてインエッジを軽く立てます。左右の板が雪を外へ押す反力の横成分は打ち消し合い、斜面の上向きへの合力ブレーキになります。</p>
+
+        <div class="grid-asym">
+          <div class="stage" id="wedgeStage">
+            <div class="stage-title">
+              <span data-ja="上から見た反力キャンセル図" data-en="Top-Down Force Cancellation">上から見た反力キャンセル図</span>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="wedgePlayBtn" onclick="toggleWedgePlay()">⏸ Pause</button>
+            </div>
+            <svg id="wedgeSvg" viewBox="0 0 460 280" aria-label="Wedge braking force diagram"></svg>
+          </div>
+          <div class="stage" style="background:var(--surface);">
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="wedgeWidthRange">
+                <span data-ja="ハの字の開き幅（Wedge Width）" data-en="Wedge Width">ハの字の開き幅（Wedge Width）</span>
+                <span class="ctrl-val" id="wedgeWidthVal">22°</span>
+              </label>
+              <input type="range" id="wedgeWidthRange" min="4" max="36" value="22" oninput="updateWedge()" />
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-ja="合成ブレーキ力（フォールライン逆向き）" data-en="Resultant Uphill Braking Force">合成ブレーキ力（フォールライン逆向き）</span>
+                <span id="wedgeBrakePct" class="mono">68%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="wedgeBrakeBar" style="width:68%;background:var(--ideal);"></div></div>
+            </div>
+            <ul class="clean-list">
+              <li data-ja="<strong>つま先の間隔：</strong>拳1つ分（約8〜10cm）をキープ。重ねると転倒原因になる。" data-en="<strong>Tip gap:</strong> Keep tips a fist-width apart (~8–10 cm). Crossing tips triggers falls."><strong>つま先の間隔：</strong>拳1つ分（約8〜10cm）をキープ。重ねると転倒原因になる。</li>
+              <li data-ja="<strong>横方向の打ち消し：</strong>左板の右向き反力＋右板の左向き反力 ＝ 0（安定）。" data-en="<strong>Lateral cancellation:</strong> Left reaction right + right reaction left = 0 (stable balance)."><strong>横方向の打ち消し：</strong>左板の右向き反力＋右板の左向き反力 ＝ 0（安定）。</li>
+              <li data-ja="<strong>急な箇所のコツ：</strong>ハの字だけで止まりにくい斜度では、斜面を横切る方向へ曲がると重力だけで自然に減速・停止できる。" data-en="<strong>Steeper pitches:</strong> When a wedge alone struggles, turn across the slope — gravity naturally brings you to a stop."><strong>急な箇所のコツ：</strong>ハの字だけで止まりにくい斜度では、斜面を横切る方向へ曲がると重力だけで自然に減速・停止できる。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: Sidecut & Carving -->
+      <section class="chapter" id="ch02">
+        <div class="chapter-head">
+          <span class="ch-code">02</span>
+          <h2 data-ja="どうしてカーブできるのか——くびれ（Sidecut）と傾き" data-en="Why Skis Carve — Hourglass Sidecut & Edging">どうしてカーブできるのか——くびれ（Sidecut）と傾き</h2>
+        </div>
+        <p class="chapter-lead" data-ja="現代のカービングスキーは先端と後端が太く中央が細い砂時計形状（Sidecut）です。足首をねじらず、板を傾けて外足に体重の70〜80%を預けてしならせると、くびれ形状そのものが円弧レールを描きます。" data-en="Modern skis have an hourglass Sidecut. Without twisting your ankles, tilting the ski on edge and loading 70–80% onto the outside ski flexes the sidecut into a natural curved rail.">現代のカービングスキーは先端と後端が太く中央が細い砂時計形状（Sidecut）です。足首をねじらず、板を傾けて外足に体重の70〜80%を預けてしならせると、くびれ形状そのものが円弧レールを描きます。</p>
+
+        <div class="grid-asym">
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="Sidecut 形状のしなり × ターン弧" data-en="Sidecut Flex × Carved Arc">Sidecut 形状のしなり × ターン弧</span>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="carvePlayBtn" onclick="toggleCarvePlay()">⏸ Pause</button>
+            </div>
+            <svg id="carveSvg" viewBox="0 0 460 270" aria-label="Sidecut carving trajectory diagram"></svg>
+          </div>
+          <div class="stage" style="background:var(--surface);">
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="carveEdgeRange">
+                <span data-ja="板の傾き（Edge Angle）" data-en="Edge Angle">板の傾き（Edge Angle）</span>
+                <span class="ctrl-val" id="carveEdgeVal">28°</span>
+              </label>
+              <input type="range" id="carveEdgeRange" min="5" max="50" value="28" oninput="updateCarve()" />
+            </div>
+            <div class="ctrl-row">
+              <label class="ctrl-label" for="outsideLoadRange">
+                <span data-ja="外足荷重（Outside Ski Load）" data-en="Outside Ski Load">外足荷重（Outside Ski Load）</span>
+                <span class="ctrl-val" id="outsideLoadVal">75%</span>
+              </label>
+              <input type="range" id="outsideLoadRange" min="50" max="85" value="75" oninput="updateCarve()" />
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric">
+                <div class="metric-label" data-ja="推定ターン半径" data-en="Turn Radius">推定ターン半径</div>
+                <div class="metric-value" id="turnRadiusVal">14.2 m</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label" data-ja="外足 / 内足 比率" data-en="Outside / Inside">外足 / 内足 比率</div>
+                <div class="metric-value" id="loadSplitVal">75 / 25</div>
+              </div>
+            </div>
+
+            <div class="info-box primary">
+              <h3 data-ja="ハの字（ボーゲン）でも原理は同じ" data-en="Same Principle in a Wedge Turn">ハの字（ボーゲン）でも原理は同じ</h3>
+              <p data-ja="曲がりたい方向と反対側の足（外足）に体重の7〜8割を預けることで、板がしなりスムーズにターンが始まります。" data-en="Loading 70–80% onto the outside ski (opposite the turn direction) flexes the ski and starts the turn smoothly.">曲がりたい方向と反対側の足（外足）に体重の7〜8割を預けることで、板がしなりスムーズにターンが始まります。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: Why You Can't Turn -->
+      <section class="chapter" id="ch03">
+        <div class="chapter-head">
+          <span class="ch-code">03</span>
+          <h2 data-ja="どうして曲がらないのか——9割の原因は「後傾」" data-en="Why You Can't Turn — 90% Is Backseat">どうして曲がらないのか——9割の原因は「後傾」</h2>
+        </div>
+        <p class="chapter-lead" data-ja="恐怖心で腰が引けてかかと荷重になると、車の前輪が浮いたのと同じように板のトップが雪面から浮き、舵が効かなくなります。すねをブーツ前面に軽く預ける基本姿勢が解決の鍵です。" data-en="Fear pushes hips backward onto heels — lifting the ski tips just like lifting a car's front wheels off the road. Lightly pressing shins into boot tongues restores steering.">恐怖心で腰が引けてかかと荷重になると、車の前輪が浮いたのと同じように板のトップが雪面から浮き、舵が効かなくなります。すねをブーツ前面に軽く預ける基本姿勢が解決の鍵です。</p>
+
+        <div class="btn-group">
+          <button type="button" class="pill-btn active-warn" id="turnBackBtn" onclick="setTurnMode('backseat')" data-ja="✕ 後傾（トップ浮き）" data-en="✕ Backseat (Tips Lifted)">✕ 後傾（トップ浮き）</button>
+          <button type="button" class="pill-btn" id="turnNeutralBtn" onclick="setTurnMode('neutral')" data-ja="✓ 基本姿勢（すねをブーツ前面へ）" data-en="✓ Neutral (Shins on Tongues)">✓ 基本姿勢（すねをブーツ前面へ）</button>
+        </div>
+
+        <div class="stage">
+          <svg id="turnCompareSvg" viewBox="0 0 760 220" aria-label="Backseat vs neutral steering comparison"></svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-ja="症状" data-en="Symptom">症状</th>
+                <th data-ja="起きている物理的原因" data-en="Physical Root Cause">起きている物理的原因</th>
+                <th data-ja="即効の修正アクション" data-en="Immediate Cue">即効の修正アクション</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-ja="板が暴走して曲がらない" data-en="Runaway speed, won't turn">板が暴走して曲がらない</td>
+                <td data-ja="腰が引けた後傾（Backseat）で板の先端（トップ）が浮いている" data-en="Backseat stance unloads and lifts the ski tips">腰が引けた後傾（Backseat）で板の先端（トップ）が浮いている</td>
+                <td data-ja="両手を前に構え、すねでブーツ前面を軽く押したまま滑る" data-en="Hold hands in front and lightly press shins against boot tongues">両手を前に構え、すねでブーツ前面を軽く押したまま滑る</td>
+              </tr>
+              <tr>
+                <td data-ja="いくら回しても直進する" data-en="Twisting body but going straight">いくら回しても直進する</td>
+                <td data-ja="板が平ら（フラット）なままでエッジ角がついていない" data-en="Skis stay flat with no edging angle">板が平ら（フラット）なままでエッジ角がついていない</td>
+                <td data-ja="外側の膝をわずかに内側へ倒してエッジを食い込ませる" data-en="Roll outside knee slightly inward to engage the edge">外側の膝をわずかに内側へ倒してエッジを食い込ませる</td>
+              </tr>
+              <tr>
+                <td data-ja="ターン後半で失速・転倒" data-en="Stalls or falls exiting turn">ターン後半で失速・転倒</td>
+                <td data-ja="内足に体重が残り、外足が雪面を押せていない（内倒）" data-en="Weight stays on inside ski, washing out outside edge">内足に体重が残り、外足が雪面を押せていない（内倒）</td>
+                <td data-ja="曲がりたい方向と反対の足（外足）に体重の7〜8割を預ける" data-en="Transfer 70–80% load onto the outside ski">曲がりたい方向と反対の足（外足）に体重の7〜8割を預ける</td>
+              </tr>
+              <tr>
+                <td data-ja="急に逆側へ引っかかる" data-en="Suddenly catches an edge">急に逆側へ引っかかる</td>
+                <td data-ja="視線が自分の板や真下に落ちている" data-en="Looking down directly at skis instead of ahead">視線が自分の板や真下に落ちている</td>
+                <td data-ja="足元を見ず、10〜15m先の進みたい方向へ先に顔を向ける" data-en="Look 10–15m ahead toward your intended path">足元を見ず、10〜15m先の進みたい方向へ先に顔を向ける</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04: Flat Terrain & Pole Propulsion -->
+      <section class="chapter" id="ch04">
+        <div class="chapter-head">
+          <span class="ch-code">04</span>
+          <h2 data-ja="平地移動のコツ＆ストックの使い方（F cos θ とV字スケーティング）" data-en="Flat Terrain & Pole Propulsion (F cos θ & V-Skating)">平地移動のコツ＆ストックの使い方（F cos θ とV字スケーティング）</h2>
+        </div>
+        <p class="chapter-lead" data-ja="スピードに合わせてストックの角度 θ を変えます。平地（Cat-track）では後ろへ寝かせて水平推進成分 F cos θ を最大化し、高速時は立てて突いてリズム取りとバランス保持に専念します。" data-en="Adjust pole angle θ to your speed. On flats (Cat-track), angle poles backward to maximize horizontal thrust F cos θ. At high speed, plant upright strictly for turn rhythm and balance.">スピードに合わせてストックの角度 θ を変えます。平地（Cat-track）では後ろへ寝かせて水平推進成分 F cos θ を最大化し、高速時は立てて突いてリズム取りとバランス保持に専念します。</p>
+
+        <div class="grid-2">
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="ストック角度 θ と推進成分 F cos θ" data-en="Pole Angle θ & Thrust F cos θ">ストック角度 θ と推進成分 F cos θ</span>
+              <span class="tag tag-primary" id="poleModeTag">FLAT / LOW SPEED</span>
+            </div>
+            <svg id="poleSvg" viewBox="0 0 420 230" aria-label="Pole propulsion vector diagram"></svg>
+            <div class="ctrl-row" style="margin-top:4px;margin-bottom:4px;">
+              <label class="ctrl-label" for="poleAngleRange">
+                <span data-ja="雪面との角度 θ（寝かせる ⇄ 立てる）" data-en="Angle from Snow θ (Low ⇄ Upright)">雪面との角度 θ（寝かせる ⇄ 立てる）</span>
+                <span class="ctrl-val" id="poleAngleVal">32°</span>
+              </label>
+              <input type="range" id="poleAngleRange" min="20" max="82" value="32" oninput="updatePole()" />
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-ja="水平推進力 F cos θ" data-en="Horizontal Thrust F cos θ">水平推進力 F cos θ</span>
+                <span id="poleCosVal" class="mono">85%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="poleCosBar" style="width:85%;background:var(--ideal);"></div></div>
+            </div>
+            <div class="bar-row" style="margin-bottom:2px;">
+              <div class="bar-meta">
+                <span data-ja="上下の支え F sin θ" data-en="Vertical / Rhythm F sin θ">上下の支え F sin θ</span>
+                <span id="poleSinVal" class="mono">53%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="poleSinBar" style="width:53%;background:var(--primary);"></div></div>
+            </div>
+            <p id="poleTip" style="margin:6px 0 0;font-size:13px;color:var(--muted);"></p>
+          </div>
+
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="V字スケーティング（約18°交互蹴り）" data-en="V-Skating (~18° Alternating Push)">V字スケーティング（約18°交互蹴り）</span>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskatePlayBtn" onclick="toggleVskatePlay()">⏸ Pause</button>
+            </div>
+            <svg id="vskateSvg" viewBox="0 0 420 230" aria-label="V-skating top-down animation"></svg>
+            <ul class="clean-list">
+              <li data-ja="<strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。" data-en="<strong>Ski angle:</strong> Open tips into an ~18° V-shape with heels close together."><strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。</li>
+              <li data-ja="<strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。" data-en="<strong>Weight transfer:</strong> Push diagonally back with one inside edge while fully shifting weight onto the gliding ski."><strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。</li>
+              <li data-ja="<strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。" data-en="<strong>Cat-track rule:</strong> Push proactively before stopping completely, leaning your navel forward rather than using arms alone."><strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== TAB 02: Prep, Safety & DOMS ===================== -->
+    <div id="tab2" class="tab-panel">
+
+      <!-- 05: Gear & Rentals -->
+      <section class="chapter" id="ch05">
+        <div class="chapter-head">
+          <span class="ch-code">05</span>
+          <h2 data-ja="道具の選び方・使い方・持ち方 ＆ レンタル選び" data-en="Gear Selection, Handling & Rental Guide">道具の選び方・使い方・持ち方 ＆ レンタル選び</h2>
+        </div>
+        <p class="chapter-lead" data-ja="初心者は「扱いやすさ」と「安全」を最優先に。身長と普段の靴サイズから適正目安を計算できます。" data-en="Prioritize forgiveness and safety for your first days. Enter your height and regular shoe size for quick baseline estimates.">初心者は「扱いやすさ」と「安全」を最優先に。身長と普段の靴サイズから適正目安を計算できます。</p>
+
+        <div class="stage" style="background:var(--surface);">
+          <div class="grid-2">
+            <div class="ctrl-row" style="margin-bottom:0;">
+              <label class="ctrl-label" for="heightRange">
+                <span data-ja="身長（Height）" data-en="Height">身長（Height）</span>
+                <span class="ctrl-val" id="heightVal">170 cm</span>
+              </label>
+              <input type="range" id="heightRange" min="145" max="195" value="170" oninput="updateGearCalc()" />
+            </div>
+            <div class="ctrl-row" style="margin-bottom:0;">
+              <label class="ctrl-label" for="footRange">
+                <span data-ja="普段の靴サイズ（Foot Size）" data-en="Regular Shoe Size">普段の靴サイズ（Foot Size）</span>
+                <span class="ctrl-val" id="footVal">26.0 cm</span>
+              </label>
+              <input type="range" id="footRange" min="22.0" max="30.0" step="0.5" value="26.0" oninput="updateGearCalc()" />
+            </div>
+          </div>
+
+          <div class="calc-result-grid">
+            <div class="calc-card">
+              <div class="calc-card-title" data-ja="初心者スキー板" data-en="Beginner Skis">初心者スキー板</div>
+              <div class="calc-card-val" id="calcSki">155–160 cm</div>
+              <div class="calc-card-note" data-ja="身長 -10〜-15cm・柔らかめ" data-en="Height -10 to -15 cm, soft flex">身長 -10〜-15cm・柔らかめ</div>
+            </div>
+            <div class="calc-card">
+              <div class="calc-card-title" data-ja="スキーブーツ" data-en="Ski Boots">スキーブーツ</div>
+              <div class="calc-card-val" id="calcBoot">26.0 cm</div>
+              <div class="calc-card-note" data-ja="普段の靴とジャストサイズ" data-en="True to size — never oversized">普段の靴とジャストサイズ</div>
+            </div>
+            <div class="calc-card">
+              <div class="calc-card-title" data-ja="ストック" data-en="Ski Poles">ストック</div>
+              <div class="calc-card-val" id="calcPole">115 cm</div>
+              <div class="calc-card-note" data-ja="逆さ持ちで肘90°が正解" data-en="90° elbow check upside down">逆さ持ちで肘90°が正解</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-ja="道具" data-en="Gear">道具</th>
+                <th data-ja="初心者向け・選び方の基準" data-en="Beginner Selection">初心者向け・選び方の基準</th>
+                <th data-ja="避けるべきNG例" data-en="Avoid">避けるべきNG例</th>
+                <th data-ja="使い方・持ち方のポイント" data-en="Handling & Usage Tips">使い方・持ち方のポイント</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-ja="スキー板" data-en="Skis">スキー板</td>
+                <td data-ja="身長より10〜15cm短め・柔らかめ" data-en="10–15 cm shorter than height, soft flex">身長より10〜15cm短め・柔らかめ</td>
+                <td data-ja="長く硬い上級者用板" data-en="Long, stiff expert skis">長く硬い上級者用板</td>
+                <td data-ja="装着は平らな場所で「つま先→かかと」。運ぶ時は滑走面を合わせてブレーキ同士を噛ませ1束にし、混雑時は縦抱え。" data-en="Step in on flat snow (toe → heel). Carry base-to-base with brakes interlocked; hold vertically in crowds.">装着は平らな場所で「つま先→かかと」。運ぶ時は滑走面を合わせてブレーキ同士を噛ませ1束にし、混雑時は縦抱え。</td>
+              </tr>
+              <tr>
+                <td data-ja="スキーブーツ" data-en="Boots">スキーブーツ</td>
+                <td data-ja="普段の靴とジャストサイズ" data-en="True to regular shoe size">普段の靴とジャストサイズ</td>
+                <td data-ja="痛みを恐れて大きめを選ぶこと" data-en="Sizing up out of fear of tightness">痛みを恐れて大きめを選ぶこと</td>
+                <td data-ja="履く時は足首→すねの順に締める。締めすぎは血行不良・冷えの原因。" data-en="Buckle ankle first, then shin. Over-tightening restricts circulation and causes cold feet.">履く時は足首→すねの順に締める。締めすぎは血行不良・冷えの原因。</td>
+              </tr>
+              <tr>
+                <td data-ja="ストック" data-en="Poles">ストック</td>
+                <td data-ja="ひじ90度で逆さ持ち・バスケット下が水平になる長さ" data-en="90° elbow angle when held upside down below basket">ひじ90度で逆さ持ち・バスケット下が水平になる長さ</td>
+                <td data-ja="長すぎるストック（後傾を誘発）" data-en="Poles that are too long (induce backseat)">長すぎるストック（後傾を誘発）</td>
+                <td data-ja="ストラップは「下から」通して握る。リフト乗車時は引っかかり防止で手を抜く。" data-en="Pass hands up through straps from underneath. Remove straps on chairlifts to prevent snagging.">ストラップは「下から」通して握る。リフト乗車時は引っかかり防止で手を抜く。</td>
+              </tr>
+              <tr>
+                <td data-ja="ヘルメット等" data-en="Helmet & Optics">ヘルメット等</td>
+                <td data-ja="フィットするヘルメット＋曇り止めゴーグル＋防水グローブ" data-en="Snug helmet + anti-fog goggles + waterproof gloves">フィットするヘルメット＋曇り止めゴーグル＋防水グローブ</td>
+                <td data-ja="ニット帽・サングラスのみ" data-en="Beanie only / thin sunglasses only">ニット帽・サングラスのみ</td>
+                <td data-ja="頭部保護・紫外線（雪目）防止・エッジ切り傷予防に必須。" data-en="Essential for head safety, snow-blindness UV protection, and preventing edge cuts.">頭部保護・紫外線（雪目）防止・エッジ切り傷予防に必須。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:18px 0 10px;font-size:15px;" data-ja="レンタル窓口の選び方（最安値より「即交換できるか」が最優先）" data-en="Choosing a Rental Shop (Instant Boot Swaps Beat Lowest Price)">レンタル窓口の選び方（最安値より「即交換できるか」が最優先）</h3>
+        <div class="grid-3">
+          <div class="info-box ideal">
+            <h3><span class="tag tag-ideal" data-ja="おすすめ" data-en="BEST">おすすめ</span> <span data-ja="スキー場内公式" data-en="Slopeside Official">スキー場内公式</span></h3>
+            <p data-ja="ゲレンデ直結で、ブーツが痛くなったらその場ですぐ交換可能。Web事前予約で朝の待ち時間も短縮でき、完全初心者・日帰りに最も快適。" data-en="Right at the base — swap painful boots immediately. Pre-book online to skip morning queues. Best for beginners & day trips.">ゲレンデ直結で、ブーツが痛くなったらその場ですぐ交換可能。Web事前予約で朝の待ち時間も短縮でき、完全初心者・日帰りに最も快適。</p>
+          </div>
+          <div class="info-box">
+            <h3 data-ja="近隣・宿提携店" data-en="Nearby / Hotel Partner">近隣・宿提携店</h3>
+            <p data-ja="前日受取や価格面で有利だが、滑走中に靴が痛くなった際の現地交換に手間がかかる。" data-en="Convenient for prior-day pickup and pricing, but mid-day swaps take extra travel.">前日受取や価格面で有利だが、滑走中に靴が痛くなった際の現地交換に手間がかかる。</p>
+          </div>
+          <div class="info-box">
+            <h3 data-ja="事前宅配" data-en="Delivery Rental">事前宅配</h3>
+            <p data-ja="適正サイズとフィット感を把握済みの中級者以降向け。" data-en="Best suited for intermediates who already know their exact size and fit.">適正サイズとフィット感を把握済みの中級者以降向け。</p>
+          </div>
+        </div>
+        <div class="info-box warn" style="margin-top:12px;">
+          <p data-ja="<strong>カウンター申告の鉄則：</strong>見栄を張らず「初心者・実寸（身長・体重・靴サイズ）」を正確に申告する。転倒時に板が外れるビンディング解放値の安全設定に直結します。" data-en="<strong>Honest counter declaration:</strong> Always state 'beginner' and exact height, weight, and shoe size — it directly determines safe binding DIN release settings."><strong>カウンター申告の鉄則：</strong>見栄を張らず「初心者・実寸（身長・体重・靴サイズ）」を正確に申告する。転倒時に板が外れるビンディング解放値の安全設定に直結します。</p>
+        </div>
+      </section>
+
+      <!-- 06: Injury & Alcohol -->
+      <section class="chapter" id="ch06">
+        <div class="chapter-head">
+          <span class="ch-code">06</span>
+          <h2 data-ja="怪我の予防とお酒のルール" data-en="Injury Prevention & Alcohol Rules">怪我の予防とお酒のルール</h2>
+        </div>
+        <p class="chapter-lead" data-ja="筋力と集中力が落ちた14時前後に後傾転倒すると、膝（靭帯）を痛めやすくなります。休憩と15時撤退ラインを先に決め、飲酒は滑走後のアフタースキー（Apres-ski）へ。" data-en="Knee injuries spike around 14:00 when fatigue and backseat falls coincide. Pre-plan rest breaks and a 15:00 cutoff, and keep alcohol strictly for Apres-ski.">筋力と集中力が落ちた14時前後に後傾転倒すると、膝（靭帯）を痛めやすくなります。休憩と15時撤退ラインを先に決め、飲酒は滑走後のアフタースキー（Apres-ski）へ。</p>
+
+        <div class="stage">
+          <div class="stage-title">
+            <span data-ja="時間帯別 疲労・怪我リスク曲線（08:30–16:30）" data-en="Time-of-Day Fatigue & Knee Risk Curve">時間帯別 疲労・怪我リスク曲線（08:30–16:30）</span>
+            <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="fatiguePlayBtn" onclick="toggleFatiguePlay()">▶ Play</button>
+          </div>
+          <svg id="fatigueSvg" viewBox="0 0 740 240" aria-label="Time of day fatigue risk curve"></svg>
+          <div class="ctrl-row" style="margin-bottom:0;">
+            <label class="ctrl-label" for="timeRange">
+              <span data-ja="現在時刻シミュレーション" data-en="Time of Day Scrubber">現在時刻シミュレーション</span>
+              <span class="ctrl-val" id="timeVal">14:00</span>
+            </label>
+            <input type="range" id="timeRange" min="0" max="480" value="330" step="15" oninput="updateFatigue()" />
+          </div>
+          <div id="fatigueStatus" class="info-box danger"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="info-box">
+            <h3 data-ja="安全な転び方 ＆ ゲレンデ優先ルール" data-en="Safe Falling & Right-of-Way">安全な転び方 ＆ ゲレンデ優先ルール</h3>
+            <ul class="clean-list">
+              <li data-ja="<strong>手をつかない：</strong>手首・肩の骨折を防ぐため腕は体へ引き寄せる。" data-en="<strong>No outstretched hands:</strong> Keep arms tucked to protect wrists and shoulders."><strong>手をつかない：</strong>手首・肩の骨折を防ぐため腕は体へ引き寄せる。</li>
+              <li data-ja="<strong>板で無理に止めない：</strong>斜面の上側（山側）へお尻から倒れて滑るように減速。" data-en="<strong>Don't fight with skis:</strong> Fall uphill hip-first and let friction slow you gently."><strong>板で無理に止めない：</strong>斜面の上側（山側）へお尻から倒れて滑るように減速。</li>
+              <li data-ja="<strong>下方滑走者優先：</strong>下を滑る人には後ろが見えない。追い抜き時は十分な距離をとる。" data-en="<strong>Downhill skier right-of-way:</strong> Skiers below cannot see behind them."><strong>下方滑走者優先：</strong>下を滑る人には後ろが見えない。追い抜き時は十分な距離をとる。</li>
+              <li data-ja="<strong>停止はコース端：</strong>休憩・待ち合わせは見通しの良い端のみ。" data-en="<strong>Stop at trail edges:</strong> Never pause in the middle or below blind rollers."><strong>停止はコース端：</strong>休憩・待ち合わせは見通しの良い端のみ。</li>
+            </ul>
+          </div>
+          <div class="info-box danger">
+            <h3 data-ja="お酒とスキー（滑走前・昼食時の飲酒厳禁）" data-en="Alcohol & Skiing (Strictly Apres-ski)">お酒とスキー（滑走前・昼食時の飲酒厳禁）</h3>
+            <ul class="clean-list">
+              <li data-ja="<strong>① 反応・判断の遅れ：</strong>わずかな量でもエッジ操作・回避が遅れる。" data-en="<strong>1. Delayed reaction:</strong> Even small amounts slow edge recovery and obstacle avoidance."><strong>① 反応・判断の遅れ：</strong>わずかな量でもエッジ操作・回避が遅れる。</li>
+              <li data-ja="<strong>② 隠れ低体温症：</strong>血管拡張で温かく感じるが実際は熱が急速に逃げる。" data-en="<strong>2. Hidden hypothermia:</strong> Vasodilation feels warm while accelerating core heat loss."><strong>② 隠れ低体温症：</strong>血管拡張で温かく感じるが実際は熱が急速に逃げる。</li>
+              <li data-ja="<strong>③ 脱水・足つり：</strong>利尿作用で水分・電解質が失われ攣りやすくなる。" data-en="<strong>3. Dehydration & cramps:</strong> Diuretic effect drains fluids and triggers leg cramps."><strong>③ 脱水・足つり：</strong>利尿作用で水分・電解質が失われ攣りやすくなる。</li>
+              <li data-ja="<strong>④ 過失・補償不利：</strong>事故時に保険・補償が不利になる。滑走後・温泉のあとで楽しむのが鉄則。" data-en="<strong>4. Liability risk:</strong> Compromises insurance claims. Save drinks for Apres-ski after bathing."><strong>④ 過失・補償不利：</strong>事故時に保険・補償が不利になる。滑走後・温泉のあとで楽しむのが鉄則。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07: DOMS -->
+      <section class="chapter" id="ch07">
+        <div class="chapter-head">
+          <span class="ch-code">07</span>
+          <h2 data-ja="筋肉痛（DOMS）対策" data-en="Muscle Soreness (DOMS) Prevention">筋肉痛（DOMS）対策</h2>
+        </div>
+        <p class="chapter-lead" data-ja="翌日の激しい太もも痛の主因は、後傾姿勢で大腿四頭筋にブレーキがかかり続ける伸張性収縮（エキセントリック負荷）です。骨格で体重を支えるだけで疲労は劇的に減ります。" data-en="Next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Stacking bones over boots dramatically cuts muscular strain.">翌日の激しい太もも痛の主因は、後傾姿勢で大腿四頭筋にブレーキがかかり続ける伸張性収縮（エキセントリック負荷）です。骨格で体重を支えるだけで疲労は劇的に減ります。</p>
+
+        <div class="btn-group">
+          <button type="button" class="pill-btn active-ideal" id="domsSkeletalBtn" onclick="setDomsMode('skeletal')" data-ja="✓ 骨格支持（低負荷）" data-en="✓ Skeletal Support (Low Load)">✓ 骨格支持（低負荷）</button>
+          <button type="button" class="pill-btn" id="domsBackBtn" onclick="setDomsMode('backseat')" data-ja="⚠ 後傾エキセントリック負荷（高負荷）" data-en="⚠ Backseat Eccentric Load (High)">⚠ 後傾エキセントリック負荷（高負荷）</button>
+        </div>
+
+        <div class="grid-asym">
+          <div class="stage">
+            <svg id="domsSvg" viewBox="0 0 460 250" aria-label="DOMS muscle stress comparison"></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="info-box primary">
+              <h3 data-ja="Before（滑る前5分）" data-en="Before (5-min Warmup)">Before（滑る前5分）</h3>
+              <p data-ja="足首回し・股関節スイング・軽いスクワット10回で動的ウォームアップ。" data-en="Dynamic warmup: ankle circles, leg swings, and 10 light bodyweight squats.">足首回し・股関節スイング・軽いスクワット10回で動的ウォームアップ。</p>
+            </div>
+            <div class="info-box ideal">
+              <h3 data-ja="During（滑走中）" data-en="During (On the Mountain)">During（滑走中）</h3>
+              <p data-ja="すねをブーツに預ける骨格支持が最大の予防策。電解質・水分と糖質をこまめに補給。" data-en="Stack shins into boots for skeletal support. Sip water, electrolytes, and light carbs regularly.">すねをブーツに預ける骨格支持が最大の予防策。電解質・水分と糖質をこまめに補給。</p>
+            </div>
+            <div class="info-box">
+              <h3 data-ja="After（滑走後）" data-en="After (Recovery)">After（滑走後）</h3>
+              <p data-ja="太もも前・お尻・ふくらはぎを各20〜30秒ゆっくり静的ストレッチ。ぬるめの入浴や温泉で血流促進（強い熱感・腫れは冷却）、タンパク質＋炭水化物と十分な睡眠。" data-en="20–30s static stretches for quads, glutes, calves. Warm bath/onsen (ice if hot/swollen), protein + carbs, and solid sleep.">太もも前・お尻・ふくらはぎを各20〜30秒ゆっくり静的ストレッチ。ぬるめの入浴や温泉で血流促進（強い熱感・腫れは冷却）、タンパク質＋炭水化物と十分な睡眠。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== TAB 03: Hakuba47 Route ===================== -->
+    <div id="tab3" class="tab-panel">
+      <section class="chapter" id="ch08">
+        <div class="chapter-head">
+          <span class="ch-code">08</span>
+          <h2 data-ja="白馬47（Hakuba47）初心者攻略ルート" data-en="Hakuba47 Beginner Route Strategy">白馬47（Hakuba47）初心者攻略ルート</h2>
+        </div>
+        <p class="chapter-lead" data-ja="ベースからゴンドラで山上拠点へ上がり、広めの初級バーンで基礎を固めてからロング林間コースへ挑戦します。帰りもゴンドラ下山（Gondola download）が可能なので体力に不安があっても安心です。" data-en="Ride Gondola Line 8 to the alpine hub, drill fundamentals on gentle runs, then progress to the long forest trail. Beginners can also Gondola download anytime when tired.">ベースからゴンドラで山上拠点へ上がり、広めの初級バーンで基礎を固めてからロング林間コースへ挑戦します。帰りもゴンドラ下山（Gondola download）が可能なので体力に不安があっても安心です。</p>
+
+        <div class="btn-group">
+          <button type="button" class="pill-btn active-primary" id="stepBtn1" onclick="setRouteStep(1)" data-ja="STEP 1：ゴンドラ Line 8 (1,456m)" data-en="STEP 1: Gondola Line 8 (1,456m)">STEP 1：ゴンドラ Line 8 (1,456m)</button>
+          <button type="button" class="pill-btn" id="stepBtn2" onclick="setRouteStep(2)" data-ja="STEP 2：R-5 (800m) / R-6 (850m) 反復" data-en="STEP 2: Loop R-5 (800m) / R-6 (850m)">STEP 2：R-5 (800m) / R-6 (850m) 反復</button>
+          <button type="button" class="pill-btn" id="stepBtn3" onclick="setRouteStep(3)" data-ja="STEP 3：R-7 林間ロング (3,600m)" data-en="STEP 3: R-7 Forest Run (3,600m)">STEP 3：R-7 林間ロング (3,600m)</button>
+          <button type="button" class="pill-btn" id="routePlayBtn" onclick="toggleRoutePlay()">⏸ Pause</button>
+        </div>
+
+        <div class="stage">
+          <svg id="hakubaSvg" viewBox="0 0 760 360" aria-label="Hakuba47 beginner route schematic map"></svg>
+        </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="info-box" id="routeCard1">
+            <h3><span class="tag tag-primary">STEP 1</span> <span data-ja="山上拠点へ" data-en="To Alpine Hub">山上拠点へ</span></h3>
+            <p data-ja="ベースからゴンドラ（Line 8・1,456m）で山上へ上がる。初心者は帰りもゴンドラ下山（Gondola download）が可能。" data-en="Take Gondola Line 8 (1,456m) from the base to the top hub. Beginners may ride the gondola back down.">ベースからゴンドラ（Line 8・1,456m）で山上へ上がる。初心者は帰りもゴンドラ下山（Gondola download）が可能。</p>
+          </div>
+          <div class="info-box" id="routeCard2">
+            <h3><span class="tag tag-ideal">STEP 2</span> <span data-ja="基礎反復" data-en="Drill Loops">基礎反復</span></h3>
+            <p data-ja="初級の R-5（800m）と R-6（850m）を中心に、停止・ハの字ターン・重心の3点管理を繰り返し固める。" data-en="Focus on beginner runs R-5 (800m) and R-6 (850m) to lock in braking, wedge turns, and the 3-point CoM anchor.">初級の R-5（800m）と R-6（850m）を中心に、停止・ハの字ターン・重心の3点管理を繰り返し固める。</p>
+          </div>
+          <div class="info-box" id="routeCard3">
+            <h3><span class="tag tag-warn">STEP 3</span> <span data-ja="ロング滑走＆撤退" data-en="Long Run & Exit">ロング滑走＆撤退</span></h3>
+            <p data-ja="余裕が出たら最長 R-7（3,600m・初級林間コース）へ。幅が狭い箇所はスピードを抑えてコース端を滑る。疲れたら迷わずゴンドラ下山。エイブル白馬五竜側へ移動する場合は15時前の戻り時間を逆算する。" data-en="When ready, try R-7 (3,600m beginner forest trail). Slow down on narrow bends and ride the gondola down if tired. Plan pre-15:00 returns if crossing to Able Hakuba Goryu.">余裕が出たら最長 R-7（3,600m・初級林間コース）へ。幅が狭い箇所はスピードを抑えてコース端を滑る。疲れたら迷わずゴンドラ下山。エイブル白馬五竜側へ移動する場合は15時前の戻り時間を逆算する。</p>
+          </div>
+        </div>
+
+        <div class="source-links">
+          <a class="source-link" href="https://surfsnow.jp/guide/htm/r0061gc1.htm" target="_blank" rel="noopener">↗ Surf&amp;Snow Hakuba47</a>
+          <a class="source-link" href="https://www.hakubavalley.com/cms/wp-content/uploads/2024/12/1023_gerende_en_cc2024.pdf" target="_blank" rel="noopener">↗ Hakuba Valley Course Map (PDF)</a>
+          <a class="source-link" href="https://www.skihakuba.com/hakuba47.htm" target="_blank" rel="noopener">↗ SkiHakuba.com Hakuba47</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== TAB 04: Photo Annotator ===================== -->
+    <div id="tab4" class="tab-panel">
+      <section class="chapter" id="ch09">
+        <div class="chapter-head">
+          <span class="ch-code">09</span>
+          <h2 data-ja="写真でフォーム解説（ブラウザ内完結アノテーション）" data-en="Photo Form Annotator (100% Local in Browser)">写真でフォーム解説（ブラウザ内完結アノテーション）</h2>
+        </div>
+        <p class="chapter-lead" data-ja="写真は外部サーバーへ一切送信されません（FileReader + HTML5 Canvas）。重心線・腰ライン・矢印・スタンプを重ねて PNG 保存し、友達へのフィードバックや AI コーチへの質問にそのまま使えます。" data-en="Your photos never leave your browser (FileReader + HTML5 Canvas). Overlay CoM plumb lines, hip lines, arrows, and coaching stamps, then export a PNG.">写真は外部サーバーへ一切送信されません（FileReader + HTML5 Canvas）。重心線・腰ライン・矢印・スタンプを重ねて PNG 保存し、友達へのフィードバックや AI コーチへの質問にそのまま使えます。</p>
+
+        <div class="annot-toolbar">
+          <label class="file-label">
+            <span data-ja="📷 写真を開く / 撮影" data-en="📷 Open / Capture Photo">📷 写真を開く / 撮影</span>
+            <input type="file" id="photoInput" accept="image/*" />
+          </label>
+          <button type="button" class="pill-btn" onclick="loadSampleSkier()" data-ja="サンプル図を表示" data-en="Load Sample Skier">サンプル図を表示</button>
+          <button type="button" class="pill-btn" onclick="undoAnnot()" data-ja="↩ 1つ戻す" data-en="↩ Undo">↩ 1つ戻す</button>
+          <button type="button" class="pill-btn" onclick="clearAnnot()" data-ja="🗑 クリア" data-en="🗑 Clear">🗑 クリア</button>
+          <button type="button" class="pill-btn active-ideal" onclick="downloadAnnot()" data-ja="⬇ PNG保存" data-en="⬇ Save PNG">⬇ PNG保存</button>
+
+          <div class="swatch-group" aria-label="Annotation color">
+            <button type="button" class="swatch active" data-color="#DF4A26" style="background:#DF4A26;" onclick="setAnnotColor(this,'#DF4A26')" aria-label="Vermilion"></button>
+            <button type="button" class="swatch" data-color="#158056" style="background:#158056;" onclick="setAnnotColor(this,'#158056')" aria-label="Emerald"></button>
+            <button type="button" class="swatch" data-color="#2563A6" style="background:#2563A6;" onclick="setAnnotColor(this,'#2563A6')" aria-label="Glacier Blue"></button>
+            <button type="button" class="swatch" data-color="#C97A10" style="background:#C97A10;" onclick="setAnnotColor(this,'#C97A10')" aria-label="Amber"></button>
+          </div>
+        </div>
+
+        <div class="btn-group" id="annotToolGroup" role="group" aria-label="Annotation tools">
+          <button type="button" class="pill-btn active" data-tool="plumb" onclick="setAnnotTool(this,'plumb')" data-ja="│ 重心線 (CoM Plumb)" data-en="│ CoM Plumb Line">│ 重心線 (CoM Plumb)</button>
+          <button type="button" class="pill-btn" data-tool="line" onclick="setAnnotTool(this,'line')" data-ja="／ 腰・肩ライン" data-en="／ Hip/Shoulder Line">／ 腰・肩ライン</button>
+          <button type="button" class="pill-btn" data-tool="arrow" onclick="setAnnotTool(this,'arrow')" data-ja="↗ 矢印" data-en="↗ Arrow">↗ 矢印</button>
+          <button type="button" class="pill-btn" data-tool="stamp:CoM" onclick="setAnnotTool(this,'stamp:CoM')">● CoM</button>
+          <button type="button" class="pill-btn" data-tool="stamp:OK" onclick="setAnnotTool(this,'stamp:OK')">✓ OK</button>
+          <button type="button" class="pill-btn" data-tool="stamp:Backseat" onclick="setAnnotTool(this,'stamp:Backseat')" data-ja="⚠ 後傾 Backseat" data-en="⚠ Backseat">⚠ 後傾 Backseat</button>
+          <button type="button" class="pill-btn" data-tool="stamp:Hands Fwd" onclick="setAnnotTool(this,'stamp:Hands Fwd')" data-ja="→ 手を前へ" data-en="→ Hands Fwd">→ 手を前へ</button>
+          <button type="button" class="pill-btn" data-tool="stamp:Edge" onclick="setAnnotTool(this,'stamp:Edge')" data-ja="◢ エッジ角" data-en="◢ Edge">◢ エッジ角</button>
+        </div>
+
+        <div class="canvas-shell">
+          <canvas id="annotCanvas" width="840" height="500"></canvas>
+        </div>
+
+        <div class="info-box primary" style="margin-top:14px;">
+          <h3 data-ja="AIチャットで詳細フォーム診断を受けるには" data-en="Want Automated AI Form Feedback?">AIチャットで詳細フォーム診断を受けるには</h3>
+          <p><span data-ja="写真や動画を Gemini / Claude / ChatGPT へ送り、同梱のスキル定義（" data-en="Upload your photo or video to Gemini, Claude, or ChatGPT with the included skill definition (">写真や動画を Gemini / Claude / ChatGPT へ送り、同梱のスキル定義（</span><a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">skills/adult-ski-coach/SKILL.md</a><span data-ja="）を読み込ませると、足裏・腰・両手の3点から具体的な改善キューを1つに絞って返します。" data-en=") to receive a focused 3-point CoM diagnosis and one immediate cue for your next run.">）を読み込ませると、足裏・腰・両手の3点から具体的な改善キューを1つに絞って返します。</span></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Ski 101</strong> — <span data-ja="大人向けスキー初心者ロジカル図解ガイド" data-en="Adult Beginner Logical Ski Guide">大人向けスキー初心者ロジカル図解ガイド</span>
+    </div>
+    <div>
+      <a href="https://github.com/n0531m/ski-101" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> ·
+      <span data-ja="Static Hosting 完結" data-en="Static Hosting Ready">Static Hosting 完結</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ================= GLOBAL STATE ================= */
+    const state = {
+      lang: 'ja',
+      tab: 'tab1',
+      comMode: 'ideal',
+      turnMode: 'backseat',
+      domsMode: 'skeletal',
+      wedgePlaying: true,
+      wedgePhase: 0,
+      carvePlaying: true,
+      carvePhase: 0,
+      vskatePlaying: true,
+      vskatePhase: 0,
+      fatiguePlaying: false,
+      routeStep: 1,
+      routePlaying: true,
+      routePhase: 0,
+      annotTool: 'plumb',
+      annotColor: '#DF4A26'
+    };
+
+    const t = (ja, en) => (state.lang === 'ja' ? ja : en);
+
+    /* ================= LANGUAGE & TABS ================= */
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.title = lang === 'ja'
+        ? 'Ski 101 — 大人向けスキー初心者ロジカル図解ガイド | Logical Ski Guide'
+        : 'Ski 101 — Logical Physics-First Ski Guide for Adult Beginners';
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-ja][data-en]').forEach(el => {
+        const val = el.getAttribute(`data-${lang}`);
+        if (val === null) return;
+        if (val.includes('<')) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      });
+
+      // Re-render all dynamic visuals & labels
+      renderCom();
+      updateGlide();
+      updateWedge();
+      updateCarve();
+      renderTurnCompare();
+      updatePole();
+      renderVskate();
+      updateGearCalc();
+      updateFatigue();
+      renderDoms();
+      renderHakuba();
+      updatePlayButtons();
+    }
+
+    function switchTab(tabId) {
+      state.tab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updatePlayButtons() {
+      document.getElementById('wedgePlayBtn').textContent = state.wedgePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
+      document.getElementById('carvePlayBtn').textContent = state.carvePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
+      document.getElementById('vskatePlayBtn').textContent = state.vskatePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
+      document.getElementById('fatiguePlayBtn').textContent = state.fatiguePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
+      document.getElementById('routePlayBtn').textContent = state.routePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
+    }
+
+    /* ================= 00: CoM 3-POINT ================= */
+    function setComMode(mode) {
+      state.comMode = mode;
+      document.getElementById('comIdealBtn').className = 'pill-btn' + (mode === 'ideal' ? ' active-ideal' : '');
+      document.getElementById('comBackBtn').className = 'pill-btn' + (mode === 'backseat' ? ' active-warn' : '');
+      document.getElementById('comInsideBtn').className = 'pill-btn' + (mode === 'inside' ? ' active-warn' : '');
+      renderCom();
+    }
+
+    function renderCom() {
+      const m = state.comMode;
+      const badge = document.getElementById('comStatusBadge');
+      const readout = document.getElementById('comReadout');
+      const svg = document.getElementById('comSvg');
+      const sole = document.getElementById('soleSvg');
+
+      if (m === 'ideal') {
+        badge.className = 'tag tag-ideal';
+        badge.textContent = t('理想', 'IDEAL');
+        readout.className = 'info-box ideal';
+        readout.innerHTML = `<h3>${t('足裏 50/50 中央・腰はブーツ直上', 'Centered Arch · Stacked Hips')}</h3><p>${t('両手が視界に入り、すねがブーツ前面に軽く接地。板のトップ〜テール全体が雪面を噛む。', 'Both hands stay in view and shins rest on boot tongues. Full ski length engages the snow.')}</p>`;
+      } else if (m === 'backseat') {
+        badge.className = 'tag tag-danger';
+        badge.textContent = t('後傾', 'BACKSEAT');
+        readout.className = 'info-box danger';
+        readout.innerHTML = `<h3>${t('かかと荷重 75%・トップ浮き', '75% Heel Load · Tips Lifted')}</h3><p>${t('腰がかかとより後ろへ落ち、手が低下。前輪が浮いた車のように曲がらず太もも前側が疲弊。', 'Hips drop behind heels and hands sink. Unloaded tips resist turning and spike quad burn.')}</p>`;
+      } else {
+        badge.className = 'tag tag-warn';
+        badge.textContent = t('内倒', 'INSIDE LEAN');
+        readout.className = 'info-box warn';
+        readout.innerHTML = `<h3>${t('内足・内側エッジ偏り', 'Inside Ski Overload')}</h3><p>${t('上半身が内側へ倒れ内手が下がる。外足荷重が抜けて横滑り・転倒リスクが上昇。', 'Upper body banks inward and drops the inside hand. Outside edge washes out easily.')}</p>`;
+      }
+
+      // Skier posture SVG
+      if (m === 'ideal') {
+        svg.innerHTML = `
+          <line x1="20" y1="242" x2="440" y2="242" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M90 232 L355 232 Q378 232 390 218" fill="none" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
+          <!-- Boot -->
+          <rect x="200" y="198" width="54" height="32" rx="6" fill="#2563A6"/>
+          <rect x="208" y="176" width="24" height="34" rx="4" fill="#1E4E84" transform="rotate(14 220 210)"/>
+          <!-- Legs -->
+          <line x1="218" y1="196" x2="236" y2="146" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
+          <line x1="236" y1="146" x2="206" y2="108" stroke="#142436" stroke-width="12" stroke-linecap="round"/>
+          <!-- Torso -->
+          <line x1="206" y1="108" x2="236" y2="62" stroke="#2563A6" stroke-width="16" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="246" cy="40" r="14" fill="#142436"/>
+          <rect x="247" y="34" width="12" height="7" rx="3" fill="#BAE6FD"/>
+          <!-- Forward arm frame -->
+          <polyline points="234,74 268,94 294,88" fill="none" stroke="#158056" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="298" cy="87" r="5" fill="#142436"/>
+          <line x1="298" y1="87" x2="245" y2="165" stroke="#4A6075" stroke-width="2.5"/>
+          <!-- CoM plumb line -->
+          <line x1="224" y1="108" x2="224" y2="226" stroke="#DF4A26" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="224" cy="108" r="8" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="224,232 218,220 230,220" fill="#DF4A26"/>
+          <!-- Tip pressure arrows -->
+          <line x1="335" y1="200" x2="335" y2="222" stroke="#158056" stroke-width="2.5"/>
+          <polygon points="335,228 330,218 340,218" fill="#158056"/>
+          <!-- Annotations -->
+          <text x="26" y="42" fill="#142436" font-size="13" font-weight="700">${t('重心線 → 足裏中央（土踏まず）', 'CoM Plumb → Midfoot')}</text>
+          <text x="312" y="84" fill="#158056" font-size="11.5" font-weight="700">${t('両手は視界内', 'Hands in view')}</text>
+          <text x="256" y="182" fill="#2563A6" font-size="11.5" font-weight="700">${t('すねをブーツ前面へ', 'Shins on tongues')}</text>
+          <text x="292" y="194" fill="#158056" font-size="11" font-weight="700">${t('トップ接地OK', 'Tip engaged')}</text>
+          <text x="200" y="122" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="end">CoM</text>
+        `;
+      } else if (m === 'backseat') {
+        svg.innerHTML = `
+          <line x1="20" y1="242" x2="440" y2="242" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M90 232 L340 220 Q368 216 382 198" fill="none" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
+          <!-- Gap under tip -->
+          <rect x="298" y="226" width="84" height="14" fill="#FDF0EC" opacity="0.9"/>
+          <text x="340" y="237" fill="#DF4A26" font-size="10.5" font-weight="700" text-anchor="middle">${t('トップ浮き！', 'Tip lifted!')}</text>
+          <!-- Boot -->
+          <rect x="200" y="198" width="54" height="32" rx="6" fill="#2563A6"/>
+          <rect x="206" y="176" width="24" height="34" rx="4" fill="#1E4E84" transform="rotate(-6 218 210)"/>
+          <!-- Legs backseat -->
+          <line x1="210" y1="196" x2="212" y2="148" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
+          <line x1="212" y1="148" x2="150" y2="122" stroke="#142436" stroke-width="12" stroke-linecap="round"/>
+          <!-- Torso leaning back -->
+          <line x1="150" y1="122" x2="138" y2="70" stroke="#2563A6" stroke-width="16" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="136" cy="48" r="14" fill="#142436"/>
+          <rect x="140" y="42" width="12" height="7" rx="3" fill="#BAE6FD"/>
+          <!-- Arms dropped back -->
+          <polyline points="144,82 152,118 164,148" fill="none" stroke="#DF4A26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="164" cy="152" r="5" fill="#142436"/>
+          <!-- CoM plumb behind heel -->
+          <line x1="150" y1="122" x2="150" y2="226" stroke="#DF4A26" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="150" cy="122" r="8" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="150,232 144,220 156,220" fill="#DF4A26"/>
+          <!-- Warning highlight quad -->
+          <line x1="204" y1="144" x2="158" y2="124" stroke="#DF4A26" stroke-width="4" stroke-linecap="round"/>
+          <!-- Labels -->
+          <text x="190" y="42" fill="#DF4A26" font-size="13" font-weight="700">${t('腰がかかとより後方へ落下', 'Hips dropped behind heels')}</text>
+          <text x="22" y="162" fill="#DF4A26" font-size="11.5" font-weight="700">${t('手が下がる', 'Hands dropped')}</text>
+          <text x="226" y="150" fill="#DF4A26" font-size="11" font-weight="700">${t('太もも前側に激負荷', 'Quad overload')}</text>
+          <text x="134" y="218" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="end">${t('かかと荷重', 'Heel heavy')}</text>
+        `;
+      } else {
+        // Front view inside lean
+        svg.innerHTML = `
+          <line x1="20" y1="242" x2="440" y2="242" stroke="#CBD5E1" stroke-width="2"/>
+          <text x="24" y="34" fill="#C97A10" font-size="13" font-weight="700">${t('正面ビュー：ターン内側へ傾きすぎ（内倒）', 'Front View: Banking Inside Turn (Inside lean)')}</text>
+          <!-- Turn arc arrow -->
+          <path d="M90 120 Q70 150 90 180" fill="none" stroke="#4A6075" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="36" y="154" fill="#4A6075" font-size="11" font-weight="600">${t('ターン内側', 'Inside')}</text>
+          <!-- Skis -->
+          <rect x="172" y="226" width="28" height="10" rx="3" fill="#142436"/>
+          <rect x="260" y="226" width="28" height="10" rx="3" fill="#142436"/>
+          <!-- Washout sparks -->
+          <path d="M294 234 L318 228 M296 238 L322 238" stroke="#DF4A26" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="328" y="232" fill="#DF4A26" font-size="11" font-weight="700">${t('外エッジが抜ける！', 'Outside ski slips!')}</text>
+          <!-- Legs banked inward -->
+          <line x1="186" y1="226" x2="176" y2="162" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
+          <line x1="274" y1="226" x2="230" y2="162" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
+          <!-- Torso leaning sharply left (inside) -->
+          <line x1="202" y1="162" x2="162" y2="96" stroke="#2563A6" stroke-width="22" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="152" cy="70" r="14" fill="#142436"/>
+          <rect x="142" y="65" width="20" height="7" rx="3" fill="#BAE6FD"/>
+          <!-- Inside hand dropped -->
+          <line x1="158" y1="104" x2="122" y2="162" stroke="#DF4A26" stroke-width="7" stroke-linecap="round"/>
+          <text x="108" y="182" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="middle">${t('内手が下がる', 'Inside hand drops')}</text>
+          <!-- Outside arm up -->
+          <line x1="184" y1="100" x2="246" y2="90" stroke="#4A6075" stroke-width="7" stroke-linecap="round"/>
+          <!-- CoM plumb falling inside -->
+          <line x1="182" y1="126" x2="182" y2="226" stroke="#C97A10" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="182" cy="126" r="8" fill="#C97A10" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="182,232 176,220 188,220" fill="#C97A10"/>
+          <text x="260" y="132" fill="#4A6075" font-size="11.5" font-weight="600">${t('外足に荷重できない', 'Cannot load outside ski')}</text>
+        `;
+      }
+
+      // Foot sole pressure map
+      const L = m === 'ideal' ? { mid: 0.9, heel: 0.2, toe: 0.35, in: 0.1 }
+              : m === 'backseat' ? { mid: 0.2, heel: 0.95, toe: 0.05, in: 0.1 }
+              : { mid: 0.35, heel: 0.35, toe: 0.15, in: 0.95 };
+      const footShape = (cx, isLeft) => {
+        const insideX = isLeft ? cx + 18 : cx - 18;
+        const fillMain = m === 'ideal' ? '#158056' : m === 'backseat' ? '#DF4A26' : '#C97A10';
+        const showInside = m === 'inside' && isLeft;
+        const dimOpacity = m === 'inside' && !isLeft ? 0.28 : 1;
+        return `
+          <g opacity="${dimOpacity}">
+            <path d="M${cx-22},40 C${cx-24},22 ${cx+24},22 ${cx+22},40 L${cx+20},120 C${cx+20},152 ${cx+18},176 ${cx},178 C${cx-18},176 ${cx-20},152 ${cx-20},120 Z" fill="#F0F4F9" stroke="#94A3B8" stroke-width="2"/>
+            <!-- Toe / ball -->
+            <ellipse cx="${cx}" cy="64" rx="16" ry="18" fill="${fillMain}" opacity="${L.toe}"/>
+            <!-- Midfoot -->
+            <ellipse cx="${cx}" cy="108" rx="17" ry="24" fill="${fillMain}" opacity="${L.mid}"/>
+            <!-- Heel -->
+            <ellipse cx="${cx}" cy="154" rx="15" ry="17" fill="${fillMain}" opacity="${L.heel}"/>
+            ${showInside ? `<ellipse cx="${insideX}" cy="108" rx="9" ry="52" fill="#DF4A26" opacity="0.88"/>` : ''}
+            <text x="${cx}" y="198" font-size="11" font-weight="700" fill="#4A6075" text-anchor="middle">${isLeft ? t('左足(内)', 'L (In)') : t('右足(外)', 'R (Out)')}</text>
+          </g>`;
+      };
+      sole.innerHTML = `
+        <text x="150" y="18" font-size="11" font-weight="700" fill="#6B8094" text-anchor="middle">${t('つま先 ↑  /  かかと ↓', 'Toes ↑  /  Heels ↓')}</text>
+        ${footShape(102, true)}
+        ${footShape(198, false)}
+        ${m === 'inside' ? `<text x="198" y="108" font-size="11" font-weight="700" fill="#DF4A26" text-anchor="middle">${t('抜け', 'Unloaded')}</text>` : ''}
+      `;
+    }
+
+    /* ================= 01: WHY SKIS GLIDE ================= */
+    function updateGlide() {
+      const slopeDeg = Number(document.getElementById('slopeRange').value);
+      const edgeDeg = Number(document.getElementById('edgeRange').value);
+      document.getElementById('slopeVal').textContent = `${slopeDeg}°`;
+      document.getElementById('edgeVal').textContent = `${edgeDeg}°`;
+
+      const g = 9.81;
+      const rad = slopeDeg * Math.PI / 180;
+      const fSin = g * Math.sin(rad);
+      const fCos = g * Math.cos(rad);
+      // Simplified friction model: melt-water film base (0.04) + snow edge shear (~sin²(edge)*0.7)
+      const edgeRad = edgeDeg * Math.PI / 180;
+      const mu = 0.04 + 0.68 * Math.pow(Math.sin(edgeRad), 1.7);
+      const fRes = mu * fCos;
+      const net = fSin - fRes;
+
+      document.getElementById('mSin').textContent = `${fSin.toFixed(2)} m/s²`;
+      document.getElementById('mCos').textContent = `${fCos.toFixed(2)} m/s²`;
+      document.getElementById('driveBarLabel').textContent = fSin.toFixed(2);
+      document.getElementById('resistBarLabel').textContent = fRes.toFixed(2);
+      document.getElementById('driveBar').style.width = `${Math.min(100, (fSin / 6.0) * 100)}%`;
+      document.getElementById('resistBar').style.width = `${Math.min(100, (fRes / 6.0) * 100)}%`;
+
+      const tag = document.getElementById('glideStateTag');
+      const note = document.getElementById('glideNote');
+      if (net > 0.35) {
+        tag.className = 'tag tag-danger';
+        tag.textContent = t('加速中', 'ACCELERATING');
+        note.className = 'info-box danger';
+        note.innerHTML = `<p>${t('フラットに近く極薄の水膜が効いています。スピードを落とすには筋力ではなくエッジ角（α）を上げて雪面抵抗を増やしましょう。', 'Flat skis glide on a microscopic melt-water film. Raise edge angle (α) to add snow shear resistance instead of fighting with muscle.')}</p>`;
+      } else if (net < -0.35) {
+        tag.className = 'tag tag-ideal';
+        tag.textContent = t('減速 / ブレーキ', 'BRAKING');
+        note.className = 'info-box ideal';
+        note.innerHTML = `<p>${t('エッジが雪を削るせん断抵抗が推進力を上回り、自然に減速・停止できます。', 'Edge shear resistance exceeds gravity drive — the ski decelerates and stops smoothly.')}</p>`;
+      } else {
+        tag.className = 'tag tag-primary';
+        tag.textContent = t('ほぼ等速', 'STEADY SPEED');
+        note.className = 'info-box primary';
+        note.innerHTML = `<p>${t('推進力とエッジ抵抗がつり合い、安定したコントロール速度を保てます。', 'Gravity drive and edge resistance balance for steady, controlled cruising.')}</p>`;
+      }
+
+      // Draw slope vector SVG
+      const svg = document.getElementById('glideSvg');
+      const cx = 175, cy = 126;
+      const gLen = 84;
+      const dx = Math.cos(rad), dy = Math.sin(rad);
+      const nx = -dy, ny = dx; // downward perpendicular into slope
+      const sinLen = gLen * Math.sin(rad) * 1.45;
+      const cosLen = gLen * Math.cos(rad) * 0.72;
+      const resLen = Math.min(95, (fRes / 5.5) * 90);
+      const skiX1 = 40, skiY1 = 126 - (cx - skiX1) * Math.tan(rad);
+      const skiX2 = 340, skiY2 = 126 + (skiX2 - cx) * Math.tan(rad);
+
+      const filmThickness = Math.max(1, 5 - edgeDeg / 12);
+      const biteDepth = Math.min(18, (edgeDeg / 55) * 18);
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#DF4A26"/></marker>
+          <marker id="arBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
+          <marker id="arGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
+          <marker id="arDark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#142436"/></marker>
+        </defs>
+        <!-- Snow wedge -->
+        <polygon points="${skiX1},${skiY1} ${skiX2},${skiY2} ${skiX2},265 ${skiX1},265" fill="#EBF2FA" stroke="#94A3B8" stroke-width="1.5"/>
+        <!-- Slope angle label -->
+        <text x="58" y="252" fill="#4A6075" font-size="12" font-weight="700">θ = ${slopeDeg}°</text>
+        <!-- Ski block on slope -->
+        <g transform="translate(${cx},${cy}) rotate(${slopeDeg})">
+          <rect x="-36" y="-8" width="72" height="8" rx="3" fill="#142436"/>
+          <circle cx="0" cy="-16" r="10" fill="#2563A6"/>
+        </g>
+        <!-- Gravity mg -->
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + gLen}" stroke="#142436" stroke-width="2.5" marker-end="url(#arDark)"/>
+        <text x="${cx + 8}" y="${cy + gLen - 2}" fill="#142436" font-size="12" font-weight="700">mg</text>
+        <!-- Normal mg cos θ -->
+        <line x1="${cx}" y1="${cy}" x2="${cx + nx * cosLen}" y2="${cy + ny * cosLen}" stroke="#2563A6" stroke-width="2.2" marker-end="url(#arBlue)"/>
+        <text x="${cx + nx * cosLen - 54}" y="${cy + ny * cosLen + 14}" fill="#2563A6" font-size="11" font-weight="700">mg cos θ</text>
+        <!-- Drive mg sin θ -->
+        <line x1="${cx}" y1="${cy}" x2="${cx + dx * sinLen}" y2="${cy + dy * sinLen}" stroke="#DF4A26" stroke-width="2.8" marker-end="url(#arRed)"/>
+        <text x="${cx + dx * sinLen + 6}" y="${cy + dy * sinLen + 4}" fill="#DF4A26" font-size="11.5" font-weight="700">mg sin θ</text>
+        <!-- Resistance -->
+        <line x1="${cx}" y1="${cy - 8}" x2="${cx - dx * resLen}" y2="${cy - 8 - dy * resLen}" stroke="#158056" stroke-width="2.8" marker-end="url(#arGreen)"/>
+        <text x="${cx - dx * resLen - 6}" y="${cy - 18 - dy * resLen}" fill="#158056" font-size="11" font-weight="700" text-anchor="end">${t('抵抗', 'Resist')}</text>
+        <!-- Micro zoom inset -->
+        <g transform="translate(332,16)">
+          <rect x="0" y="0" width="116" height="92" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="58" y="16" font-size="10" font-weight="700" fill="#4A6075" text-anchor="middle">${t('ミクロ断面 α=' + edgeDeg + '°', 'Micro α=' + edgeDeg + '°')}</text>
+          <rect x="10" y="58" width="96" height="24" rx="2" fill="#DCE7F3"/>
+          <!-- Melt-water layer -->
+          <rect x="10" y="${58 - filmThickness}" width="96" height="${filmThickness}" fill="#38BDF8" opacity="0.8"/>
+          <!-- Tilted ski base -->
+          <g transform="translate(58,${54 + biteDepth * 0.45}) rotate(${-edgeDeg * 0.6})">
+            <rect x="-26" y="-8" width="52" height="8" rx="1.5" fill="#142436"/>
+          </g>
+          <text x="58" y="76" font-size="9.5" font-weight="700" fill="${edgeDeg > 20 ? '#158056' : '#0369A1'}" text-anchor="middle">
+            ${edgeDeg > 20 ? t('雪を削る抵抗↑', 'Shear bite ↑') : t('極薄水膜（低摩擦）', 'Melt-water film')}
+          </text>
+        </g>
+      `;
+    }
+
+    /* ================= 01B: WEDGE BRAKING ================= */
+    function toggleWedgePlay() {
+      state.wedgePlaying = !state.wedgePlaying;
+      updatePlayButtons();
+    }
+
+    function updateWedge() {
+      const deg = Number(document.getElementById('wedgeWidthRange').value);
+      document.getElementById('wedgeWidthVal').textContent = `${deg}°`;
+      const pct = Math.min(100, Math.round((deg / 36) * 95 + 5));
+      document.getElementById('wedgeBrakePct').textContent = `${pct}%`;
+      document.getElementById('wedgeBrakeBar').style.width = `${pct}%`;
+      renderWedge();
+    }
+
+    function renderWedge() {
+      const deg = Number(document.getElementById('wedgeWidthRange').value);
+      const svg = document.getElementById('wedgeSvg');
+      const pulse = 1 + 0.08 * Math.sin(state.wedgePhase * 2);
+      const len = 35 + (deg / 36) * 60;
+      const lat = Math.sin(deg * Math.PI / 180) * len * 1.1;
+      const up = Math.cos(deg * Math.PI / 180) * len * 0.9;
+      const offset = (state.wedgePhase * 22) % 30;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="wGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
+          <marker id="wRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#DF4A26"/></marker>
+          <marker id="wSlate" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748B"/></marker>
+        </defs>
+        <!-- Fall line scrolling dashed background -->
+        <line x1="230" y1="${offset - 20}" x2="230" y2="270" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 10"/>
+        <text x="242" y="256" fill="#64748B" font-size="11" font-weight="700">${t('フォールライン ↓', 'Fall line ↓')}</text>
+        <!-- Snow spray marks -->
+        <circle cx="${165 - deg}" cy="${120 + offset * 0.4}" r="3" fill="#93C5FD" opacity="0.7"/>
+        <circle cx="${295 + deg}" cy="${120 + offset * 0.4}" r="3" fill="#93C5FD" opacity="0.7"/>
+        <!-- Left ski (tips bottom pointing downhill, fist width apart) -->
+        <g transform="translate(212,188) rotate(${deg})">
+          <rect x="-8" y="-110" width="16" height="120" rx="7" fill="#142436"/>
+          <rect x="-3" y="-62" width="6" height="22" rx="2" fill="#2563A6"/>
+        </g>
+        <!-- Right ski -->
+        <g transform="translate(248,188) rotate(${-deg})">
+          <rect x="-8" y="-110" width="16" height="120" rx="7" fill="#142436"/>
+          <rect x="-3" y="-62" width="6" height="22" rx="2" fill="#2563A6"/>
+        </g>
+        <!-- Fist gap indicator -->
+        <line x1="214" y1="205" x2="246" y2="205" stroke="#2563A6" stroke-width="2"/>
+        <text x="230" y="220" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('拳1つ分（重ねない）', 'Fist-width gap')}</text>
+        <!-- Bilateral reaction vectors (inward + uphill) -->
+        <line x1="${184 - deg * 0.7}" y1="142" x2="${184 - deg * 0.7 + lat * pulse}" y2="${142 - up * pulse}" stroke="#158056" stroke-width="2.6" marker-end="url(#wGreen)"/>
+        <line x1="${276 + deg * 0.7}" y1="142" x2="${276 + deg * 0.7 - lat * pulse}" y2="${142 - up * pulse}" stroke="#158056" stroke-width="2.6" marker-end="url(#wGreen)"/>
+        <!-- Lateral cancel indicator -->
+        <line x1="${190 - deg * 0.5}" y1="142" x2="220" y2="142" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#wSlate)"/>
+        <line x1="${270 + deg * 0.5}" y1="142" x2="240" y2="142" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#wSlate)"/>
+        <circle cx="230" cy="142" r="9" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+        <text x="230" y="146" fill="#64748B" font-size="11" font-weight="700" text-anchor="middle">×</text>
+        <!-- Combined uphill braking resultant -->
+        <line x1="230" y1="126" x2="230" y2="${Math.max(24, 126 - up * 1.45 * pulse)}" stroke="#DF4A26" stroke-width="4" marker-end="url(#wRed)"/>
+        <text x="230" y="18" fill="#DF4A26" font-size="12" font-weight="700" text-anchor="middle">${t('合力ブレーキ（斜面の上向き）', 'Resultant Uphill Braking Force')}</text>
+        <text x="72" y="88" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('左板への反力', 'L reaction')}</text>
+        <text x="388" y="88" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('右板への反力', 'R reaction')}</text>
+      `;
+    }
+
+    /* ================= 02: CARVING & SIDECUT ================= */
+    function toggleCarvePlay() {
+      state.carvePlaying = !state.carvePlaying;
+      updatePlayButtons();
+    }
+
+    function updateCarve() {
+      const edge = Number(document.getElementById('carveEdgeRange').value);
+      const outLoad = Number(document.getElementById('outsideLoadRange').value);
+      document.getElementById('carveEdgeVal').textContent = `${edge}°`;
+      document.getElementById('outsideLoadVal').textContent = `${outLoad}%`;
+      const radius = Math.max(6.5, (28 * (50 / Math.max(edge, 6)) * (70 / outLoad)) * 0.55);
+      document.getElementById('turnRadiusVal').textContent = `${radius.toFixed(1)} m`;
+      document.getElementById('loadSplitVal').textContent = `${outLoad} / ${100 - outLoad}`;
+      renderCarve();
+    }
+
+    function renderCarve() {
+      const edge = Number(document.getElementById('carveEdgeRange').value);
+      const outLoad = Number(document.getElementById('outsideLoadRange').value);
+      const svg = document.getElementById('carveSvg');
+      const bend = 6 + (edge / 50) * 34 * (outLoad / 75);
+      const tPos = (Math.sin(state.carvePhase * 0.9) + 1) / 2; // 0..1
+
+      // Quadratic arc path points
+      const p0x = 235, p0y = 235;
+      const pcx = 235 + 150 + bend * 1.1, pcy = 135;
+      const p2x = 235, p2y = 35;
+      const mt = 1 - tPos;
+      const sx = mt * mt * p0x + 2 * mt * tPos * pcx + tPos * tPos * p2x;
+      const sy = mt * mt * p0y + 2 * mt * tPos * pcy + tPos * tPos * p2y;
+
+      svg.innerHTML = `
+        <!-- Left panel: hourglass sidecut geometry -->
+        <text x="102" y="24" fill="#4A6075" font-size="11.5" font-weight="700" text-anchor="middle">${t('くびれ形状（Sidecut）', 'Hourglass Sidecut')}</text>
+        <path d="M84,42 C96,105 96,165 84,228 L120,228 C108,165 108,105 120,42 Z" fill="#EBF2FA" stroke="#142436" stroke-width="2.2"/>
+        <!-- Width callouts -->
+        <line x1="78" y1="54" x2="126" y2="54" stroke="#2563A6" stroke-width="1.5"/>
+        <text x="102" y="70" fill="#2563A6" font-size="10" font-weight="700" text-anchor="middle">${t('太い (Top)', 'Wide Tip')}</text>
+        <line x1="92" y1="135" x2="112" y2="135" stroke="#DF4A26" stroke-width="2"/>
+        <text x="102" y="152" fill="#DF4A26" font-size="10" font-weight="700" text-anchor="middle">${t('細い', 'Waist')}</text>
+        <text x="102" y="218" fill="#2563A6" font-size="10" font-weight="700" text-anchor="middle">${t('太い (Tail)', 'Wide Tail')}</text>
+        <!-- Flex mini-curve -->
+        <path d="M52,250 Q102,${250 - bend * 0.55} 152,250" fill="none" stroke="#158056" stroke-width="3"/>
+        <text x="102" y="264" fill="#158056" font-size="10" font-weight="700" text-anchor="middle">${t('エッジ傾きでしなる', 'Edge flexes into arc')}</text>
+
+        <line x1="196" y1="16" x2="196" y2="254" stroke="#E2E8F0" stroke-width="1.5"/>
+
+        <!-- Right panel: carved arc track -->
+        <text x="330" y="24" fill="#4A6075" font-size="11.5" font-weight="700" text-anchor="middle">${t('エッジが描く円弧レール', 'Carved Snow Rail Arc')}</text>
+        <!-- Straight flat comparison -->
+        <line x1="235" y1="35" x2="235" y2="235" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+        <!-- Carved parallel tracks -->
+        <path d="M${p0x},${p0y} Q${pcx},${pcy} ${p2x},${p2y}" fill="none" stroke="#2563A6" stroke-width="3"/>
+        <path d="M${p0x + 12},${p0y} Q${pcx + 12},${pcy} ${p2x + 12},${p2y}" fill="none" stroke="#158056" stroke-width="3.5"/>
+        <!-- Animated skier dot -->
+        <circle cx="${sx + 6}" cy="${sy}" r="8" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+        <!-- Outside vs Inside bars -->
+        <text x="235" y="255" fill="#158056" font-size="10.5" font-weight="700">${t('外足 ' + outLoad + '%', 'Out ' + outLoad + '%')}</text>
+        <text x="352" y="255" fill="#2563A6" font-size="10.5" font-weight="700">${t('内足 ' + (100 - outLoad) + '%', 'In ' + (100 - outLoad) + '%')}</text>
+      `;
+    }
+
+    /* ================= 03: TURN COMPARE ================= */
+    function setTurnMode(mode) {
+      state.turnMode = mode;
+      document.getElementById('turnBackBtn').className = 'pill-btn' + (mode === 'backseat' ? ' active-warn' : '');
+      document.getElementById('turnNeutralBtn').className = 'pill-btn' + (mode === 'neutral' ? ' active-ideal' : '');
+      renderTurnCompare();
+    }
+
+    function renderTurnCompare() {
+      const svg = document.getElementById('turnCompareSvg');
+      const isBack = state.turnMode === 'backseat';
+      svg.innerHTML = `
+        <!-- Left: Car analogy -->
+        <rect x="20" y="18" width="335" height="184" rx="10" fill="${isBack ? '#FDF0EC' : '#EAF6F0'}" stroke="${isBack ? '#F2C4B7' : '#B7DEC9'}"/>
+        <text x="40" y="46" fill="${isBack ? '#DF4A26' : '#158056'}" font-size="13.5" font-weight="700">${isBack ? t('車のたとえ：前輪が浮いてハンドルが効かない', 'Car Analogy: Front Wheels Off the Road') : t('車のたとえ：前輪がしっかり接地して曲がる', 'Car Analogy: Front Wheels Grip & Steer')}</text>
+        <line x1="45" y1="168" x2="330" y2="168" stroke="#64748B" stroke-width="2"/>
+        <g transform="translate(188,136) rotate(${isBack ? -10 : 0})">
+          <rect x="-82" y="-12" width="164" height="34" rx="10" fill="#142436"/>
+          <path d="M-45,-12 L-22,-36 L34,-36 L58,-12 Z" fill="#2563A6"/>
+          <circle cx="-48" cy="24" r="14" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="48" cy="24" r="14" fill="${isBack ? '#DF4A26' : '#158056'}" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+        <text x="188" y="191" fill="#4A6075" font-size="11.5" font-weight="600" text-anchor="middle">${isBack ? t('後輪ばかり重く、前輪に荷重ゼロ → 直進暴走', 'Zero front-wheel load → Straight runaway') : t('前後輪が接地 → ハンドル操作で自在に旋回', 'Balanced contact → Effortless steering')}</text>
+
+        <!-- Right: Ski equivalent -->
+        <rect x="385" y="18" width="355" height="184" rx="10" fill="${isBack ? '#FDF0EC' : '#EAF6F0'}" stroke="${isBack ? '#F2C4B7' : '#B7DEC9'}"/>
+        <text x="405" y="46" fill="${isBack ? '#DF4A26' : '#158056'}" font-size="13.5" font-weight="700">${isBack ? t('スキー：後傾でトップが浮き舵が効かない', 'Ski: Backseat Unloads Ski Tips') : t('スキー：すねでブーツを押すとトップが雪を噛む', 'Ski: Shins on Tongues Engage Tips')}</text>
+        <line x1="415" y1="168" x2="710" y2="168" stroke="#64748B" stroke-width="2"/>
+        <path d="${isBack ? 'M430,164 L620,152 Q650,149 664,132' : 'M430,164 L638,164 Q664,164 676,148'}" fill="none" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
+        <rect x="520" y="${isBack ? 128 : 134}" width="44" height="28" rx="5" fill="#2563A6"/>
+        <line x1="${isBack ? 526 : 540}" y1="132" x2="${isBack ? 496 : 554}" y2="74" stroke="#142436" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="${isBack ? 496 : 554}" cy="74" r="7" fill="${isBack ? '#DF4A26' : '#158056'}"/>
+        <text x="562" y="191" fill="#4A6075" font-size="11.5" font-weight="600" text-anchor="middle">${isBack ? t('腰を後ろへ引かず、まず両手を前フレームへ', 'Stop pulling hips back — bring hands forward') : t('板全体が雪面に密着し、軽い傾きでターン開始', 'Full ski contact initiates turns cleanly')}</text>
+      `;
+    }
+
+    /* ================= 04: POLE PROPULSION & V-SKATE ================= */
+    function updatePole() {
+      const deg = Number(document.getElementById('poleAngleRange').value);
+      document.getElementById('poleAngleVal').textContent = `${deg}°`;
+      const rad = deg * Math.PI / 180;
+      const cosPct = Math.round(Math.cos(rad) * 100);
+      const sinPct = Math.round(Math.sin(rad) * 100);
+      document.getElementById('poleCosVal').textContent = `${cosPct}%`;
+      document.getElementById('poleSinVal').textContent = `${sinPct}%`;
+      document.getElementById('poleCosBar').style.width = `${cosPct}%`;
+      document.getElementById('poleSinBar').style.width = `${sinPct}%`;
+
+      const tag = document.getElementById('poleModeTag');
+      const tip = document.getElementById('poleTip');
+      if (deg <= 50) {
+        tag.className = 'tag tag-ideal';
+        tag.textContent = t('平地・低速：推進', 'FLAT: PROPULSION');
+        tip.textContent = t('ストックを斜め後ろに寝かせ、おへそを前へ倒す体重で押すと F cos θ が最大化されます。ストラップは下から通して輪ごと握りましょう。', 'Angling poles back maximizes F cos θ thrust using core weight. Pass hands up through straps from underneath.');
+      } else {
+        tag.className = 'tag tag-primary';
+        tag.textContent = t('高速：リズム保持', 'FAST: RHYTHM PLANT');
+        tip.textContent = t('高速滑走ではストックを立てて軽く突き、ターンのタイミング取りとバランス保持に集中します（雪への引っかかり防止）。', 'At higher speeds, plant poles upright purely for turn timing and balance without snagging the snow.');
+      }
+
+      // Draw pole vector SVG
+      const svg = document.getElementById('poleSvg');
+      const handX = 250, handY = 92;
+      const poleLen = 112;
+      const tipX = handX - Math.cos(rad) * poleLen;
+      const tipY = Math.min(200, handY + Math.sin(rad) * poleLen);
+      const thrustLen = 120 * Math.cos(rad);
+      const vertLen = 82 * Math.sin(rad);
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="pGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
+          <marker id="pBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
+        </defs>
+        <line x1="20" y1="200" x2="400" y2="200" stroke="#94A3B8" stroke-width="2"/>
+        <!-- Angle label below snow line -->
+        <text x="${Math.max(60, Math.min(240, tipX))}" y="218" fill="#4A6075" font-size="11.5" font-weight="700" text-anchor="middle">θ = ${deg}°</text>
+        <!-- Simple skier silhouette -->
+        <path d="M170 192 L282 192 Q294 192 300 183" fill="none" stroke="#142436" stroke-width="5" stroke-linecap="round"/>
+        <line x1="216" y1="186" x2="208" y2="132" stroke="#142436" stroke-width="9" stroke-linecap="round"/>
+        <line x1="208" y1="132" x2="224" y2="74" stroke="#2563A6" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="230" cy="54" r="11" fill="#142436"/>
+        <line x1="222" y1="84" x2="${handX - 10}" y2="${handY}" stroke="#142436" stroke-width="6" stroke-linecap="round"/>
+        <!-- Pole -->
+        <line x1="${handX - 10}" y1="${handY}" x2="${tipX - 10}" y2="${tipY}" stroke="#142436" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${tipX - 10 + Math.cos(rad)*10}" cy="${tipY - Math.sin(rad)*10}" r="5" fill="none" stroke="#4A6075" stroke-width="2"/>
+        <!-- Forward thrust F cos θ -->
+        <line x1="256" y1="134" x2="${256 + thrustLen}" y2="134" stroke="#158056" stroke-width="3.5" marker-end="url(#pGreen)"/>
+        <text x="256" y="152" fill="#158056" font-size="11.5" font-weight="700" text-anchor="start">F cos θ (${cosPct}%)</text>
+        <!-- Vertical support F sin θ -->
+        <line x1="256" y1="134" x2="256" y2="${134 - vertLen}" stroke="#2563A6" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#pBlue)"/>
+        <text x="266" y="${134 - vertLen + 6}" fill="#2563A6" font-size="10.5" font-weight="700">F sin θ (${sinPct}%)</text>
+      `;
+    }
+
+    function toggleVskatePlay() {
+      state.vskatePlaying = !state.vskatePlaying;
+      updatePlayButtons();
+    }
+
+    function renderVskate() {
+      const svg = document.getElementById('vskateSvg');
+      const leftActive = Math.sin(state.vskatePhase * 1.4) >= 0;
+      const shiftX = leftActive ? -14 : 14;
+      const advance = (state.vskatePhase * 14) % 26;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="vsGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#158056"/></marker>
+          <marker id="vsBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A6"/></marker>
+        </defs>
+        <line x1="210" y1="${220 - advance}" x2="210" y2="12" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 10"/>
+        <text x="210" y="20" fill="#4A6075" font-size="11" font-weight="700" text-anchor="middle">${t('進行方向 ↑（約18°のV字）', 'Forward ↑ (~18° V-angle)')}</text>
+
+        <!-- Left ski -->
+        <g transform="translate(178,136) rotate(-18)">
+          <rect x="-8" y="-64" width="16" height="120" rx="7" fill="${leftActive ? '#158056' : '#142436'}"/>
+          <rect x="-4" y="-8" width="8" height="22" rx="2" fill="#FFFFFF" opacity="0.8"/>
+        </g>
+        <!-- Right ski -->
+        <g transform="translate(242,136) rotate(18)">
+          <rect x="-8" y="-64" width="16" height="120" rx="7" fill="${!leftActive ? '#158056' : '#142436'}"/>
+          <rect x="-4" y="-8" width="8" height="22" rx="2" fill="#FFFFFF" opacity="0.8"/>
+        </g>
+
+        <!-- Push & Glide arrows -->
+        ${leftActive
+          ? `<line x1="168" y1="158" x2="122" y2="196" stroke="#158056" stroke-width="3" marker-end="url(#vsGreen)"/>
+             <text x="108" y="210" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('左インエッジ蹴り', 'L edge push')}</text>
+             <line x1="246" y1="88" x2="264" y2="42" stroke="#2563A6" stroke-width="3" marker-end="url(#vsBlue)"/>
+             <text x="310" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('右足へ体重移動', 'Glide on R')}</text>`
+          : `<line x1="252" y1="158" x2="298" y2="196" stroke="#158056" stroke-width="3" marker-end="url(#vsGreen)"/>
+             <text x="312" y="210" fill="#158056" font-size="11" font-weight="700" text-anchor="middle">${t('右インエッジ蹴り', 'R edge push')}</text>
+             <line x1="174" y1="88" x2="156" y2="42" stroke="#2563A6" stroke-width="3" marker-end="url(#vsBlue)"/>
+             <text x="110" y="64" fill="#2563A6" font-size="11" font-weight="700" text-anchor="middle">${t('左足へ体重移動', 'Glide on L')}</text>`}
+
+        <!-- Center of mass shift dot -->
+        <circle cx="${210 - shiftX}" cy="132" r="9" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+      `;
+    }
+
+    /* ================= 05: GEAR CALC ================= */
+    function updateGearCalc() {
+      const h = Number(document.getElementById('heightRange').value);
+      const f = Number(document.getElementById('footRange').value);
+      document.getElementById('heightVal').textContent = `${h} cm`;
+      document.getElementById('footVal').textContent = `${f.toFixed(1)} cm`;
+      const pole = Math.round((h * 0.68) / 5) * 5;
+      document.getElementById('calcSki').textContent = `${h - 15}–${h - 10} cm`;
+      document.getElementById('calcBoot').textContent = `${f.toFixed(1)} cm`;
+      document.getElementById('calcPole').textContent = `${pole} cm`;
+    }
+
+    /* ================= 06: FATIGUE CURVE ================= */
+    function fatigueRisk(mins) {
+      // mins from 08:30 (0..480 -> 16:30). Peaks around 14:00 (330 min).
+      const h = 8.5 + mins / 60;
+      let risk = 18;
+      if (h < 12) risk = 20 + (h - 8.5) * 11;
+      else if (h < 13) risk = 58 - (h - 12) * 18; // lunch dip
+      else if (h <= 14.5) risk = 40 + Math.pow((h - 13) / 1.5, 1.3) * 52;
+      else risk = 92 - (h - 14.5) * 5;
+      return Math.max(15, Math.min(96, risk));
+    }
+
+    function formatClock(mins) {
+      const total = 8 * 60 + 30 + mins;
+      const hh = String(Math.floor(total / 60)).padStart(2, '0');
+      const mm = String(total % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function toggleFatiguePlay() {
+      state.fatiguePlaying = !state.fatiguePlaying;
+      updatePlayButtons();
+    }
+
+    function updateFatigue() {
+      const mins = Number(document.getElementById('timeRange').value);
+      const clock = formatClock(mins);
+      document.getElementById('timeVal').textContent = clock;
+      const risk = fatigueRisk(mins);
+      const status = document.getElementById('fatigueStatus');
+
+      if (mins >= 300 && mins <= 390) {
+        status.className = 'info-box danger';
+        status.innerHTML = `<p><strong>${clock} — ${t('⚠ 疲労・膝怪我リスク ピーク帯', '⚠ Peak Fatigue & Knee Injury Window')}</strong>: ${t('14時前後は筋力と集中力が落ち、後傾転倒で靭帯を痛めやすい時間帯。15時撤退ラインを意識し、疲れたら迷わず終了しましょう。', 'Around 14:00 fatigue drives backseat falls and knee injuries. Honor the 15:00 cutoff line.')}</p>`;
+      } else if (mins > 390) {
+        status.className = 'info-box warn';
+        status.innerHTML = `<p><strong>${clock} — ${t('15時撤退ライン通過', 'Past 15:00 Cutoff Line')}</strong>: ${t('初心者はここで切り上げ、水分補給・温泉・アフタースキーへ切り替えるのが最も安全で翌日も快適です。', 'Smart beginners wrap up here for hydration, onsen recovery, and Apres-ski.')}</p>`;
+      } else if (mins >= 210 && mins < 270) {
+        status.className = 'info-box primary';
+        status.innerHTML = `<p><strong>${clock} — ${t('長めの昼食＆水分・電解質補給', 'Unhurried Lunch & Hydration')}</strong>: ${t('昼食時の飲酒は厳禁。炭水化物と電解質を補給して午後の集中力を回復します。', 'No alcohol at lunch. Refuel with carbs and electrolytes for safe afternoon turns.')}</p>`;
+      } else {
+        status.className = 'info-box ideal';
+        status.innerHTML = `<p><strong>${clock} — ${t('良好な集中ゾーン（1.5〜2時間ごとに小休憩）', 'Fresh Focus Zone (Take breaks every 1.5–2h)')}</strong>: ${t('足裏中央・腰高・両手前の3点管理を意識し、基礎ターンを固めましょう。', 'Lock in your 3-point CoM anchor while legs are fresh.')}</p>`;
+      }
+
+      // Draw SVG curve
+      const svg = document.getElementById('fatigueSvg');
+      const padL = 56, padR = 24, padT = 26, padB = 34;
+      const w = 740 - padL - padR, h = 240 - padT - padB;
+      const xOf = m => padL + (m / 480) * w;
+      const yOf = r => padT + h - (r / 100) * h;
+
+      let d = '';
+      for (let m = 0; m <= 480; m += 15) {
+        d += `${m === 0 ? 'M' : 'L'}${xOf(m).toFixed(1)},${yOf(fatigueRisk(m)).toFixed(1)} `;
+      }
+      const area = `${d} L${xOf(480)},${yOf(0)} L${xOf(0)},${yOf(0)} Z`;
+      const cx = xOf(mins), cy = yOf(risk);
+
+      svg.innerHTML = `
+        <rect x="${xOf(300)}" y="${padT}" width="${xOf(390) - xOf(300)}" height="${h}" fill="#FDF0EC"/>
+        <text x="${(xOf(300)+xOf(390))/2}" y="${padT+15}" fill="#DF4A26" font-size="11" font-weight="700" text-anchor="middle">${t('14時ピーク帯', '14:00 Peak')}</text>
+        <line x1="${xOf(390)}" y1="${padT}" x2="${xOf(390)}" y2="${padT+h}" stroke="#C97A10" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="${xOf(390)+6}" y="${padT+30}" fill="#C97A10" font-size="10.5" font-weight="700">${t('15:00 撤退目安', '15:00 Cutoff')}</text>
+        <line x1="${padL}" y1="${padT+h}" x2="${padL+w}" y2="${padT+h}" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+h}" stroke="#94A3B8" stroke-width="1.5"/>
+        <path d="${area}" fill="#2563A6" opacity="0.1"/>
+        <path d="${d}" fill="none" stroke="#2563A6" stroke-width="3"/>
+        <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT+h}" stroke="#DF4A26" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="${cx}" cy="${cy}" r="7.5" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="${padL - 8}" y="${padT + 10}" fill="#64748B" font-size="10.5" font-weight="700" text-anchor="end">${t('高', 'High')}</text>
+        <text x="${padL - 8}" y="${padT + h}" fill="#64748B" font-size="10.5" font-weight="700" text-anchor="end">${t('低', 'Low')}</text>
+        ${[0, 120, 210, 330, 390, 480].map(m => `<text x="${xOf(m)}" y="${padT+h+20}" fill="#4A6075" font-size="11" font-weight="600" text-anchor="middle">${formatClock(m)}</text>`).join('')}
+      `;
+    }
+
+    /* ================= 07: DOMS ================= */
+    function setDomsMode(mode) {
+      state.domsMode = mode;
+      document.getElementById('domsSkeletalBtn').className = 'pill-btn' + (mode === 'skeletal' ? ' active-ideal' : '');
+      document.getElementById('domsBackBtn').className = 'pill-btn' + (mode === 'backseat' ? ' active-warn' : '');
+      renderDoms();
+    }
+
+    function renderDoms() {
+      const isSk = state.domsMode === 'skeletal';
+      const svg = document.getElementById('domsSvg');
+      svg.innerHTML = `
+        <line x1="24" y1="218" x2="436" y2="218" stroke="#CBD5E1" stroke-width="2"/>
+        <text x="24" y="28" fill="${isSk ? '#158056' : '#DF4A26'}" font-size="13" font-weight="700">${isSk ? t('骨格支持：骨の柱で体重を支える（筋肉痛 極小）', 'Skeletal Support: Bones Carry Load (Low DOMS)') : t('後傾姿勢：太もも前側で常時ブレーキ（激しいDOMS）', 'Backseat Braking: Constant Eccentric Quad Strain')}</text>
+        <g transform="translate(80,0)">
+          <path d="M50 212 L195 212 Q212 212 220 202" fill="none" stroke="#142436" stroke-width="5" stroke-linecap="round"/>
+          <rect x="96" y="182" width="44" height="28" rx="5" fill="#2563A6"/>
+          ${isSk
+            ? `<line x1="112" y1="184" x2="128" y2="126" stroke="#158056" stroke-width="11" stroke-linecap="round"/>
+               <line x1="128" y1="126" x2="108" y2="76" stroke="#158056" stroke-width="12" stroke-linecap="round"/>
+               <line x1="112" y1="68" x2="112" y2="206" stroke="#158056" stroke-width="2.2" stroke-dasharray="5 4"/>
+               <text x="172" y="110" fill="#158056" font-size="12" font-weight="700">${t('骨の真上に体重が乗る', 'Vertical bone alignment')}</text>
+               <text x="172" y="130" fill="#4A6075" font-size="11">${t('大腿四頭筋ストレス：低', 'Quad strain: LOW')}</text>`
+            : `<line x1="106" y1="184" x2="112" y2="128" stroke="#142436" stroke-width="11" stroke-linecap="round"/>
+               <line x1="112" y1="128" x2="54" y2="96" stroke="#DF4A26" stroke-width="14" stroke-linecap="round"/>
+               <ellipse cx="83" cy="112" rx="30" ry="12" fill="#DF4A26" opacity="0.28" transform="rotate(28 83 112)"/>
+               <text x="160" y="108" fill="#DF4A26" font-size="12" font-weight="700">${t('エキセントリック負荷MAX!', 'Eccentric quad overload!')}</text>
+               <text x="160" y="128" fill="#4A6075" font-size="11">${t('引き伸ばされながら踏ん張り続ける', 'Muscle fights gravity while stretched')}</text>`}
+          <circle cx="${isSk ? 114 : 46}" cy="${isSk ? 56 : 74}" r="12" fill="#142436"/>
+        </g>
+        <!-- Stress meter bar -->
+        <rect x="28" y="228" width="404" height="10" rx="5" fill="#E2E8F0"/>
+        <rect x="28" y="228" width="${isSk ? 110 : 380}" height="10" rx="5" fill="${isSk ? '#158056' : '#DF4A26'}"/>
+      `;
+    }
+
+    /* ================= 08: HAKUBA47 ROUTE ================= */
+    function setRouteStep(step) {
+      state.routeStep = step;
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`stepBtn${i}`).className = 'pill-btn' + (i === step ? ' active-primary' : '');
+        document.getElementById(`routeCard${i}`).className = 'info-box' + (i === step ? (step === 1 ? ' primary' : step === 2 ? ' ideal' : ' warn') : '');
+      });
+      renderHakuba();
+    }
+
+    function toggleRoutePlay() {
+      state.routePlaying = !state.routePlaying;
+      updatePlayButtons();
+    }
+
+    function renderHakuba() {
+      const svg = document.getElementById('hakubaSvg');
+      const s = state.routeStep;
+      const p = (state.routePhase * 0.35) % 1;
+
+      // Skier marker position along active step
+      let mx = 140, my = 290;
+      if (s === 1) {
+        mx = 120 + (345 - 120) * p;
+        my = 300 + (98 - 300) * p;
+      } else if (s === 2) {
+        mx = 355 + 95 * Math.sin(p * Math.PI * 2);
+        my = 104 + 62 * (p < 0.5 ? p * 2 : (1 - p) * 2);
+      } else {
+        // R-7 sweeping forest trail back to base
+        const u = p;
+        const pts = [[465,108],[600,152],[500,206],[315,244],[190,278],[120,300]];
+        const seg = Math.min(pts.length - 2, Math.floor(u * (pts.length - 1)));
+        const lu = (u * (pts.length - 1)) - seg;
+        mx = pts[seg][0] + (pts[seg+1][0] - pts[seg][0]) * lu;
+        my = pts[seg][1] + (pts[seg+1][1] - pts[seg][1]) * lu;
+      }
+
+      svg.innerHTML = `
+        <!-- Mountain silhouette -->
+        <path d="M0,340 L180,145 L335,62 L495,58 L660,155 L760,250 L760,360 L0,360 Z" fill="#EBF2FA"/>
+        <path d="M180,145 L335,62 L410,92 L290,175 Z" fill="#FFFFFF" opacity="0.65"/>
+        <path d="M335,62 L495,58 L555,112 L420,104 Z" fill="#FFFFFF" opacity="0.8"/>
+
+        <!-- Step 1: Gondola Line 8 -->
+        <line x1="120" y1="300" x2="345" y2="98" stroke="#2563A6" stroke-width="${s === 1 ? 5 : 2.5}" stroke-dasharray="${s === 1 ? 'none' : '6 5'}" opacity="${s === 1 ? 1 : 0.45}"/>
+        <circle cx="120" cy="300" r="8" fill="#142436"/>
+        <text x="120" y="324" fill="#142436" font-size="11.5" font-weight="700" text-anchor="middle">${t('ベース', 'Base')}</text>
+        <text x="180" y="182" fill="#2563A6" font-size="12" font-weight="700" transform="rotate(-42 180 182)">Line 8 (1,456m) · ${t('下山可', 'Download OK')}</text>
+
+        <!-- Alpine Hub -->
+        <rect x="330" y="84" width="32" height="22" rx="5" fill="#142436"/>
+        <text x="346" y="74" fill="#142436" font-size="11.5" font-weight="700" text-anchor="middle">${t('山上拠点', 'Alpine Hub')}</text>
+
+        <!-- Step 2: R-5 & R-6 loops -->
+        <path d="M356,96 Q430,130 450,170 Q395,180 356,100" fill="none" stroke="#158056" stroke-width="${s === 2 ? 5 : 2.5}" opacity="${s === 2 ? 1 : 0.45}"/>
+        <path d="M362,92 Q470,96 472,138 Q418,136 362,96" fill="none" stroke="#158056" stroke-width="${s === 2 ? 4 : 2}" opacity="${s === 2 ? 0.9 : 0.4}"/>
+        <rect x="406" y="172" width="76" height="19" rx="5" fill="#FFFFFF" opacity="0.9"/>
+        <text x="444" y="186" fill="#158056" font-size="11.5" font-weight="700" text-anchor="middle">R-5 (800m)</text>
+        <rect x="434" y="68" width="76" height="19" rx="5" fill="#FFFFFF" opacity="0.9"/>
+        <text x="472" y="82" fill="#158056" font-size="11.5" font-weight="700" text-anchor="middle">R-6 (850m)</text>
+
+        <!-- Step 3: R-7 Forest long trail -->
+        <path d="M465,108 Q630,145 500,206 Q310,245 120,300" fill="none" stroke="#C97A10" stroke-width="${s === 3 ? 5.5 : 2.8}" opacity="${s === 3 ? 1 : 0.45}"/>
+        <text x="580" y="216" fill="#C97A10" font-size="12" font-weight="700">R-7 (3,600m)</text>
+        <text x="580" y="232" fill="#64748B" font-size="10.5" font-weight="600">${t('初級林間ロング', 'Beginner forest')}</text>
+
+        <!-- Goryu direction marker -->
+        <text x="645" y="90" fill="#4A6075" font-size="11" font-weight="700" text-anchor="middle">${t('→ 五竜側（15時前戻り）', '→ Goryu (return pre-15:00)')}</text>
+
+        <!-- Active moving marker -->
+        <circle cx="${mx}" cy="${my}" r="10" fill="#DF4A26" stroke="#FFFFFF" stroke-width="2.5"/>
+      `;
+    }
+
+    /* ================= 09: PHOTO ANNOTATOR ================= */
+    const canvas = document.getElementById('annotCanvas');
+    const ctx = canvas.getContext('2d');
+    let bgImage = null;
+    let isDrawing = false;
+    let startPt = null;
+    let currentPt = null;
+    const annotHistory = [];
+
+    function drawBackground() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (bgImage) {
+        const scale = Math.min(canvas.width / bgImage.width, canvas.height / bgImage.height);
+        const dw = bgImage.width * scale;
+        const dh = bgImage.height * scale;
+        ctx.drawImage(bgImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      } else {
+        ctx.fillStyle = '#F0F4F9';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#6B8094';
+        ctx.font = '600 18px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t('写真をアップロードするか「サンプル図を表示」を押してください', 'Upload a photo or click "Load Sample Skier"'), canvas.width / 2, canvas.height / 2);
+      }
+    }
+
+    function drawItem(item) {
+      ctx.save();
+      ctx.strokeStyle = item.color;
+      ctx.fillStyle = item.color;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      if (item.type === 'plumb') {
+        ctx.setLineDash([10, 7]);
+        ctx.beginPath();
+        ctx.moveTo(item.x1, item.y1);
+        ctx.lineTo(item.x1, item.y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(item.x1, item.y1, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.type === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(item.x1, item.y1);
+        ctx.lineTo(item.x2, item.y2);
+        ctx.stroke();
+      } else if (item.type === 'arrow') {
+        ctx.beginPath();
+        ctx.moveTo(item.x1, item.y1);
+        ctx.lineTo(item.x2, item.y2);
+        ctx.stroke();
+        const ang = Math.atan2(item.y2 - item.y1, item.x2 - item.x1);
+        const head = 15;
+        ctx.beginPath();
+        ctx.moveTo(item.x2, item.y2);
+        ctx.lineTo(item.x2 - head * Math.cos(ang - 0.45), item.y2 - head * Math.sin(ang - 0.45));
+        ctx.lineTo(item.x2 - head * Math.cos(ang + 0.45), item.y2 - head * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+      } else if (item.type === 'stamp') {
+        ctx.font = '700 15px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        const w = ctx.measureText(item.label).width + 20;
+        const h = 30;
+        ctx.beginPath();
+        ctx.roundRect(item.x1 - w / 2, item.y1 - h / 2, w, h, 7);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.label, item.x1, item.y1);
+      }
+      ctx.restore();
+    }
+
+    function redrawAnnot(preview) {
+      drawBackground();
+      annotHistory.forEach(drawItem);
+      if (preview) drawItem(preview);
+    }
+
+    function setAnnotTool(btn, tool) {
+      state.annotTool = tool;
+      document.querySelectorAll('#annotToolGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setAnnotColor(btn, color) {
+      state.annotColor = color;
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function undoAnnot() {
+      annotHistory.pop();
+      redrawAnnot();
+    }
+
+    function clearAnnot() {
+      annotHistory.length = 0;
+      redrawAnnot();
+    }
+
+    function downloadAnnot() {
+      redrawAnnot();
+      const link = document.createElement('a');
+      link.download = 'ski-101-form-check.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function loadSampleSkier() {
+      const tmp = document.createElement('canvas');
+      tmp.width = 840;
+      tmp.height = 500;
+      const g = tmp.getContext('2d');
+      // Soft alpine sky & slope
+      g.fillStyle = '#EEF4FA';
+      g.fillRect(0, 0, 840, 500);
+      g.fillStyle = '#FFFFFF';
+      g.beginPath();
+      g.moveTo(0, 340);
+      g.lineTo(840, 440);
+      g.lineTo(840, 500);
+      g.lineTo(0, 500);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = '#CBD5E1';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(0, 340);
+      g.lineTo(840, 440);
+      g.stroke();
+      // Slightly backseat skier illustration
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      // Skis
+      g.strokeStyle = '#142436';
+      g.lineWidth = 10;
+      g.beginPath(); g.moveTo(270, 364); g.lineTo(560, 396); g.stroke();
+      // Boots
+      g.fillStyle = '#2563A6';
+      g.fillRect(390, 336, 56, 36);
+      // Shins & thighs (slightly backseat)
+      g.strokeStyle = '#1E293B';
+      g.lineWidth = 24;
+      g.beginPath(); g.moveTo(410, 342); g.lineTo(414, 260); g.lineTo(328, 224); g.stroke();
+      // Jacket torso
+      g.strokeStyle = '#2563A6';
+      g.lineWidth = 38;
+      g.beginPath(); g.moveTo(328, 224); g.lineTo(318, 128); g.stroke();
+      // Arms slightly low
+      g.strokeStyle = '#1E4E84';
+      g.lineWidth = 16;
+      g.beginPath(); g.moveTo(326, 148); g.lineTo(368, 204); g.lineTo(398, 232); g.stroke();
+      // Pole
+      g.strokeStyle = '#475569';
+      g.lineWidth = 4;
+      g.beginPath(); g.moveTo(398, 232); g.lineTo(256, 342); g.stroke();
+      // Head & goggles
+      g.fillStyle = '#142436';
+      g.beginPath(); g.arc(320, 92, 24, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#BAE6FD';
+      g.fillRect(326, 82, 20, 11);
+
+      const img = new Image();
+      img.onload = () => {
+        bgImage = img;
+        redrawAnnot();
+      };
+      img.src = tmp.toDataURL('image/png');
+    }
+
+    function getCanvasPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      const pt = getCanvasPt(e);
+      if (state.annotTool.startsWith('stamp:')) {
+        const label = state.annotTool.split(':')[1];
+        annotHistory.push({ type: 'stamp', x1: pt.x, y1: pt.y, color: state.annotColor, label });
+        redrawAnnot();
+        return;
+      }
+      isDrawing = true;
+      startPt = pt;
+      currentPt = pt;
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      currentPt = getCanvasPt(e);
+      redrawAnnot({
+        type: state.annotTool,
+        x1: startPt.x,
+        y1: startPt.y,
+        x2: currentPt.x,
+        y2: currentPt.y,
+        color: state.annotColor
+      });
+    }
+
+    function endDraw() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (currentPt) {
+        annotHistory.push({
+          type: state.annotTool,
+          x1: startPt.x,
+          y1: startPt.y,
+          x2: currentPt.x,
+          y2: currentPt.y,
+          color: state.annotColor
+        });
+      }
+      redrawAnnot();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          bgImage = img;
+          annotHistory.length = 0;
+          redrawAnnot();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ================= ANIMATION LOOP ================= */
+    let lastTs = 0;
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+      lastTs = ts;
+      if (state.tab === 'tab1') {
+        if (state.wedgePlaying) {
+          state.wedgePhase += dt;
+          renderWedge();
+        }
+        if (state.carvePlaying) {
+          state.carvePhase += dt;
+          renderCarve();
+        }
+        if (state.vskatePlaying) {
+          state.vskatePhase += dt;
+          renderVskate();
+        }
+      } else if (state.tab === 'tab2' && state.fatiguePlaying) {
+        const el = document.getElementById('timeRange');
+        let v = Number(el.value) + dt * 55;
+        if (v > 480) v = 0;
+        el.value = Math.round(v / 15) * 15;
+        updateFatigue();
+      } else if (state.tab === 'tab3' && state.routePlaying) {
+        state.routePhase += dt;
+        renderHakuba();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ================= INIT ================= */
+    renderCom();
+    updateGlide();
+    updateWedge();
+    updateCarve();
+    renderTurnCompare();
+    updatePole();
+    renderVskate();
+    updateGearCalc();
+    updateFatigue();
+    renderDoms();
+    renderHakuba();
+    updatePlayButtons();
+    drawBackground();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

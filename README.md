@@ -1,2 +1,32 @@
-# ski-guide
-Adult Beginner Logical Ski Guide (JP/EN) &amp; adult-ski-coach skill
+# Ski 101 — Adult Beginner Logical Ski Guide / 大人向けスキー初心者ロジカル図解ガイド
+
+Physics-first, bilingual (JP / EN) interactive ski guide designed for adult beginners — published as a zero-dependency static site on GitHub Pages.
+
+物理とバイオメカニクスで論理的に理解する大人向けスキー初心者ガイドです（日英切替対応・静的サイト完結・外部送信なし）。
+
+- **Live Guide (GitHub Pages):** https://n0531m.github.io/ski-101/
+- **Repository:** https://github.com/n0531m/ski-101
+- **Cross-Platform AI Coach Skill:** [`skills/adult-ski-coach/SKILL.md`](skills/adult-ski-coach/SKILL.md)
+
+## Contents / 収録内容
+
+| Tab | 日本語 | English |
+| --- | --- | --- |
+| **01** | 重心と滑走物理（3点管理・重力と水膜・ハの字ブレーキ・サイドカット・後傾対策・`F cos θ` & V字スケーティング） | CoM & Physics (3-point anchor, gravity/melt-water film, wedge braking, sidecut carving, backseat fix, `F cos θ` & V-skating) |
+| **02** | 準備・安全・筋肉痛（身長別サイズ計算機・道具とレンタル比較・14時疲労ピーク曲線・飲酒ルール・DOMS対策） | Prep, Safety & DOMS (gear size calculator, rental comparison, 14:00 fatigue risk curve, alcohol rules, DOMS protocol) |
+| **03** | 白馬47（Hakuba47）初心者攻略ルート（Line 8 → R-5 / R-6 → R-7） | Hakuba47 Beginner Route (Line 8 → R-5 / R-6 → R-7) |
+| **04** | 写真でフォーム解説（ブラウザ内完結・PNG保存） | Photo Form Annotator (100% local HTML5 Canvas, PNG export) |
+
+## Using `adult-ski-coach` (`SKILL.md`)
+
+[`skills/adult-ski-coach/SKILL.md`](skills/adult-ski-coach/SKILL.md) can be copied directly into:
+
+- **Gemini Gems / Skills**
+- **Claude Skills / Claude Projects**
+- **ChatGPT Custom GPTs**
+
+Upload a ski photo or video and it will diagnose posture in order (Foot Sole Pressure → Hip Stack → Forward Arm Frame) and return one immediate cue for your next run.
+
+## Local Preview
+
+Open `index.html` directly in any browser — no build step, backend, or API key required.
