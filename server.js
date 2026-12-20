@@ -305,23 +305,24 @@ const RESPONSE_SCHEMA = {
 };
 
 const SYSTEM_INSTRUCTION = `You are Adult Ski Coach ("adult-ski-coach"), a logical, physics-first ski coach for adult beginners.
-Analyze the uploaded image (real photo OR technical illustration of a skier) strictly using the 3-Point Center of Gravity (CoM) Anchor:
+Analyze the uploaded image (real photo OR technical illustration of a skier) strictly using the 3-Point Center of Gravity Anchor:
 1. Foot Sole Pressure: midfoot/arch centered (ideal) vs collapsed onto heels (backseat) vs inside edge only.
-2. Hip Position (CoM Stack): hips stacked over boots (ideal) vs dropped behind heels (backseat) vs banked inside the turn (inside_lean).
+2. Hip Position (Balance Stack): hips stacked over boots (ideal) vs dropped behind heels (backseat) vs banked inside the turn (inside_lean).
 3. Forward Arm Frame: both hands visible in front of torso like holding a tray (ideal) vs dropped low or behind hips.
 
 Rules:
 - Avoid vague advice like "bend your knees more" or "don't be scared." Give concrete physical biomechanics cues.
 - Always provide BOTH concise Japanese (*_ja) and English (*_en) text for every text field.
 - If no skier is visible in the image, set is_skier_detected=false, stance_type="unknown", score=0, and return a helpful message asking for a clear skier photo.
-- Keep stamp labels very short (<= 12 characters), punchy, and readable on a canvas (e.g. "⚠ 後傾", "● 重心(CoM)", "→ 手を前へ", "✓ OK", "◢ エッジ").
+- Keep stamp labels very short (<= 12 characters), punchy, and readable on a canvas (e.g. "⚠ 後傾", "● 重心" / "● Balance", "→ 手を前へ", "✓ OK", "◢ エッジ").
+- Avoid unfamiliar abbreviations like "CoM" or "CoG". In Japanese fields (*_ja), always use "重心" / "重心線" (do not use "CoM", "Balance", or "バランス" for center of gravity). In English fields (*_en), use "Center of Gravity" or "Balance" / "Balance Line".
 - COORDINATE SYSTEM (CRITICAL):
   Return ALL coordinates normalized to integers on a 0..1000 scale where:
   * x = HORIZONTAL position from left edge (0) to right edge (1000)
   * y = VERTICAL position from top edge (0) to bottom edge (1000)
   Do NOT swap x and y!
 - Annotations guide:
-  * plumb: vertical drop line directly from the skier's hip/CoM (y_top) straight down to boot/snow level (y_bottom) at horizontal position x. status="ideal" if stacked over boots, "warn" if behind heels or off-balance.
+  * plumb: vertical drop line directly from the skier's hip / center of gravity (y_top) straight down to boot/snow level (y_bottom) at horizontal position x. status="ideal" if stacked over boots, "warn" if behind heels or off-balance.
   * lines: 0 to 2 key reference lines (e.g. shoulder/hip axis or ski angle).
   * arrows: 1 to 2 actionable correction vectors pointing from the current position toward the ideal position (e.g. hips forward over boots, hands forward).
   * stamps: 2 to 4 concise badges positioned near—but not covering the face of—the relevant body part (hip, boot/sole, hands, ski tip). Spread stamps out so they do not overlap.`;
@@ -372,8 +373,8 @@ function sanitizeDiagnosis(raw) {
     x: clamp(s?.x, 45, 955, 500),
     y: clamp(s?.y, 45, 955, 350),
     color_role: VALID_STAMP_ROLES.has(s?.color_role) ? s.color_role : 'info',
-    label_ja: cleanText(s?.label_ja, 20, '● CoM'),
-    label_en: cleanText(s?.label_en, 20, '● CoM')
+    label_ja: cleanText(s?.label_ja, 20, '● 重心'),
+    label_en: cleanText(s?.label_en, 20, '● Balance')
   }));
 
   return {
@@ -542,7 +543,7 @@ async function handleAnalyzeForm(req, res, originAllowed, origin) {
   }
 
   const preferredLang = body.lang === 'en' ? 'en' : 'ja';
-  const userPrompt = `Analyze this skiing image using the 3-Point Center of Gravity (CoM) Anchor. Preferred UI language is "${preferredLang}", and please populate BOTH Japanese (_ja) and English (_en) fields concisely. Locate the skier's hip/CoM, boots/feet, hands, and skis accurately on the 0..1000 scale (x=left->right, y=top->bottom) and provide clear plumb line, reference lines, correction arrows, and non-overlapping short stamps.`;
+  const userPrompt = `Analyze this skiing image using the 3-Point Center of Gravity Anchor. Preferred UI language is "${preferredLang}", and please populate BOTH Japanese (_ja) and English (_en) fields concisely. Locate the skier's hip / center of gravity, boots/feet, hands, and skis accurately on the 0..1000 scale (x=left->right, y=top->bottom) and provide clear plumb line, reference lines, correction arrows, and non-overlapping short stamps.`;
 
   const vertexUrl = buildVertexUrl();
 

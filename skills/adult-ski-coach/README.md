@@ -2,7 +2,7 @@
 
 `SKILL.md` を各 AI プラットフォームに登録すると、スキーの写真や動画を送るだけで **「①足裏の圧 → ②腰の位置 → ③両手の前方フレーム」の3点** に基づいた論理的フォーム診断と、次の1本で試すべき改善キューを返してくれます。
 
-Attach or install [`SKILL.md`](SKILL.md) in any AI platform below to get concise, physics-first ski coaching grounded in the 3-point Center of Gravity (CoM) anchor.
+Attach or install [`SKILL.md`](SKILL.md) in any AI platform below to get concise, physics-first ski coaching grounded in the 3-point Center of Gravity anchor.
 
 ---
 
@@ -122,7 +122,7 @@ cd skills && zip -r adult-ski-coach.zip adult-ski-coach/SKILL.md
 
 ### 写真・動画のフォーム診断 / Photo & Video Diagnosis
 - **JP:** 「この滑走写真を `adult-ski-coach` の手順（足裏→腰→両手）で診断して、次の1本で意識するキューを1つだけ教えてください。」
-- **EN:** "Diagnose this ski photo using the 3-point CoM anchor (foot sole → hip stack → forward arm frame) and give me just one cue for my next run."
+- **EN:** "Diagnose this ski photo using the 3-point balance anchor (foot sole → hip stack → forward arm frame) and give me just one cue for my next run."
 
 ### 物理・理論の質問 / Physics Questions
 - **JP:** 「緩い連絡コース（Cat-track）で止まらないようにするストックの角度と体重の掛け方を物理で説明してください。」
