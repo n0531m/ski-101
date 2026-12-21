@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -55,6 +56,17 @@ const MIME_BY_EXT = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon'
 };
+
+const COMPRESSIBLE_EXTS = new Set([
+  '.html',
+  '.css',
+  '.js',
+  '.mjs',
+  '.json',
+  '.svg',
+  '.md',
+  '.txt'
+]);
 
 const EXTRA_ALLOWED_ORIGINS = new Set(
   (process.env.ALLOWED_ORIGINS || '')
@@ -697,14 +709,47 @@ function serveStatic(req, res, pathname) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_BY_EXT[ext] || 'application/octet-stream';
     const cacheControl =
-      ext === '.html' ? 'no-cache' : 'public, max-age=3600';
+      ext === '.html' ? 'no-cache' : 'public, max-age=86400';
+    const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+    const lastModified = stat.mtime.toUTCString();
+    const isCompressible = COMPRESSIBLE_EXTS.has(ext);
+    const acceptEncoding = typeof req.headers['accept-encoding'] === 'string'
+      ? req.headers['accept-encoding']
+      : '';
+    const useGzip = req.method === 'GET' && isCompressible && acceptEncoding.includes('gzip');
 
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': contentType,
-      'Content-Length': stat.size,
       'Cache-Control': cacheControl,
+      'ETag': etag,
+      'Last-Modified': lastModified,
       'X-Content-Type-Options': 'nosniff'
-    });
+    };
+    if (isCompressible) {
+      headers['Vary'] = 'Accept-Encoding';
+    }
+
+    const ifNoneMatch = typeof req.headers['if-none-match'] === 'string'
+      ? req.headers['if-none-match']
+      : '';
+    if (ifNoneMatch && (ifNoneMatch.trim() === '*' || ifNoneMatch.split(',').some(s => s.trim() === etag))) {
+      res.writeHead(304, {
+        'Cache-Control': cacheControl,
+        'ETag': etag,
+        'Last-Modified': lastModified,
+        'Vary': 'Accept-Encoding'
+      });
+      res.end();
+      return;
+    }
+
+    if (useGzip) {
+      headers['Content-Encoding'] = 'gzip';
+    } else {
+      headers['Content-Length'] = stat.size;
+    }
+
+    res.writeHead(200, headers);
 
     if (req.method === 'HEAD') {
       res.end();
@@ -712,6 +757,25 @@ function serveStatic(req, res, pathname) {
     }
 
     const stream = fs.createReadStream(filePath);
+    if (useGzip) {
+      const gzip = zlib.createGzip({ level: 6 });
+      stream.on('error', () => {
+        gzip.destroy();
+        if (!res.headersSent) {
+          res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Internal Server Error');
+        } else {
+          res.destroy();
+        }
+      });
+      gzip.on('error', () => {
+        stream.destroy();
+        res.destroy();
+      });
+      stream.pipe(gzip).pipe(res);
+      return;
+    }
+
     stream.on('error', () => {
       if (!res.headersSent) {
         res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
