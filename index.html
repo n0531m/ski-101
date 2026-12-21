@@ -1227,7 +1227,20 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-shrink: 1;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .vskate-ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+    @media (max-width: 560px) {
+      .vskate-ctrl-sep {
+        display: none;
+      }
     }
     .vskate-views {
       display: grid;
@@ -1930,6 +1943,10 @@
             <div class="vskate-ctrl-group">
               <button type="button" class="pill-btn active-primary" style="padding:3px 10px;font-size:12px;" id="vskateViewRearBtn" onclick="setVskateView('rear')" data-ja="後ろから" data-en="Rear">後ろから</button>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskateViewFrontBtn" onclick="setVskateView('front')" data-ja="前から" data-en="Front">前から</button>
+              <span class="vskate-ctrl-sep" aria-hidden="true"></span>
+              <button type="button" class="pill-btn active-ideal" style="padding:3px 10px;font-size:12px;" id="vskateArmPoleBtn" onclick="setVskateArmMode('pole')" data-ja="ストック漕ぎ" data-en="Pole Push">ストック漕ぎ</button>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskateArmSwingBtn" onclick="setVskateArmMode('swing')" data-ja="腕振り" data-en="Arm Swing">腕振り</button>
+              <span class="vskate-ctrl-sep" aria-hidden="true"></span>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskateSpeedBtn" onclick="toggleVskateSpeed()">0.5× スロー</button>
               <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskatePlayBtn" onclick="toggleVskatePlay()">⏸ 停止</button>
             </div>
@@ -1951,7 +1968,7 @@
           <ul class="clean-list">
             <li data-ja="<strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。" data-en="<strong>Ski angle:</strong> Open tips into an ~18° V-shape with heels close together."><strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。</li>
             <li data-ja="<strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。" data-en="<strong>Weight transfer:</strong> Push diagonally back with one inside edge while fully shifting weight onto the gliding ski."><strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。</li>
-            <li data-ja="<strong>振り子の動き（後ろ・前から）：</strong>重心を滑走足の上へ完全に移し、反対の脚を股関節から振り子のように外へ蹴り出して浮かせて戻す。" data-en="<strong>Pendulum leg motion (Rear/Front):</strong> Stack your balance over the gliding ski while the other leg swings from the hip like a pendulum—pushing out on the inside edge, then lifting clear to return."><strong>振り子の動き（後ろ・前から）：</strong>重心を滑走足の上へ完全に移し、反対の脚を股関節から振り子のように外へ蹴り出して浮かせて戻す。</li>
+            <li data-ja="<strong>振り子の動き＆腕の使い方（後ろ・前から）：</strong>重心を滑走足の上へ完全に移し、反対の脚を股関節から振り子のように蹴り出して戻す。腕は蹴りに合わせて<strong>ストックで漕ぐ</strong>か、肘を曲げて脚と交互に<strong>腕振り</strong>してバランスを取る。" data-en="<strong>Pendulum legs &amp; arm rhythm (Rear/Front):</strong> Stack your balance over the gliding ski while the other leg swings from the hip like a pendulum. Either <strong>double-pole push</strong> with each kick or keep elbows bent in an alternating <strong>arm swing</strong> for balance."><strong>振り子の動き＆腕の使い方（後ろ・前から）：</strong>重心を滑走足の上へ完全に移し、反対の脚を股関節から振り子のように蹴り出して戻す。腕は蹴りに合わせて<strong>ストックで漕ぐ</strong>か、肘を曲げて脚と交互に<strong>腕振り</strong>してバランスを取る。</li>
             <li data-ja="<strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。" data-en="<strong>Cat-track rule:</strong> Push proactively before stopping completely, leaning your navel forward rather than using arms alone."><strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。</li>
           </ul>
         </div>
@@ -2423,6 +2440,7 @@
       vskatePhase: 0,
       vskateSpeed: 1,
       vskateView: 'rear',
+      vskateArmMode: 'pole',
       fatiguePlaying: false,
       routeStep: 1,
       routePlaying: true,
@@ -5015,6 +5033,15 @@
       renderVskate(0);
     }
 
+    function setVskateArmMode(mode) {
+      state.vskateArmMode = mode === 'swing' ? 'swing' : 'pole';
+      const poleBtn = document.getElementById('vskateArmPoleBtn');
+      const swingBtn = document.getElementById('vskateArmSwingBtn');
+      if (poleBtn) poleBtn.classList.toggle('active-ideal', state.vskateArmMode === 'pole');
+      if (swingBtn) swingBtn.classList.toggle('active-ideal', state.vskateArmMode === 'swing');
+      renderVskate(0);
+    }
+
     function toggleVskatePlay() {
       state.vskatePlaying = !state.vskatePlaying;
       updatePlayButtons();
@@ -5983,62 +6010,182 @@
       ctx.restore();
     }
 
-    function drawVskateRearUpperBody(ctx, hipX, hipY, shoulderX, shoulderY, shoulderRoll, wR, viewDir, isFront, snowY) {
-      // Rhythmic subtle arm counter-swing & ski poles held safely outside leg swing zone
-      const swing = (wR - 0.5) * 14 * viewDir;
-      const shL = { x: shoulderX - 42, y: shoulderY + 2 - Math.sin(shoulderRoll) * 42 };
-      const shR = { x: shoulderX + 42, y: shoulderY + 2 + Math.sin(shoulderRoll) * 42 };
-      const elL = { x: shL.x - 24, y: shL.y + 42 + swing * 0.35 };
-      const elR = { x: shR.x + 24, y: shR.y + 42 - swing * 0.35 };
-      const hL = { x: elL.x - 24, y: elL.y + 34 - swing * 0.45 };
-      const hR = { x: elR.x + 24, y: elR.y + 34 + swing * 0.45 };
+    function drawVskateRearUpperBody(ctx, hipX, hipY, shoulderX, shoulderY, shoulderRoll, u, wR, viewDir, isFront, snowY, dataL, dataR) {
+      const isSwing = state.vskateArmMode === 'swing';
+      let torsoCrunch = 0;
+      let poleAlpha = 0.86;
+      let poleLW = 2.6;
+      let sCycle = 0;
+      let pPush = 0;
 
-      // Translucent ski poles kept outside x < 330 and x > 630 so pendulum legs stay unobstructed
-      ctx.save();
-      ctx.globalAlpha = 0.48;
-      ctx.strokeStyle = '#64748B';
-      ctx.lineWidth = 2.2;
-      ctx.lineCap = 'round';
-      const poles = [
-        [hL.x, hL.y, Math.min(326, hL.x - 62), snowY - 12],
-        [hR.x, hR.y, Math.max(634, hR.x + 62), snowY - 12]
-      ];
-      poles.forEach(([x0, y0, x1, y1]) => {
+      if (!isSwing) {
+        sCycle = ((u * 2) % 1 + 1) % 1;
+        if (sCycle < 0.56) {
+          pPush = sCycle / 0.56;
+          torsoCrunch = Math.sin(Math.PI * pPush) * 6;
+        }
+      }
+
+      const shY = shoulderY + torsoCrunch;
+      const shScreenL = { x: shoulderX - 42, y: shY + 2 - Math.sin(shoulderRoll) * 42 };
+      const shScreenR = { x: shoulderX + 42, y: shY + 2 + Math.sin(shoulderRoll) * 42 };
+      const armSwing = Math.sin(2 * Math.PI * (u + 0.06));
+
+      const buildArm = (s) => {
+        const screenSide = s * viewDir;
+        const sh = {
+          x: shoulderX + screenSide * 42,
+          y: shY + 2 + screenSide * Math.sin(shoulderRoll) * 42
+        };
+        const sameFootX = s < 0 ? dataL.footX : dataR.footX;
+        let el, h, tipX, tipY, planted = false, showPlantMark = false;
+
+        if (!isSwing) {
+          if (sCycle < 0.56) {
+            const e = vskateSmoothstep(pPush);
+            el = {
+              x: shoulderX + screenSide * (62 + 4 * Math.sin(Math.PI * pPush)),
+              y: shY + 24 + 22 * e,
+              z: 10 - 34 * e
+            };
+            h = {
+              x: shoulderX + screenSide * (56 + 18 * e),
+              y: shY + 4 + 68 * e,
+              z: 38 - 76 * e
+            };
+            const rawTipX = shoulderX + screenSide * (126 + 24 * e);
+            tipX = screenSide < 0
+              ? Math.max(272, Math.min(rawTipX, sameFootX - 38))
+              : Math.min(688, Math.max(rawTipX, sameFootX + 38));
+            tipY = snowY;
+            planted = true;
+            showPlantMark = pPush > 0.04 && pPush < 0.96;
+            poleAlpha = 0.86;
+            poleLW = 2.6;
+          } else {
+            const pRec = (sCycle - 0.56) / 0.44;
+            const er = vskateSmoothstep(pRec);
+            const liftArc = Math.sin(Math.PI * pRec);
+            el = {
+              x: shoulderX + screenSide * (62 + 6 * liftArc),
+              y: shY + 46 - 22 * er,
+              z: -24 + 34 * er
+            };
+            h = {
+              x: shoulderX + screenSide * (74 - 18 * er),
+              y: shY + 72 - 68 * er - 8 * liftArc,
+              z: -38 + 76 * er
+            };
+            const rawTipX = shoulderX + screenSide * (150 - 24 * er);
+            tipX = screenSide < 0
+              ? Math.max(272, Math.min(rawTipX, sameFootX - 38))
+              : Math.min(688, Math.max(rawTipX, sameFootX + 38));
+            tipY = snowY - 38 * liftArc;
+            poleAlpha = 0.56;
+            poleLW = 2.2;
+          }
+        } else {
+          const fwd = s < 0 ? armSwing : -armSwing;
+          const k = (fwd + 1) * 0.5;
+          el = {
+            x: shoulderX + screenSide * (64 - 8 * k),
+            y: shY + 34 - 6 * k,
+            z: -24 + 38 * k
+          };
+          h = {
+            x: shoulderX + screenSide * (70 - 34 * k),
+            y: shY + 48 - 36 * k,
+            z: -22 + 66 * k
+          };
+          tipX = screenSide < 0
+            ? Math.max(272, Math.min(h.x - 66, sameFootX - 38))
+            : Math.min(688, Math.max(h.x + 66, sameFootX + 38));
+          tipY = Math.min(snowY - 38, h.y + 122 - 22 * k);
+          poleAlpha = 0.62;
+          poleLW = 2.2;
+        }
+
+        const inFrontOfBody = isFront ? (h.z >= 0) : (h.z <= 0);
+        return { sh, el, h, tipX, tipY, planted, showPlantMark, poleAlpha, poleLW, inFrontOfBody };
+      };
+
+      const arms = [buildArm(-1), buildArm(1)];
+
+      const drawArmAndPole = (arm) => {
+        const depth = isFront ? arm.h.z : -arm.h.z;
+        const gScale = Math.max(0.86, Math.min(1.14, 1 + depth * 0.0035));
+        const dx = arm.tipX - arm.h.x;
+        const dy = arm.tipY - arm.h.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const gripX = arm.h.x - ux * 9;
+        const gripY = arm.h.y - uy * 9;
+
+        // Ski pole shaft, snow basket & ground contact ring
+        ctx.save();
+        if (arm.planted && arm.showPlantMark) {
+          ctx.fillStyle = 'rgba(21,128,86,0.18)';
+          ctx.strokeStyle = 'rgba(21,128,86,0.52)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(arm.tipX, snowY + 1, 8.5, 2.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.globalAlpha = arm.poleAlpha;
+        ctx.strokeStyle = arm.planted ? '#334155' : '#64748B';
+        ctx.lineWidth = arm.poleLW;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
+        ctx.moveTo(gripX, gripY);
+        ctx.lineTo(arm.tipX, arm.tipY);
         ctx.stroke();
-        // Snow basket near tip
-        const bx = x0 + (x1 - x0) * 0.92;
-        const by = y0 + (y1 - y0) * 0.92;
+        // Slight pole handle grip cap
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = arm.poleLW + 1.8;
         ctx.beginPath();
-        ctx.ellipse(bx, by, 7, 2.2, 0, 0, Math.PI * 2);
+        ctx.moveTo(gripX, gripY);
+        ctx.lineTo(arm.h.x + ux * 6, arm.h.y + uy * 6);
         ctx.stroke();
-      });
-      ctx.restore();
-
-      // Arms
-      drawTaperedLimb(ctx, shL.x, shL.y, 9.5, elL.x, elL.y, 7.8, '#142436', 1.9);
-      drawTaperedLimb(ctx, elL.x, elL.y, 7.6, hL.x, hL.y, 6.4, '#142436', 1.9);
-      drawTaperedLimb(ctx, shR.x, shR.y, 9.5, elR.x, elR.y, 7.8, '#142436', 1.9);
-      drawTaperedLimb(ctx, elR.x, elR.y, 7.6, hR.x, hR.y, 6.4, '#142436', 1.9);
-
-      // Gloves
-      ctx.save();
-      ctx.fillStyle = '#334155';
-      ctx.strokeStyle = '#142436';
-      ctx.lineWidth = 1.8;
-      [hL, hR].forEach(h => {
+        // Snow basket angled perpendicular to shaft near tip
+        const bx = arm.h.x + dx * 0.90;
+        const by = arm.h.y + dy * 0.90;
+        const bAng = Math.atan2(dy, dx) - Math.PI / 2;
+        ctx.strokeStyle = arm.planted ? '#158056' : '#64748B';
+        ctx.lineWidth = 1.9;
         ctx.beginPath();
-        ctx.arc(h.x, h.y, 7.2, 0, Math.PI * 2);
+        ctx.ellipse(bx, by, 7.2, 2.3, bAng, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Upper arm & foreshortened forearm
+        drawTaperedLimb(ctx, arm.sh.x, arm.sh.y, 9.8, arm.el.x, arm.el.y, 8.0, '#142436', 1.9);
+        drawTaperedLimb(ctx, arm.el.x, arm.el.y, 7.8, arm.h.x, arm.h.y, 6.5 * gScale, '#142436', 1.9);
+
+        // Glove with subtle cuff/grip detail
+        ctx.save();
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = '#142436';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(arm.h.x, arm.h.y, 7.4 * gScale, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-      });
-      ctx.restore();
+        ctx.strokeStyle = 'rgba(226,232,240,0.55)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(arm.h.x - uy * 3.5 * gScale, arm.h.y + ux * 3.5 * gScale);
+        ctx.lineTo(arm.h.x + uy * 3.5 * gScale, arm.h.y - ux * 3.5 * gScale);
+        ctx.stroke();
+        ctx.restore();
+      };
 
-      // Tapered athletic ski jacket
+      // 1) Draw arms & poles located behind torso relative to camera
+      arms.filter(a => !a.inFrontOfBody).forEach(drawArmAndPole);
+
+      // 2) Tapered athletic ski jacket (rounded shoulders)
       ctx.save();
-      const jGrad = ctx.createLinearGradient(shoulderX - 46, shoulderY, shoulderX + 46, shoulderY);
+      const jGrad = ctx.createLinearGradient(shoulderX - 46, shY, shoulderX + 46, shY);
       jGrad.addColorStop(0, '#CBD5E1');
       jGrad.addColorStop(0.32, '#F8FAFC');
       jGrad.addColorStop(0.70, '#E9F0F8');
@@ -6047,12 +6194,12 @@
       ctx.strokeStyle = '#142436';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(shL.x - 3, shL.y + 8);
-      ctx.bezierCurveTo(shL.x - 4, shL.y - 12, shoulderX - 18, shoulderY - 15, shoulderX, shoulderY - 15);
-      ctx.bezierCurveTo(shoulderX + 18, shoulderY - 15, shR.x + 4, shR.y - 12, shR.x + 3, shR.y + 8);
-      ctx.quadraticCurveTo(shoulderX + 34, (shoulderY + hipY) * 0.5 + 4, hipX + 30, hipY + 7);
+      ctx.moveTo(shScreenL.x - 3, shScreenL.y + 8);
+      ctx.bezierCurveTo(shScreenL.x - 4, shScreenL.y - 12, shoulderX - 18, shY - 15, shoulderX, shY - 15);
+      ctx.bezierCurveTo(shoulderX + 18, shY - 15, shScreenR.x + 4, shScreenR.y - 12, shScreenR.x + 3, shScreenR.y + 8);
+      ctx.quadraticCurveTo(shoulderX + 34, (shY + hipY) * 0.5 + 4, hipX + 30, hipY + 7);
       ctx.quadraticCurveTo(hipX, hipY + 14, hipX - 30, hipY + 7);
-      ctx.quadraticCurveTo(shoulderX - 34, (shoulderY + hipY) * 0.5 + 4, shL.x - 3, shL.y + 8);
+      ctx.quadraticCurveTo(shoulderX - 34, (shY + hipY) * 0.5 + 4, shScreenL.x - 3, shScreenL.y + 8);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
@@ -6063,9 +6210,9 @@
         ctx.strokeStyle = 'rgba(71,85,105,0.42)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(shL.x + 4, shL.y + 12);
-        ctx.quadraticCurveTo(shoulderX, shoulderY + 18, shR.x - 4, shR.y + 12);
-        ctx.moveTo(shoulderX, shoulderY + 16);
+        ctx.moveTo(shScreenL.x + 4, shScreenL.y + 12);
+        ctx.quadraticCurveTo(shoulderX, shY + 18, shScreenR.x - 4, shScreenR.y + 12);
+        ctx.moveTo(shoulderX, shY + 16);
         ctx.lineTo(hipX, hipY + 5);
         ctx.stroke();
       } else {
@@ -6073,26 +6220,26 @@
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(shoulderX, shoulderY - 6);
+        ctx.moveTo(shoulderX, shY - 6);
         ctx.lineTo(hipX, hipY + 9);
         ctx.stroke();
         ctx.strokeStyle = '#475569';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(shoulderX - 13, shoulderY - 8);
-        ctx.lineTo(shoulderX, shoulderY + 6);
-        ctx.lineTo(shoulderX + 13, shoulderY - 8);
+        ctx.moveTo(shoulderX - 13, shY - 8);
+        ctx.lineTo(shoulderX, shY + 6);
+        ctx.lineTo(shoulderX + 13, shY - 8);
         ctx.stroke();
       }
 
       // Neck gaiter (subtle shadow beneath helmet)
       ctx.fillStyle = '#334155';
       ctx.beginPath();
-      ctx.roundRect(shoulderX - 11, shoulderY - 18, 22, 12, 4);
+      ctx.roundRect(shoulderX - 11, shY - 18, 22, 12, 4);
       ctx.fill();
 
       // Ski helmet
-      const hx = shoulderX, hy = shoulderY - 36;
+      const hx = shoulderX, hy = shY - 36;
       const hGrad = ctx.createRadialGradient(hx - 6, hy - 8, 3, hx, hy, 28);
       hGrad.addColorStop(0, '#FFFFFF');
       hGrad.addColorStop(1, '#CBD5E1');
@@ -6158,6 +6305,9 @@
         ctx.fill();
       }
       ctx.restore();
+
+      // 3) Draw arms & poles located in front of torso relative to camera
+      arms.filter(a => a.inFrontOfBody).forEach(drawArmAndPole);
     }
 
     function renderVskateRear(u, L, R, wR, stepInfo, dt) {
@@ -6250,8 +6400,8 @@
         }
       }, ctx);
 
-      // Upper body (jacket, arms, poles, helmet)
-      drawVskateRearUpperBody(ctx, hipX, hipY, shoulderX, shoulderY, shoulderRoll, wR, viewDir, isFront, snowY);
+      // Upper body (jacket, bent arms, poles, helmet)
+      drawVskateRearUpperBody(ctx, hipX, hipY, shoulderX, shoulderY, shoulderRoll, u, wR, viewDir, isFront, snowY, dataL, dataR);
 
       // Vertical red plumb line dropping from CoG down to snowY
       ctx.save();
