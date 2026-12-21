@@ -2146,6 +2146,110 @@
           </div>
         </div>
       </section>
+
+      <!-- 07B: Foot Sole & Arch Pain -->
+      <section class="chapter" id="ch07b">
+        <div class="chapter-head">
+          <span class="ch-code">07B</span>
+          <h2 data-ja="足裏（土踏まず）が痛くなる原因と対策" data-en="Foot Sole &amp; Arch Pain: Causes &amp; Fixes">足裏（土踏まず）が痛くなる原因と対策</h2>
+        </div>
+        <p class="chapter-lead" data-ja="滑っているうちに足裏や土踏まずがじんじん痛んだり攣りそうになったりするのは、筋力不足ではありません。主な原因は「①足指のグー握り」「②甲バックルの締めすぎ」「③薄い中敷きによるアーチ崩れ」の3つです。" data-en="Aching or cramping in the sole and arch rarely means weak feet. It almost always stems from three mechanical causes: (1) toe-clawing inside loose boots or tension, (2) over-tightened lower instep buckles restricting circulation, or (3) arch collapse on a thin flat rental insole.">滑っているうちに足裏や土踏まずがじんじん痛んだり攣りそうになったりするのは、筋力不足ではありません。主な原因は「①足指のグー握り」「②甲バックルの締めすぎ」「③薄い中敷きによるアーチ崩れ」の3つです。</p>
+
+        <div class="btn-group" role="group" aria-label="Foot sole pain cause mode">
+          <button type="button" class="pill-btn active-ideal" id="footIdealBtn" onclick="setFootPainMode('ideal')" data-ja="✓ 理想（脱力＆締め分け）" data-en="✓ Ideal (Relaxed &amp; Balanced)">✓ 理想（脱力＆締め分け）</button>
+          <button type="button" class="pill-btn" id="footClawBtn" onclick="setFootPainMode('claw')" data-ja="⚠ 原因①：足指のグー握り" data-en="⚠ Cause 1: Toe Clawing">⚠ 原因①：足指のグー握り</button>
+          <button type="button" class="pill-btn" id="footBuckleBtn" onclick="setFootPainMode('buckle')" data-ja="⚠ 原因②：甲の締めすぎ" data-en="⚠ Cause 2: Tight Instep Buckles">⚠ 原因②：甲の締めすぎ</button>
+          <button type="button" class="pill-btn" id="footArchBtn" onclick="setFootPainMode('arch')" data-ja="⚠ 原因③：アーチ崩れ・薄い中敷き" data-en="⚠ Cause 3: Arch Collapse / Flat Insole">⚠ 原因③：アーチ崩れ・薄い中敷き</button>
+        </div>
+
+        <div class="grid-asym">
+          <div class="stage">
+            <div class="stage-title">
+              <span data-ja="スキーブーツ内部の断面モデル（足裏・アーチ・バックル圧）" data-en="Ski Boot Cross-Section (Sole, Arch &amp; Buckle Pressure)">スキーブーツ内部の断面モデル（足裏・アーチ・バックル圧）</span>
+              <span class="tag tag-ideal" id="footPainBadge">理想</span>
+            </div>
+            <div class="live-canvas-box">
+              <canvas id="footPainCanvas" width="960" height="540" aria-label="Animated ski boot cross-section showing foot sole and arch pain causes"></canvas>
+            </div>
+          </div>
+
+          <div class="stage" style="background:var(--surface);">
+            <div id="footPainReadout" class="info-box ideal"></div>
+
+            <div class="bar-row" style="margin-top:4px;">
+              <div class="bar-meta">
+                <span data-ja="足裏・土踏まずの筋緊張" data-en="Arch Muscle Tension">足裏・土踏まずの筋緊張</span>
+                <span id="footTensionPct" class="mono">18%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="footTensionBar" style="width:18%;background:var(--ideal);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-ja="足先の血流スムーズさ" data-en="Foot Circulation">足先の血流スムーズさ</span>
+                <span id="footFlowPct" class="mono">95%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="footFlowBar" style="width:95%;background:var(--ideal);"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span data-ja="骨格・中敷きの支持バランス" data-en="Arch &amp; Boot Support">骨格・中敷きの支持バランス</span>
+                <span id="footSupportPct" class="mono">92%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="footSupportBar" style="width:92%;background:var(--ideal);"></div></div>
+            </div>
+
+            <div class="info-box primary">
+              <h3 data-ja="即効テク：ブーツバックルの「締め分け」ルール" data-en="Quick Fix: Split-Tightening Your Buckles">即効テク：ブーツバックルの「締め分け」ルール</h3>
+              <p data-ja="下2つ（つま先・甲）は「軽く引っかかる程度」にゆるめ、上2つ（足首・すね）だけしっかり締めてかかとを固定します。全部を均等に強く締める必要はありません。" data-en="Keep the lower 2 buckles (toe/instep) light and comfortable, and fasten the upper 2 (ankle/shin) snugly to lock your heel in place. You never need to crank every buckle equally.">下2つ（つま先・甲）は「軽く引っかかる程度」にゆるめ、上2つ（足首・すね）だけしっかり締めてかかとを固定します。全部を均等に強く締める必要はありません。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="info-box">
+            <h3 data-ja="① 足指のグー握り・大きすぎブーツ" data-en="1. Toe-Clawing &amp; Oversized Boots">① 足指のグー握り・大きすぎブーツ</h3>
+            <p data-ja="サイズが大きすぎるブーツや恐怖による後傾姿勢では、足が靴の中で遊ぶため無意識に足の指で中敷きを掴み続け、土踏まずが攣るように痛みます。" data-en="Oversized boots or tense backseat posture let the foot slide, forcing toes to clench the footbed continuously until the arch cramps.">サイズが大きすぎるブーツや恐怖による後傾姿勢では、足が靴の中で遊ぶため無意識に足の指で中敷きを掴み続け、土踏まずが攣るように痛みます。</p>
+            <ul class="clean-list">
+              <li data-ja="<strong>実寸ジャストを選ぶ：</strong>かかとが浮くレンタル靴は、ゲレンデ直結の窓口ですぐにサイズ交換する。" data-en="<strong>True-to-size fit:</strong> Swap boots immediately at a slopeside shop if your heel lifts."><strong>実寸ジャストを選ぶ：</strong>かかとが浮くレンタル靴は、ゲレンデ直結の窓口ですぐにサイズ交換する。</li>
+              <li data-ja="<strong>足指は脱力し、すねを預ける：</strong>滑走中は指を平らに広げ、すねをブーツ前面に軽く当てて骨格で支える。" data-en="<strong>Relax toes, rest shins:</strong> Keep toes flat and rest shins gently against the tongues so bones carry load."><strong>足指は脱力し、すねを預ける：</strong>滑走中は指を平らに広げ、すねをブーツ前面に軽く当てて骨格で支える。</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3 data-ja="② 甲バックル締めすぎ・靴下の重ね履き" data-en="2. Tight Instep Buckles &amp; Bunched Socks">② 甲バックル締めすぎ・靴下の重ね履き</h3>
+            <p data-ja="甲（下2つ）のバックルを強く締めると土踏まずのアーチと血管が上から押し潰されます。靴下の重ね履きやタイツの入れ込みも局所的な圧迫と冷えを招きます。" data-en="Cranking the lower 2 buckles crushes the arch and blood vessels from above. Double socks or tucked thermal tights create painful pressure creases and cold feet.">甲（下2つ）のバックルを強く締めると土踏まずのアーチと血管が上から押し潰されます。靴下の重ね履きやタイツの入れ込みも局所的な圧迫と冷えを招きます。</p>
+            <ul class="clean-list">
+              <li data-ja="<strong>スキー専用靴下を1枚だけ：</strong>タイツや裾はブーツの中に入れず、足首の上で折り返す。" data-en="<strong>One ski sock only:</strong> Keep base-layer cuffs above the boot collar—never tucked inside."><strong>スキー専用靴下を1枚だけ：</strong>タイツや裾はブーツの中に入れず、足首の上で折り返す。</li>
+              <li data-ja="<strong>リフトや休憩で下2つを解放：</strong>数分間ゆるめるだけで血流が戻り、午後の痛みが大きく減る。" data-en="<strong>Unbuckle lower 2 on lifts/breaks:</strong> Even a few minutes restores blood flow and cuts afternoon ache."><strong>リフトや休憩で下2つを解放：</strong>数分間ゆるめるだけで血流が戻り、午後の痛みが大きく減る。</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3 data-ja="③ アーチ崩れ・薄いレンタル中敷き" data-en="3. Arch Collapse &amp; Flat Rental Insoles">③ アーチ崩れ・薄いレンタル中敷き</h3>
+            <p data-ja="レンタル標準の薄く平らな中敷きでは、ターン時の強い体重で土踏まずが潰れて足裏が引き伸ばされ続け、かかと〜土踏まずにかけて張りや痛みが出やすくなります。" data-en="Thin, flat stock rental insoles let the arch flatten and lengthen under turning forces, continuously straining the sole tissues from heel to ball.">レンタル標準の薄く平らな中敷きでは、ターン時の強い体重で土踏まずが潰れて足裏が引き伸ばされ続け、かかと〜土踏まずにかけて張りや痛みが出やすくなります。</p>
+            <ul class="clean-list">
+              <li data-ja="<strong>市販の立体中敷き（インソール）：</strong>サイズを合わせて入れるだけでアーチが安定し、疲れにくさと板の操作性も上がる。" data-en="<strong>Arch-support ski insole:</strong> A trim-to-fit supportive insole stabilizes the arch, eases fatigue, and improves ski control."><strong>市販の立体中敷き（インソール）：</strong>サイズを合わせて入れるだけでアーチが安定し、疲れにくさと板の操作性も上がる。</li>
+              <li data-ja="<strong>幅がきつい時は幅広モデルを依頼：</strong>小指側や親指の付け根も痛む場合は、レンタル窓口で幅広のブーツに変更する。" data-en="<strong>Ask for a wider shell:</strong> If outer or inner forefoot edges also pinch, request a wider rental model."><strong>幅がきつい時は幅広モデルを依頼：</strong>小指側や親指の付け根も痛む場合は、レンタル窓口で幅広のブーツに変更する。</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3 data-ja="④ 冷え・脱水 ＆ 滑走前後の足裏ケア" data-en="4. Cold, Dehydration &amp; Pre/Post Sole Care">④ 冷え・脱水 ＆ 滑走前後の足裏ケア</h3>
+            <p data-ja="冷えたブーツで足裏が硬くなった状態や、水分・電解質が不足した状態では、ちょっとした力みでも足裏が攣りやすくなります。" data-en="Stiff cold feet and low fluids/electrolytes make the sole cramp quickly even under moderate tension.">冷えたブーツで足裏が硬くなった状態や、水分・電解質が不足した状態では、ちょっとした力みでも足裏が攣りやすくなります。</p>
+            <ul class="clean-list">
+              <li data-ja="<strong>滑る前：</strong>暖かい室内でブーツを履き、足首回しと足指のグーパー10回。水分・電解質も早めに補給。" data-en="<strong>Before skiing:</strong> Put boots on indoors, do ankle circles + 10 toe spreads, and start hydrating early."><strong>滑る前：</strong>暖かい室内でブーツを履き、足首回しと足指のグーパー10回。水分・電解質も早めに補給。</li>
+              <li data-ja="<strong>滑った後：</strong>入浴・温泉で温めたあと、テニスボールやペットボトルを足裏で優しく転がし、ふくらはぎと足裏を各20〜30秒伸ばす。" data-en="<strong>After skiing:</strong> Warm up in a bath/onsen, gently roll the sole on a tennis ball or bottle, and stretch calves and soles for 20–30s each."><strong>滑った後：</strong>入浴・温泉で温めたあと、テニスボールやペットボトルを足裏で優しく転がし、ふくらはぎと足裏を各20〜30秒伸ばす。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="info-box warn" style="margin-top:12px;">
+          <h3 data-ja="ゲレンデで足裏が痛くなったら「30秒リセット手順」" data-en="On-Slope 30-Second Reset">ゲレンデで足裏が痛くなったら「30秒リセット手順」</h3>
+          <ol class="clean-list" style="margin-top:6px;">
+            <li data-ja="<strong>下2つのバックルを全開にする：</strong>コース端または休憩所で安全に止まり、つま先・甲の圧迫を逃がす。" data-en="<strong>Open the lower 2 buckles:</strong> Stop safely at the trail edge or lodge and release toe/instep pressure."><strong>下2つのバックルを全開にする：</strong>コース端または休憩所で安全に止まり、つま先・甲の圧迫を逃がす。</li>
+            <li data-ja="<strong>ブーツの中で足指をグーパー10回：</strong>固まった足裏の筋肉と血流をほぐす。" data-en="<strong>Do 10 toe spreads inside the boot:</strong> Wake up stiff sole muscles and restore circulation."><strong>ブーツの中で足指をグーパー10回：</strong>固まった足裏の筋肉と血流をほぐす。</li>
+            <li data-ja="<strong>かかとを収めて「上→下」に締め直す：</strong>立ち上がってかかとを後ろポケットに合わせ、足首→すねをしっかり、甲・つま先は軽く留めるだけにする。" data-en="<strong>Re-seat heel &amp; buckle top-down:</strong> Stand, tap your heel back into the pocket, snug ankle → shin first, then lightly latch lower 2 buckles."><strong>かかとを収めて「上→下」に締め直す：</strong>立ち上がってかかとを後ろポケットに合わせ、足首→すねをしっかり、甲・つま先は軽く留めるだけにする。</li>
+          </ol>
+          <p style="margin-top:8px;font-size:12.5px;" data-ja="※ 鋭い痛み・腫れ・しびれが続く場合は無理をして滑らず、ブーツ交換または専門店・医療機関への相談を優先してください。" data-en="* If sharp pain, swelling, or persistent numbness continues, stop skiing and prioritize swapping boots or consulting a bootfitter or healthcare specialist.">※ 鋭い痛み・腫れ・しびれが続く場合は無理をして滑らず、ブーツ交換または専門店・医療機関への相談を優先してください。</p>
+        </div>
+      </section>
     </div>
 
     <!-- ===================== TAB 03: Hakuba47 Route ===================== -->
@@ -2301,6 +2405,8 @@
       turnPhase: 0,
       turnMode: 'backseat',
       domsMode: 'skeletal',
+      footPainMode: 'ideal',
+      footPainPhase: 0,
       wedgePlaying: true,
       wedgePhase: 0,
       carvePlaying: true,
@@ -2364,6 +2470,7 @@
       updateGearCalc();
       updateFatigue();
       renderDoms(0);
+      renderFootPain(0);
       renderHakuba(0);
       renderSkillGuide();
       redrawAnnot();
@@ -6741,6 +6848,714 @@
       }
     }
 
+    /* ================= 07B: FOOT SOLE & ARCH PAIN (BOOT CUTAWAY & SOLE MAP) ================= */
+    function setFootPainMode(mode) {
+      state.footPainMode = mode;
+      const btns = {
+        ideal: ['footIdealBtn', ' active-ideal'],
+        claw: ['footClawBtn', ' active-warn'],
+        buckle: ['footBuckleBtn', ' active-warn'],
+        arch: ['footArchBtn', ' active-warn']
+      };
+      Object.entries(btns).forEach(([k, [id, cls]]) => {
+        const el = document.getElementById(id);
+        if (el) el.className = 'pill-btn' + (k === mode ? cls : '');
+      });
+      renderFootPain(0);
+    }
+
+    function updateFootPainInfo() {
+      const m = state.footPainMode;
+      const badge = document.getElementById('footPainBadge');
+      const readout = document.getElementById('footPainReadout');
+      if (!badge || !readout) return;
+
+      const cfg = {
+        ideal: {
+          badgeCls: 'tag tag-ideal',
+          badgeJa: '理想',
+          badgeEn: 'IDEAL',
+          boxCls: 'info-box ideal',
+          titleJa: '脱力した足指 × 立体中敷き × 締め分け',
+          titleEn: 'Relaxed Toes × Arch Support × Split Buckles',
+          bodyJa: '上2つのバックルでかかとを固定し、下2つは軽く留めるだけ。立体中敷きが土踏まずを支え、足指の力みなしに血流もスムーズに保てます。',
+          bodyEn: 'Upper 2 buckles anchor the heel while lower 2 stay light. A contoured insole supports the arch so toes stay flat and circulation flows smoothly.',
+          tension: 18, tensionColor: 'var(--ideal)',
+          flow: 95, flowColor: 'var(--ideal)',
+          support: 92, supportColor: 'var(--ideal)'
+        },
+        claw: {
+          badgeCls: 'tag tag-danger',
+          badgeJa: '足指力み',
+          badgeEn: 'TOE CLAW',
+          boxCls: 'info-box danger',
+          titleJa: '原因①：靴の中で足指が「グー握り」になる',
+          titleEn: 'Cause 1: Continuous Toe-Clawing Inside Loose Boots',
+          bodyJa: '大きすぎるブーツや後傾姿勢による不安で、足指がずっと中敷きを掴み続けます。<strong>対策：</strong>実寸サイズへ交換し、滑走中は指を平らにしてすねをブーツ前面へ預けます。',
+          bodyEn: 'Oversized boots or tense backseat posture force toes to clench the footbed nonstop. <strong>Fix:</strong> Switch to true-to-size boots, relax toes flat, and rest shins gently on the tongues.',
+          tension: 92, tensionColor: 'var(--accent)',
+          flow: 52, flowColor: 'var(--warn)',
+          support: 38, supportColor: 'var(--accent)'
+        },
+        buckle: {
+          badgeCls: 'tag tag-warn',
+          badgeJa: '甲の圧迫',
+          badgeEn: 'TIGHT BUCKLE',
+          boxCls: 'info-box warn',
+          titleJa: '原因②：甲バックル（下2つ）の締めすぎ',
+          titleEn: 'Cause 2: Over-Tightened Lower Instep Buckles',
+          bodyJa: '甲を強く押し潰すと土踏まずが圧迫され、血管が狭まり足先が冷え・しびれ・痛みに。<strong>対策：</strong>下2つは軽く留め、靴下はスキー専用1枚だけ。リフトでは下2つを外します。',
+          bodyEn: 'Cranking lower buckles crushes the arch and restricts blood flow, triggering cold toes, numbness, and ache. <strong>Fix:</strong> Keep lower 2 light, wear one ski sock, and unbuckle on lifts.',
+          tension: 76, tensionColor: 'var(--warn)',
+          flow: 22, flowColor: 'var(--accent)',
+          support: 48, supportColor: 'var(--warn)'
+        },
+        arch: {
+          badgeCls: 'tag tag-danger',
+          badgeJa: 'アーチ崩れ',
+          badgeEn: 'ARCH COLLAPSE',
+          boxCls: 'info-box danger',
+          titleJa: '原因③：薄い平らな中敷きでアーチが潰れる',
+          titleEn: 'Cause 3: Arch Collapse on Flat Rental Insoles',
+          bodyJa: '体重とターン圧がかかるたびに土踏まずが平らに潰れ、かかと〜足指の付け根が引き伸ばされます。<strong>対策：</strong>立体中敷き（インソール）を入れ、幅が窮屈なら幅広モデルへ交換。',
+          bodyEn: 'Turning forces flatten an unsupported arch and stretch the sole tissues heel-to-ball. <strong>Fix:</strong> Add an arch-support ski insole and request a wider shell if edges pinch.',
+          tension: 88, tensionColor: 'var(--accent)',
+          flow: 64, flowColor: 'var(--warn)',
+          support: 24, supportColor: 'var(--accent)'
+        }
+      }[m];
+
+      badge.className = cfg.badgeCls;
+      badge.textContent = t(cfg.badgeJa, cfg.badgeEn);
+      readout.className = cfg.boxCls;
+      readout.innerHTML = `<h3>${t(cfg.titleJa, cfg.titleEn)}</h3><p>${t(cfg.bodyJa, cfg.bodyEn)}</p>`;
+
+      const setBar = (pctId, barId, val, col) => {
+        const pEl = document.getElementById(pctId);
+        const bEl = document.getElementById(barId);
+        if (pEl) pEl.textContent = `${val}%`;
+        if (bEl) { bEl.style.width = `${val}%`; bEl.style.background = col; }
+      };
+      setBar('footTensionPct', 'footTensionBar', cfg.tension, cfg.tensionColor);
+      setBar('footFlowPct', 'footFlowBar', cfg.flow, cfg.flowColor);
+      setBar('footSupportPct', 'footSupportBar', cfg.support, cfg.supportColor);
+    }
+
+    function renderFootPain(dt) {
+      if (dt === 0) updateFootPainInfo();
+      state.footPainPhase += dt;
+      const ph = state.footPainPhase;
+      const m = state.footPainMode;
+      const c = document.getElementById('footPainCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      // Drafting background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(18, 18, W - 36, H - 36);
+
+      // Subtle drafting tick grid in cutaway area
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      ctx.lineWidth = 1;
+      for (let gx = 60; gx < 650; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 78); ctx.lineTo(gx, 470); ctx.stroke();
+      }
+      for (let gy = 100; gy < 470; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(40, gy); ctx.lineTo(648, gy); ctx.stroke();
+      }
+      ctx.restore();
+
+      const pulse = 0.5 + 0.5 * Math.sin(ph * 4.2);
+
+      // Top headline pill (centered over left cutaway panel)
+      if (m === 'ideal') {
+        drawPillCanvas(ctx, 342, 50, t('✓ 理想：脱力した足指 ＋ 立体中敷き ＋ 締め分け', '✓ Ideal: Relaxed Toes + Arch Support + Split Buckles'), '#158056', 'center', 15);
+      } else if (m === 'claw') {
+        drawPillCanvas(ctx, 342, 50, t('⚠ 原因①：ゆるい靴で足指がグー握り・土踏まずが攣る', '⚠ Cause 1: Toe-Clawing Inside Loose Boots'), '#DF4A26', 'center', 15);
+      } else if (m === 'buckle') {
+        drawPillCanvas(ctx, 342, 50, t('⚠ 原因②：甲バックル（下2つ）の締めすぎで血流悪化', '⚠ Cause 2: Tight Lower Buckles Block Blood Flow'), '#C97A10', 'center', 15);
+      } else {
+        drawPillCanvas(ctx, 342, 50, t('⚠ 原因③：薄い平らな中敷きで土踏まずが潰れる', '⚠ Cause 3: Arch Collapse on Flat Rental Insole'), '#DF4A26', 'center', 15);
+      }
+
+      // ---- 1. SKI & BINDING PLATE ----
+      ctx.save();
+      // Ski shadow
+      ctx.fillStyle = 'rgba(20,36,54,0.08)';
+      ctx.beginPath();
+      ctx.ellipse(342, 463, 258, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Ski profile (ending left of right inset card at x=664)
+      ctx.fillStyle = '#E2E8F0';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(74, 444);
+      ctx.lineTo(568, 444);
+      ctx.quadraticCurveTo(612, 444, 636, 418);
+      ctx.lineTo(641, 424);
+      ctx.quadraticCurveTo(615, 456, 568, 456);
+      ctx.lineTo(74, 456);
+      ctx.quadraticCurveTo(62, 455, 62, 448);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Binding blocks
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(114, 422, 62, 22, 4);
+      ctx.roundRect(496, 422, 52, 22, 4);
+      ctx.fill();
+      ctx.fillStyle = '#64748B';
+      ctx.fillRect(140, 416, 26, 8);
+      ctx.fillRect(498, 416, 22, 8);
+      ctx.restore();
+
+      // ---- 2. SKI BOOT CUTAWAY SHELL ----
+      const bootPath = (c2) => {
+        c2.beginPath();
+        c2.moveTo(160, 422);
+        c2.lineTo(516, 422);
+        c2.quadraticCurveTo(540, 422, 540, 392);
+        c2.quadraticCurveTo(540, 366, 508, 352);
+        c2.lineTo(408, 322);
+        c2.quadraticCurveTo(344, 294, 314, 250);
+        c2.lineTo(318, 136);
+        c2.lineTo(278, 130);
+        c2.lineTo(162, 150);
+        c2.lineTo(148, 264);
+        c2.quadraticCurveTo(148, 336, 152, 368);
+        c2.quadraticCurveTo(146, 404, 160, 422);
+        c2.closePath();
+      };
+
+      ctx.save();
+      bootPath(ctx);
+      ctx.fillStyle = 'rgba(226,232,240,0.42)';
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Cutaway inner liner border
+      ctx.strokeStyle = 'rgba(100,116,139,0.42)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(168, 158);
+      ctx.lineTo(158, 264);
+      ctx.quadraticCurveTo(158, 364, 166, 408);
+      ctx.lineTo(510, 408);
+      ctx.quadraticCurveTo(526, 406, 526, 386);
+      ctx.quadraticCurveTo(526, 370, 502, 360);
+      ctx.lineTo(402, 330);
+      ctx.quadraticCurveTo(334, 300, 304, 250);
+      ctx.lineTo(306, 144);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // ---- 3. INSOLE (CONTOURED VS FLAT RENTAL) ----
+      ctx.save();
+      if (m === 'ideal') {
+        ctx.fillStyle = 'rgba(37,99,166,0.22)';
+        ctx.strokeStyle = '#2563A6';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(168, 410);
+        ctx.lineTo(506, 410);
+        ctx.lineTo(506, 400);
+        ctx.lineTo(406, 400);
+        // Contoured arch cradle hugging midfoot
+        ctx.quadraticCurveTo(328, 356, 256, 398);
+        ctx.quadraticCurveTo(212, 402, 178, 394);
+        ctx.lineTo(168, 392);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Label arrow pointing to arch support from below/right
+        ctx.fillStyle = '#1D4F85';
+        ctx.font = '700 12.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t('立体アーチ支持', 'Arch cradle'), 328, 405);
+      } else {
+        ctx.fillStyle = '#E2E8F0';
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(168, 402, 338, 8, 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // ---- 4. ANATOMICAL FOOT & LOWER LEG ----
+      const fx = m === 'claw' ? 14 : 0;
+      const heelLift = m === 'claw' ? (-10 - Math.sin(ph * 3.0) * 3.5) : 0;
+      const quiver = m === 'claw' ? Math.sin(ph * 26) * 1.4 : 0;
+      const archSag = m === 'arch' ? (Math.sin(ph * 3.2) * 3.0) : 0;
+      const toeWiggle = m === 'ideal' ? Math.sin(ph * 2.6) * 2.4 : 0;
+      const buckleDent = m === 'buckle' ? (7 + pulse * 3) : 0;
+
+      // Heel-lift gap indicator in claw mode
+      if (m === 'claw') {
+        ctx.save();
+        ctx.fillStyle = `rgba(201,122,16,${(0.18 + 0.14 * pulse).toFixed(2)})`;
+        ctx.strokeStyle = '#C97A10';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.roundRect(164, 376, 18, 26, 4);
+        ctx.roundRect(178, 392, 62, 10, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      // Arch underside y coordinate (midfoot x ~328)
+      const archTopY = m === 'ideal' ? 372
+        : m === 'claw' ? 364 + quiver * 0.4
+        : m === 'buckle' ? 386
+        : 398 + archSag * 0.4;
+
+      // Toes profile points
+      const toeKnuckleX = 448 + fx;
+      const toeKnuckleY = m === 'claw' ? 370 + quiver * 0.5 : 374 + buckleDent * 0.35;
+      const toeTipX = m === 'claw' ? 488 + fx : m === 'arch' ? 504 : 496;
+      const toeTipY = m === 'claw' ? 401 + quiver * 0.6 : m === 'arch' ? 397 : 390 + toeWiggle;
+
+      // Foot soft-tissue silhouette
+      ctx.save();
+      const footGrad = ctx.createLinearGradient(200, 140, 500, 405);
+      if (m === 'buckle') {
+        footGrad.addColorStop(0, '#F8E3D8');
+        footGrad.addColorStop(0.55, '#F0DDD5');
+        footGrad.addColorStop(1, '#CFE2F5'); // chilled blood-starved toes
+      } else {
+        footGrad.addColorStop(0, '#FBE9E0');
+        footGrad.addColorStop(1, '#F5D5C4');
+      }
+      ctx.fillStyle = footGrad;
+      ctx.strokeStyle = '#7C5342';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(192 + fx, 144);
+      ctx.lineTo(186 + fx, 286);
+      ctx.quadraticCurveTo(176 + fx, 336, 174 + fx, 368 + heelLift);
+      ctx.quadraticCurveTo(178 + fx, 398 + heelLift, 214 + fx, 400 + heelLift);
+      ctx.lineTo(240 + fx, 400 + heelLift);
+      // Arch curve along underside of foot
+      ctx.quadraticCurveTo(324 + fx, archTopY, 396 + fx, 400);
+      // Ball & toe sole
+      if (m === 'claw') {
+        ctx.quadraticCurveTo(426 + fx, 400, 444 + fx, 391);
+        ctx.quadraticCurveTo(466 + fx, 386, toeTipX, toeTipY);
+        ctx.quadraticCurveTo(494 + fx, 382, toeKnuckleX, toeKnuckleY);
+      } else {
+        ctx.lineTo(468 + fx, 400);
+        ctx.quadraticCurveTo(toeTipX + 8, 400, toeTipX, toeTipY);
+        ctx.quadraticCurveTo(toeTipX - 18, 370 + buckleDent * 0.4, toeKnuckleX, toeKnuckleY);
+      }
+      // Instep top surface (compressed in buckle mode)
+      ctx.quadraticCurveTo(372 + fx, 326 + buckleDent * 2.2, 294 + fx, 276);
+      ctx.lineTo(286 + fx, 140);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle tibia + talus + arch bone sketch for scientific cutaway aesthetic
+      ctx.strokeStyle = 'rgba(100,90,82,0.45)';
+      ctx.fillStyle = 'rgba(255,250,240,0.72)';
+      ctx.lineWidth = 1.6;
+      // Tibia shaft
+      ctx.beginPath();
+      ctx.moveTo(242 + fx, 142);
+      ctx.lineTo(266 + fx, 142);
+      ctx.lineTo(266 + fx, 304);
+      ctx.quadraticCurveTo(252 + fx, 320, 236 + fx, 308);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Calcaneus (heel) -> midfoot arch -> 1st metatarsal bone beam
+      const archBoneY = m === 'ideal' ? 344 : m === 'claw' ? 338 : m === 'buckle' ? 356 : 368 + archSag * 0.4;
+      ctx.beginPath();
+      ctx.moveTo(192 + fx, 366 + heelLift);
+      ctx.lineTo(234 + fx, 362 + heelLift);
+      ctx.lineTo(318 + fx, archBoneY);
+      ctx.lineTo(418 + fx, 378);
+      ctx.lineTo(414 + fx, 391);
+      ctx.lineTo(316 + fx, archBoneY + 14);
+      ctx.lineTo(232 + fx, 386 + heelLift);
+      ctx.lineTo(194 + fx, 384 + heelLift);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Toe phalanx sketch
+      ctx.beginPath();
+      ctx.moveTo(426 + fx, 380);
+      if (m === 'claw') {
+        ctx.lineTo(454 + fx, 375);
+        ctx.lineTo(478 + fx, 395 + quiver * 0.5);
+        ctx.lineTo(472 + fx, 402 + quiver * 0.5);
+        ctx.lineTo(448 + fx, 386);
+        ctx.lineTo(424 + fx, 392);
+      } else {
+        ctx.lineTo(484 + fx, 384 + toeWiggle * 0.6);
+        ctx.lineTo(482 + fx, 394 + toeWiggle * 0.6);
+        ctx.lineTo(424 + fx, 392);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // ---- 5. PLANTAR FASCIA / SOLE TENDON BAND ----
+      ctx.save();
+      const fasciaColor = m === 'ideal' ? '#158056' : m === 'buckle' ? '#C97A10' : '#DF4A26';
+      ctx.strokeStyle = fasciaColor;
+      ctx.lineWidth = m === 'ideal' ? 4.5 : 6.0;
+      ctx.lineCap = 'round';
+      if (m === 'ideal') ctx.setLineDash([8, 5]);
+      ctx.beginPath();
+      ctx.moveTo(222 + fx, 392 + heelLift);
+      ctx.quadraticCurveTo(320 + fx, (m === 'arch' ? 397 + archSag * 0.3 : m === 'claw' ? 378 : 386), 416 + fx, 394);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Mode-specific dynamic anatomy overlays
+      if (m === 'claw') {
+        drawPulseRing(ctx, 330 + fx, 378, ph * 1.9, '#DF4A26', 14, 28);
+        drawPulseRing(ctx, 472 + fx, 390, ph * 2.1 + 0.5, '#DF4A26', 11, 22);
+        // Amber heel-lift label just left of heel pocket
+        ctx.save();
+        ctx.fillStyle = '#B45309';
+        ctx.font = '700 13px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(t('かかと浮き!', 'Heel gap!'), 140, 390);
+        ctx.restore();
+      } else if (m === 'buckle') {
+        // Red pinch gate over instep
+        ctx.save();
+        ctx.strokeStyle = `rgba(223,74,38,${(0.6 + 0.4 * pulse).toFixed(2)})`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(356, 304);
+        ctx.lineTo(350, 344);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(56,189,248,${(0.24 + 0.14 * pulse).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.ellipse(470, 384, 34, 18, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        drawPulseRing(ctx, 368, 326, ph * 2.0, '#DF4A26', 12, 26);
+        // Chilled toes indicator
+        ctx.save();
+        ctx.fillStyle = '#0369A1';
+        ctx.font = '700 12.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(t('冷え・しびれ', 'Cold / numb'), 548, 382);
+        ctx.restore();
+      } else if (m === 'arch') {
+        // Pulsing downward body load arrow from tibia onto midfoot arch
+        const arrowBob = Math.sin(ph * 3.2) * 5;
+        drawArrowCanvas(ctx, 296, 206 + arrowBob, 314, 322 + arrowBob, '#DF4A26', 5);
+        // Opposing horizontal stretch arrows along plantar fascia
+        drawArrowCanvas(ctx, 292, 392, 232, 392, '#DF4A26', 3.6);
+        drawArrowCanvas(ctx, 356, 392, 412, 392, '#DF4A26', 3.6);
+        drawPulseRing(ctx, 324, 388, ph * 1.8, '#DF4A26', 14, 30);
+      }
+
+      // ---- 6. ANIMATED BLOOD-FLOW BEADS ----
+      const flowPts = [
+        [272 + fx, 168],
+        [278 + fx, 232],
+        [290 + fx, 282],
+        [342 + fx, 318 + buckleDent * 0.7],
+        [406 + fx, 348 + buckleDent * 0.6],
+        [462 + fx, 376]
+      ];
+      const sampleFlow = (u) => {
+        const seg = flowPts.length - 1;
+        const pos = Math.max(0, Math.min(0.999, u)) * seg;
+        const i = Math.floor(pos), f = pos - i;
+        return [
+          flowPts[i][0] + (flowPts[i + 1][0] - flowPts[i][0]) * f,
+          flowPts[i][1] + (flowPts[i + 1][1] - flowPts[i][1]) * f
+        ];
+      };
+      ctx.save();
+      const nBeads = m === 'buckle' ? 9 : 8;
+      for (let i = 0; i < nBeads; i++) {
+        let u = (i / nBeads + ph * (m === 'ideal' ? 0.34 : m === 'buckle' ? 0.24 : 0.22)) % 1;
+        let alpha = 0.92;
+        let r = 5.0;
+        let col = '#2563A6';
+        if (m === 'buckle') {
+          if (u > 0.50 && u < 0.62) {
+            u = 0.51 + Math.sin(ph * 18 + i) * 0.015;
+            col = '#DF4A26';
+            r = 5.5;
+          } else if (u >= 0.62) {
+            // Very few pale beads sneak past
+            if (i % 3 !== 0) continue;
+            col = '#93C5FD';
+            alpha = 0.5;
+            r = 3.6;
+          }
+        } else if (m === 'claw' && u > 0.55) {
+          col = '#C97A10';
+          alpha = 0.78;
+        }
+        const [bx, by] = sampleFlow(u);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(bx, by, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // ---- 7. FOUR BUCKLES ON SHELL EXTERIOR ----
+      const buckles = [
+        { num: '④', x: 314, y: 174, ang: 0.14, upper: true },
+        { num: '③', x: 306, y: 234, ang: 0.12, upper: true },
+        { num: '②', x: 374, y: 306, ang: 0.56, upper: false },
+        { num: '①', x: 458, y: 338, ang: 0.36, upper: false }
+      ];
+      buckles.forEach(b => {
+        const isTightBad = m === 'buckle' && !b.upper;
+        const isLooseBad = m === 'claw' && b.upper;
+        const isSnugGood = m === 'ideal' && b.upper;
+        const col = isTightBad ? '#DF4A26' : isSnugGood ? '#158056' : isLooseBad ? '#C97A10' : '#2563A6';
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.ang);
+        ctx.fillStyle = isTightBad ? 'rgba(223,74,38,0.22)' : '#FFFFFF';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isTightBad ? 3.2 : 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-20, -8, 40, 16, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Number badge offset cleanly away from buckle & compression arrows
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.font = '800 15px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.num, b.x + (b.upper ? 34 : (isTightBad ? 32 : 14)), b.y - (b.upper ? 0 : (isTightBad ? 20 : 22)));
+        ctx.restore();
+
+        // Downward compression arrows on lower 2 buckles in tight buckle mode
+        if (isTightBad) {
+          const push = Math.sin(ph * 5) * 4;
+          drawArrowCanvas(ctx, b.x + 12, b.y - 54 + push, b.x + 2, b.y - 12 + push, '#DF4A26', 4.2);
+        }
+      });
+
+      // ---- 8. CONTEXTUAL CALLOUT PILL (TOP-RIGHT OF BOOT, SAFE ZONE) ----
+      if (m === 'ideal') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(21,128,86,0.65)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(432, 148); ctx.lineTo(354, 210); ctx.stroke();
+        ctx.restore();
+        drawPillCanvas(ctx, 496, 128, t('上2つ固定・下2つは軽く', 'Upper 2 snug · Lower 2 light'), '#158056', 'center', 13.5);
+      } else if (m === 'claw') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(201,122,16,0.65)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(426, 148); ctx.lineTo(354, 210); ctx.stroke();
+        ctx.restore();
+        drawPillCanvas(ctx, 496, 128, t('ゆるい靴 → かかとが浮く', 'Loose boot → Heel lifts'), '#C97A10', 'center', 13.5);
+      } else if (m === 'buckle') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(223,74,38,0.65)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(476, 148); ctx.lineTo(416, 240); ctx.stroke();
+        ctx.restore();
+        drawPillCanvas(ctx, 496, 128, t('下2つの締めすぎで圧迫', 'Lower 2 crush instep'), '#DF4A26', 'center', 13.5);
+      } else {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(223,74,38,0.65)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(442, 146); ctx.lineTo(382, 204); ctx.lineTo(306, 204); ctx.stroke();
+        ctx.restore();
+        drawPillCanvas(ctx, 496, 128, t('体重が薄い中敷きを直撃', 'Weight flattens thin insole'), '#DF4A26', 'center', 13.5);
+      }
+
+      // ---- 9. BOTTOM OUTCOME PILL ----
+      if (m === 'ideal') {
+        drawPillCanvas(ctx, 344, 494, t('✓ 立体中敷き＋足指脱力で疲労・痛みを予防', '✓ Arch support + relaxed toes prevent ache'), '#158056', 'center', 14);
+      } else if (m === 'claw') {
+        drawPillCanvas(ctx, 344, 494, t('⚠ 指先の力み続けで土踏まずが攣りやすい', '⚠ Continuous toe-clenching cramps the arch'), '#DF4A26', 'center', 14);
+      } else if (m === 'buckle') {
+        drawPillCanvas(ctx, 344, 494, t('⚠ 圧迫＋冷えでじんじん痛む・しびれやすい', '⚠ Pressure + cold trigger ache & numbness'), '#C97A10', 'center', 14);
+      } else {
+        drawPillCanvas(ctx, 344, 494, t('⚠ 足裏が引き伸ばされ続け、かかと〜土踏まずに痛み', '⚠ Stretched sole tissues ache heel-to-arch'), '#DF4A26', 'center', 14);
+      }
+
+      // ---- 10. RIGHT INSET CARD: SOLE STRESS FOOTPRINT MAP ----
+      const cardX = 664, cardY = 86, cardW = 264, cardH = 394;
+      ctx.save();
+      ctx.fillStyle = '#F8FBFF';
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(cardX, cardY, cardW, cardH, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#142436';
+      ctx.font = '700 14.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(t('足裏ストレス分布', 'Sole Stress Map'), cardX + cardW / 2, cardY + 28);
+
+      // Right-foot sole outline centered inside card
+      const drawFootprint = (cx, cy) => {
+        ctx.beginPath();
+        // Heel bottom
+        ctx.moveTo(cx - 26, cy + 124);
+        // Outer (right) lateral border
+        ctx.bezierCurveTo(cx + 22, cy + 124, cx + 44, cy + 92, cx + 44, cy + 44);
+        ctx.bezierCurveTo(cx + 46, cy - 8, cx + 56, cy - 42, cx + 48, cy - 72);
+        // Ball of foot curve to inner big-toe side
+        ctx.bezierCurveTo(cx + 38, cy - 98, cx - 32, cy - 104, cx - 44, cy - 72);
+        // Medial concave arch cutout (left side)
+        ctx.bezierCurveTo(cx - 48, cy - 38, cx - 18, cy - 6, cx - 22, cy + 40);
+        ctx.bezierCurveTo(cx - 26, cy + 78, cx - 50, cy + 124, cx - 26, cy + 124);
+        ctx.closePath();
+      };
+
+      const fx0 = cardX + cardW / 2 + 2;
+      const fy0 = cardY + 196;
+
+      // Footprint base fill + clipped heat gradients
+      ctx.save();
+      drawFootprint(fx0, fy0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.clip();
+
+      const drawHeat = (hx, hy, r, rgb, a) => {
+        const g = ctx.createRadialGradient(hx, hy, 2, hx, hy, r);
+        g.addColorStop(0, `rgba(${rgb},${a.toFixed(2)})`);
+        g.addColorStop(0.55, `rgba(${rgb},${(a * 0.48).toFixed(2)})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(hx, hy, r, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      if (m === 'ideal') {
+        drawHeat(fx0 - 4, fy0 - 62, 50, '21,128,86', 0.58 + 0.1 * pulse);
+        drawHeat(fx0 + 2, fy0 + 90, 44, '21,128,86', 0.55 + 0.1 * pulse);
+        drawHeat(fx0 - 8, fy0 + 18, 36, '37,99,166', 0.25);
+      } else if (m === 'claw') {
+        drawHeat(fx0 - 2, fy0 - 70, 56, '223,74,38', 0.72 + 0.16 * pulse);
+        drawHeat(fx0 - 6, fy0 + 14, 46, '223,74,38', 0.65 + 0.15 * pulse);
+        drawHeat(fx0 + 2, fy0 + 90, 32, '201,122,16', 0.18);
+      } else if (m === 'buckle') {
+        drawHeat(fx0 + 2, fy0 - 10, 62, '223,74,38', 0.66 + 0.16 * pulse);
+        drawHeat(fx0 - 2, fy0 - 78, 52, '56,189,248', 0.55 + 0.12 * pulse);
+        drawHeat(fx0 + 2, fy0 + 88, 36, '201,122,16', 0.26);
+      } else {
+        drawHeat(fx0 - 12, fy0 + 14, 52, '223,74,38', 0.78 + 0.16 * pulse);
+        drawHeat(fx0 - 12, fy0 + 62, 42, '223,74,38', 0.58 + 0.14 * pulse);
+        drawHeat(fx0 - 10, fy0 - 38, 42, '201,122,16', 0.52 + 0.1 * pulse);
+      }
+      ctx.restore();
+
+      // Footprint outline stroke
+      drawFootprint(fx0, fy0);
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+
+      // 5 distinct toes at top of footprint
+      const toes = [
+        { dx: -28, dy: -112, rx: 14, ry: 18, rot: -0.14 },
+        { dx: -2, dy: -120, rx: 9.5, ry: 13.5, rot: -0.05 },
+        { dx: 18, dy: -116, rx: 8.5, ry: 12.5, rot: 0.04 },
+        { dx: 35, dy: -108, rx: 7.5, ry: 11, rot: 0.12 },
+        { dx: 48, dy: -96, rx: 6.5, ry: 9.5, rot: 0.20 }
+      ];
+      toes.forEach(to => {
+        ctx.save();
+        ctx.translate(fx0 + to.dx, fy0 + to.dy);
+        ctx.rotate(to.rot);
+        ctx.fillStyle = m === 'claw' ? `rgba(223,74,38,${(0.45 + 0.25 * pulse).toFixed(2)})`
+          : m === 'buckle' ? 'rgba(186,230,253,0.85)'
+          : m === 'ideal' ? 'rgba(21,128,86,0.22)'
+          : '#FFFFFF';
+        ctx.strokeStyle = m === 'claw' ? '#DF4A26' : m === 'buckle' ? '#0284C7' : '#64748B';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, to.rx, to.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Arch stress band line inside sole map
+      if (m === 'arch') {
+        ctx.save();
+        ctx.strokeStyle = '#DF4A26';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(fx0 - 10, fy0 - 52);
+        ctx.lineTo(fx0 - 14, fy0 + 78);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      } else if (m === 'buckle') {
+        ctx.save();
+        ctx.strokeStyle = '#DF4A26';
+        ctx.lineWidth = 3.2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(fx0 - 38, fy0 - 10);
+        ctx.lineTo(fx0 + 48, fy0 - 10);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      // Caption inside bottom of card
+      const capColor = m === 'ideal' ? '#158056' : m === 'buckle' ? '#C97A10' : '#DF4A26';
+      ctx.fillStyle = capColor;
+      ctx.font = '700 13px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      const capText = m === 'ideal'
+        ? t('前後バランス均等・脱力 OK', 'Balanced sole · Relaxed toes')
+        : m === 'claw'
+        ? t('つま先・土踏まずに集中負荷', 'Heavy cramp: toes + arch')
+        : m === 'buckle'
+        ? t('甲の圧迫帯・足先が冷えやすい', 'Instep pinch · Cold toes')
+        : t('土踏まず内側が引き伸ばされる', 'Medial arch stretches flat');
+      ctx.fillText(capText, cardX + cardW / 2, cardY + 356);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 11.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(t('（右足の裏から見た図）', '(Right foot sole view)'), cardX + cardW / 2, cardY + 378);
+      ctx.restore();
+    }
+
     /* ================= 08: HAKUBA47 ROUTE (LIVING ALPINE RELIEF MAP) ================= */
     const HAKUBA_KUMA = { x: 90, y: 392, url: 'https://maps.app.goo.gl/FoLkZTRyeWKKe42T8' };
     let lastKumaHotspotKey = '';
@@ -7613,6 +8428,7 @@
         renderVskate(dt);
       } else if (state.tab === 'tab2') {
         renderDoms(dt);
+        renderFootPain(dt);
         if (state.fatiguePlaying) {
           const el = document.getElementById('timeRange');
           let v = Number(el.value) + dt * 55;
@@ -7627,7 +8443,7 @@
     }
 
     /* ================= AI SKILL SETUP GUIDE ================= */
-    const SKILL_MD = "---\nname: adult-ski-coach\ndescription: Logical, physics-first ski coach for adult beginners (Japanese and English). Use when the user uploads ski photos or videos for form feedback, asks how to improve stance, turning, braking, flat-terrain gliding, or pole technique, or asks about adult beginner ski gear, rentals, injury/muscle soreness prevention, alcohol safety, or beginner slope strategy.\n---\n\n# Adult Ski Coach\n\nProvide clear, logical, physics-based ski coaching tailored to adult beginners, avoiding vague advice like \"bend your knees more\" or \"don't be scared.\" Match the user's language (Japanese or English) and keep explanations concrete, actionable, and grounded in biomechanics.\n\n## When to Use\n\n- The user uploads a photo or video of skiing and asks for form feedback, stance diagnosis, or annotation cues.\n- The user asks why skis glide, carve, brake, or fail to turn.\n- The user asks for tips on flat terrain, cat-tracks, V-skating, or pole planting angles.\n- The user asks about adult beginner injury prevention, next-day muscle soreness, alcohol and skiing, or gear/rental selection.\n\n## Steps\n\n### 1. Diagnose Photos or Videos Using the 3-Point Center of Gravity Anchor\n\nWhen the user shares a ski photo or video, evaluate posture in this exact order before suggesting drills:\n\n1. **Foot Sole Pressure:** Estimate whether weight sits centered over midfoot/arch (ideal) or collapsed onto heels (backseat) or inside edge alone.\n2. **Hip Position (Balance Stack):** Check whether hips sit stacked over the boots or dropped behind the heels (backseat) or banked excessively inside the turn (inside lean).\n3. **Forward Arm Frame:** Check whether both hands stay visible in front of the torso to stabilize balance, or drop low/behind the hips.\n\nGive feedback in 3 concise parts:\n\n- **What is working:** 1 specific positive cue observed in the photo.\n- **Primary root cause:** Name the single biggest mechanical leak (usually backseat unloading ski tips, flat skis without edge angle, or inside lean washing out the outside ski).\n- **One immediate cue for the next run:** Give a single physical action they can feel immediately (for example, \"lightly press shins against boot tongues\" or \"keep both hands in view like holding a tray\").\n\n### 2. Explain Technique Through Physics, Not Guesswork\n\n- **Gliding:** Downhill gravity component (mg sin theta) drives speed over a microscopic melt-water film; tipping onto edges increases snow resistance to brake.\n- **Wedge (Snowplow) Braking:** Opening tails while keeping tips a fist-width apart and rolling knees slightly inward turns bilateral snow reaction into an uphill braking force.\n- **Carving & Turning:** Modern skis have an hourglass sidecut. Tipping the ski on edge and loading 70-80% onto the outside ski flexes the ski into a natural arc without twisting ankles.\n- **Carving vs. Skidding:** Carving aligns the ski axis with the travel vector (drift angle ~0 degrees), cutting twin rail tracks while preserving speed. Skidding angles the ski across the travel vector (drift angle > 0 degrees), creating a wide brushed track and snow-shear braking force. When skidding, pivot the skis around the **underfoot center (boot center / ball of foot)** by rotating the femurs in the hip sockets while keeping the torso facing downhill (upper-lower separation)—tips swing inward and tails sweep outward together, avoiding tip-pinned tail-whipping or twisting the shoulders. Treat carving and skidding as a spectrum, not good vs. bad—adult beginners should master controlled skidding first for speed safety, then gradually raise edge angle on wide gentle groomers to feel carving.\n- **Flat Terrain & Pole Propulsion:** Angle poles backward on flats (small angle theta from snow) to maximize horizontal thrust (F cos theta) using core weight, not just arms. At high speed, plant poles upright (large theta) purely for turn rhythm without snagging.\n\n### 3. Protect Adult Beginners From Fatigue, Soreness, and Collisions\n\n- **Muscle Soreness:** Explain that next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Recommend skeletal stacking over boots, 5-minute dynamic warm-ups before run 1, regular hydration/electrolytes, and post-ski static stretching (20-30s for quads, glutes, calves), warm bathing, protein, and sleep.\n- **Injury & Alcohol Safety:** Highlight afternoon fatigue (around 14:00) as peak injury risk, advise uphill hip-first safe falls (no outstretched hands), downhill skier right-of-way, stopping only at visible trail edges, and saving alcohol strictly for apres-ski (avoiding reaction delay, vasodilation heat loss, and dehydration).\n- **Gear & Rentals:** Recommend beginner skis 10-15 cm shorter than height, true-to-size boots (never oversized), poles at 90-degree elbow height, passing hands up through pole straps (and removing them on chairlifts), and prioritizing slopeside rental shops that allow instant boot swaps.\n\n## Gotchas\n\n- Avoid overloading beginners with 5 simultaneous form corrections; prioritize the single root cause that fixes downstream issues (almost always Center of Gravity first).\n- When coaching in Japanese, use natural everyday Japanese terms—「重心」「重心線」「後傾」「内倒」「くびれ」「筋肉痛」「連絡コース」「斜面の下方向」「ブレーキ負荷」「改善ポイント」—and avoid unfamiliar English jargon/abbreviations (\"CoM\", \"DOMS\", \"Backseat\", \"Sidecut\", \"Cat-track\", \"Balance Line\") or obscure katakana (\"エキセントリック\", \"アノテーション\", \"改善キュー\").\n- Do not rely on platform-specific tools or external APIs; keep all explanations self-contained and portable across Gemini, Claude, and ChatGPT.\n- Avoid giving personal medical treatment or medication advice; frame soreness and injury guidance strictly as general sports preparation and safety habits.\n";
+    const SKILL_MD = "---\nname: adult-ski-coach\ndescription: Logical, physics-first ski coach for adult beginners (Japanese and English). Use when the user uploads ski photos or videos for form feedback, asks how to improve stance, turning, braking, flat-terrain gliding, or pole technique, or asks about adult beginner ski gear, rentals, injury/muscle soreness prevention, alcohol safety, or beginner slope strategy.\n---\n\n# Adult Ski Coach\n\nProvide clear, logical, physics-based ski coaching tailored to adult beginners, avoiding vague advice like \"bend your knees more\" or \"don't be scared.\" Match the user's language (Japanese or English) and keep explanations concrete, actionable, and grounded in biomechanics.\n\n## When to Use\n\n- The user uploads a photo or video of skiing and asks for form feedback, stance diagnosis, or annotation cues.\n- The user asks why skis glide, carve, brake, or fail to turn.\n- The user asks for tips on flat terrain, cat-tracks, V-skating, or pole planting angles.\n- The user asks about adult beginner injury prevention, next-day muscle soreness, foot sole/arch pain, alcohol and skiing, or gear/rental selection.\n\n## Steps\n\n### 1. Diagnose Photos or Videos Using the 3-Point Center of Gravity Anchor\n\nWhen the user shares a ski photo or video, evaluate posture in this exact order before suggesting drills:\n\n1. **Foot Sole Pressure:** Estimate whether weight sits centered over midfoot/arch (ideal) or collapsed onto heels (backseat) or inside edge alone.\n2. **Hip Position (Balance Stack):** Check whether hips sit stacked over the boots or dropped behind the heels (backseat) or banked excessively inside the turn (inside lean).\n3. **Forward Arm Frame:** Check whether both hands stay visible in front of the torso to stabilize balance, or drop low/behind the hips.\n\nGive feedback in 3 concise parts:\n\n- **What is working:** 1 specific positive cue observed in the photo.\n- **Primary root cause:** Name the single biggest mechanical leak (usually backseat unloading ski tips, flat skis without edge angle, or inside lean washing out the outside ski).\n- **One immediate cue for the next run:** Give a single physical action they can feel immediately (for example, \"lightly press shins against boot tongues\" or \"keep both hands in view like holding a tray\").\n\n### 2. Explain Technique Through Physics, Not Guesswork\n\n- **Gliding:** Downhill gravity component (mg sin theta) drives speed over a microscopic melt-water film; tipping onto edges increases snow resistance to brake.\n- **Wedge (Snowplow) Braking:** Opening tails while keeping tips a fist-width apart and rolling knees slightly inward turns bilateral snow reaction into an uphill braking force.\n- **Carving & Turning:** Modern skis have an hourglass sidecut. Tipping the ski on edge and loading 70-80% onto the outside ski flexes the ski into a natural arc without twisting ankles.\n- **Carving vs. Skidding:** Carving aligns the ski axis with the travel vector (drift angle ~0 degrees), cutting twin rail tracks while preserving speed. Skidding angles the ski across the travel vector (drift angle > 0 degrees), creating a wide brushed track and snow-shear braking force. When skidding, pivot the skis around the **underfoot center (boot center / ball of foot)** by rotating the femurs in the hip sockets while keeping the torso facing downhill (upper-lower separation)—tips swing inward and tails sweep outward together, avoiding tip-pinned tail-whipping or twisting the shoulders. Treat carving and skidding as a spectrum, not good vs. bad—adult beginners should master controlled skidding first for speed safety, then gradually raise edge angle on wide gentle groomers to feel carving.\n- **Flat Terrain & Pole Propulsion:** Angle poles backward on flats (small angle theta from snow) to maximize horizontal thrust (F cos theta) using core weight, not just arms. At high speed, plant poles upright (large theta) purely for turn rhythm without snagging.\n\n### 3. Protect Adult Beginners From Fatigue, Soreness, and Collisions\n\n- **Muscle Soreness:** Explain that next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Recommend skeletal stacking over boots, 5-minute dynamic warm-ups before run 1, regular hydration/electrolytes, and post-ski static stretching (20-30s for quads, glutes, calves), warm bathing, protein, and sleep.\n- **Foot Sole & Arch Pain:** Explain that aching or cramping in the sole/arch rarely comes from weak feet—it is usually caused by (1) toe-clawing from oversized boots or backseat tension, (2) over-tightened lower instep buckles or double socks choking circulation, or (3) arch collapse on a thin flat rental insole. Recommend true-to-size boots (swap immediately at slopeside rental if the heel lifts), split-tightening buckles (lower 2 light and comfortable; upper 2 snug to lock the heel), a single dedicated ski sock with no tights tucked inside, arch-support insoles (and a wider shell if side edges pinch), opening lower buckles with 10 toe spreads on lifts/breaks, regular hydration, warm bathing plus gentle ball rolling and 20-30s calf/sole stretches. If sharp pain, swelling, or numbness persists, advise stopping to swap boots or consulting a bootfitter or healthcare specialist.\n- **Injury & Alcohol Safety:** Highlight afternoon fatigue (around 14:00) as peak injury risk, advise uphill hip-first safe falls (no outstretched hands), downhill skier right-of-way, stopping only at visible trail edges, and saving alcohol strictly for apres-ski (avoiding reaction delay, vasodilation heat loss, and dehydration).\n- **Gear & Rentals:** Recommend beginner skis 10-15 cm shorter than height, true-to-size boots (never oversized), poles at 90-degree elbow height, passing hands up through pole straps (and removing them on chairlifts), and prioritizing slopeside rental shops that allow instant boot swaps.\n\n## Gotchas\n\n- Avoid overloading beginners with 5 simultaneous form corrections; prioritize the single root cause that fixes downstream issues (almost always Center of Gravity first).\n- When coaching in Japanese, use natural everyday Japanese terms—「重心」「重心線」「後傾」「内倒」「くびれ」「筋肉痛」「連絡コース」「斜面の下方向」「ブレーキ負荷」「改善ポイント」—and avoid unfamiliar English jargon/abbreviations (\"CoM\", \"DOMS\", \"Backseat\", \"Sidecut\", \"Cat-track\", \"Balance Line\") or obscure katakana (\"エキセントリック\", \"アノテーション\", \"改善キュー\").\n- Do not rely on platform-specific tools or external APIs; keep all explanations self-contained and portable across Gemini, Claude, and ChatGPT.\n- Avoid giving personal medical treatment or medication advice; frame soreness and injury guidance strictly as general sports preparation and safety habits.\n";
     let copyResetTimer = null;
 
     function setSkillPlatform(platform) {
@@ -7776,6 +8592,7 @@ cp skills/adult-ski-coach/SKILL.md .gemini/skills/adult-ski-coach/SKILL.md</pre>
     updateGearCalc();
     updateFatigue();
     renderDoms(0);
+    renderFootPain(0);
     renderHakuba(0);
     renderSkillGuide();
     document.getElementById('skillRawPre').textContent = SKILL_MD;
