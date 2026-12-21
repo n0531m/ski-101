@@ -1145,6 +1145,7 @@
 
     /* Live 60fps animated drawing canvas */
     .live-canvas-box {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #FFFFFF;
@@ -1156,6 +1157,66 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+    .map-hotspot {
+      position: absolute;
+      display: block;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 3;
+      background: transparent;
+      outline-offset: 2px;
+    }
+    .map-hotspot:focus-visible {
+      outline: 2.5px solid #6D28D9;
+      background: rgba(109, 40, 217, 0.08);
+    }
+    .map-spot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .map-spot-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .map-spot-info strong {
+      color: var(--ink);
+    }
+    .map-spot-tag {
+      background: #F5F3FF;
+      color: #6D28D9;
+      border: 1px solid #DDD6FE;
+    }
+    .map-spot-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: #F5F3FF;
+      border: 1px solid #C4B5FD;
+      color: #5B21B6;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .map-spot-link:hover {
+      background: #EDE9FE;
+      border-color: #8B5CF6;
+      text-decoration: none;
     }
     .vskate-ctrl-group {
       display: inline-flex;
@@ -2080,7 +2141,15 @@
 
         <div class="stage">
           <div class="live-canvas-box">
-            <canvas id="hakubaCanvas" width="960" height="540" aria-label="Animated Hakuba47 alpine relief route map"></canvas>
+            <canvas id="hakubaCanvas" width="960" height="540" aria-label="Animated Hakuba47 alpine relief route map with KUMA stay pin"></canvas>
+            <a id="hakubaKumaHotspot" class="map-hotspot" href="https://maps.app.goo.gl/FoLkZTRyeWKKe42T8" target="_blank" rel="noopener noreferrer" title="KUMA（みそら野・車約5分）— Google Maps で開く" aria-label="KUMA（白馬・みそら野、Hakuba47ベースから車で約5分）をGoogle Mapsで開く"></a>
+          </div>
+          <div class="map-spot-bar">
+            <div class="map-spot-info">
+              <span class="tag map-spot-tag" data-ja="📍 宿泊拠点" data-en="📍 STAY">📍 宿泊拠点</span>
+              <span data-ja="<strong>KUMA</strong>（みそら野・平川沿い）— ベースまで車で約5分（約2.7km・地図上のピンをクリック可）" data-en="<strong>KUMA</strong> (Misorano, Hirakawa River) — ~5 min drive (~2.7 km) to Base (click pin on map)"><strong>KUMA</strong>（みそら野・平川沿い）— ベースまで車で約5分（約2.7km・地図上のピンをクリック可）</span>
+            </div>
+            <a id="hakubaKumaBarLink" class="map-spot-link" href="https://maps.app.goo.gl/FoLkZTRyeWKKe42T8" target="_blank" rel="noopener noreferrer" data-ja="Google Maps で開く ↗" data-en="Open in Google Maps ↗">Google Maps で開く ↗</a>
           </div>
         </div>
 
@@ -2226,6 +2295,7 @@
       routeStep: 1,
       routePlaying: true,
       routePhase: 0,
+      kumaHovered: false,
       annotTool: 'plumb',
       annotColor: '#DF4A26',
       skillPlatform: 'gemini',
@@ -2469,7 +2539,7 @@
 
     const spriteReady = (img) => Boolean(img && img.complete && img.naturalWidth > 0);
 
-    function drawPillCanvas(ctx, x, y, txt, color, align = 'center', size = 17) {
+    function drawPillCanvas(ctx, x, y, txt, color, align = 'center', size = 17, bg = 'rgba(255,255,255,0.94)') {
       ctx.save();
       ctx.font = `700 ${size}px "Plus Jakarta Sans", "Noto Sans JP", sans-serif`;
       const tw = ctx.measureText(txt).width;
@@ -2477,7 +2547,7 @@
       const ph = size + 16;
       const rx = align === 'center' ? x - pw / 2 : (align === 'right' ? x - pw : x);
       const ry = y - ph / 2;
-      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      ctx.fillStyle = bg;
       ctx.strokeStyle = color;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -2489,6 +2559,7 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(txt, rx + pw / 2, ry + ph / 2 + 0.5);
       ctx.restore();
+      return { rx, ry, pw, ph };
     }
 
     function drawArrowCanvas(ctx, x1, y1, x2, y2, color, lw, dashed = false) {
@@ -2525,6 +2596,34 @@
       ctx.beginPath();
       ctx.arc(x, y, baseR + u * spread, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMapPinCanvas(ctx, x, y, color, hovered = false) {
+      const d = 21;
+      const r = hovered ? 12.5 : 11;
+      const beta = Math.acos(r / d);
+      ctx.save();
+      // Subtle ground shadow
+      ctx.fillStyle = 'rgba(20,36,54,0.24)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + 2, 8, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Tangent teardrop pin whose tip touches (x, y)
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(x, y - d, r, Math.PI / 2 + beta, Math.PI * 2 + Math.PI / 2 - beta, false);
+      ctx.lineTo(x, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Inner white dot
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(x, y - d, hovered ? 4.8 : 4.2, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
 
@@ -5720,11 +5819,22 @@
     }
 
     /* ================= 08: HAKUBA47 ROUTE (LIVING ALPINE RELIEF MAP) ================= */
+    const HAKUBA_KUMA = { x: 90, y: 392, url: 'https://maps.app.goo.gl/FoLkZTRyeWKKe42T8' };
+    let lastKumaHotspotKey = '';
     const hakubaSnow = Array.from({ length: 42 }, () => ({
       x: Math.random() * 960, y: Math.random() * 540,
       r: 1.3 + Math.random() * 2.5, vy: 18 + Math.random() * 26, ph: Math.random() * 6.28
     }));
     const hakubaTrail = [];
+
+    ['hakubaKumaHotspot', 'hakubaKumaBarLink'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('mouseenter', () => { state.kumaHovered = true; renderHakuba(0); });
+      el.addEventListener('focus', () => { state.kumaHovered = true; renderHakuba(0); });
+      el.addEventListener('mouseleave', () => { state.kumaHovered = false; renderHakuba(0); });
+      el.addEventListener('blur', () => { state.kumaHovered = false; renderHakuba(0); });
+    });
 
     function setRouteStep(step) {
       state.routeStep = step;
@@ -5748,6 +5858,7 @@
       const ctx = c.getContext('2d');
       const W = c.width, H = c.height;
       const sx = W / 800, sy = H / 450;
+      const kx = HAKUBA_KUMA.x * sx, ky = HAKUBA_KUMA.y * sy;
 
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
       if (spriteReady(SPRITES.hakuba)) {
@@ -5786,6 +5897,18 @@
       ctx.quadraticCurveTo(568 * sx, 224 * sy, 522 * sx, 254 * sy);
       ctx.quadraticCurveTo(482 * sx, 306 * sy, 410 * sx, 328 * sy);
       ctx.quadraticCurveTo(310 * sx, 350 * sy, 215 * sx, 370 * sy);
+      ctx.stroke();
+      ctx.restore();
+
+      // Dashed road/shuttle access connector from KUMA (Misorano) to Base Lodge
+      ctx.save();
+      ctx.strokeStyle = state.kumaHovered ? '#5B21B6' : 'rgba(109,40,217,0.72)';
+      ctx.lineWidth = state.kumaHovered ? 4 : 3;
+      ctx.setLineDash([6, 6]);
+      if (state.kumaHovered) ctx.lineDashOffset = -state.routePhase * 32;
+      ctx.beginPath();
+      ctx.moveTo(kx, ky);
+      ctx.quadraticCurveTo(150 * sx, 392 * sy, 215 * sx, 370 * sy);
       ctx.stroke();
       ctx.restore();
 
@@ -5848,7 +5971,28 @@
         ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
 
+      // Draw KUMA stay map pin
+      if (state.kumaHovered) {
+        drawPulseRing(ctx, kx, ky, state.routePhase * 1.4, '#6D28D9', 9, 20);
+      }
+      drawMapPinCanvas(ctx, kx, ky, state.kumaHovered ? '#5B21B6' : '#6D28D9', state.kumaHovered);
+
       // Crisp CJK-aware Pill Labels on top
+      const kumaText = t('KUMA · 車約5分 ↗', 'KUMA · ~5 min drive ↗');
+      ctx.save();
+      ctx.font = '700 14.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      const kumaPw = ctx.measureText(kumaText).width + 24;
+      ctx.restore();
+      const kumaPill = drawPillCanvas(
+        ctx,
+        Math.max(14 + kumaPw / 2, kx),
+        ky - 56,
+        kumaText,
+        state.kumaHovered ? '#5B21B6' : '#6D28D9',
+        'center',
+        14.5,
+        state.kumaHovered ? 'rgba(245,243,255,0.98)' : 'rgba(255,255,255,0.95)'
+      );
       drawPillCanvas(ctx, 215 * sx, 412 * sy, t('ベース', 'Base Lodge'), '#142436', 'center', 15);
       drawPillCanvas(ctx, 395 * sx, 114 * sy, t('山上拠点', 'Alpine Hub'), '#142436', 'center', 15);
       drawPillCanvas(ctx, 192 * sx, 234 * sy, t('Line 8 (1,456m)・下山可', 'Line 8 · Download OK'), '#2563A6', 'center', 14.5);
@@ -5856,6 +6000,31 @@
       drawPillCanvas(ctx, 554 * sx, 152 * sy, 'R-6 (850m)', '#158056', 'center', 14.5);
       drawPillCanvas(ctx, 634 * sx, 286 * sy, t('R-7 (3,600m) 林間', 'R-7 Forest (3,600m)'), '#C97A10', 'center', 15);
       drawPillCanvas(ctx, 668 * sx, 86 * sy, t('→ 五竜 (15時前戻り)', '→ Goryu (pre-15:00)'), '#475569', 'center', 14);
+
+      // Sync clickable hotspot overlay geometry and bilingual labels only when changed
+      const minX = Math.max(0, Math.min(kumaPill.rx, kx - 16) - 4);
+      const minY = Math.max(0, Math.min(kumaPill.ry, ky - 36) - 4);
+      const maxX = Math.min(W, Math.max(kumaPill.rx + kumaPill.pw, kx + 16) + 4);
+      const maxY = Math.min(H, Math.max(kumaPill.ry + kumaPill.ph, ky + 6) + 4);
+      const key = `${state.lang}:${minX.toFixed(1)},${minY.toFixed(1)},${maxX.toFixed(1)},${maxY.toFixed(1)}`;
+      if (key !== lastKumaHotspotKey) {
+        lastKumaHotspotKey = key;
+        const hotspot = document.getElementById('hakubaKumaHotspot');
+        if (hotspot) {
+          hotspot.style.left = `${(minX / W) * 100}%`;
+          hotspot.style.top = `${(minY / H) * 100}%`;
+          hotspot.style.width = `${((maxX - minX) / W) * 100}%`;
+          hotspot.style.height = `${((maxY - minY) / H) * 100}%`;
+          hotspot.title = t(
+            'KUMA（みそら野・車約5分）— Google Maps で開く',
+            'KUMA (Misorano, ~5 min drive) — Open in Google Maps'
+          );
+          hotspot.setAttribute('aria-label', t(
+            'KUMA（白馬・みそら野、Hakuba47ベースから車で約5分）をGoogle Mapsで開く',
+            'Open KUMA (Misorano, Hakuba — ~5 min drive from Hakuba47 Base) in Google Maps'
+          ));
+        }
+      }
     }
 
     /* ================= 09: PHOTO ANNOTATOR & GEMINI COACH ================= */
