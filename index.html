@@ -1218,11 +1218,26 @@
       border-color: #8B5CF6;
       text-decoration: none;
     }
+    .vskate-stage-head {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
     .vskate-ctrl-group {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+    .vskate-views {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .vskate-views {
+        grid-template-columns: 1fr;
+      }
     }
     .vskate-steps {
       display: grid;
@@ -1873,7 +1888,7 @@
         </div>
         <p class="chapter-lead" data-ja="スピードに合わせてストックの角度 θ を変えます。平地や緩やかな連絡コースでは後ろへ寝かせて水平推進成分 F cos θ を最大化し、高速時は立てて突いてリズム取りとバランス保持に専念します。" data-en="Adjust pole angle θ to your speed. On flats (Cat-track), angle poles backward to maximize horizontal thrust F cos θ. At high speed, plant upright strictly for turn rhythm and balance.">スピードに合わせてストックの角度 θ を変えます。平地や緩やかな連絡コースでは後ろへ寝かせて水平推進成分 F cos θ を最大化し、高速時は立てて突いてリズム取りとバランス保持に専念します。</p>
 
-        <div class="grid-2">
+        <div class="grid-asym">
           <div class="stage">
             <div class="stage-title">
               <span data-ja="ストック角度 θ と推進成分 F cos θ" data-en="Pole Angle θ & Thrust F cos θ">ストック角度 θ と推進成分 F cos θ</span>
@@ -1882,6 +1897,8 @@
             <div class="live-canvas-box">
               <canvas id="poleCanvas" width="960" height="540" aria-label="Animated double-poling propulsion cycle"></canvas>
             </div>
+          </div>
+          <div class="stage" style="background:var(--surface);">
             <div class="ctrl-row" style="margin-top:4px;margin-bottom:4px;">
               <label class="ctrl-label" for="poleAngleRange">
                 <span data-ja="雪面との角度 θ（寝かせる ⇄ 立てる）" data-en="Angle from Snow θ (Low ⇄ Upright)">雪面との角度 θ（寝かせる ⇄ 立てる）</span>
@@ -1905,30 +1922,38 @@
             </div>
             <p id="poleTip" style="margin:6px 0 0;font-size:13px;color:var(--muted);"></p>
           </div>
+        </div>
 
-          <div class="stage">
-            <div class="stage-title">
-              <span data-ja="V字スケーティング（約18°交互蹴り）" data-en="V-Skating (~18° Alternating Push)">V字スケーティング（約18°交互蹴り）</span>
-              <div class="vskate-ctrl-group">
-                <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskateSpeedBtn" onclick="toggleVskateSpeed()">0.5× スロー</button>
-                <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskatePlayBtn" onclick="toggleVskatePlay()">⏸ 停止</button>
-              </div>
+        <div class="stage" style="margin-top:18px;">
+          <div class="stage-title vskate-stage-head">
+            <span data-ja="V字スケーティング（約18°交互蹴り — 上面 ＆ 背面・正面 同時ビュー）" data-en="V-Skating (~18° Alternating Push — Synced Top &amp; Rear/Front Views)">V字スケーティング（約18°交互蹴り — 上面 ＆ 背面・正面 同時ビュー）</span>
+            <div class="vskate-ctrl-group">
+              <button type="button" class="pill-btn active-primary" style="padding:3px 10px;font-size:12px;" id="vskateViewRearBtn" onclick="setVskateView('rear')" data-ja="後ろから" data-en="Rear">後ろから</button>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskateViewFrontBtn" onclick="setVskateView('front')" data-ja="前から" data-en="Front">前から</button>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskateSpeedBtn" onclick="toggleVskateSpeed()">0.5× スロー</button>
+              <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="vskatePlayBtn" onclick="toggleVskatePlay()">⏸ 停止</button>
+            </div>
+          </div>
+          <div class="vskate-views">
+            <div class="live-canvas-box">
+              <canvas id="vskateCanvas" width="960" height="540" aria-label="Animated top-down V-skating alternating stride drawing"></canvas>
             </div>
             <div class="live-canvas-box">
-              <canvas id="vskateCanvas" width="960" height="540" aria-label="Animated V-skating alternating stride drawing"></canvas>
+              <canvas id="vskateRearCanvas" width="960" height="540" aria-label="Animated rear and front view of V-skating leg pendulum motion and weight transfer"></canvas>
             </div>
-            <div class="vskate-steps" id="vskateStepGroup" role="group" aria-label="V-skating stride steps">
-              <button type="button" class="pill-btn" id="vskateStep0" onclick="jumpVskateStep(0)" data-ja="① 左蹴り" data-en="1. L Push">① 左蹴り</button>
-              <button type="button" class="pill-btn" id="vskateStep1" onclick="jumpVskateStep(1)" data-ja="② 左戻し" data-en="2. L Lift">② 左戻し</button>
-              <button type="button" class="pill-btn" id="vskateStep2" onclick="jumpVskateStep(2)" data-ja="③ 右蹴り" data-en="3. R Push">③ 右蹴り</button>
-              <button type="button" class="pill-btn" id="vskateStep3" onclick="jumpVskateStep(3)" data-ja="④ 右戻し" data-en="4. R Lift">④ 右戻し</button>
-            </div>
-            <ul class="clean-list">
-              <li data-ja="<strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。" data-en="<strong>Ski angle:</strong> Open tips into an ~18° V-shape with heels close together."><strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。</li>
-              <li data-ja="<strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。" data-en="<strong>Weight transfer:</strong> Push diagonally back with one inside edge while fully shifting weight onto the gliding ski."><strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。</li>
-              <li data-ja="<strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。" data-en="<strong>Cat-track rule:</strong> Push proactively before stopping completely, leaning your navel forward rather than using arms alone."><strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。</li>
-            </ul>
           </div>
+          <div class="vskate-steps" id="vskateStepGroup" role="group" aria-label="V-skating stride steps">
+            <button type="button" class="pill-btn" id="vskateStep0" onclick="jumpVskateStep(0)" data-ja="① 左蹴り" data-en="1. L Push">① 左蹴り</button>
+            <button type="button" class="pill-btn" id="vskateStep1" onclick="jumpVskateStep(1)" data-ja="② 左戻し" data-en="2. L Lift">② 左戻し</button>
+            <button type="button" class="pill-btn" id="vskateStep2" onclick="jumpVskateStep(2)" data-ja="③ 右蹴り" data-en="3. R Push">③ 右蹴り</button>
+            <button type="button" class="pill-btn" id="vskateStep3" onclick="jumpVskateStep(3)" data-ja="④ 右戻し" data-en="4. R Lift">④ 右戻し</button>
+          </div>
+          <ul class="clean-list">
+            <li data-ja="<strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。" data-en="<strong>Ski angle:</strong> Open tips into an ~18° V-shape with heels close together."><strong>板の開き：</strong>つま先をV字（約18°）に開き、かかとを近づける。</li>
+            <li data-ja="<strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。" data-en="<strong>Weight transfer:</strong> Push diagonally back with one inside edge while fully shifting weight onto the gliding ski."><strong>体重移動：</strong>片足ずつインエッジで斜め後ろへ雪を蹴り、反対の滑走足へ体重を完全に乗せ替える。</li>
+            <li data-ja="<strong>振り子の動き（後ろ・前から）：</strong>重心を滑走足の上へ完全に移し、反対の脚を股関節から振り子のように外へ蹴り出して浮かせて戻す。" data-en="<strong>Pendulum leg motion (Rear/Front):</strong> Stack your balance over the gliding ski while the other leg swings from the hip like a pendulum—pushing out on the inside edge, then lifting clear to return."><strong>振り子の動き（後ろ・前から）：</strong>重心を滑走足の上へ完全に移し、反対の脚を股関節から振り子のように外へ蹴り出して浮かせて戻す。</li>
+            <li data-ja="<strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。" data-en="<strong>Cat-track rule:</strong> Push proactively before stopping completely, leaning your navel forward rather than using arms alone."><strong>平地の鉄則：</strong>完全に止まってから押すと重い。勢いが残っているうちに先手プッシュ＆おへそを前へ倒す体重で押す。</li>
+          </ul>
         </div>
       </section>
     </div>
@@ -2291,6 +2316,7 @@
       vskatePlaying: true,
       vskatePhase: 0,
       vskateSpeed: 1,
+      vskateView: 'rear',
       fatiguePlaying: false,
       routeStep: 1,
       routePlaying: true,
@@ -4796,12 +4822,27 @@
     const VSKATE_CAM_VY = 340;
     const VSKATE_STEP_TARGETS = [0.19, 0.39, 0.69, 0.89];
     const vskateParticles = [];
+    const vskateRearParticles = [];
     let vskateScroll = 0;
     let lastVskateStep = -1;
 
     function vskateSmoothstep(x) {
       const u = Math.max(0, Math.min(1, x));
       return u * u * (3 - 2 * u);
+    }
+
+    function evalVskateEdgeDeg(rawP) {
+      const p = ((rawP % 1) + 1) % 1;
+      if (p < 0.28) {
+        return 22 + 18 * Math.sin(Math.PI * (p / 0.28));
+      }
+      if (p < 0.50) {
+        return 22 * (1 - vskateSmoothstep((p - 0.28) / 0.22));
+      }
+      if (p < 0.85) {
+        return 0;
+      }
+      return 22 * vskateSmoothstep((p - 0.85) / 0.15);
     }
 
     function evalVskateFoot(rawP, side) {
@@ -4857,6 +4898,16 @@
       return { idx: 3, prog: (u - 0.78) / 0.22, color: '#C97A10' };
     }
 
+    function setVskateView(view) {
+      state.vskateView = view === 'front' ? 'front' : 'rear';
+      const rearBtn = document.getElementById('vskateViewRearBtn');
+      const frontBtn = document.getElementById('vskateViewFrontBtn');
+      if (rearBtn) rearBtn.classList.toggle('active-primary', state.vskateView === 'rear');
+      if (frontBtn) frontBtn.classList.toggle('active-primary', state.vskateView === 'front');
+      vskateRearParticles.length = 0;
+      renderVskate(0);
+    }
+
     function toggleVskatePlay() {
       state.vskatePlaying = !state.vskatePlaying;
       updatePlayButtons();
@@ -4872,6 +4923,7 @@
       const targetU = VSKATE_STEP_TARGETS[stepIdx] ?? 0.14;
       state.vskatePhase = targetU * VSKATE_CYCLE;
       vskateParticles.length = 0;
+      vskateRearParticles.length = 0;
       updatePlayButtons();
       renderVskate(0);
     }
@@ -5417,6 +5469,874 @@
       ctx.restore();
     }
 
+    function drawVskateRearBackground(ctx, W, H, cx, horizonY, snowY, viewDir) {
+      // Sky gradient above horizon
+      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+      sky.addColorStop(0, '#FFFFFF');
+      sky.addColorStop(1, '#F2F7FD');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, horizonY);
+
+      // Subtle distant alpine ridge ink line
+      ctx.save();
+      ctx.strokeStyle = 'rgba(100,116,139,0.18)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY - 26);
+      ctx.lineTo(130, horizonY - 68);
+      ctx.lineTo(255, horizonY - 38);
+      ctx.lineTo(410, horizonY - 82);
+      ctx.lineTo(570, horizonY - 40);
+      ctx.lineTo(735, horizonY - 74);
+      ctx.lineTo(860, horizonY - 34);
+      ctx.lineTo(W, horizonY - 52);
+      ctx.stroke();
+      ctx.restore();
+
+      // Groomed snow plane
+      const sg = ctx.createLinearGradient(0, horizonY, 0, H);
+      sg.addColorStop(0, '#F8FBFF');
+      sg.addColorStop(1, '#E6EEF7');
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+
+      // Perspective receding grooming lines converging to vanishing point (cx, horizonY)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+      ctx.lineWidth = 1.3;
+      const spreads = [-520, -340, -180, -72, 72, 180, 340, 520];
+      for (const sp of spreads) {
+        ctx.beginPath();
+        ctx.moveTo(cx + sp * 0.08, horizonY);
+        ctx.lineTo(cx + sp, H);
+        ctx.stroke();
+      }
+      // Subtle receding V-track guide rays along the ~18° gait lanes
+      ctx.strokeStyle = 'rgba(37,99,166,0.13)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([7, 7]);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + s * 6, horizonY);
+        ctx.lineTo(cx + s * 210, H);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Scrolling horizontal perspective depth ticks driven by vskateScroll
+      const tickCount = 6;
+      const scrollNorm = ((vskateScroll * viewDir) / 140 % 1 + 1) % 1;
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+      ctx.lineWidth = 1.25;
+      for (let i = 0; i < tickCount; i++) {
+        const tLin = (i + scrollNorm) / tickCount;
+        const tPersp = tLin * tLin;
+        const yy = horizonY + 12 + tPersp * (H - horizonY - 12);
+        const halfSpan = 80 + tPersp * 370;
+        ctx.beginPath();
+        ctx.moveTo(cx - halfSpan, yy);
+        ctx.lineTo(cx - halfSpan + 18 + tPersp * 30, yy);
+        ctx.moveTo(cx + halfSpan - 18 - tPersp * 30, yy);
+        ctx.lineTo(cx + halfSpan, yy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Crisp horizontal snow surface baseline at snowY
+      ctx.save();
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, snowY);
+      ctx.lineTo(W, snowY);
+      ctx.stroke();
+
+      // Subtle vertical dashed centerline
+      ctx.strokeStyle = 'rgba(100,116,139,0.20)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 8]);
+      ctx.beginPath();
+      ctx.moveTo(cx, 74);
+      ctx.lineTo(cx, snowY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function drawVskateRearSkiAndBoot(ctx, footData, isFront, snowY) {
+      const { foot, side, screenSide, edgeDeg, skiRollRad, footX, shadowY, skiBaseY, liftPx, contactX, contactY, halfW, inSign } = footData;
+      const isPush = foot.role === 'push';
+      const isLift = foot.role === 'lift';
+      const isGlide = foot.role === 'glide';
+      const roleColor = isPush ? '#158056' : (isLift ? '#C97A10' : '#2563A6');
+      const roleTint = isPush ? '#D8EFE5' : (isLift ? '#FBF0DA' : '#DCE9F7');
+
+      // 1) Ground shadow on snow plane directly beneath ski
+      const shadowScale = 1 + foot.lift * 0.42;
+      ctx.save();
+      ctx.fillStyle = foot.lift > 0.02
+        ? `rgba(20,36,54,${0.08 + 0.09 * (1 - foot.lift)})`
+        : 'rgba(20,36,54,0.19)';
+      ctx.beginPath();
+      ctx.ellipse(footX, shadowY + 3, 24 * shadowScale, 4.8 * (1 + foot.lift * 0.25), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Subtle lift clearance indicator when airborne
+      if (isLift && liftPx > 8) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(201,122,16,0.52)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(footX, shadowY + 1);
+        ctx.lineTo(footX, skiBaseY + 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      // 2) Foreshortened ski body receding/advancing to convey V-angle
+      const vRatio = Math.min(1.4, Math.abs(foot.angle) / 22);
+      const skiMidX = contactX - inSign * halfW * Math.cos(skiRollRad);
+      const skiMidY = contactY - inSign * halfW * Math.sin(skiRollRad);
+      ctx.save();
+      if (!isFront) {
+        // Rear view: tail closest, ski runs away & slightly outward toward upturned tip
+        const tipX = skiMidX + screenSide * (18 + 20 * vRatio);
+        const tipY = skiMidY - 28;
+        ctx.fillStyle = isGlide ? '#E8EFF8' : '#E2E8F0';
+        ctx.strokeStyle = isLift ? '#C97A10' : '#142436';
+        ctx.lineWidth = 1.8;
+        if (isLift) ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(skiMidX - 13, skiMidY - 6);
+        ctx.lineTo(tipX - 8, tipY);
+        ctx.quadraticCurveTo(tipX, tipY - 8, tipX + 8, tipY);
+        ctx.lineTo(skiMidX + 13, skiMidY - 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Tip accent patch
+        ctx.fillStyle = roleColor;
+        ctx.beginPath();
+        ctx.moveTo(tipX - 6, tipY - 1);
+        ctx.quadraticCurveTo(tipX, tipY - 7, tipX + 6, tipY - 1);
+        ctx.lineTo(tipX + 4, tipY + 3);
+        ctx.lineTo(tipX - 4, tipY + 3);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Front view: heel/tail recedes slightly behind & inward
+        const tailX = skiMidX - screenSide * (8 + 10 * vRatio);
+        const tailY = skiMidY - 19;
+        ctx.fillStyle = '#E2E8F0';
+        ctx.strokeStyle = isLift ? '#C97A10' : '#142436';
+        ctx.lineWidth = 1.6;
+        if (isLift) ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(skiMidX - 12, skiMidY - 6);
+        ctx.lineTo(tailX - 9, tailY);
+        ctx.lineTo(tailX + 9, tailY);
+        ctx.lineTo(skiMidX + 12, skiMidY - 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // 3) Cross-section ski plank pivoted directly around its inside-edge contact point (no snow clipping)
+      ctx.save();
+      ctx.translate(contactX, contactY);
+      ctx.rotate(skiRollRad);
+
+      const x0 = inSign > 0 ? -(halfW * 2) : 0;
+      const wBar = halfW * 2;
+      const plankGrad = ctx.createLinearGradient(x0, -8, x0 + wBar, 0);
+      plankGrad.addColorStop(0, '#CBD5E1');
+      plankGrad.addColorStop(0.5, '#F8FAFC');
+      plankGrad.addColorStop(1, '#94A3B8');
+
+      // Soft role halo beneath plank
+      if (isGlide) {
+        ctx.fillStyle = 'rgba(37,99,166,0.16)';
+        ctx.beginPath();
+        ctx.roundRect(x0 - 3, -10, wBar + 6, 13, 4);
+        ctx.fill();
+      } else if (isPush && foot.edgeBite > 0.12) {
+        ctx.fillStyle = `rgba(21,128,86,${0.22 + foot.edgeBite * 0.25})`;
+        ctx.beginPath();
+        ctx.arc(0, -1, 8 + foot.edgeBite * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = plankGrad;
+      ctx.strokeStyle = isLift ? '#C97A10' : '#142436';
+      ctx.lineWidth = 2.0;
+      if (isLift) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.roundRect(x0, -8, wBar, 8, 2.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Highlight biting inside edge in vivid emerald
+      if (isPush) {
+        ctx.strokeStyle = '#158056';
+        ctx.lineWidth = 4.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -1);
+        ctx.lineTo(-inSign * 11, -1);
+        ctx.stroke();
+      } else if (isGlide) {
+        ctx.strokeStyle = '#2563A6';
+        ctx.lineWidth = 3.0;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x0 + 2, -1);
+        ctx.lineTo(x0 + wBar - 2, -1);
+        ctx.stroke();
+      }
+
+      // Upturned tip accent in front view
+      if (isFront) {
+        const tipCx = -inSign * halfW;
+        ctx.fillStyle = roleColor;
+        ctx.strokeStyle = '#142436';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(tipCx - 9, -6);
+        ctx.quadraticCurveTo(tipCx, -16, tipCx + 9, -6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Binding plate & heel/toe block centered on ski plank
+      const bCx = -inSign * halfW;
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(bCx - 11, -14, 22, 6.5, 2);
+      ctx.fill();
+
+      // Ski boot shell (rear shows heel spine + strap; front shows toe box + 3 buckles)
+      const bootGrad = ctx.createLinearGradient(bCx - 12, -46, bCx + 12, -14);
+      bootGrad.addColorStop(0, '#F8FAFC');
+      bootGrad.addColorStop(0.6, '#E2E8F0');
+      bootGrad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = bootGrad;
+      ctx.strokeStyle = '#142436';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(bCx - 11.5, -14);
+      ctx.lineTo(bCx - 10.5, -42);
+      ctx.quadraticCurveTo(bCx, -47, bCx + 10.5, -42);
+      ctx.lineTo(bCx + 11.5, -14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Role-tinted upper boot cuff collar
+      ctx.fillStyle = roleTint;
+      ctx.strokeStyle = roleColor;
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      ctx.roundRect(bCx - 11.2, -43, 22.4, 9.5, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      if (!isFront) {
+        // Rear view: central heel spine & lower power ridge
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(bCx, -32);
+        ctx.lineTo(bCx, -16);
+        ctx.stroke();
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(bCx - 5.5, -24, 11, 5);
+      } else {
+        // Front view: rounded toe cap & 3 horizontal buckles
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.9;
+        for (const by of [-30, -24, -18]) {
+          ctx.beginPath();
+          ctx.moveTo(bCx - 8.5, by);
+          ctx.lineTo(bCx + 8.5, by);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.ellipse(bCx, -14, 9.5, 3.4, 0, Math.PI, 0, false);
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      // Small inline edge angle readout in open space beside biting inside edge
+      if (isPush && foot.edgeBite > 0.15) {
+        ctx.save();
+        ctx.font = '800 12px "JetBrains Mono", "Noto Sans JP", sans-serif';
+        ctx.textAlign = inSign > 0 ? 'left' : 'right';
+        ctx.textBaseline = 'middle';
+        const tx = contactX + inSign * 14;
+        const ty = snowY - 11;
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+        const lbl = `~${Math.round(edgeDeg)}°`;
+        ctx.strokeText(lbl, tx, ty);
+        ctx.fillStyle = '#158056';
+        ctx.fillText(lbl, tx, ty);
+        ctx.restore();
+      }
+
+      // Crisp L / R micro badge below snow line
+      ctx.save();
+      ctx.translate(footX, snowY + 25);
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      ctx.beginPath();
+      ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = roleColor;
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+      ctx.fillStyle = '#142436';
+      ctx.font = '800 11.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(side < 0 ? t('左', 'L') : t('右', 'R'), 0, 0.5);
+      ctx.restore();
+    }
+
+    function drawVskateRearLeg(ctx, footData) {
+      const { foot, screenSide, hipSocketX, hipSocketY, ankleX, ankleY } = footData;
+      const midX = (hipSocketX + ankleX) * 0.5;
+      const midY = (hipSocketY + ankleY) * 0.5;
+      let kneeX = midX;
+      let kneeY = midY;
+      if (foot.role === 'glide') {
+        kneeX += screenSide * 4;
+        kneeY += 4;
+      } else if (foot.role === 'push') {
+        // Subtle inward knee angulation driving the biting inside edge
+        kneeX -= screenSide * (8 * foot.edgeBite);
+        kneeY -= 2;
+      } else {
+        kneeX += screenSide * (12 * foot.lift);
+        kneeY -= 12 * foot.lift;
+      }
+
+      const accent = foot.role === 'push' ? '#158056' : (foot.role === 'lift' ? '#C97A10' : '#2563A6');
+      const stripe = {
+        color: accent,
+        alpha: foot.role === 'glide' ? 0.52 : 0.85,
+        side: screenSide > 0 ? 1 : -1
+      };
+
+      ctx.save();
+      // Subtle leg pendulum fulcrum & radius ray on lifted swinging leg
+      if (foot.role === 'lift' && foot.lift > 0.08) {
+        ctx.strokeStyle = `rgba(201,122,16,${(0.32 + foot.lift * 0.30).toFixed(2)})`;
+        ctx.lineWidth = 2.0;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(hipSocketX, hipSocketY);
+        ctx.lineTo(ankleX, ankleY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      drawTaperedLimb(ctx, hipSocketX, hipSocketY, 16.5, kneeX, kneeY, 12.2, '#142436', 2.1, stripe);
+      drawTaperedLimb(ctx, kneeX, kneeY, 11.6, ankleX, ankleY, 8.6, '#142436', 2.1, stripe);
+
+      // Two subtle graphite knee fabric crease lines
+      ctx.strokeStyle = 'rgba(20,36,54,0.34)';
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = 'round';
+      for (const off of [-3.5, 3.5]) {
+        ctx.beginPath();
+        ctx.moveTo(kneeX - 7, kneeY + off + 1);
+        ctx.quadraticCurveTo(kneeX, kneeY + off - 2.2, kneeX + 7, kneeY + off + 1);
+        ctx.stroke();
+      }
+
+      // Highlight hip fulcrum ring on active lifting leg
+      if (foot.role === 'lift' && foot.lift > 0.08) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#C97A10';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(hipSocketX, hipSocketY, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawVskateRearUpperBody(ctx, hipX, hipY, shoulderX, shoulderY, shoulderRoll, wR, viewDir, isFront, snowY) {
+      // Rhythmic subtle arm counter-swing & ski poles held safely outside leg swing zone
+      const swing = (wR - 0.5) * 14 * viewDir;
+      const shL = { x: shoulderX - 42, y: shoulderY + 2 - Math.sin(shoulderRoll) * 42 };
+      const shR = { x: shoulderX + 42, y: shoulderY + 2 + Math.sin(shoulderRoll) * 42 };
+      const elL = { x: shL.x - 24, y: shL.y + 42 + swing * 0.35 };
+      const elR = { x: shR.x + 24, y: shR.y + 42 - swing * 0.35 };
+      const hL = { x: elL.x - 24, y: elL.y + 34 - swing * 0.45 };
+      const hR = { x: elR.x + 24, y: elR.y + 34 + swing * 0.45 };
+
+      // Translucent ski poles kept outside x < 330 and x > 630 so pendulum legs stay unobstructed
+      ctx.save();
+      ctx.globalAlpha = 0.48;
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      const poles = [
+        [hL.x, hL.y, Math.min(326, hL.x - 62), snowY - 12],
+        [hR.x, hR.y, Math.max(634, hR.x + 62), snowY - 12]
+      ];
+      poles.forEach(([x0, y0, x1, y1]) => {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+        // Snow basket near tip
+        const bx = x0 + (x1 - x0) * 0.92;
+        const by = y0 + (y1 - y0) * 0.92;
+        ctx.beginPath();
+        ctx.ellipse(bx, by, 7, 2.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Arms
+      drawTaperedLimb(ctx, shL.x, shL.y, 9.5, elL.x, elL.y, 7.8, '#142436', 1.9);
+      drawTaperedLimb(ctx, elL.x, elL.y, 7.6, hL.x, hL.y, 6.4, '#142436', 1.9);
+      drawTaperedLimb(ctx, shR.x, shR.y, 9.5, elR.x, elR.y, 7.8, '#142436', 1.9);
+      drawTaperedLimb(ctx, elR.x, elR.y, 7.6, hR.x, hR.y, 6.4, '#142436', 1.9);
+
+      // Gloves
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#142436';
+      ctx.lineWidth = 1.8;
+      [hL, hR].forEach(h => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 7.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Tapered athletic ski jacket
+      ctx.save();
+      const jGrad = ctx.createLinearGradient(shoulderX - 46, shoulderY, shoulderX + 46, shoulderY);
+      jGrad.addColorStop(0, '#CBD5E1');
+      jGrad.addColorStop(0.32, '#F8FAFC');
+      jGrad.addColorStop(0.70, '#E9F0F8');
+      jGrad.addColorStop(1, '#B8C4D4');
+      ctx.fillStyle = jGrad;
+      ctx.strokeStyle = '#142436';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(shL.x - 3, shL.y + 8);
+      ctx.bezierCurveTo(shL.x - 4, shL.y - 12, shoulderX - 18, shoulderY - 15, shoulderX, shoulderY - 15);
+      ctx.bezierCurveTo(shoulderX + 18, shoulderY - 15, shR.x + 4, shR.y - 12, shR.x + 3, shR.y + 8);
+      ctx.quadraticCurveTo(shoulderX + 34, (shoulderY + hipY) * 0.5 + 4, hipX + 30, hipY + 7);
+      ctx.quadraticCurveTo(hipX, hipY + 14, hipX - 30, hipY + 7);
+      ctx.quadraticCurveTo(shoulderX - 34, (shoulderY + hipY) * 0.5 + 4, shL.x - 3, shL.y + 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Jacket detail lines distinguishing Rear vs Front instantly
+      if (!isFront) {
+        // Rear: subtle shoulder yoke + center back seam
+        ctx.strokeStyle = 'rgba(71,85,105,0.42)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(shL.x + 4, shL.y + 12);
+        ctx.quadraticCurveTo(shoulderX, shoulderY + 18, shR.x - 4, shR.y + 12);
+        ctx.moveTo(shoulderX, shoulderY + 16);
+        ctx.lineTo(hipX, hipY + 5);
+        ctx.stroke();
+      } else {
+        // Front: dark center zipper + crisp collar V-lapel
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX, shoulderY - 6);
+        ctx.lineTo(hipX, hipY + 9);
+        ctx.stroke();
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX - 13, shoulderY - 8);
+        ctx.lineTo(shoulderX, shoulderY + 6);
+        ctx.lineTo(shoulderX + 13, shoulderY - 8);
+        ctx.stroke();
+      }
+
+      // Neck gaiter (subtle shadow beneath helmet)
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(shoulderX - 11, shoulderY - 18, 22, 12, 4);
+      ctx.fill();
+
+      // Ski helmet
+      const hx = shoulderX, hy = shoulderY - 36;
+      const hGrad = ctx.createRadialGradient(hx - 6, hy - 8, 3, hx, hy, 28);
+      hGrad.addColorStop(0, '#FFFFFF');
+      hGrad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = hGrad;
+      ctx.strokeStyle = '#142436';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(hx, hy, 23, 25, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      if (!isFront) {
+        // Rear: dark horizontal goggle strap + back clip + subtle top vents
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = 5.6;
+        ctx.beginPath();
+        ctx.moveTo(hx - 22, hy + 2);
+        ctx.quadraticCurveTo(hx, hy + 6, hx + 22, hy + 2);
+        ctx.stroke();
+        ctx.fillStyle = '#475569';
+        ctx.strokeStyle = '#142436';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(hx - 5.5, hy - 1.5, 11, 9, 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = 'round';
+        for (const vx of [-7, 0, 7]) {
+          ctx.beginPath();
+          ctx.moveTo(hx + vx, hy - 18);
+          ctx.lineTo(hx + vx, hy - 9);
+          ctx.stroke();
+        }
+      } else {
+        // Front: reflective blue-slate ski goggles + crisp white sheen
+        const gGrad = ctx.createLinearGradient(hx - 17, hy - 8, hx + 17, hy + 10);
+        gGrad.addColorStop(0, '#1E3A5F');
+        gGrad.addColorStop(0.55, '#2563A6');
+        gGrad.addColorStop(1, '#3B82F6');
+        ctx.fillStyle = gGrad;
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(hx - 17.5, hy - 6, 35, 16, 7);
+        ctx.fill();
+        ctx.stroke();
+        // Diagonal lens reflection sheen
+        ctx.strokeStyle = 'rgba(255,255,255,0.68)';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(hx - 11, hy + 5);
+        ctx.lineTo(hx - 4, hy - 2);
+        ctx.moveTo(hx - 3, hy + 6);
+        ctx.lineTo(hx + 4, hy - 1);
+        ctx.stroke();
+        // Chin / face gaiter hint
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.roundRect(hx - 11, hy + 12, 22, 9, 4);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function renderVskateRear(u, L, R, wR, stepInfo, dt) {
+      const c = document.getElementById('vskateRearCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const cx = 480, horizonY = 262, snowY = 418;
+      const viewDir = state.vskateView === 'front' ? -1 : 1;
+      const isFront = viewDir < 0;
+      const latScale = 0.86;
+
+      drawVskateRearBackground(ctx, W, H, cx, horizonY, snowY, viewDir);
+
+      // Synchronized pelvis / center of gravity position
+      const hipOffTop = (L.dx * (1 - wR) + R.dx * wR) * 0.88;
+      const hipX = cx + hipOffTop * latScale * viewDir;
+      const hipDip = Math.max(L.edgeBite, R.edgeBite) * 7;
+      const hipY = 248 + hipDip;
+      const pelvisRoll = (wR - 0.5) * 0.055 * viewDir;
+      const hipHalf = 25;
+
+      // Steady counter-angulated shoulders
+      const shoulderX = hipX * 0.84 + cx * 0.16;
+      const shoulderY = hipY - 82;
+      const shoulderRoll = -(wR - 0.5) * 0.03 * viewDir;
+
+      // Background pendulum sweep zone arc centered at (hipX, hipY)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(100,116,139,0.28)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 6]);
+      ctx.beginPath();
+      ctx.arc(hipX, hipY, 152, Math.PI / 2 - 0.76, Math.PI / 2 + 0.76, false);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Build synchronized foot & joint geometry for both legs
+      const makeFootData = (foot, side, rawP) => {
+        const screenSide = side * viewDir;
+        const inSign = -screenSide;
+        const edgeDeg = evalVskateEdgeDeg(rawP);
+        const skiRollRad = -screenSide * edgeDeg * Math.PI / 180;
+        const halfW = 16;
+        const footX = cx + foot.dx * latScale * viewDir;
+        const depthY = Math.max(-5, Math.min(7, foot.dy * 0.06 * viewDir));
+        const shadowY = snowY + depthY;
+        const liftPx = foot.lift * 42;
+        const skiBaseY = shadowY - liftPx;
+        const contactX = footX + inSign * halfW;
+        const contactY = skiBaseY;
+        const localAnkleX = -inSign * halfW;
+        const localAnkleY = -36;
+        const ankleX = contactX + localAnkleX * Math.cos(skiRollRad) - localAnkleY * Math.sin(skiRollRad);
+        const ankleY = contactY + localAnkleX * Math.sin(skiRollRad) + localAnkleY * Math.cos(skiRollRad);
+        const hipSocketX = hipX + screenSide * hipHalf;
+        const hipSocketY = hipY + screenSide * Math.sin(pelvisRoll) * hipHalf;
+        return { foot, side, screenSide, inSign, edgeDeg, skiRollRad, halfW, footX, shadowY, skiBaseY, liftPx, contactX, contactY, ankleX, ankleY, hipSocketX, hipSocketY };
+      };
+
+      const dataL = makeFootData(L, -1, u);
+      const dataR = makeFootData(R, +1, (u + 0.5) % 1);
+
+      // Draw grounded/back ski+leg first, then lifted/front ski+leg on top
+      const leftOnTop = L.lift > R.lift;
+      const order = leftOnTop ? [dataR, dataL] : [dataL, dataR];
+      order.forEach(fd => {
+        drawVskateRearSkiAndBoot(ctx, fd, isFront, snowY);
+        drawVskateRearLeg(ctx, fd);
+      });
+
+      // Snow spray particles kicking sideways off biting inside edge
+      stepParticles(vskateRearParticles, state.vskatePlaying ? dt * state.vskateSpeed : 0, () => {
+        if (!state.vskatePlaying) return;
+        const pushData = L.edgeBite > 0.25 ? dataL : (R.edgeBite > 0.25 ? dataR : null);
+        if (pushData && vskateRearParticles.length < 48 && Math.random() < 0.78) {
+          vskateRearParticles.push({
+            x: pushData.contactX,
+            y: snowY - 2,
+            vx: pushData.screenSide * (75 + Math.random() * 115),
+            vy: -35 - Math.random() * 65,
+            g: 240,
+            r: 2.3 + Math.random() * 3.8,
+            life: 0.76,
+            decay: 1.7,
+            color: '#DCE7F3',
+            stroke: 'rgba(100,116,139,0.42)'
+          });
+        }
+      }, ctx);
+
+      // Upper body (jacket, arms, poles, helmet)
+      drawVskateRearUpperBody(ctx, hipX, hipY, shoulderX, shoulderY, shoulderRoll, wR, viewDir, isFront, snowY);
+
+      // Vertical red plumb line dropping from CoG down to snowY
+      ctx.save();
+      ctx.strokeStyle = 'rgba(223,74,38,0.82)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(hipX, hipY + 9);
+      ctx.lineTo(hipX, snowY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Crisp diamond anchor on snow surface
+      ctx.fillStyle = '#DF4A26';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(hipX, snowY - 6);
+      ctx.lineTo(hipX + 6, snowY);
+      ctx.lineTo(hipX, snowY + 6);
+      ctx.lineTo(hipX - 6, snowY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Pulsing center-of-gravity marker at pelvis
+      drawPulseRing(ctx, hipX, hipY, state.vskatePhase * 1.4, '#DF4A26', 8, 20);
+      ctx.save();
+      ctx.fillStyle = '#DF4A26';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(hipX, hipY, 8.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '800 12px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.lineWidth = 3.8;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(255,255,255,0.94)';
+      const cogLbl = t('重心', 'Balance');
+      ctx.strokeText(cogLbl, hipX, hipY - 12);
+      ctx.fillStyle = '#DF4A26';
+      ctx.fillText(cogLbl, hipX, hipY - 12);
+      ctx.restore();
+
+      // Subtle horizontal balance sway rail below snow line
+      ctx.save();
+      const railY = 468, railL = cx - 64, railR = cx + 64;
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(railL, railY);
+      ctx.lineTo(railR, railY);
+      ctx.stroke();
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, railY - 6);
+      ctx.lineTo(cx, railY + 6);
+      ctx.stroke();
+      const swayX = Math.max(railL, Math.min(railR, hipX));
+      ctx.fillStyle = '#DF4A26';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(swayX, railY, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#64748B';
+      ctx.font = '700 11px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right';
+      ctx.fillText(isFront ? t('右', 'R') : t('左', 'L'), railL - 8, railY + 0.5);
+      ctx.textAlign = 'left';
+      ctx.fillText(isFront ? t('左', 'L') : t('右', 'R'), railR + 8, railY + 0.5);
+      ctx.restore();
+
+      // Active phase pendulum arc arrows & safe-margin callout pills
+      const isL = stepInfo.idx === 0 || stepInfo.idx === 1;
+      const isPushStep = stepInfo.idx === 0 || stepInfo.idx === 2;
+      const activeSide = isL ? -1 : 1;
+      const activeScreen = activeSide * viewDir;
+      const angSign = -activeScreen;
+      const activeData = isL ? dataL : dataR;
+      const glideData = isL ? dataR : dataL;
+
+      if (isPushStep) {
+        // Outward emerald pendulum arc arrow during edge push
+        drawCurvedArcArrow(ctx, hipX, hipY, 156, Math.PI / 2 + angSign * 0.24, Math.PI / 2 + angSign * 0.70, '#158056', 4.2);
+        // Inside-edge outward push reaction arrow along snow surface
+        drawArrowCanvas(
+          ctx,
+          activeData.contactX,
+          snowY + 5,
+          activeData.contactX + activeScreen * 54,
+          snowY + 5,
+          '#158056',
+          4.2
+        );
+      } else {
+        // Bold dashed amber pendulum-return arc arrow sweeping lifted foot back under hip
+        const a0 = Math.PI / 2 + angSign * 0.70;
+        const a1 = Math.PI / 2 + angSign * 0.16;
+        const ccw = a1 < a0;
+        ctx.save();
+        ctx.strokeStyle = '#C97A10';
+        ctx.fillStyle = '#C97A10';
+        ctx.lineWidth = 4.4;
+        ctx.lineCap = 'round';
+        ctx.setLineDash([8, 5]);
+        ctx.beginPath();
+        ctx.arc(hipX, hipY, 148, a0, a1, ccw);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const ex = hipX + Math.cos(a1) * 148;
+        const ey = hipY + Math.sin(a1) * 148;
+        const tan = ccw ? a1 - Math.PI / 2 : a1 + Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - 15 * Math.cos(tan - 0.48), ey - 15 * Math.sin(tan - 0.48));
+        ctx.lineTo(ex - 15 * Math.cos(tan + 0.48), ey - 15 * Math.sin(tan + 0.48));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Dashed leader lines to safe margin callout pills (kept outside skier & poles)
+      const activePillX = cx + activeScreen * 315;
+      const activePillY = 338;
+      const glidePillX = cx - activeScreen * 315;
+      const glidePillY = 196;
+
+      ctx.save();
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = isPushStep ? 'rgba(21,128,86,0.55)' : 'rgba(201,122,16,0.62)';
+      ctx.beginPath();
+      ctx.moveTo(activePillX - activeScreen * 74, activePillY);
+      ctx.lineTo(activeData.footX + activeScreen * 30, Math.min(snowY - 12, activeData.skiBaseY - 14));
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(37,99,166,0.55)';
+      ctx.beginPath();
+      ctx.moveTo(glidePillX + activeScreen * 74, glidePillY);
+      ctx.lineTo(glideData.hipSocketX - activeScreen * 6, glideData.hipSocketY + 6);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      const activeText = isPushStep
+        ? t(isL ? '左エッジで外へ蹴る' : '右エッジで外へ蹴る', isL ? 'L Edge Push Out' : 'R Edge Push Out')
+        : t('浮かせて振り子戻し', 'Pendulum Swing Back');
+      const glideText = isPushStep
+        ? t(isL ? '右足へ重心・滑走' : '左足へ重心・滑走', isL ? 'Balance Over R Ski' : 'Balance Over L Ski')
+        : t(isL ? '右足1本で安定' : '左足1本で安定', isL ? 'Single-Ski Balance (R)' : 'Single-Ski Balance (L)');
+      drawPillCanvas(ctx, activePillX, activePillY, activeText, isPushStep ? '#158056' : '#C97A10', 'center', 14.5);
+      drawPillCanvas(ctx, glidePillX, glidePillY, glideText, '#2563A6', 'center', 14.5);
+
+      // Top header pill & orientation badge
+      drawPillCanvas(
+        ctx,
+        455,
+        32,
+        isFront
+          ? t('前から見た図（脚の振り子・重心移動）', 'Front View (Leg Pendulum & Weight Shift)')
+          : t('後ろから見た図（脚の振り子・重心移動）', 'Rear View (Leg Pendulum & Weight Shift)'),
+        '#142436',
+        'center',
+        15.5
+      );
+      drawPillCanvas(
+        ctx,
+        854,
+        32,
+        isFront ? t('← 右 ｜ 左 →', '← R ｜ L →') : t('← 左 ｜ 右 →', '← L ｜ R →'),
+        isFront ? '#C97A10' : '#475569',
+        'center',
+        13.5
+      );
+
+      // Bottom live cue pill
+      const bottomCue = [
+        t('① 左足が振り子のように外へ伸び、インエッジで雪を蹴る', '1. L leg extends out like a pendulum; inside edge bites snow'),
+        t('② 右足に重心を乗せたまま、左足を浮かせて振り子のように戻す', '2. Balance over R ski while L leg lifts and swings back like a pendulum'),
+        t('③ 右足が振り子のように外へ伸び、インエッジで雪を蹴る', '3. R leg extends out like a pendulum; inside edge bites snow'),
+        t('④ 左足に重心を乗せたまま、右足を浮かせて振り子のように戻す', '4. Balance over L ski while R leg lifts and swings back like a pendulum')
+      ][stepInfo.idx];
+      drawPillCanvas(ctx, 480, 506, bottomCue, stepInfo.color, 'center', 14.5);
+    }
+
     function renderVskate(dt) {
       if (state.vskatePlaying) state.vskatePhase += dt * state.vskateSpeed;
       const u = ((state.vskatePhase / VSKATE_CYCLE) % 1 + 1) % 1;
@@ -5637,7 +6557,7 @@
       }
 
       // Top direction header & bottom live cue pill
-      drawPillCanvas(ctx, cx, 32, t('進行方向 ↑（約18°のV字）', 'Forward ↑ (~18° V-Angle)'), '#142436', 'center', 16);
+      drawPillCanvas(ctx, cx, 32, t('上から見た図（進行方向 ↑・V字18°）', 'Top-Down View (Forward ↑ · ~18° V)'), '#142436', 'center', 15.5);
       const bottomCue = [
         t('① 左インエッジで雪を斜め後ろへ蹴り、右足へ体重移動', '1. Push snow back with L inside edge, shift to R'),
         t('② 右足1本で滑りながら、左足を雪面から浮かせて戻す', '2. Lift L ski clear off snow and return beside R'),
@@ -5648,6 +6568,9 @@
 
       // Compact Top-Right Telemetry Inset (#glideCanvas style)
       drawVskateTelemetryInset(ctx, stepInfo, L, R, wR);
+
+      // Synchronized Rear / Front View (pendulum leg motion & weight transfer)
+      renderVskateRear(u, L, R, wR, stepInfo, dt);
     }
 
     /* ================= 05: GEAR CALC ================= */
