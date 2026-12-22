@@ -666,6 +666,25 @@ async function handleAnalyzeForm(req, res, originAllowed, origin) {
   }
 }
 
+const compressedCache = new Map();
+const MAX_COMPRESSED_CACHE = 16;
+const MAX_CACHEABLE_BYTES = 1024 * 1024;
+
+function getCompressedBuffer(cacheKey, raw, encoding) {
+  if (compressedCache.has(cacheKey)) {
+    return compressedCache.get(cacheKey);
+  }
+  const buf = encoding === 'br'
+    ? zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 } })
+    : zlib.gzipSync(raw, { level: 6 });
+  if (compressedCache.size >= MAX_COMPRESSED_CACHE) {
+    const oldestKey = compressedCache.keys().next().value;
+    compressedCache.delete(oldestKey);
+  }
+  compressedCache.set(cacheKey, buf);
+  return buf;
+}
+
 function serveStatic(req, res, pathname) {
   let decoded;
   try {
@@ -716,7 +735,11 @@ function serveStatic(req, res, pathname) {
     const acceptEncoding = typeof req.headers['accept-encoding'] === 'string'
       ? req.headers['accept-encoding']
       : '';
-    const useGzip = req.method === 'GET' && isCompressible && acceptEncoding.includes('gzip');
+    let encoding = '';
+    if (req.method === 'GET' && isCompressible) {
+      if (acceptEncoding.includes('br')) encoding = 'br';
+      else if (acceptEncoding.includes('gzip')) encoding = 'gzip';
+    }
 
     const headers = {
       'Content-Type': contentType,
@@ -743,24 +766,55 @@ function serveStatic(req, res, pathname) {
       return;
     }
 
-    if (useGzip) {
-      headers['Content-Encoding'] = 'gzip';
-    } else {
-      headers['Content-Length'] = stat.size;
-    }
-
-    res.writeHead(200, headers);
-
     if (req.method === 'HEAD') {
+      headers['Content-Length'] = stat.size;
+      res.writeHead(200, headers);
       res.end();
       return;
     }
 
-    const stream = fs.createReadStream(filePath);
-    if (useGzip) {
-      const gzip = zlib.createGzip({ level: 6 });
+    if (encoding && stat.size <= MAX_CACHEABLE_BYTES) {
+      const cacheKey = `${filePath}:${etag}:${encoding}`;
+      if (compressedCache.has(cacheKey)) {
+        const buf = compressedCache.get(cacheKey);
+        headers['Content-Encoding'] = encoding;
+        headers['Content-Length'] = buf.length;
+        res.writeHead(200, headers);
+        res.end(buf);
+        return;
+      }
+      fs.readFile(filePath, (readErr, raw) => {
+        if (readErr) {
+          if (!res.headersSent) {
+            res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+          }
+          res.end('Internal Server Error');
+          return;
+        }
+        try {
+          const buf = getCompressedBuffer(cacheKey, raw, encoding);
+          headers['Content-Encoding'] = encoding;
+          headers['Content-Length'] = buf.length;
+          res.writeHead(200, headers);
+          res.end(buf);
+        } catch {
+          headers['Content-Length'] = raw.length;
+          res.writeHead(200, headers);
+          res.end(raw);
+        }
+      });
+      return;
+    }
+
+    if (encoding) {
+      headers['Content-Encoding'] = encoding;
+      res.writeHead(200, headers);
+      const stream = fs.createReadStream(filePath);
+      const compressor = encoding === 'br'
+        ? zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 } })
+        : zlib.createGzip({ level: 6 });
       stream.on('error', () => {
-        gzip.destroy();
+        compressor.destroy();
         if (!res.headersSent) {
           res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
           res.end('Internal Server Error');
@@ -768,14 +822,17 @@ function serveStatic(req, res, pathname) {
           res.destroy();
         }
       });
-      gzip.on('error', () => {
+      compressor.on('error', () => {
         stream.destroy();
         res.destroy();
       });
-      stream.pipe(gzip).pipe(res);
+      stream.pipe(compressor).pipe(res);
       return;
     }
 
+    headers['Content-Length'] = stat.size;
+    res.writeHead(200, headers);
+    const stream = fs.createReadStream(filePath);
     stream.on('error', () => {
       if (!res.headersSent) {
         res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

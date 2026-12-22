@@ -403,6 +403,8 @@
       margin-bottom: 22px;
       box-shadow: var(--shadow);
       scroll-margin-top: 120px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 620px;
     }
 
     .chapter-head {
@@ -2787,7 +2789,114 @@
 
     const t = (ja, en) => (state.lang === 'ja' ? ja : en);
 
-    /* ================= LANGUAGE & TABS ================= */
+    /* ================= LANGUAGE, LAZY TABS & VIEWPORT GATING ================= */
+    const tabInitialized = { tab1: false, tab2: false, tab3: false, tab4: false };
+    const visibleCanvases = new Set();
+    const CANVAS_SPRITES = {
+      comCanvas: ['comIdeal'],
+      wedgeCanvas: ['wedgeTop'],
+      carveCanvas: ['carvingArc'],
+      skidIllustCanvas: ['skidPivot'],
+      turnCanvas: ['comBackseat', 'comIdeal'],
+      poleCanvas: ['poleFlat', 'poleReach'],
+      domsCanvas: ['doms'],
+      hakubaCanvas: ['hakuba']
+    };
+    const OBSERVED_CANVASES = [
+      'heroSnowCanvas',
+      'comCanvas',
+      'glideCanvas',
+      'wedgeCanvas',
+      'carveCanvas',
+      'carveSkidCanvas',
+      'skidIllustCanvas',
+      'skidPivotCanvas',
+      'turnCanvas',
+      'poleCanvas',
+      'vskateCanvas',
+      'vskateRearCanvas',
+      'domsCanvas',
+      'footPainCanvas',
+      'hakubaCanvas'
+    ];
+
+    function isCanvasVisible(id) {
+      if (typeof IntersectionObserver !== 'function') return true;
+      return visibleCanvases.has(id);
+    }
+
+    function initTab(tabId) {
+      if (tabInitialized[tabId]) return;
+      tabInitialized[tabId] = true;
+      if (tabId === 'tab1') {
+        renderCom(0);
+        updateGlide();
+        updateWedge();
+        updateCarve();
+        updateCarveSkid();
+        updateSkidPivot();
+        renderSkidIllust(0);
+        renderTurnCompare(0);
+        updatePole();
+        renderVskate(0);
+      } else if (tabId === 'tab2') {
+        updateGearCalc();
+        updateFatigue();
+        renderDoms(0);
+        renderFootPain(0);
+      } else if (tabId === 'tab3') {
+        renderHakuba(0);
+        updateHakubaCamUI();
+      } else if (tabId === 'tab4') {
+        renderSkillGuide();
+        const pre = document.getElementById('skillRawPre');
+        if (pre && !pre.textContent) pre.textContent = SKILL_MD;
+        drawBackground();
+      }
+    }
+
+    function refreshCanvasOnce(id) {
+      if (id === 'comCanvas' && tabInitialized.tab1) renderCom(0);
+      else if (id === 'glideCanvas' && tabInitialized.tab1) renderGlideCanvas(0);
+      else if (id === 'wedgeCanvas' && tabInitialized.tab1) renderWedge(0);
+      else if (id === 'carveCanvas' && tabInitialized.tab1) renderCarve(0);
+      else if (id === 'carveSkidCanvas' && tabInitialized.tab1) renderCarveSkid(0);
+      else if (id === 'skidIllustCanvas' && tabInitialized.tab1) renderSkidIllust(0);
+      else if (id === 'skidPivotCanvas' && tabInitialized.tab1) renderSkidPivot(0);
+      else if (id === 'turnCanvas' && tabInitialized.tab1) renderTurnCompare(0);
+      else if (id === 'poleCanvas' && tabInitialized.tab1) renderPole(0);
+      else if ((id === 'vskateCanvas' || id === 'vskateRearCanvas') && tabInitialized.tab1) renderVskate(0);
+      else if (id === 'domsCanvas' && tabInitialized.tab2) renderDoms(0);
+      else if (id === 'footPainCanvas' && tabInitialized.tab2) renderFootPain(0);
+      else if (id === 'hakubaCanvas' && tabInitialized.tab3) renderHakuba(0);
+    }
+
+    let canvasObserver = null;
+    function initCanvasObservers() {
+      if (typeof IntersectionObserver !== 'function') return;
+      if (canvasObserver) canvasObserver.disconnect();
+      canvasObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (!id) continue;
+          if (entry.isIntersecting) {
+            visibleCanvases.add(id);
+            const needed = CANVAS_SPRITES[id];
+            if (needed && typeof ensureSprites === 'function') {
+              ensureSprites(needed, 'high');
+            }
+            refreshCanvasOnce(id);
+          } else {
+            visibleCanvases.delete(id);
+          }
+        }
+      }, { rootMargin: '250px 0px' });
+      OBSERVED_CANVASES.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) canvasObserver.observe(el);
+      });
+    }
+
     function setLang(lang) {
       state.lang = lang;
       document.documentElement.lang = lang;
@@ -2807,26 +2916,34 @@
         }
       });
 
-      // Re-render all dynamic visuals & labels
-      renderCom(0);
-      updateGlide();
-      updateWedge();
-      updateCarve();
-      updateCarveSkid();
-      updateSkidPivot();
-      renderSkidIllust(0);
-      renderTurnCompare(0);
-      updatePole();
-      renderVskate(0);
-      updateGearCalc();
-      updateFatigue();
-      renderDoms(0);
-      renderFootPain(0);
-      renderHakuba(0);
-      updateHakubaCamUI();
-      renderSkillGuide();
-      redrawAnnot();
-      renderAiDiagnosis();
+      // Re-render only initialized tabs; unvisited tabs pick up state.lang in initTab()
+      if (tabInitialized.tab1) {
+        renderCom(0);
+        updateGlide();
+        updateWedge();
+        updateCarve();
+        updateCarveSkid();
+        updateSkidPivot();
+        renderSkidIllust(0);
+        renderTurnCompare(0);
+        updatePole();
+        renderVskate(0);
+      }
+      if (tabInitialized.tab2) {
+        updateGearCalc();
+        updateFatigue();
+        renderDoms(0);
+        renderFootPain(0);
+      }
+      if (tabInitialized.tab3) {
+        renderHakuba(0);
+        updateHakubaCamUI();
+      }
+      if (tabInitialized.tab4) {
+        renderSkillGuide();
+        redrawAnnot();
+        renderAiDiagnosis();
+      }
       updatePlayButtons();
     }
 
@@ -2847,6 +2964,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
       });
+      initTab(tabId);
       if (shouldScroll) {
         const bar = document.getElementById('mainTabBar');
         if (bar) {
@@ -2876,6 +2994,8 @@
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(1, Math.round(rect.width));
       const h = Math.max(1, Math.round(rect.height));
+      canvas._snowW = w;
+      canvas._snowH = h;
       if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
         canvas.width = w * dpr;
         canvas.height = h * dpr;
@@ -2910,8 +3030,9 @@
     function drawFlakeLayer(canvas, flakes, dt, timeSec, softColor) {
       if (!canvas) return;
       const g = canvas.getContext('2d');
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width, h = rect.height;
+      const w = canvas._snowW || canvas.width;
+      const h = canvas._snowH || canvas.height;
+      if (!w || !h) return;
       g.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.y += f.vy * dt;
@@ -2946,11 +3067,13 @@
       const hc = document.getElementById('heroSnowCanvas');
       const bc = document.getElementById('bgSnowCanvas');
       if (!state.snowEnabled) {
-        if (hc) hc.getContext('2d').clearRect(0, 0, hc.width, hc.height);
-        if (bc) bc.getContext('2d').clearRect(0, 0, bc.width, bc.height);
+        if (hc) hc.getContext('2d').clearRect(0, 0, hc._snowW || hc.width, hc._snowH || hc.height);
+        if (bc) bc.getContext('2d').clearRect(0, 0, bc._snowW || bc.width, bc._snowH || bc.height);
         return;
       }
-      drawFlakeLayer(hc, heroFlakes, dt, timeSec, '255,255,255');
+      if (isCanvasVisible('heroSnowCanvas')) {
+        drawFlakeLayer(hc, heroFlakes, dt, timeSec, '255,255,255');
+      }
       drawFlakeLayer(bc, bgFlakes, dt, timeSec, '255,255,255');
     }
 
@@ -3095,9 +3218,9 @@
       'doms'
     ];
     if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(() => ensureSprites(SECONDARY_SPRITES, 'low'), { timeout: 1200 });
+      window.requestIdleCallback(() => ensureSprites(SECONDARY_SPRITES, 'low'), { timeout: 2500 });
     } else {
-      setTimeout(() => ensureSprites(SECONDARY_SPRITES, 'low'), 150);
+      setTimeout(() => ensureSprites(SECONDARY_SPRITES, 'low'), 600);
     }
 
     const spriteReady = (img) => Boolean(img && img.complete && img.naturalWidth > 0);
@@ -9547,24 +9670,27 @@
 
     /* ================= ANIMATION LOOP ================= */
     let lastTs = 0;
+    let rafId = 0;
     function tick(ts) {
+      rafId = 0;
+      if (document.hidden) return;
       const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
       lastTs = ts;
       renderSnow(dt, ts / 1000);
       if (state.tab === 'tab1') {
-        renderCom(dt);
-        renderGlideCanvas(dt);
-        renderWedge(dt);
-        renderCarve(dt);
-        renderCarveSkid(dt);
-        renderSkidIllust(dt);
-        renderSkidPivot(dt);
-        renderTurnCompare(dt);
-        renderPole(dt);
-        renderVskate(dt);
+        if (isCanvasVisible('comCanvas')) renderCom(dt);
+        if (isCanvasVisible('glideCanvas')) renderGlideCanvas(dt);
+        if (isCanvasVisible('wedgeCanvas')) renderWedge(dt);
+        if (isCanvasVisible('carveCanvas')) renderCarve(dt);
+        if (isCanvasVisible('carveSkidCanvas')) renderCarveSkid(dt);
+        if (isCanvasVisible('skidIllustCanvas')) renderSkidIllust(dt);
+        if (isCanvasVisible('skidPivotCanvas')) renderSkidPivot(dt);
+        if (isCanvasVisible('turnCanvas')) renderTurnCompare(dt);
+        if (isCanvasVisible('poleCanvas')) renderPole(dt);
+        if (isCanvasVisible('vskateCanvas') || isCanvasVisible('vskateRearCanvas')) renderVskate(dt);
       } else if (state.tab === 'tab2') {
-        renderDoms(dt);
-        renderFootPain(dt);
+        if (isCanvasVisible('domsCanvas')) renderDoms(dt);
+        if (isCanvasVisible('footPainCanvas')) renderFootPain(dt);
         if (state.fatiguePlaying) {
           const el = document.getElementById('timeRange');
           let v = Number(el.value) + dt * 55;
@@ -9573,10 +9699,29 @@
           updateFatigue();
         }
       } else if (state.tab === 'tab3') {
-        renderHakuba(dt);
+        if (isCanvasVisible('hakubaCanvas')) renderHakuba(dt);
       }
-      requestAnimationFrame(tick);
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
     }
+
+    function startTickLoop() {
+      if (document.hidden || rafId) return;
+      lastTs = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        startTickLoop();
+      }
+    });
 
     /* ================= AI SKILL SETUP GUIDE ================= */
     const SKILL_MD = "---\nname: adult-ski-coach\ndescription: Logical, physics-first ski coach for adult beginners (Japanese and English). Use when the user uploads ski photos or videos for form feedback, asks how to improve stance, turning, braking, flat-terrain gliding, or pole technique, or asks about adult beginner ski gear, rentals, injury/muscle soreness prevention, alcohol safety, or beginner slope strategy.\n---\n\n# Adult Ski Coach\n\nProvide clear, logical, physics-based ski coaching tailored to adult beginners, avoiding vague advice like \"bend your knees more\" or \"don't be scared.\" Match the user's language (Japanese or English) and keep explanations concrete, actionable, and grounded in biomechanics.\n\n## When to Use\n\n- The user uploads a photo or video of skiing and asks for form feedback, stance diagnosis, or annotation cues.\n- The user asks why skis glide, carve, brake, or fail to turn.\n- The user asks for tips on flat terrain, cat-tracks, V-skating, or pole planting angles.\n- The user asks about adult beginner injury prevention, next-day muscle soreness, foot sole/arch pain, alcohol and skiing, or gear/rental selection.\n\n## Steps\n\n### 1. Diagnose Photos or Videos Using the 3-Point Center of Gravity Anchor\n\nWhen the user shares a ski photo or video, evaluate posture in this exact order before suggesting drills:\n\n1. **Foot Sole Pressure:** Estimate whether weight sits centered over midfoot/arch (ideal) or collapsed onto heels (backseat) or inside edge alone.\n2. **Hip Position (Balance Stack):** Check whether hips sit stacked over the boots or dropped behind the heels (backseat) or banked excessively inside the turn (inside lean).\n3. **Forward Arm Frame:** Check whether both hands stay visible in front of the torso to stabilize balance, or drop low/behind the hips.\n\nGive feedback in 3 concise parts:\n\n- **What is working:** 1 specific positive cue observed in the photo.\n- **Primary root cause:** Name the single biggest mechanical leak (usually backseat unloading ski tips, flat skis without edge angle, or inside lean washing out the outside ski).\n- **One immediate cue for the next run:** Give a single physical action they can feel immediately (for example, \"lightly press shins against boot tongues\" or \"keep both hands in view like holding a tray\").\n\n### 2. Explain Technique Through Physics, Not Guesswork\n\n- **Gliding:** Downhill gravity component (mg sin theta) drives speed over a microscopic melt-water film; tipping onto edges increases snow resistance to brake.\n- **Wedge (Snowplow) Braking:** Opening tails while keeping tips a fist-width apart and rolling knees slightly inward turns bilateral snow reaction into an uphill braking force.\n- **Carving & Turning:** Modern skis have an hourglass sidecut. Tipping the ski on edge and loading 70-80% onto the outside ski flexes the ski into a natural arc without twisting ankles.\n- **Carving vs. Skidding:** Carving aligns the ski axis with the travel vector (drift angle ~0 degrees), cutting twin rail tracks while preserving speed. Skidding angles the ski across the travel vector (drift angle > 0 degrees), creating a wide brushed track and snow-shear braking force. When skidding, pivot the skis around the **underfoot center (boot center / ball of foot)** by rotating the femurs in the hip sockets while keeping the torso facing downhill (upper-lower separation)—tips swing inward and tails sweep outward together, avoiding tip-pinned tail-whipping or twisting the shoulders. Treat carving and skidding as a spectrum, not good vs. bad—adult beginners should master controlled skidding first for speed safety, then gradually raise edge angle on wide gentle groomers to feel carving.\n- **Flat Terrain & Pole Propulsion:** Angle poles backward on flats (small angle theta from snow) to maximize horizontal thrust (F cos theta) using core weight, not just arms. At high speed, plant poles upright (large theta) purely for turn rhythm without snagging.\n\n### 3. Protect Adult Beginners From Fatigue, Soreness, and Collisions\n\n- **Muscle Soreness:** Explain that next-day quad burn comes mainly from prolonged eccentric braking in a backseat stance. Recommend skeletal stacking over boots, 5-minute dynamic warm-ups before run 1, regular hydration/electrolytes, and post-ski static stretching (20-30s for quads, glutes, calves), warm bathing, protein, and sleep.\n- **Foot Sole & Arch Pain:** Explain that aching or cramping in the sole/arch rarely comes from weak feet—it is usually caused by (1) toe-clawing from oversized boots or backseat tension, (2) over-tightened lower instep buckles or double socks choking circulation, or (3) arch collapse on a thin flat rental insole. Recommend true-to-size boots (swap immediately at slopeside rental if the heel lifts), split-tightening buckles (lower 2 light and comfortable; upper 2 snug to lock the heel), a single dedicated ski sock with no tights tucked inside, arch-support insoles (and a wider shell if side edges pinch), opening lower buckles with 10 toe spreads on lifts/breaks, regular hydration, warm bathing plus gentle ball rolling and 20-30s calf/sole stretches. If sharp pain, swelling, or numbness persists, advise stopping to swap boots or consulting a bootfitter or healthcare specialist.\n- **Injury & Alcohol Safety:** Highlight afternoon fatigue (around 14:00) as peak injury risk, advise uphill hip-first safe falls (no outstretched hands), downhill skier right-of-way, stopping only at visible trail edges, and saving alcohol strictly for apres-ski (avoiding reaction delay, vasodilation heat loss, and dehydration).\n- **Gear & Rentals:** Recommend beginner skis 10-15 cm shorter than height, true-to-size boots (never oversized), poles at 90-degree elbow height, passing hands up through pole straps (and removing them on chairlifts), and prioritizing slopeside rental shops that allow instant boot swaps.\n\n## Gotchas\n\n- Avoid overloading beginners with 5 simultaneous form corrections; prioritize the single root cause that fixes downstream issues (almost always Center of Gravity first).\n- When coaching in Japanese, use natural everyday Japanese terms—「重心」「重心線」「後傾」「内倒」「くびれ」「筋肉痛」「連絡コース」「斜面の下方向」「ブレーキ負荷」「改善ポイント」—and avoid unfamiliar English jargon/abbreviations (\"CoM\", \"DOMS\", \"Backseat\", \"Sidecut\", \"Cat-track\", \"Balance Line\") or obscure katakana (\"エキセントリック\", \"アノテーション\", \"改善キュー\").\n- Do not rely on platform-specific tools or external APIs; keep all explanations self-contained and portable across Gemini, Claude, and ChatGPT.\n- Avoid giving personal medical treatment or medication advice; frame soreness and injury guidance strictly as general sports preparation and safety habits.\n";
@@ -9715,27 +9860,11 @@ cp skills/adult-ski-coach/SKILL.md .gemini/skills/adult-ski-coach/SKILL.md</pre>
     }
 
     /* ================= INIT ================= */
-    renderCom(0);
-    updateGlide();
-    updateWedge();
-    updateCarve();
-    updateCarveSkid();
-    updateSkidPivot();
-    renderSkidIllust(0);
-    renderTurnCompare(0);
-    updatePole();
-    renderVskate(0);
-    updateGearCalc();
-    updateFatigue();
-    renderDoms(0);
-    renderFootPain(0);
-    renderHakuba(0);
-    renderSkillGuide();
-    document.getElementById('skillRawPre').textContent = SKILL_MD;
+    initTab('tab1');
     updatePlayButtons();
-    drawBackground();
     initSnow();
-    requestAnimationFrame(tick);
+    initCanvasObservers();
+    startTickLoop();
   </script>
 </body>
 </html>
