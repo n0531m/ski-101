@@ -948,18 +948,30 @@ function toggleLiftPlay() {
 
 function jumpLiftStep(idx) {
   state.liftStep = idx;
-  state.liftPhase = idx + 0.12;
+  state.liftPhase = idx + 0.02;
   renderLiftGuide(0);
 }
 
+function liftSmoothstep(t) {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
 function drawLiftSkierStick(ctx, x, y, pose) {
-  // pose: { seated (0..1), leanFwd, headLookBack, tipUp (0..1), poleInOneHand }
-  const { seated = 0, leanFwd = 0, headLookBack = false, tipUp = 0 } = pose;
+  // pose: { seated (0..1), leanFwd, headLookBack, tipUp (0..1), skiSlopeAngle, pushHand (0..1) }
+  const {
+    seated = 0,
+    leanFwd = 0,
+    headLookBack = false,
+    tipUp = 0,
+    skiSlopeAngle = 0,
+    pushHand = 0
+  } = pose;
   ctx.save();
   ctx.translate(x, y);
 
-  // Skis
-  const skiAngle = -tipUp * 0.34;
+  // Skis (smoothly follow snow slope and tip-up lift)
+  const skiAngle = skiSlopeAngle - tipUp * 0.34;
   ctx.save();
   ctx.translate(seated * 14, 0);
   ctx.rotate(skiAngle);
@@ -978,12 +990,32 @@ function drawLiftSkierStick(ctx, x, y, pose) {
   ctx.stroke();
   ctx.restore();
 
-  // Legs (boot -> knee -> hip)
-  const bootX = seated * 14, bootY = -4;
-  const kneeX = bootX + (seated > 0.3 ? 16 : 8) + leanFwd * 12;
-  const kneeY = bootY - (seated > 0.3 ? 34 : 38);
-  const hipX = kneeX - (seated * 34) + leanFwd * 8;
-  const hipY = kneeY - (1 - seated) * 34 - seated * 4;
+  // Legs (boot -> knee -> hip) — fully continuous interpolation with zero snaps
+  const bootX = seated * 14;
+  const bootY = -4;
+  const kneeX = bootX + (8 + seated * 10) + leanFwd * 12;
+  const kneeY = bootY - (38 - seated * 4);
+  const hipX = kneeX - seated * 36 + leanFwd * 8;
+  const hipY = kneeY - (36 - seated * 32);
+
+  // Back/free arm pushing lightly off seat edge during stand-up
+  const shX = hipX + (6 - seated * 10) + leanFwd * 26;
+  const shY = hipY - (46 - leanFwd * 6);
+  if (pushHand > 0.04) {
+    const pushX = hipX - 8 - pushHand * 14;
+    const pushY = hipY + 4 + pushHand * 14;
+    ctx.strokeStyle = '#158056';
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(shX - 2, shY + 8);
+    ctx.lineTo(pushX, pushY);
+    ctx.stroke();
+    ctx.fillStyle = '#158056';
+    ctx.beginPath();
+    ctx.arc(pushX, pushY, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   ctx.strokeStyle = '#334155';
   ctx.lineWidth = 10;
@@ -996,8 +1028,6 @@ function drawLiftSkierStick(ctx, x, y, pose) {
   ctx.stroke();
 
   // Torso
-  const shX = hipX + leanFwd * 24 + (seated > 0.4 ? -4 : 6);
-  const shY = hipY - 46;
   ctx.strokeStyle = '#2563A6';
   ctx.lineWidth = 14;
   ctx.beginPath();
@@ -1014,7 +1044,7 @@ function drawLiftSkierStick(ctx, x, y, pose) {
   ctx.fillStyle = '#38BDF8';
   ctx.fillRect(shX + (headLookBack ? -15 : 5), shY - 20, 10, 6);
 
-  // Arms: poles bundled in one hand, other hand steadies seat/bar
+  // Forward arm: both poles bundled safely in one hand (no straps)
   const handX = shX + 22 + leanFwd * 10;
   const handY = shY + 26;
   ctx.strokeStyle = '#1E3A5F';
@@ -1042,7 +1072,7 @@ function renderLiftGuide(dt = 0) {
   if (!cExt && !cPov) return;
 
   if (state.liftPlaying && dt > 0) {
-    state.liftPhase = (state.liftPhase + dt * 0.34) % 4;
+    state.liftPhase = (state.liftPhase + dt * 0.28) % 4;
   }
   const step = Math.floor(state.liftPhase) % 4;
   const local = state.liftPhase - Math.floor(state.liftPhase);
@@ -1057,12 +1087,16 @@ function renderLiftGuide(dt = 0) {
     t('<strong>① 待機＆振り向き：</strong>ストック2本は片手にまとめ（ストラップから手を抜く）、「乗車位置」ラインで板を真っ直ぐ揃えて停止。内側から振り返って椅子の接近を見ます。', '<strong>1. Wait &amp; Look Back:</strong> Hold both poles in one hand (straps off), stop straight on the Load Here line, and look over your inside shoulder for the incoming chair.'),
     t('<strong>② 着席＆バー下げ：</strong>椅子が膝裏に触れたら自然に腰を下ろし、奥まで深く座ります。同乗者へ一声かけてセーフティーバーをゆっくり下げましょう。', '<strong>2. Sit &amp; Lower Bar:</strong> Let the chair scoop behind your knees, scoot all the way back, and give companions a heads-up before lowering the safety bar.'),
     t('<strong>③ 降り場手前で板先UP：</strong>降り場手前の支柱付近でバーを上げ、両スキーの先端をしっかり上へ向けます（板先が雪面に刺さるのを防ぐ最重要ポイント）。', '<strong>3. Tips Up Before Ramp:</strong> Raise the bar before the top tower and point both ski tips cleanly upward so they cannot catch the unloading snow ramp.'),
-    t('<strong>④ 真っ直ぐ立って滑走：</strong>板が雪に接地したら座面を軽く押し、腰を前へ運んでそのまま真っ直ぐ滑り降ります。曲がったり止まったりするのは降り場を抜けてから。', '<strong>4. Stand &amp; Glide Straight:</strong> Once skis touch the ramp, push lightly off the seat, stand tall, and glide straight down—never turn or stop inside the unloading zone.')
+    t('<strong>④ 真っ直ぐ立って滑走：</strong>板が雪に接地したら上体を少し前へ倒し、座面を軽く押しながらゆっくり立ち上がってそのまま真っ直ぐ滑り降ります。曲がったり止まったりするのは降り場を抜けてから。', '<strong>4. Stand &amp; Glide Straight:</strong> Once skis touch the snow, lean slightly forward, push lightly off the seat to rise smoothly, and glide straight off—never turn or stop inside the unloading zone.')
   ];
   const rEl = document.getElementById('liftReadout');
   if (rEl) rEl.innerHTML = `<p>${readouts[step]}</p>`;
 
   const W = 960, H = 540;
+  // Shared unloading sub-phase easing for External & POV sync
+  const exitTouchT = liftSmoothstep(local / 0.26);
+  const exitStandT = liftSmoothstep((local - 0.22) / 0.42);
+  const exitGlideT = liftSmoothstep((local - 0.26) / 0.74);
 
   // --- EXTERNAL SIDE-VIEW CANVAS ---
   if (cExt && state.liftView !== 'pov') {
@@ -1075,7 +1109,7 @@ function renderLiftGuide(dt = 0) {
     ctx.fillRect(0, 0, W, H);
 
     // Overhead haul cable
-    const cableY = step < 2 ? 118 : 118;
+    const cableY = 118;
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 4;
     ctx.beginPath();
@@ -1126,39 +1160,67 @@ function renderLiftGuide(dt = 0) {
       drawPillCanvas(ctx, 565, 444, t('降り場ランプ → 真っ直ぐ滑る', 'UNLOAD RAMP → GLIDE STRAIGHT'), '#158056', 'center', 14);
     }
 
-    // Chair position & bar angle per step
+    // Chair position, safety bar, and continuous skier pose per step
     let chairX = 240, chairY = 350, barDown = 0;
-    let skierX = 490, skierY = 408, pose = { seated: 0, leanFwd: 0, headLookBack: true, tipUp: 0 };
+    let skierX = 490, skierY = 408;
+    let pose = { seated: 0, leanFwd: 0.06, headLookBack: true, tipUp: 0, skiSlopeAngle: 0, pushHand: 0 };
 
     if (step === 0) {
-      chairX = 160 + local * 255;
+      chairX = 160 + local * 312; // ends at 472 right behind skier's knees
       chairY = 356;
       barDown = 0;
       skierX = 490;
       skierY = 408;
-      pose = { seated: 0, leanFwd: 0.05, headLookBack: true, tipUp: 0 };
+      pose = { seated: 0, leanFwd: 0.06, headLookBack: true, tipUp: 0, skiSlopeAngle: 0, pushHand: 0 };
     } else if (step === 1) {
-      chairX = 460 + local * 260;
-      chairY = 356 - local * 42;
-      barDown = Math.min(1, local * 1.5);
-      skierX = chairX + 18;
-      skierY = chairY + 46;
-      pose = { seated: 1, leanFwd: 0, headLookBack: false, tipUp: 0.2 };
+      const sitT = liftSmoothstep(local / 0.36);
+      const liftT = liftSmoothstep((local - 0.32) / 0.68);
+      chairX = 472 + local * 250; // continuous from 472
+      chairY = 356 - liftT * 48;
+      barDown = liftSmoothstep((local - 0.36) / 0.44);
+      skierX = chairX + 18; // starts at exact 490
+      skierY = 408 - liftT * 48; // starts at exact 408
+      pose = {
+        seated: sitT,
+        leanFwd: 0.06 * (1 - sitT),
+        headLookBack: local < 0.14,
+        tipUp: liftT * 0.22,
+        skiSlopeAngle: 0,
+        pushHand: 0
+      };
     } else if (step === 2) {
-      chairX = 180 + local * 265;
-      chairY = 334;
-      barDown = Math.max(0, 1 - local * 2.2);
-      skierX = chairX + 18;
-      skierY = chairY + 46;
-      pose = { seated: 1, leanFwd: 0.15, headLookBack: false, tipUp: 0.95 };
+      chairX = 180 + local * 290; // ends at exact 470 as skis enter snow lip
+      chairY = 336;
+      barDown = 1 - liftSmoothstep(local / 0.42);
+      skierX = chairX + 18; // ends at exact 488
+      skierY = 390; // skis level with unloading deck (y=392)
+      pose = {
+        seated: 1,
+        leanFwd: liftSmoothstep((local - 0.55) / 0.45) * 0.18,
+        headLookBack: false,
+        tipUp: 0.22 + liftSmoothstep(local / 0.55) * 0.73, // smoothly reaches 0.95
+        skiSlopeAngle: 0,
+        pushHand: 0
+      };
     } else {
-      chairX = 485 + local * 135;
-      chairY = 334;
+      // Seamless continuation from Step 2 end (chairX=470, skierX=488, skierY=390, seated=1, tipUp=0.95, leanFwd=0.18)
+      chairX = 470 + local * 175;
+      chairY = 336;
       barDown = 0;
-      const glide = Math.min(1, local * 1.15);
-      skierX = 515 + glide * 320;
-      skierY = glide < 0.42 ? 390 : 390 + (glide - 0.42) * 125;
-      pose = { seated: Math.max(0, 1 - glide * 3.2), leanFwd: 0.55, headLookBack: false, tipUp: Math.max(0, 0.5 - glide * 1.5) };
+      skierX = chairX + 18 + exitGlideT * 215; // separates smoothly from chair as skier stands and glides
+      const exitSlopeRad = Math.atan2(86, 300);
+      skierY = skierX <= 660 ? 390 : 390 + ((skierX - 660) / 300) * 86;
+      const skiSlopeAngle = liftSmoothstep((skierX - 630) / 65) * exitSlopeRad;
+      const settleT = liftSmoothstep((local - 0.55) / 0.35);
+      const pushPhase = Math.max(0, Math.min(1, (local - 0.16) / 0.44));
+      pose = {
+        seated: 1 - exitStandT, // takes full 0.22 -> 0.64 window to rise smoothly
+        leanFwd: 0.18 + 0.38 * exitTouchT - 0.14 * settleT,
+        headLookBack: false,
+        tipUp: 0.95 * (1 - exitTouchT),
+        skiSlopeAngle,
+        pushHand: Math.sin(pushPhase * Math.PI)
+      };
     }
 
     // Draw chairlift hanger + seat + safety bar
@@ -1209,8 +1271,16 @@ function renderLiftGuide(dt = 0) {
       drawArrowCanvas(ctx, skierX + 68, skierY + 6, skierX + 68, skierY - 46, '#158056', 4.5);
       drawPillCanvas(ctx, skierX + 10, 218, t('バーを上げ、板先をグッと上げる！', 'Bar UP & raise ski tips!'), '#158056', 'center', 16);
     } else {
-      drawArrowCanvas(ctx, skierX + 48, skierY - 45, skierX + 132, skierY - 22, '#158056', 5);
-      drawPillCanvas(ctx, 680, 232, t('腰を前へ運んで真っ直ぐ滑走', 'Stand forward & glide straight'), '#158056', 'center', 16);
+      if (local < 0.26) {
+        drawArrowCanvas(ctx, skierX + 52, skierY - 58, skierX + 94, skierY - 38, '#2563A6', 4.5);
+        drawPillCanvas(ctx, 620, 224, t('① 板が雪に接地 → 上体を前へ', '1. Skis touch down → Lean forward'), '#2563A6', 'center', 16);
+      } else if (local < 0.64) {
+        drawArrowCanvas(ctx, skierX + 10, skierY - 52, skierX + 44, skierY - 104, '#158056', 5);
+        drawPillCanvas(ctx, 650, 224, t('② 座面を軽く押し、ゆっくり立ち上がる', '2. Push lightly off seat & stand smoothly'), '#158056', 'center', 16);
+      } else {
+        drawArrowCanvas(ctx, skierX + 48, skierY - 45, skierX + 132, skierY - 22, '#158056', 5);
+        drawPillCanvas(ctx, 690, 224, t('③ そのまま真っ直ぐ前へ滑走！', '3. Glide straight off the ramp!'), '#158056', 'center', 16);
+      }
     }
     drawPillCanvas(ctx, 20, 32, t('外から（横視点）', 'External Side View'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.94)');
   }
@@ -1223,8 +1293,15 @@ function renderLiftGuide(dt = 0) {
     const isApproach = step === 2;
     const isExit = step === 3;
 
-    const horizonY = isWait ? 195 : isRide ? 155 : isApproach ? 185 + local * 25 : 192;
-    const flowDist = isWait ? 0 : isRide ? local * 4.5 : isApproach ? 4.5 + local * 5.2 : 9.7 + local * 7.5;
+    // Continuous horizon & optical flow from Step 2 (210) -> Step 3 (210 smoothly rising to 174 as skier stands!)
+    const horizonY = isWait ? 195
+      : isRide ? 195 - liftSmoothstep(local / 0.45) * 40
+      : isApproach ? 185 + local * 25
+      : 210 - exitStandT * 36;
+    const flowDist = isWait ? 0
+      : isRide ? local * 4.5
+      : isApproach ? 4.5 + local * 5.2
+      : 9.7 + local * 5.2 + exitGlideT * 4.6;
     drawPovWorld(ctx, W, H, {
       horizonY,
       vpX: W * 0.5,
@@ -1261,15 +1338,18 @@ function renderLiftGuide(dt = 0) {
       drawPillCanvas(ctx, W * 0.5, 422, t('乗車位置ラインで真っ直ぐ待機', 'Wait straight on Load Here line'), '#DF4A26', 'center', 15.5);
     }
 
-    // Skis in POV: tips raised prominently in step 2!
-    const tipLift = isApproach ? 95 : isRide ? 54 : isExit ? Math.max(0, 40 * (1 - local * 1.8)) : 0;
+    // Skis in POV: tips smoothly lower from 95 -> 0 during touchdown, matching Step 2 seamlessly
+    const tipLift = isApproach ? 25 + liftSmoothstep(local / 0.55) * 70
+      : isRide ? liftSmoothstep((local - 0.3) / 0.7) * 54
+      : isExit ? 95 * (1 - exitTouchT)
+      : 0;
     drawComPovSki(ctx, {
       baseX: W * 0.5 - 92,
       tipX: W * 0.5 - 78,
       baseY: H + 12,
       tipY: 382,
       tipLift,
-      highlightColor: isApproach ? '#158056' : null,
+      highlightColor: (isApproach || (isExit && local < 0.3)) ? '#158056' : null,
       isLeft: true
     });
     drawComPovSki(ctx, {
@@ -1278,13 +1358,13 @@ function renderLiftGuide(dt = 0) {
       baseY: H + 12,
       tipY: 382,
       tipLift,
-      highlightColor: isApproach ? '#158056' : null,
+      highlightColor: (isApproach || (isExit && local < 0.3)) ? '#158056' : null,
       isLeft: false
     });
 
     // Safety bar across POV in step 1 (lowering) and step 2 (raising)
     if (isRide || (isApproach && local < 0.45)) {
-      const barY = isRide ? 95 + Math.min(1, local * 1.6) * 185 : 280 - (local / 0.45) * 240;
+      const barY = isRide ? 95 + liftSmoothstep((local - 0.32) / 0.48) * 185 : 280 - liftSmoothstep(local / 0.45) * 240;
       ctx.save();
       ctx.strokeStyle = '#1E293B';
       ctx.lineWidth = 14;
@@ -1302,10 +1382,17 @@ function renderLiftGuide(dt = 0) {
       ctx.restore();
     }
 
-    // Exit straight corridor guide arrows in step 3
+    // Exit cues synchronized to touchdown -> stand-up -> straight glide
     if (isExit) {
-      drawArrowCanvas(ctx, W * 0.5, 340, W * 0.5, 224, '#158056', 6);
-      drawPillCanvas(ctx, W * 0.5, 192, t('そのまま真っ直ぐ前へ滑り出す！', 'Glide straight off the ramp!'), '#158056', 'center', 17);
+      if (local < 0.26) {
+        drawPillCanvas(ctx, W * 0.5, 192, t('① 板が雪に着地（そのまま真っ直ぐ）', '1. Skis touch snow smoothly'), '#2563A6', 'center', 16.5);
+      } else if (local < 0.64) {
+        drawArrowCanvas(ctx, W * 0.5, 336, W * 0.5, 250, '#158056', 6);
+        drawPillCanvas(ctx, W * 0.5, 192, t('② 視界がスッと上がり立ち上がる', '2. Eye level rises smoothly as you stand'), '#158056', 'center', 16.5);
+      } else {
+        drawArrowCanvas(ctx, W * 0.5, 340, W * 0.5, 224, '#158056', 6);
+        drawPillCanvas(ctx, W * 0.5, 192, t('③ そのまま真っ直ぐ前へ滑り出す！', '3. Glide straight off the ramp!'), '#158056', 'center', 17);
+      }
     }
 
     drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（滑走者視点）', 'Skier POV'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.94)');
