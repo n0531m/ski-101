@@ -727,8 +727,11 @@ function serveStatic(req, res, pathname) {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_BY_EXT[ext] || 'application/octet-stream';
+    const baseName = path.basename(filePath).toLowerCase();
     const cacheControl =
-      ext === '.html' ? 'no-cache' : 'public, max-age=86400';
+      (ext === '.html' || ext === '.css' || ext === '.js' || ext === '.json' || baseName === 'sw.js')
+        ? 'no-cache'
+        : 'public, max-age=86400';
     const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
     const lastModified = stat.mtime.toUTCString();
     const isCompressible = COMPRESSIBLE_EXTS.has(ext);
