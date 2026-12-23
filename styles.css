@@ -246,6 +246,19 @@ code, .mono {
   color: var(--primary);
 }
 
+@media (min-width: 820px) {
+  .tab-bar-inner {
+    overflow-x: visible;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .tab-btn {
+    padding: 11px clamp(6px, 0.9vw, 12px);
+    font-size: clamp(11.5px, 1.05vw, 13px);
+    gap: 5px;
+  }
+}
+
 /* Container & Holiday Winter-Night Hero */
 .container {
   position: relative;

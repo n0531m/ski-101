@@ -399,7 +399,7 @@ function selectChapter(chId, shouldScroll = true, updateHash = true) {
     const bar = document.getElementById('mainTabBar');
     if (bar) {
       const targetY = Math.max(0, bar.offsetTop - 58);
-      if (window.scrollY > targetY + 24 || window.scrollY < targetY - 120) {
+      if (window.scrollY > targetY + 24) {
         window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
     }
