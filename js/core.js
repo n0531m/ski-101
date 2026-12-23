@@ -128,28 +128,36 @@ const tabLastChapter = {
   tab6: 'ch09'
 };
 
-function setAllPhysicsView(mode) {
-  state.allPovMode = mode;
+let isSyncingPreferredView = false;
+
+function rememberPreferredView(view) {
+  if (isSyncingPreferredView) return;
+  const norm = view === 'pov' ? 'pov' : (view === 'ext' || view === 'side' ? 'ext' : 'both');
+  state.allPovMode = norm;
+  try { localStorage.setItem('ski101_view', norm); } catch {}
+}
+
+function applyPreferredViewToChapter(chId) {
+  const mode = state.allPovMode;
+  if (!mode) return;
   const view = mode === 'pov' ? 'pov' : (mode === 'ext' ? 'ext' : 'both');
   const glideView = mode === 'pov' ? 'pov' : (mode === 'ext' ? 'side' : 'both');
-  if (typeof setComView === 'function') setComView(view);
-  if (typeof setGlideView === 'function') setGlideView(glideView);
-  if (typeof setWedgeView === 'function') setWedgeView(view);
-  if (typeof setCarveView === 'function') setCarveView(view);
-  if (typeof setCarveSkidView === 'function') setCarveSkidView(view);
-  if (typeof setSkidPivotView === 'function') setSkidPivotView(view);
-  if (typeof setTurnView === 'function') setTurnView(view);
-  if (typeof setPoleView === 'function') setPoleView(view);
-  if (typeof setVskateView === 'function') setVskateView(mode === 'pov' ? 'pov' : 'rear');
-  if (typeof setLiftView === 'function') setLiftView(view);
-  if (typeof setFallView === 'function') setFallView(view);
-
-  const bBoth = document.getElementById('allViewBothBtn');
-  const bPov = document.getElementById('allViewPovBtn');
-  const bExt = document.getElementById('allViewExtBtn');
-  if (bBoth) bBoth.className = 'pill-btn' + (mode === 'both' ? ' active-primary' : '');
-  if (bPov) bPov.className = 'pill-btn' + (mode === 'pov' ? ' active-ideal' : '');
-  if (bExt) bExt.className = 'pill-btn' + (mode === 'ext' ? ' active-primary' : '');
+  isSyncingPreferredView = true;
+  try {
+    if (chId === 'ch00' && typeof setComView === 'function' && state.comView !== view) setComView(view);
+    else if (chId === 'ch01' && typeof setGlideView === 'function' && state.glideView !== glideView) setGlideView(glideView);
+    else if (chId === 'ch01b' && typeof setWedgeView === 'function' && state.wedgeView !== view) setWedgeView(view);
+    else if (chId === 'ch02' && typeof setCarveView === 'function' && state.carveView !== view) setCarveView(view);
+    else if (chId === 'ch02b') {
+      if (typeof setCarveSkidView === 'function' && state.carveSkidView !== view) setCarveSkidView(view);
+      if (typeof setSkidPivotView === 'function' && state.skidPivotView !== view) setSkidPivotView(view);
+    } else if (chId === 'ch03' && typeof setTurnView === 'function' && state.turnView !== view) setTurnView(view);
+    else if (chId === 'ch04' && typeof setPoleView === 'function' && state.poleView !== view) setPoleView(view);
+    else if (chId === 'ch06b' && typeof setLiftView === 'function' && state.liftView !== view) setLiftView(view);
+    else if (chId === 'ch06c' && typeof setFallView === 'function' && state.fallView !== view) setFallView(view);
+  } finally {
+    isSyncingPreferredView = false;
+  }
 }
 
 /* ================= LANGUAGE, LAZY CHAPTERS & VIEWPORT GATING ================= */
@@ -159,7 +167,6 @@ const CANVAS_SPRITES = {
   comCanvas: ['comIdeal'],
   wedgeCanvas: ['wedgeTop'],
   carveCanvas: ['carvingArc'],
-  skidIllustCanvas: ['skidPivot'],
   turnCanvas: ['comBackseat', 'comIdeal'],
   poleCanvas: ['poleFlat', 'poleReach'],
   domsCanvas: ['doms'],
@@ -169,7 +176,6 @@ const CHAPTER_SPRITES = {
   ch00: ['comIdeal', 'comBackseat', 'comInside'],
   ch01b: ['wedgeTop'],
   ch02: ['carvingArc'],
-  ch02b: ['skidPivot'],
   ch03: ['comBackseat', 'comIdeal'],
   ch04: ['poleFlat', 'poleReach'],
   ch07: ['doms'],
@@ -188,7 +194,6 @@ const OBSERVED_CANVASES = [
   'carvePovCanvas',
   'carveSkidCanvas',
   'carveSkidPovCanvas',
-  'skidIllustCanvas',
   'skidPivotCanvas',
   'skidPivotPovCanvas',
   'turnCanvas',
@@ -221,7 +226,6 @@ function refreshChapter(chId) {
   else if (chId === 'ch02b') {
     updateCarveSkid();
     updateSkidPivot();
-    renderSkidIllust(0);
   } else if (chId === 'ch03') renderTurnCompare(0);
   else if (chId === 'ch04') {
     updatePole();
@@ -260,12 +264,8 @@ function initChapter(chId) {
     ensureSprites(sprites, 'high');
   }
   chapterInitialized[chId] = true;
+  applyPreferredViewToChapter(chId);
   refreshChapter(chId);
-}
-
-function initTab(tabId) {
-  const chId = tabLastChapter[tabId] || (TAB_CHAPTERS[tabId] && TAB_CHAPTERS[tabId][0].id) || 'ch00';
-  initChapter(chId);
 }
 
 function refreshCanvasOnce(id) {
@@ -274,7 +274,6 @@ function refreshCanvasOnce(id) {
   else if ((id === 'wedgeCanvas' || id === 'wedgePovCanvas') && chapterInitialized.ch01b) renderWedge(0);
   else if ((id === 'carveCanvas' || id === 'carvePovCanvas') && chapterInitialized.ch02) renderCarve(0);
   else if ((id === 'carveSkidCanvas' || id === 'carveSkidPovCanvas') && chapterInitialized.ch02b) renderCarveSkid(0);
-  else if (id === 'skidIllustCanvas' && chapterInitialized.ch02b) renderSkidIllust(0);
   else if ((id === 'skidPivotCanvas' || id === 'skidPivotPovCanvas') && chapterInitialized.ch02b) renderSkidPivot(0);
   else if ((id === 'turnCanvas' || id === 'turnPovCanvas') && chapterInitialized.ch03) renderTurnCompare(0);
   else if ((id === 'poleCanvas' || id === 'polePovCanvas') && chapterInitialized.ch04) renderPole(0);
@@ -317,11 +316,8 @@ function initCanvasObservers() {
 function renderChapterSubNav() {
   const nav = document.getElementById('chapterSubNav');
   const shell = document.getElementById('chapterNavShell');
-  const povBar = document.getElementById('povQuickBar');
   const list = TAB_CHAPTERS[state.tab] || [];
-  const showPov = state.tab === 'tab1' || state.tab === 'tab2' || state.activeChapter === 'ch06b' || state.activeChapter === 'ch06c';
 
-  if (povBar) povBar.hidden = !showPov;
   if (nav) {
     if (list.length <= 1) {
       nav.innerHTML = '';
@@ -338,7 +334,7 @@ function renderChapterSubNav() {
     }
   }
   if (shell) {
-    shell.hidden = (list.length <= 1 && !showPov);
+    shell.hidden = list.length <= 1;
   }
 }
 
@@ -614,6 +610,7 @@ function updatePlayButtons() {
 }
 
 function applyDualView(gridId, extBoxId, povBoxId, btnBothId, btnExtId, btnPovId, view) {
+  rememberPreferredView(view);
   const grid = document.getElementById(gridId);
   const extBox = document.getElementById(extBoxId);
   const povBox = document.getElementById(povBoxId);
@@ -780,7 +777,6 @@ const SPRITE_URLS = {
   comInside: 'assets/illustrations/com-inside-sprite.webp',
   wedgeTop: 'assets/illustrations/wedge-top-sprite.webp',
   carvingArc: 'assets/illustrations/carving-arc-sprite.webp',
-  skidPivot: 'assets/illustrations/skidding-pivot.webp',
   poleFlat: 'assets/illustrations/pole-flat-sprite.webp',
   poleReach: 'assets/illustrations/pole-flat-reach-sprite.webp',
   doms: 'assets/illustrations/doms-anatomy-sprite.webp',
@@ -799,7 +795,6 @@ function triggerSpriteRender(k) {
   if ((k === 'comIdeal' || k === 'comBackseat' || k === 'comInside') && typeof renderCom === 'function') renderCom(0);
   if (k === 'wedgeTop' && typeof renderWedge === 'function') renderWedge(0);
   if (k === 'carvingArc' && typeof renderCarve === 'function') renderCarve(0);
-  if (k === 'skidPivot' && typeof renderSkidIllust === 'function') renderSkidIllust(0);
   if ((k === 'poleFlat' || k === 'poleReach') && typeof renderPole === 'function') renderPole(0);
   if (k === 'doms' && typeof renderDoms === 'function') renderDoms(0);
   if (k === 'hakuba' && typeof renderHakuba === 'function') renderHakuba(0);
@@ -860,7 +855,6 @@ const SECONDARY_SPRITES = [
   'comInside',
   'wedgeTop',
   'carvingArc',
-  'skidPivot',
   'poleFlat',
   'poleReach',
   'doms'

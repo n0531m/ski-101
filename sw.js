@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ski101-offline-v1';
+const CACHE_NAME = 'ski101-offline-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,6 @@ const CORE_ASSETS = [
   './assets/illustrations/com-inside-sprite.webp',
   './assets/illustrations/wedge-top-sprite.webp',
   './assets/illustrations/carving-arc-sprite.webp',
-  './assets/illustrations/skidding-pivot.webp',
   './assets/illustrations/pole-flat-sprite.webp',
   './assets/illustrations/pole-flat-reach-sprite.webp',
   './assets/illustrations/doms-anatomy-sprite.webp',

@@ -845,7 +845,6 @@ function tick(ts) {
     if (isCanvasVisible('carveCanvas') || isCanvasVisible('carvePovCanvas')) renderCarve(dt);
   } else if (ch === 'ch02b') {
     if (isCanvasVisible('carveSkidCanvas') || isCanvasVisible('carveSkidPovCanvas')) renderCarveSkid(dt);
-    if (isCanvasVisible('skidIllustCanvas')) renderSkidIllust(dt);
     if (isCanvasVisible('skidPivotCanvas') || isCanvasVisible('skidPivotPovCanvas')) renderSkidPivot(dt);
   } else if (ch === 'ch03') {
     if (isCanvasVisible('turnCanvas') || isCanvasVisible('turnPovCanvas')) renderTurnCompare(dt);
@@ -1040,7 +1039,14 @@ function downloadSkillMd() {
 /* ================= INIT ================= */
 (function initApp() {
   let savedLang = null;
-  try { savedLang = localStorage.getItem('ski101_lang'); } catch {}
+  let savedView = null;
+  try {
+    savedLang = localStorage.getItem('ski101_lang');
+    savedView = localStorage.getItem('ski101_view');
+  } catch {}
+  if (savedView === 'both' || savedView === 'pov' || savedView === 'ext') {
+    state.allPovMode = savedView;
+  }
   const hashId = (window.location.hash || '').replace('#', '');
   const initialChapter = (typeof CHAPTER_MAP !== 'undefined' && CHAPTER_MAP[hashId]) ? hashId : 'ch00';
   selectChapter(initialChapter, false, false);

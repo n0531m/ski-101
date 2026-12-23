@@ -8,20 +8,7 @@ function toggleComPlay() {
 
 function setComView(view) {
   state.comView = view;
-  const grid = document.getElementById('comViewsGrid');
-  const extBox = document.getElementById('comExtBox');
-  const povBox = document.getElementById('comPovBox');
-  if (grid && extBox && povBox) {
-    extBox.style.display = view === 'pov' ? 'none' : '';
-    povBox.style.display = view === 'ext' ? 'none' : '';
-    grid.classList.toggle('single-view', view !== 'both');
-  }
-  const bBoth = document.getElementById('comViewBothBtn');
-  const bExt = document.getElementById('comViewExtBtn');
-  const bPov = document.getElementById('comViewPovBtn');
-  if (bBoth) bBoth.className = 'pill-btn' + (view === 'both' ? ' active-primary' : '');
-  if (bExt) bExt.className = 'pill-btn' + (view === 'ext' ? ' active-primary' : '');
-  if (bPov) bPov.className = 'pill-btn' + (view === 'pov' ? ' active-primary' : '');
+  applyDualView('comViewsGrid', 'comExtBox', 'comPovBox', 'comViewBothBtn', 'comViewExtBtn', 'comViewPovBtn', view);
   renderCom(0);
 }
 
@@ -751,6 +738,7 @@ function toggleGlidePlay() {
 
 function setGlideView(view) {
   state.glideView = view;
+  if (typeof rememberPreferredView === 'function') rememberPreferredView(view);
   const grid = document.getElementById('glideViewsGrid');
   const sideBox = document.getElementById('glideSideBox');
   const povBox = document.getElementById('glidePovBox');
@@ -2990,7 +2978,6 @@ function renderCarveSkid(dt) {
 }
 
 /* ================= 02B-SUB: SKIDDING PIVOT AXIS & MOTION ================= */
-const skidIllustParticles = [];
 const skidPivotParticles = [];
 
 function drawPivotPin(ctx, x, y, color, label, phase) {
@@ -3040,122 +3027,6 @@ function drawCurvedArcArrow(ctx, cx, cy, r, a0, a1, color, lw = 2.8) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
-}
-
-function renderSkidIllust(dt) {
-  const c = document.getElementById('skidIllustCanvas');
-  if (!c) return;
-  const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, 0, W, H);
-
-  const sp = SPRITES.skidPivot;
-  if (spriteReady(sp)) {
-    ctx.drawImage(sp, 0, 0, W, H);
-  }
-
-  const ph = state.skidPivotPhase;
-
-  // Subtle snow spray particles drifting off downhill skidding edges
-  stepParticles(skidIllustParticles, state.skidPivotPlaying ? dt : 0, () => {
-    if (state.skidPivotPlaying && skidIllustParticles.length < 36 && Math.random() < 0.45) {
-      skidIllustParticles.push({
-        x: 248 + Math.random() * 115,
-        y: 382 + Math.random() * 52,
-        vx: -48 - Math.random() * 68,
-        vy: -14 - Math.random() * 28,
-        g: 16,
-        r: 2 + Math.random() * 3.4,
-        life: 1,
-        decay: 1.05,
-        alpha: 0.72,
-        color: '#E6F0FA',
-        stroke: 'rgba(71,85,105,0.28)'
-      });
-    }
-  }, ctx);
-
-  // 1. Upper-body vertical stability axis (stays facing downhill)
-  ctx.save();
-  ctx.strokeStyle = 'rgba(37,99,166,0.82)';
-  ctx.lineWidth = 2.8;
-  ctx.setLineDash([7, 5]);
-  ctx.beginPath();
-  ctx.moveTo(496, 56);
-  ctx.lineTo(476, 250);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  // Subtle top downward triangle arrow indicating downhill facing
-  ctx.fillStyle = '#2563A6';
-  ctx.beginPath();
-  ctx.moveTo(496, 48);
-  ctx.lineTo(489, 34);
-  ctx.lineTo(503, 34);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  // Leader from left-top pill to chest axis
-  ctx.save();
-  ctx.strokeStyle = 'rgba(37,99,166,0.65)';
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.moveTo(318, 126);
-  ctx.lineTo(482, 152);
-  ctx.stroke();
-  ctx.restore();
-  drawPillCanvas(ctx, 184, 122, t('上半身：谷側向き（上下分離）', 'Torso faces downhill'), '#2563A6', 'center', 15.5);
-
-  // 2. Hip-socket rotation ring (engine driving the femur twist)
-  const pulse = 0.5 + 0.5 * Math.sin(ph * 3.4);
-  ctx.save();
-  ctx.strokeStyle = `rgba(217,119,6,${(0.62 + pulse * 0.28).toFixed(2)})`;
-  ctx.lineWidth = 3.2;
-  ctx.beginPath();
-  ctx.ellipse(472, 263, 66, 18, 0.03, Math.PI * 0.14, Math.PI * 0.86, false);
-  ctx.stroke();
-  // Small double arrowheads along hip arc showing rotation
-  drawCurvedArcArrow(ctx, 472, 263, 62, 0.58, 0.08, '#D97706', 2.4);
-  ctx.fillStyle = '#D97706';
-  ctx.beginPath();
-  ctx.arc(434, 260, 4.5, 0, Math.PI * 2);
-  ctx.arc(508, 262, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-  // Leader to right-mid pill
-  ctx.strokeStyle = 'rgba(217,119,6,0.72)';
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.moveTo(540, 260);
-  ctx.lineTo(652, 224);
-  ctx.stroke();
-  ctx.restore();
-  drawPillCanvas(ctx, 774, 218, t('駆動軸：股関節から回旋', 'Engine: Hip rotation'), '#D97706', 'center', 15.5);
-
-  // 3. Underfoot pivot center pins directly under boot centers
-  drawPivotPin(ctx, 496, 404, '#158056', '', ph + 0.35);
-  drawPivotPin(ctx, 366, 412, '#158056', '', ph);
-
-  // Subtle dashed ski-pivot bar connecting boot-center pins
-  ctx.save();
-  ctx.strokeStyle = 'rgba(21,128,86,0.75)';
-  ctx.lineWidth = 2.0;
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.moveTo(366, 412);
-  ctx.lineTo(426, 494);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.restore();
-  drawPillCanvas(ctx, 434, 506, t('★ 回転中心：足元（母指球下）', '★ Pivot: Underfoot (Boot Center)'), '#158056', 'center', 15);
-
-  // 4. Tail sweep OUT curved arrow (screen-left tails sweeping up/outward)
-  drawCurvedArcArrow(ctx, 366, 412, 114, Math.PI * 1.09, Math.PI * 1.24, '#DF4A26', 3.4);
-  drawPillCanvas(ctx, 162, 488, t('テール → 外へ掃く', 'Tails sweep out'), '#DF4A26', 'center', 14.5);
-
-  // 5. Tip swing IN curved arrow (screen-right tips swinging inward/down)
-  drawCurvedArcArrow(ctx, 496, 404, 152, Math.PI * 0.14, Math.PI * 0.01, '#158056', 3.4);
-  drawPillCanvas(ctx, 782, 474, t('トップ → 内へ振る', 'Tips swing in'), '#158056', 'center', 14.5);
 }
 
 function setSkidPivotMode(mode) {
