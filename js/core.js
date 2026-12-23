@@ -77,10 +77,56 @@ const state = {
   annotTool: 'plumb',
   annotColor: '#DF4A26',
   skillPlatform: 'gemini',
-  snowEnabled: AUTO_PLAY_DEFAULT
+  snowEnabled: AUTO_PLAY_DEFAULT,
+  activeChapter: 'ch00'
 };
 
 const t = (ja, en) => (state.lang === 'ja' ? ja : en);
+
+const TAB_CHAPTERS = {
+  tab1: [
+    { id: 'ch00', code: '00', ja: '重心3点', en: '3-Point Balance' },
+    { id: 'ch01', code: '01', ja: '滑る物理', en: 'Gliding Physics' },
+    { id: 'ch01b', code: '01B', ja: 'ハの字ブレーキ', en: 'Wedge Braking' }
+  ],
+  tab2: [
+    { id: 'ch02', code: '02', ja: 'カービング', en: 'Carving Arc' },
+    { id: 'ch02b', code: '02B', ja: 'カーブ vs ずらし', en: 'Carve vs. Skid' },
+    { id: 'ch03', code: '03', ja: '後傾・内倒修正', en: 'Backseat Fix' },
+    { id: 'ch04', code: '04', ja: '平地＆スケーティング', en: 'Flats & Skating' },
+    { id: 'ch04b', code: '04B', ja: 'S字ターン体験', en: 'S-Turn Sim' }
+  ],
+  tab3: [
+    { id: 'ch05', code: '05', ja: '道具・チェックリスト', en: 'Gear & Checklist' },
+    { id: 'ch06b', code: '06B', ja: 'リフト乗り降り', en: 'Chairlift Guide' },
+    { id: 'ch06c', code: '06C', ja: '転び方＆立ち上がり', en: 'Fall & Stand-Up' }
+  ],
+  tab4: [
+    { id: 'ch07c', code: '07C', ja: 'ウォームアップ＆ストレッチ', en: 'Warm-Up & Stretches' },
+    { id: 'ch06', code: '06', ja: '疲労曲線＆お酒', en: 'Fatigue & Alcohol' },
+    { id: 'ch07', code: '07', ja: '筋肉痛対策', en: 'Muscle Soreness' },
+    { id: 'ch07b', code: '07B', ja: '足裏の痛み対策', en: 'Foot Sole Pain' }
+  ],
+  tab5: [
+    { id: 'ch08', code: '08', ja: '白馬47攻略ルート', en: 'Hakuba47 Route' }
+  ],
+  tab6: [
+    { id: 'ch09', code: '09', ja: '写真フォーム解説', en: 'Photo Form Coach' }
+  ]
+};
+
+const ALL_CHAPTERS = Object.entries(TAB_CHAPTERS).flatMap(([tab, list]) =>
+  list.map(ch => ({ ...ch, tab }))
+);
+const CHAPTER_MAP = Object.fromEntries(ALL_CHAPTERS.map(ch => [ch.id, ch]));
+const tabLastChapter = {
+  tab1: 'ch00',
+  tab2: 'ch02',
+  tab3: 'ch05',
+  tab4: 'ch07c',
+  tab5: 'ch08',
+  tab6: 'ch09'
+};
 
 function setAllPhysicsView(mode) {
   state.allPovMode = mode;
@@ -95,6 +141,8 @@ function setAllPhysicsView(mode) {
   if (typeof setTurnView === 'function') setTurnView(view);
   if (typeof setPoleView === 'function') setPoleView(view);
   if (typeof setVskateView === 'function') setVskateView(mode === 'pov' ? 'pov' : 'rear');
+  if (typeof setLiftView === 'function') setLiftView(view);
+  if (typeof setFallView === 'function') setFallView(view);
 
   const bBoth = document.getElementById('allViewBothBtn');
   const bPov = document.getElementById('allViewPovBtn');
@@ -104,8 +152,8 @@ function setAllPhysicsView(mode) {
   if (bExt) bExt.className = 'pill-btn' + (mode === 'ext' ? ' active-primary' : '');
 }
 
-/* ================= LANGUAGE, LAZY TABS & VIEWPORT GATING ================= */
-const tabInitialized = { tab1: false, tab2: false, tab3: false, tab4: false };
+/* ================= LANGUAGE, LAZY CHAPTERS & VIEWPORT GATING ================= */
+const chapterInitialized = {};
 const visibleCanvases = new Set();
 const CANVAS_SPRITES = {
   comCanvas: ['comIdeal'],
@@ -116,6 +164,17 @@ const CANVAS_SPRITES = {
   poleCanvas: ['poleFlat', 'poleReach'],
   domsCanvas: ['doms'],
   hakubaCanvas: ['hakuba']
+};
+const CHAPTER_SPRITES = {
+  ch00: ['comIdeal', 'comBackseat', 'comInside'],
+  ch01b: ['wedgeTop'],
+  ch02: ['carvingArc'],
+  ch02b: ['skidPivot'],
+  ch03: ['comBackseat', 'comIdeal'],
+  ch04: ['poleFlat', 'poleReach'],
+  ch07: ['doms'],
+  ch08: ['hakuba'],
+  ch09: ['comBackseat']
 };
 const OBSERVED_CANVASES = [
   'heroSnowCanvas',
@@ -154,61 +213,79 @@ function isCanvasVisible(id) {
   return visibleCanvases.has(id);
 }
 
-function initTab(tabId) {
-  if (tabInitialized[tabId]) return;
-  tabInitialized[tabId] = true;
-  if (tabId === 'tab1') {
-    renderCom(0);
-    updateGlide();
-    updateWedge();
-    updateCarve();
+function refreshChapter(chId) {
+  if (chId === 'ch00') renderCom(0);
+  else if (chId === 'ch01') updateGlide();
+  else if (chId === 'ch01b') updateWedge();
+  else if (chId === 'ch02') updateCarve();
+  else if (chId === 'ch02b') {
     updateCarveSkid();
     updateSkidPivot();
     renderSkidIllust(0);
-    renderTurnCompare(0);
+  } else if (chId === 'ch03') renderTurnCompare(0);
+  else if (chId === 'ch04') {
     updatePole();
     renderVskate(0);
+  } else if (chId === 'ch04b') {
     if (typeof renderPovSim === 'function') renderPovSim(0);
-  } else if (tabId === 'tab2') {
+  } else if (chId === 'ch05') {
     updateGearCalc();
     if (typeof renderChecklist === 'function') renderChecklist();
-    updateFatigue();
+  } else if (chId === 'ch06') updateFatigue();
+  else if (chId === 'ch06b') {
     if (typeof renderLiftGuide === 'function') renderLiftGuide(0);
+  } else if (chId === 'ch06c') {
     if (typeof renderFallGuide === 'function') renderFallGuide(0);
-    renderDoms(0);
-    renderFootPain(0);
+  } else if (chId === 'ch07') renderDoms(0);
+  else if (chId === 'ch07b') renderFootPain(0);
+  else if (chId === 'ch07c') {
     if (typeof renderStretchUI === 'function') renderStretchUI();
     if (typeof renderStretchCanvas === 'function') renderStretchCanvas(0);
-  } else if (tabId === 'tab3') {
+  } else if (chId === 'ch08') {
     renderHakuba(0);
     updateHakubaCamUI();
-  } else if (tabId === 'tab4') {
+  } else if (chId === 'ch09') {
     renderSkillGuide();
     const pre = document.getElementById('skillRawPre');
-    if (pre && !pre.textContent) pre.textContent = SKILL_MD;
-    drawBackground();
+    if (pre && !pre.textContent && typeof SKILL_MD !== 'undefined') pre.textContent = SKILL_MD;
+    redrawAnnot();
+    renderAiDiagnosis();
     if (typeof renderCompareHistory === 'function') renderCompareHistory();
   }
 }
 
+function initChapter(chId) {
+  const sprites = CHAPTER_SPRITES[chId];
+  if (sprites && typeof ensureSprites === 'function') {
+    ensureSprites(sprites, 'high');
+  }
+  chapterInitialized[chId] = true;
+  refreshChapter(chId);
+}
+
+function initTab(tabId) {
+  const chId = tabLastChapter[tabId] || (TAB_CHAPTERS[tabId] && TAB_CHAPTERS[tabId][0].id) || 'ch00';
+  initChapter(chId);
+}
+
 function refreshCanvasOnce(id) {
-  if ((id === 'comCanvas' || id === 'comPovCanvas') && tabInitialized.tab1) renderCom(0);
-  else if ((id === 'glideCanvas' || id === 'glidePovCanvas') && tabInitialized.tab1) renderGlideCanvas(0);
-  else if ((id === 'wedgeCanvas' || id === 'wedgePovCanvas') && tabInitialized.tab1) renderWedge(0);
-  else if ((id === 'carveCanvas' || id === 'carvePovCanvas') && tabInitialized.tab1) renderCarve(0);
-  else if ((id === 'carveSkidCanvas' || id === 'carveSkidPovCanvas') && tabInitialized.tab1) renderCarveSkid(0);
-  else if (id === 'skidIllustCanvas' && tabInitialized.tab1) renderSkidIllust(0);
-  else if ((id === 'skidPivotCanvas' || id === 'skidPivotPovCanvas') && tabInitialized.tab1) renderSkidPivot(0);
-  else if ((id === 'turnCanvas' || id === 'turnPovCanvas') && tabInitialized.tab1) renderTurnCompare(0);
-  else if ((id === 'poleCanvas' || id === 'polePovCanvas') && tabInitialized.tab1) renderPole(0);
-  else if ((id === 'vskateCanvas' || id === 'vskateRearCanvas') && tabInitialized.tab1) renderVskate(0);
-  else if (id === 'simCanvas' && tabInitialized.tab1 && typeof renderPovSim === 'function') renderPovSim(0);
-  else if ((id === 'liftCanvas' || id === 'liftPovCanvas') && tabInitialized.tab2 && typeof renderLiftGuide === 'function') renderLiftGuide(0);
-  else if ((id === 'fallCanvas' || id === 'fallPovCanvas') && tabInitialized.tab2 && typeof renderFallGuide === 'function') renderFallGuide(0);
-  else if (id === 'domsCanvas' && tabInitialized.tab2) renderDoms(0);
-  else if (id === 'footPainCanvas' && tabInitialized.tab2) renderFootPain(0);
-  else if (id === 'stretchCanvas' && tabInitialized.tab2 && typeof renderStretchCanvas === 'function') renderStretchCanvas(0);
-  else if (id === 'hakubaCanvas' && tabInitialized.tab3) renderHakuba(0);
+  if ((id === 'comCanvas' || id === 'comPovCanvas') && chapterInitialized.ch00) renderCom(0);
+  else if ((id === 'glideCanvas' || id === 'glidePovCanvas') && chapterInitialized.ch01) renderGlideCanvas(0);
+  else if ((id === 'wedgeCanvas' || id === 'wedgePovCanvas') && chapterInitialized.ch01b) renderWedge(0);
+  else if ((id === 'carveCanvas' || id === 'carvePovCanvas') && chapterInitialized.ch02) renderCarve(0);
+  else if ((id === 'carveSkidCanvas' || id === 'carveSkidPovCanvas') && chapterInitialized.ch02b) renderCarveSkid(0);
+  else if (id === 'skidIllustCanvas' && chapterInitialized.ch02b) renderSkidIllust(0);
+  else if ((id === 'skidPivotCanvas' || id === 'skidPivotPovCanvas') && chapterInitialized.ch02b) renderSkidPivot(0);
+  else if ((id === 'turnCanvas' || id === 'turnPovCanvas') && chapterInitialized.ch03) renderTurnCompare(0);
+  else if ((id === 'poleCanvas' || id === 'polePovCanvas') && chapterInitialized.ch04) renderPole(0);
+  else if ((id === 'vskateCanvas' || id === 'vskateRearCanvas') && chapterInitialized.ch04) renderVskate(0);
+  else if (id === 'simCanvas' && chapterInitialized.ch04b && typeof renderPovSim === 'function') renderPovSim(0);
+  else if ((id === 'liftCanvas' || id === 'liftPovCanvas') && chapterInitialized.ch06b && typeof renderLiftGuide === 'function') renderLiftGuide(0);
+  else if ((id === 'fallCanvas' || id === 'fallPovCanvas') && chapterInitialized.ch06c && typeof renderFallGuide === 'function') renderFallGuide(0);
+  else if (id === 'domsCanvas' && chapterInitialized.ch07) renderDoms(0);
+  else if (id === 'footPainCanvas' && chapterInitialized.ch07b) renderFootPain(0);
+  else if (id === 'stretchCanvas' && chapterInitialized.ch07c && typeof renderStretchCanvas === 'function') renderStretchCanvas(0);
+  else if (id === 'hakubaCanvas' && chapterInitialized.ch08) renderHakuba(0);
 }
 
 let canvasObserver = null;
@@ -237,6 +314,109 @@ function initCanvasObservers() {
   });
 }
 
+function renderChapterSubNav() {
+  const nav = document.getElementById('chapterSubNav');
+  const shell = document.getElementById('chapterNavShell');
+  const povBar = document.getElementById('povQuickBar');
+  const list = TAB_CHAPTERS[state.tab] || [];
+  const showPov = state.tab === 'tab1' || state.tab === 'tab2' || state.activeChapter === 'ch06b' || state.activeChapter === 'ch06c';
+
+  if (povBar) povBar.hidden = !showPov;
+  if (nav) {
+    if (list.length <= 1) {
+      nav.innerHTML = '';
+      nav.hidden = true;
+    } else {
+      nav.hidden = false;
+      nav.innerHTML = list.map(ch => {
+        const active = ch.id === state.activeChapter;
+        return `<button type="button" class="subnav-pill${active ? ' active' : ''}" role="tab" aria-selected="${active}" onclick="selectChapter('${ch.id}')">
+          <span class="subnav-code">${ch.code}</span>
+          <span>${t(ch.ja, ch.en)}</span>
+        </button>`;
+      }).join('');
+    }
+  }
+  if (shell) {
+    shell.hidden = (list.length <= 1 && !showPov);
+  }
+}
+
+function renderChapterPager() {
+  const idx = ALL_CHAPTERS.findIndex(ch => ch.id === state.activeChapter);
+  const prevBtn = document.getElementById('pagerPrevBtn');
+  const nextBtn = document.getElementById('pagerNextBtn');
+  const statusEl = document.getElementById('pagerStatus');
+  if (idx < 0) return;
+
+  const prev = idx > 0 ? ALL_CHAPTERS[idx - 1] : null;
+  const next = idx < ALL_CHAPTERS.length - 1 ? ALL_CHAPTERS[idx + 1] : null;
+
+  if (prevBtn) {
+    prevBtn.disabled = !prev;
+    prevBtn.innerHTML = prev
+      ? `<span class="pager-dir">← ${t('前の章', 'Prev')}</span><span class="pager-title">${prev.code} ${t(prev.ja, prev.en)}</span>`
+      : `<span class="pager-dir">${t('最初の章です', 'Start of Guide')}</span>`;
+  }
+  if (nextBtn) {
+    nextBtn.disabled = !next;
+    nextBtn.innerHTML = next
+      ? `<span class="pager-dir">${t('次の章', 'Next')} →</span><span class="pager-title">${next.code} ${t(next.ja, next.en)}</span>`
+      : `<span class="pager-dir">${t('最後の章です', 'End of Guide')}</span>`;
+  }
+  if (statusEl) {
+    statusEl.textContent = `${idx + 1} / ${ALL_CHAPTERS.length}`;
+  }
+}
+
+function selectChapter(chId, shouldScroll = true, updateHash = true) {
+  const meta = CHAPTER_MAP[chId];
+  if (!meta) return;
+  const prevTab = state.tab;
+  state.tab = meta.tab;
+  state.activeChapter = chId;
+  tabLastChapter[meta.tab] = chId;
+
+  if (prevTab === 'tab5' && meta.tab !== 'tab5' && state.activeCamId && typeof closeHakubaCam === 'function') {
+    closeHakubaCam();
+  }
+
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === meta.tab);
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tab') === meta.tab);
+  });
+  document.querySelectorAll('section.chapter').forEach(sec => {
+    sec.classList.toggle('chapter-active', sec.id === chId);
+  });
+
+  renderChapterSubNav();
+  renderChapterPager();
+  initChapter(chId);
+
+  if (updateHash && typeof history !== 'undefined' && history.replaceState) {
+    try { history.replaceState(null, '', '#' + chId); } catch {}
+  }
+
+  if (shouldScroll) {
+    const bar = document.getElementById('mainTabBar');
+    if (bar) {
+      const targetY = Math.max(0, bar.offsetTop - 58);
+      if (window.scrollY > targetY + 24 || window.scrollY < targetY - 120) {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    }
+  }
+}
+
+function stepChapter(delta) {
+  const idx = ALL_CHAPTERS.findIndex(ch => ch.id === state.activeChapter);
+  const nextIdx = idx + delta;
+  if (nextIdx < 0 || nextIdx >= ALL_CHAPTERS.length) return;
+  selectChapter(ALL_CHAPTERS[nextIdx].id, true, true);
+}
+
 function setLang(lang) {
   state.lang = lang === 'en' ? 'en' : 'ja';
   try { localStorage.setItem('ski101_lang', state.lang); } catch {}
@@ -257,79 +437,27 @@ function setLang(lang) {
     }
   });
 
-  // Re-render only initialized tabs; unvisited tabs pick up state.lang in initTab()
-  if (tabInitialized.tab1) {
-    renderCom(0);
-    updateGlide();
-    updateWedge();
-    updateCarve();
-    updateCarveSkid();
-    updateSkidPivot();
-    renderSkidIllust(0);
-    renderTurnCompare(0);
-    updatePole();
-    renderVskate(0);
-    if (typeof renderPovSim === 'function') renderPovSim(0);
-  }
-  if (tabInitialized.tab2) {
-    updateGearCalc();
-    if (typeof renderChecklist === 'function') renderChecklist();
-    updateFatigue();
-    if (typeof renderLiftGuide === 'function') renderLiftGuide(0);
-    if (typeof renderFallGuide === 'function') renderFallGuide(0);
-    renderDoms(0);
-    renderFootPain(0);
-    if (typeof renderStretchUI === 'function') renderStretchUI();
-    if (typeof renderStretchCanvas === 'function') renderStretchCanvas(0);
-  }
-  if (tabInitialized.tab3) {
-    renderHakuba(0);
-    updateHakubaCamUI();
-  }
-  if (tabInitialized.tab4) {
-    renderSkillGuide();
-    redrawAnnot();
-    renderAiDiagnosis();
-    if (typeof renderCompareHistory === 'function') renderCompareHistory();
+  renderChapterSubNav();
+  renderChapterPager();
+  if (state.activeChapter) {
+    refreshChapter(state.activeChapter);
   }
   updatePlayButtons();
 }
 
 function switchTab(tabId, shouldScroll = true) {
-  state.tab = tabId;
-  if (typeof ensureSprites === 'function') {
-    if (tabId === 'tab1') ensureSprites(['comIdeal', 'comBackseat', 'comInside', 'wedgeTop', 'carvingArc', 'skidPivot', 'poleFlat', 'poleReach'], 'high');
-    if (tabId === 'tab2') ensureSprites(['doms'], 'high');
-    if (tabId === 'tab3') ensureSprites(['hakuba'], 'high');
-    if (tabId === 'tab4') ensureSprites(['comBackseat'], 'high');
-  }
-  if (tabId !== 'tab3' && state.activeCamId) {
-    closeHakubaCam();
-  }
-  document.querySelectorAll('.tab-panel').forEach(p => {
-    p.classList.toggle('active', p.id === tabId);
-  });
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
-  });
-  initTab(tabId);
-  if (shouldScroll) {
-    const bar = document.getElementById('mainTabBar');
-    if (bar) {
-      const targetY = Math.max(0, bar.offsetTop - 58);
-      if (window.scrollY > targetY) {
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      }
-    }
-  }
+  const list = TAB_CHAPTERS[tabId];
+  if (!list || !list.length) return;
+  const chId = tabLastChapter[tabId] || list[0].id;
+  selectChapter(chId, shouldScroll, true);
 }
 
 function jumpToSection(tabId, sectionId) {
-  switchTab(tabId, false);
-  requestAnimationFrame(() => {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  if (CHAPTER_MAP[sectionId]) {
+    selectChapter(sectionId, true, true);
+  } else {
+    switchTab(tabId, true);
+  }
 }
 
 /* ================= HOLIDAY FALLING SNOW ================= */

@@ -834,24 +834,31 @@ function tick(ts) {
   const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
   lastTs = ts;
   renderSnow(dt, ts / 1000);
-  if (state.tab === 'tab1') {
+  const ch = state.activeChapter;
+  if (ch === 'ch00') {
     if (isCanvasVisible('comCanvas') || isCanvasVisible('comPovCanvas')) renderCom(dt);
+  } else if (ch === 'ch01') {
     if (isCanvasVisible('glideCanvas') || isCanvasVisible('glidePovCanvas')) renderGlideCanvas(dt);
+  } else if (ch === 'ch01b') {
     if (isCanvasVisible('wedgeCanvas') || isCanvasVisible('wedgePovCanvas')) renderWedge(dt);
+  } else if (ch === 'ch02') {
     if (isCanvasVisible('carveCanvas') || isCanvasVisible('carvePovCanvas')) renderCarve(dt);
+  } else if (ch === 'ch02b') {
     if (isCanvasVisible('carveSkidCanvas') || isCanvasVisible('carveSkidPovCanvas')) renderCarveSkid(dt);
     if (isCanvasVisible('skidIllustCanvas')) renderSkidIllust(dt);
     if (isCanvasVisible('skidPivotCanvas') || isCanvasVisible('skidPivotPovCanvas')) renderSkidPivot(dt);
+  } else if (ch === 'ch03') {
     if (isCanvasVisible('turnCanvas') || isCanvasVisible('turnPovCanvas')) renderTurnCompare(dt);
+  } else if (ch === 'ch04') {
     if (isCanvasVisible('poleCanvas') || isCanvasVisible('polePovCanvas')) renderPole(dt);
     if (isCanvasVisible('vskateCanvas') || isCanvasVisible('vskateRearCanvas')) renderVskate(dt);
+  } else if (ch === 'ch04b') {
     if (isCanvasVisible('simCanvas') && typeof renderPovSim === 'function') renderPovSim(dt);
-  } else if (state.tab === 'tab2') {
+  } else if (ch === 'ch06b') {
     if ((isCanvasVisible('liftCanvas') || isCanvasVisible('liftPovCanvas')) && typeof renderLiftGuide === 'function') renderLiftGuide(dt);
+  } else if (ch === 'ch06c') {
     if ((isCanvasVisible('fallCanvas') || isCanvasVisible('fallPovCanvas')) && typeof renderFallGuide === 'function') renderFallGuide(dt);
-    if (isCanvasVisible('domsCanvas')) renderDoms(dt);
-    if (isCanvasVisible('footPainCanvas')) renderFootPain(dt);
-    if ((isCanvasVisible('stretchCanvas') || state.stretchTimerRunning) && typeof renderStretchCanvas === 'function') renderStretchCanvas(dt);
+  } else if (ch === 'ch06') {
     if (state.fatiguePlaying) {
       const el = document.getElementById('timeRange');
       let v = Number(el.value) + dt * 55;
@@ -859,8 +866,18 @@ function tick(ts) {
       el.value = Math.round(v / 15) * 15;
       updateFatigue();
     }
-  } else if (state.tab === 'tab3') {
+  } else if (ch === 'ch07') {
+    if (isCanvasVisible('domsCanvas')) renderDoms(dt);
+  } else if (ch === 'ch07b') {
+    if (isCanvasVisible('footPainCanvas')) renderFootPain(dt);
+  } else if (ch === 'ch07c') {
+    if (isCanvasVisible('stretchCanvas') && typeof renderStretchCanvas === 'function') renderStretchCanvas(dt);
+  } else if (ch === 'ch08') {
     if (isCanvasVisible('hakubaCanvas')) renderHakuba(dt);
+  }
+  // Keep stretch timer counting even if user glances at another chapter
+  if (ch !== 'ch07c' && state.stretchTimerRunning && typeof renderStretchCanvas === 'function') {
+    renderStretchCanvas(dt);
   }
   if (!document.hidden) {
     rafId = requestAnimationFrame(tick);
@@ -1024,7 +1041,9 @@ function downloadSkillMd() {
 (function initApp() {
   let savedLang = null;
   try { savedLang = localStorage.getItem('ski101_lang'); } catch {}
-  initTab('tab1');
+  const hashId = (window.location.hash || '').replace('#', '');
+  const initialChapter = (typeof CHAPTER_MAP !== 'undefined' && CHAPTER_MAP[hashId]) ? hashId : 'ch00';
+  selectChapter(initialChapter, false, false);
   if (savedLang === 'en') {
     setLang('en');
   } else {
@@ -1035,6 +1054,12 @@ function downloadSkillMd() {
     snowBtn.classList.toggle('active', state.snowEnabled);
     snowBtn.setAttribute('aria-pressed', state.snowEnabled ? 'true' : 'false');
   }
+  window.addEventListener('hashchange', () => {
+    const target = (window.location.hash || '').replace('#', '');
+    if (typeof CHAPTER_MAP !== 'undefined' && CHAPTER_MAP[target] && target !== state.activeChapter) {
+      selectChapter(target, true, false);
+    }
+  });
   initSnow();
   initCanvasObservers();
   startTickLoop();

@@ -58,23 +58,23 @@
     <div class="hero-inner">
       <div class="hero-badge" data-ja="動かして学ぶスキー図解 · 日英切替" data-en="INTERACTIVE · ANIMATED · JP / EN">動かして学ぶスキー図解 · 日英切替</div>
       <h1 data-ja="大人のスキーは「感覚」ではなく<br>「物理と構造」で理解する" data-en="Learn Skiing Through Physics &amp; Structure, Not Guesswork">大人のスキーは「感覚」ではなく<br>「物理と構造」で理解する</h1>
-      <p data-ja="図解を動かしながら、滑る・止まる・曲がるの物理、筋肉痛と怪我の予防、道具・お酒のルール、白馬47攻略までを4タブで整理。" data-en="Interactive hyper-realistic diagrams covering gliding, wedge braking, carving, backseat fixes, soreness recovery, gear, après-ski rules, and Hakuba47 routing.">図解を動かしながら、滑る・止まる・曲がるの物理、筋肉痛と怪我の予防、道具・お酒のルール、白馬47攻略までを4タブで整理。</p>
+      <p data-ja="図解を動かしながら、基礎・ターン・リフトと転び方・体ケア・白馬47攻略・写真フォーム解説までを6タブ・1章ずつ見やすく整理。" data-en="Interactive physics diagrams, chairlift &amp; fall guides, warm-up stretches, Hakuba47 routing, and AI form coaching—organized into 6 focused tabs, one chapter at a time.">図解を動かしながら、基礎・ターン・リフトと転び方・体ケア・白馬47攻略・写真フォーム解説までを6タブ・1章ずつ見やすく整理。</p>
       <div class="hero-pills">
-        <button type="button" class="hero-pill" onclick="jumpToSection('tab1','ch01')">
+        <button type="button" class="hero-pill" onclick="jumpToSection('tab1','ch00')">
           <span class="pill-num">01</span>
-          <strong data-ja="重力と水膜シミュレーター" data-en="Gravity &amp; Water Film Lab">重力と水膜シミュレーター</strong>
+          <strong data-ja="重心3点＆スキーヤー目線" data-en="3-Point Balance &amp; Skier POV">重心3点＆スキーヤー目線</strong>
         </button>
-        <button type="button" class="hero-pill" onclick="jumpToSection('tab1','ch02')">
+        <button type="button" class="hero-pill" onclick="jumpToSection('tab2','ch04b')">
           <span class="pill-num">02</span>
-          <strong data-ja="カービング軌道アニメ" data-en="Live Carving Arc Demo">カービング軌道アニメ</strong>
+          <strong data-ja="一人称S字ターン練習" data-en="First-Person S-Turn Drill">一人称S字ターン練習</strong>
         </button>
-        <button type="button" class="hero-pill" onclick="jumpToSection('tab2','ch06')">
+        <button type="button" class="hero-pill" onclick="jumpToSection('tab3','ch06b')">
           <span class="pill-num">03</span>
-          <strong data-ja="疲労曲線とお酒ルール" data-en="Fatigue &amp; Alcohol Timeline">疲労曲線とお酒ルール</strong>
+          <strong data-ja="リフト乗り降り＆転び方" data-en="Chairlifts &amp; Safe Falls">リフト乗り降り＆転び方</strong>
         </button>
-        <button type="button" class="hero-pill" onclick="jumpToSection('tab3','ch08')">
+        <button type="button" class="hero-pill" onclick="jumpToSection('tab4','ch07c')">
           <span class="pill-num">04</span>
-          <strong data-ja="白馬47 攻略ルート再生" data-en="Hakuba47 Route Replay">白馬47 攻略ルート再生</strong>
+          <strong data-ja="怪我予防ウォームアップ" data-en="Warm-Up &amp; Stretches">怪我予防ウォームアップ</strong>
         </button>
       </div>
     </div>
@@ -84,42 +84,50 @@
     <div class="tab-bar-inner">
       <button type="button" class="tab-btn active" id="tabBtn1" data-tab="tab1" onclick="switchTab('tab1')">
         <span class="tab-num">01</span>
-        <span data-ja="重心と滑走物理" data-en="Balance & Physics">重心と滑走物理</span>
+        <span data-ja="基礎・重心" data-en="Basics &amp; Stance">基礎・重心</span>
       </button>
       <button type="button" class="tab-btn" id="tabBtn2" data-tab="tab2" onclick="switchTab('tab2')">
         <span class="tab-num">02</span>
-        <span data-ja="準備・安全・筋肉痛" data-en="Prep, Safety & Soreness">準備・安全・筋肉痛</span>
+        <span data-ja="ターン・実践" data-en="Turns &amp; Flats">ターン・実践</span>
       </button>
       <button type="button" class="tab-btn" id="tabBtn3" data-tab="tab3" onclick="switchTab('tab3')">
         <span class="tab-num">03</span>
-        <span data-ja="白馬47攻略ルート" data-en="Hakuba47 Route">白馬47攻略ルート</span>
+        <span data-ja="道具・リフト・転び方" data-en="Gear, Lifts &amp; Falls">道具・リフト・転び方</span>
       </button>
       <button type="button" class="tab-btn" id="tabBtn4" data-tab="tab4" onclick="switchTab('tab4')">
         <span class="tab-num">04</span>
-        <span data-ja="写真でフォーム解説" data-en="Photo Annotator">写真でフォーム解説</span>
+        <span data-ja="体ケア・安全" data-en="Body Care &amp; Safety">体ケア・安全</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn5" data-tab="tab5" onclick="switchTab('tab5')">
+        <span class="tab-num">05</span>
+        <span data-ja="白馬47攻略" data-en="Hakuba47 Route">白馬47攻略</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn6" data-tab="tab6" onclick="switchTab('tab6')">
+        <span class="tab-num">06</span>
+        <span data-ja="写真フォーム解説" data-en="Form Coach">写真フォーム解説</span>
       </button>
     </div>
   </nav>
 
   <main class="container">
-
-    <!-- ===================== TAB 01: Balance & Physics ===================== -->
-    <div id="tab1" class="tab-panel active">
-
-      <div class="pov-quickbar" role="region" aria-label="All Chapters View Switcher">
+    <!-- Dynamic Chapter Sub-Nav & On-Slope POV Switcher -->
+    <div class="chapter-nav-shell" id="chapterNavShell">
+      <div class="chapter-subnav" id="chapterSubNav" role="tablist" aria-label="Chapters in this section"></div>
+      <div class="pov-quickbar compact" id="povQuickBar" role="region" aria-label="All Chapters View Switcher">
         <div class="pov-quickbar-title">
           <span>👁</span>
-          <span data-ja="ゲレンデ表示モード（全9章を一括切替）" data-en="On-Slope View Mode (Switch All 9 Chapters)">ゲレンデ表示モード（全9章を一括切替）</span>
-          <span class="pov-quickbar-hint" data-ja="リフト上での直前イメージ確認に" data-en="Quick chairlift mental rehearsal">リフト上での直前イメージ確認に</span>
+          <span data-ja="表示モード一括切替" data-en="All-Chapter View">表示モード一括切替</span>
         </div>
         <div class="btn-group" style="margin:0;">
-          <button type="button" class="pill-btn active-primary" id="allViewBothBtn" onclick="setAllPhysicsView('both')" data-ja="同時表示（外＋目線）" data-en="Both Views">同時表示（外＋目線）</button>
-          <button type="button" class="pill-btn" id="allViewPovBtn" onclick="setAllPhysicsView('pov')" data-ja="🎿 すべてスキーヤー目線" data-en="🎿 All Skier POV">🎿 すべてスキーヤー目線</button>
-          <button type="button" class="pill-btn" id="allViewExtBtn" onclick="setAllPhysicsView('ext')" data-ja="外から（客観のみ）" data-en="External Only">外から（客観のみ）</button>
+          <button type="button" class="pill-btn active-primary" id="allViewBothBtn" onclick="setAllPhysicsView('both')" data-ja="同時表示" data-en="Both">同時表示</button>
+          <button type="button" class="pill-btn" id="allViewPovBtn" onclick="setAllPhysicsView('pov')" data-ja="🎿 すべて目線" data-en="🎿 All POV">🎿 すべて目線</button>
+          <button type="button" class="pill-btn" id="allViewExtBtn" onclick="setAllPhysicsView('ext')" data-ja="外から" data-en="External">外から</button>
         </div>
       </div>
+    </div>
 
-      <!-- 00: 3-Point Balance -->
+    <!-- ===================== TAB 01: Basics & Stance ===================== -->
+    <div id="tab1" class="tab-panel active">
       <section class="chapter" id="ch00">
         <div class="chapter-head">
           <span class="ch-code">00</span>
@@ -198,7 +206,6 @@
         </div>
       </section>
 
-      <!-- 01: Why Skis Glide -->
       <section class="chapter" id="ch01">
         <div class="chapter-head">
           <span class="ch-code">01</span>
@@ -284,7 +291,6 @@
         </div>
       </section>
 
-      <!-- 01B: Wedge Braking -->
       <section class="chapter" id="ch01b">
         <div class="chapter-head">
           <span class="ch-code">01B</span>
@@ -338,8 +344,10 @@
           </div>
         </div>
       </section>
+    </div>
 
-      <!-- 02: Sidecut & Carving -->
+    <!-- ===================== TAB 02: Turns & Flats ===================== -->
+    <div id="tab2" class="tab-panel">
       <section class="chapter" id="ch02">
         <div class="chapter-head">
           <span class="ch-code">02</span>
@@ -411,7 +419,6 @@
         </div>
       </section>
 
-      <!-- 02B: Carving vs Skidding -->
       <section class="chapter" id="ch02b">
         <div class="chapter-head">
           <span class="ch-code">02B</span>
@@ -604,7 +611,6 @@
         </div>
       </section>
 
-      <!-- 03: Why You Can't Turn -->
       <section class="chapter" id="ch03">
         <div class="chapter-head">
           <span class="ch-code">03</span>
@@ -673,7 +679,6 @@
         </div>
       </section>
 
-      <!-- 04: Flat Terrain & Pole Propulsion -->
       <section class="chapter" id="ch04">
         <div class="chapter-head">
           <span class="ch-code">04</span>
@@ -771,7 +776,6 @@
         </div>
       </section>
 
-      <!-- 04B: Interactive POV S-Turn Practice Simulator -->
       <section class="chapter" id="ch04b">
         <div class="chapter-head">
           <span class="ch-code">04B</span>
@@ -831,10 +835,8 @@
       </section>
     </div>
 
-    <!-- ===================== TAB 02: Prep, Safety & Soreness ===================== -->
-    <div id="tab2" class="tab-panel">
-
-      <!-- 05: Gear & Rentals -->
+    <!-- ===================== TAB 03: Gear, Lifts & Falls ===================== -->
+    <div id="tab3" class="tab-panel">
       <section class="chapter" id="ch05">
         <div class="chapter-head">
           <span class="ch-code">05</span>
@@ -952,53 +954,6 @@
         </div>
       </section>
 
-      <!-- 06: Injury & Alcohol -->
-      <section class="chapter" id="ch06">
-        <div class="chapter-head">
-          <span class="ch-code">06</span>
-          <h2 data-ja="怪我の予防とお酒のルール" data-en="Injury Prevention & Alcohol Rules">怪我の予防とお酒のルール</h2>
-        </div>
-        <p class="chapter-lead" data-ja="筋力と集中力が落ちた14時前後に後傾転倒すると、膝（靭帯）を痛めやすくなります。休憩と15時撤退ラインを先に決め、飲酒は滑走後のアフタースキーへ。" data-en="Knee injuries spike around 14:00 when fatigue and backseat falls coincide. Pre-plan rest breaks and a 15:00 cutoff, and keep alcohol strictly for Apres-ski.">筋力と集中力が落ちた14時前後に後傾転倒すると、膝（靭帯）を痛めやすくなります。休憩と15時撤退ラインを先に決め、飲酒は滑走後のアフタースキーへ。</p>
-
-        <div class="stage">
-          <div class="stage-title">
-            <span data-ja="時間帯別 疲労・怪我リスク曲線（08:30–16:30）" data-en="Time-of-Day Fatigue & Knee Risk Curve">時間帯別 疲労・怪我リスク曲線（08:30–16:30）</span>
-            <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="fatiguePlayBtn" onclick="toggleFatiguePlay()">▶ 再生</button>
-          </div>
-          <svg id="fatigueSvg" viewBox="0 0 740 240" aria-label="Time of day fatigue risk curve"></svg>
-          <div class="ctrl-row" style="margin-bottom:0;">
-            <label class="ctrl-label" for="timeRange">
-              <span data-ja="現在時刻シミュレーション" data-en="Time of Day Scrubber">現在時刻シミュレーション</span>
-              <span class="ctrl-val" id="timeVal">14:00</span>
-            </label>
-            <input type="range" id="timeRange" min="0" max="480" value="330" step="15" oninput="updateFatigue()" />
-          </div>
-          <div id="fatigueStatus" class="info-box danger"></div>
-        </div>
-
-        <div class="grid-2" style="margin-top:16px;">
-          <div class="info-box">
-            <h3 data-ja="安全な転び方 ＆ ゲレンデ優先ルール" data-en="Safe Falling & Right-of-Way">安全な転び方 ＆ ゲレンデ優先ルール</h3>
-            <ul class="clean-list">
-              <li data-ja="<strong>手をつかない：</strong>手首・肩の骨折を防ぐため腕は体へ引き寄せる。" data-en="<strong>No outstretched hands:</strong> Keep arms tucked to protect wrists and shoulders."><strong>手をつかない：</strong>手首・肩の骨折を防ぐため腕は体へ引き寄せる。</li>
-              <li data-ja="<strong>板で無理に止めない：</strong>斜面の上側（山側）へお尻から倒れて滑るように減速。" data-en="<strong>Don't fight with skis:</strong> Fall uphill hip-first and let friction slow you gently."><strong>板で無理に止めない：</strong>斜面の上側（山側）へお尻から倒れて滑るように減速。</li>
-              <li data-ja="<strong>下方滑走者優先：</strong>下を滑る人には後ろが見えない。追い抜き時は十分な距離をとる。" data-en="<strong>Downhill skier right-of-way:</strong> Skiers below cannot see behind them."><strong>下方滑走者優先：</strong>下を滑る人には後ろが見えない。追い抜き時は十分な距離をとる。</li>
-              <li data-ja="<strong>停止はコース端：</strong>休憩・待ち合わせは見通しの良い端のみ。" data-en="<strong>Stop at trail edges:</strong> Never pause in the middle or below blind rollers."><strong>停止はコース端：</strong>休憩・待ち合わせは見通しの良い端のみ。</li>
-            </ul>
-          </div>
-          <div class="info-box danger">
-            <h3 data-ja="お酒とスキー（滑走前・昼食時の飲酒厳禁）" data-en="Alcohol & Skiing (Strictly Apres-ski)">お酒とスキー（滑走前・昼食時の飲酒厳禁）</h3>
-            <ul class="clean-list">
-              <li data-ja="<strong>① 反応・判断の遅れ：</strong>わずかな量でもエッジ操作・回避が遅れる。" data-en="<strong>1. Delayed reaction:</strong> Even small amounts slow edge recovery and obstacle avoidance."><strong>① 反応・判断の遅れ：</strong>わずかな量でもエッジ操作・回避が遅れる。</li>
-              <li data-ja="<strong>② 隠れ低体温症：</strong>血管拡張で温かく感じるが実際は熱が急速に逃げる。" data-en="<strong>2. Hidden hypothermia:</strong> Vasodilation feels warm while accelerating core heat loss."><strong>② 隠れ低体温症：</strong>血管拡張で温かく感じるが実際は熱が急速に逃げる。</li>
-              <li data-ja="<strong>③ 脱水・足つり：</strong>利尿作用で水分・電解質が失われ攣りやすくなる。" data-en="<strong>3. Dehydration & cramps:</strong> Diuretic effect drains fluids and triggers leg cramps."><strong>③ 脱水・足つり：</strong>利尿作用で水分・電解質が失われ攣りやすくなる。</li>
-              <li data-ja="<strong>④ 過失・補償不利：</strong>事故時に保険・補償が不利になる。滑走後・温泉のあとで楽しむのが鉄則。" data-en="<strong>4. Liability risk:</strong> Compromises insurance claims. Save drinks for Apres-ski after bathing."><strong>④ 過失・補償不利：</strong>事故時に保険・補償が不利になる。滑走後・温泉のあとで楽しむのが鉄則。</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06B: Chairlift Loading & Unloading -->
       <section class="chapter" id="ch06b">
         <div class="chapter-head">
           <span class="ch-code">06B</span>
@@ -1056,7 +1011,6 @@
         </div>
       </section>
 
-      <!-- 06C: Safe Falling & Standing Back Up on a Slope -->
       <section class="chapter" id="ch06c">
         <div class="chapter-head">
           <span class="ch-code">06C</span>
@@ -1094,8 +1048,99 @@
           <div id="fallReadout" class="info-box ideal" style="margin-top:10px;"></div>
         </div>
       </section>
+    </div>
 
-      <!-- 07: Muscle Soreness -->
+    <!-- ===================== TAB 04: Body Care & Safety ===================== -->
+    <div id="tab4" class="tab-panel">
+      <section class="chapter" id="ch07c">
+        <div class="chapter-head">
+          <span class="ch-code">07C</span>
+          <h2 data-ja="怪我を防ぐウォームアップ ＆ 滑走後ストレッチ（タイマー付き）" data-en="Injury-Prevention Warm-Up &amp; Post-Ski Cooldown Stretches">怪我を防ぐウォームアップ ＆ 滑走後ストレッチ（タイマー付き）</h2>
+        </div>
+        <p class="chapter-lead" data-ja="滑る前は「動きながら関節と筋肉を温める動的ウォームアップ（5分）」で膝・足首の怪我を防ぎ、滑った後は「ゆっくり呼吸しながら伸ばす静的ストレッチ（5分）」で翌日の筋肉痛と張りを軽くします。" data-en="Before Run 1, use a 5-minute dynamic warm-up to wake up joints and protect knees/ankles. After skiing, switch to slow 30-second static stretches to ease next-day soreness and stiffness.">滑る前は「動きながら関節と筋肉を温める動的ウォームアップ（5分）」で膝・足首の怪我を防ぎ、滑った後は「ゆっくり呼吸しながら伸ばす静的ストレッチ（5分）」で翌日の筋肉痛と張りを軽くします。</p>
+
+        <div class="btn-group" role="tablist" aria-label="Stretch routine mode">
+          <button type="button" class="pill-btn active-warm" id="stretchModeWarmBtn" onclick="setStretchMode('warmup')" data-ja="🔥 滑る前：動的ウォームアップ（5種・約3分）" data-en="🔥 Before Skiing: Dynamic Warm-Up (5 Drills)">🔥 滑る前：動的ウォームアップ（5種・約3分）</button>
+          <button type="button" class="pill-btn" id="stretchModeCoolBtn" onclick="setStretchMode('cooldown')" data-ja="🧊 滑った後：静的クールダウン（5種・約3分）" data-en="🧊 After Skiing: Static Cooldown (5 Stretches)">🧊 滑った後：静的クールダウン（5種・約3分）</button>
+        </div>
+
+        <div class="grid-asym">
+          <div class="stage">
+            <div class="stage-title">
+              <span id="stretchStageTitle" data-ja="動きのガイド（対象部位をハイライト）" data-en="Movement Guide (Target Muscles Highlighted)">動きのガイド（対象部位をハイライト）</span>
+              <span class="tag tag-warm" id="stretchTargetBadge">股関節・太もも</span>
+            </div>
+            <div class="live-canvas-box">
+              <canvas id="stretchCanvas" width="960" height="540" aria-label="Animated warm-up and cooldown stretch demonstration with target muscle highlights"></canvas>
+            </div>
+            <div class="timer-bar-box">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="timer-clock" id="stretchTimerClock">00:30</span>
+                <span style="font-size:12.5px;color:var(--muted);" id="stretchTimerHint" data-ja="終了すると自動で次の種目へ進みます" data-en="Auto-advances to the next drill when done">終了すると自動で次の種目へ進みます</span>
+              </div>
+              <div class="vskate-ctrl-group">
+                <button type="button" class="pill-btn active-ideal" style="padding:5px 12px;font-size:12.5px;" id="stretchTimerBtn" onclick="toggleStretchTimer()" data-ja="▶ 30秒タイマー開始" data-en="▶ Start 30s Timer">▶ 30秒タイマー開始</button>
+                <button type="button" class="pill-btn" style="padding:5px 10px;font-size:12px;" id="stretchTimerResetBtn" onclick="resetStretchTimer()" data-ja="↺ リセット" data-en="↺ Reset">↺ リセット</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage" style="background:var(--surface);">
+            <div class="stretch-list" id="stretchList" role="listbox" aria-label="Stretch drills"></div>
+            <div id="stretchTipBox" class="info-box primary" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="info-box warn" style="margin-top:12px;">
+          <p data-ja="<strong>安全の目安：</strong>滑る前に寒い屋外で長く静止ストレッチをすると筋温が下がり逆効果です。滑る前は「リズミカルに動かす（反動で痛めない範囲）」、滑った後は「息を止めずに気持ちよく伸びる強さで20〜30秒」が基本です。鋭い関節痛がある動きは中止してください。" data-en="<strong>Safety cue:</strong> Avoid long cold static holds before skiing—warm up with rhythmic controlled motion before Run 1, and save calm 20–30s static holds (steady breathing, zero sharp joint pain) for after skiing."><strong>安全の目安：</strong>滑る前に寒い屋外で長く静止ストレッチをすると筋温が下がり逆効果です。滑る前は「リズミカルに動かす（反動で痛めない範囲）」、滑った後は「息を止めずに気持ちよく伸びる強さで20〜30秒」が基本です。鋭い関節痛がある動きは中止してください。</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch06">
+        <div class="chapter-head">
+          <span class="ch-code">06</span>
+          <h2 data-ja="怪我の予防とお酒のルール" data-en="Injury Prevention & Alcohol Rules">怪我の予防とお酒のルール</h2>
+        </div>
+        <p class="chapter-lead" data-ja="筋力と集中力が落ちた14時前後に後傾転倒すると、膝（靭帯）を痛めやすくなります。休憩と15時撤退ラインを先に決め、飲酒は滑走後のアフタースキーへ。" data-en="Knee injuries spike around 14:00 when fatigue and backseat falls coincide. Pre-plan rest breaks and a 15:00 cutoff, and keep alcohol strictly for Apres-ski.">筋力と集中力が落ちた14時前後に後傾転倒すると、膝（靭帯）を痛めやすくなります。休憩と15時撤退ラインを先に決め、飲酒は滑走後のアフタースキーへ。</p>
+
+        <div class="stage">
+          <div class="stage-title">
+            <span data-ja="時間帯別 疲労・怪我リスク曲線（08:30–16:30）" data-en="Time-of-Day Fatigue & Knee Risk Curve">時間帯別 疲労・怪我リスク曲線（08:30–16:30）</span>
+            <button type="button" class="pill-btn" style="padding:3px 10px;font-size:12px;" id="fatiguePlayBtn" onclick="toggleFatiguePlay()">▶ 再生</button>
+          </div>
+          <svg id="fatigueSvg" viewBox="0 0 740 240" aria-label="Time of day fatigue risk curve"></svg>
+          <div class="ctrl-row" style="margin-bottom:0;">
+            <label class="ctrl-label" for="timeRange">
+              <span data-ja="現在時刻シミュレーション" data-en="Time of Day Scrubber">現在時刻シミュレーション</span>
+              <span class="ctrl-val" id="timeVal">14:00</span>
+            </label>
+            <input type="range" id="timeRange" min="0" max="480" value="330" step="15" oninput="updateFatigue()" />
+          </div>
+          <div id="fatigueStatus" class="info-box danger"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="info-box">
+            <h3 data-ja="安全な転び方 ＆ ゲレンデ優先ルール" data-en="Safe Falling & Right-of-Way">安全な転び方 ＆ ゲレンデ優先ルール</h3>
+            <ul class="clean-list">
+              <li data-ja="<strong>手をつかない：</strong>手首・肩の骨折を防ぐため腕は体へ引き寄せる。" data-en="<strong>No outstretched hands:</strong> Keep arms tucked to protect wrists and shoulders."><strong>手をつかない：</strong>手首・肩の骨折を防ぐため腕は体へ引き寄せる。</li>
+              <li data-ja="<strong>板で無理に止めない：</strong>斜面の上側（山側）へお尻から倒れて滑るように減速。" data-en="<strong>Don't fight with skis:</strong> Fall uphill hip-first and let friction slow you gently."><strong>板で無理に止めない：</strong>斜面の上側（山側）へお尻から倒れて滑るように減速。</li>
+              <li data-ja="<strong>下方滑走者優先：</strong>下を滑る人には後ろが見えない。追い抜き時は十分な距離をとる。" data-en="<strong>Downhill skier right-of-way:</strong> Skiers below cannot see behind them."><strong>下方滑走者優先：</strong>下を滑る人には後ろが見えない。追い抜き時は十分な距離をとる。</li>
+              <li data-ja="<strong>停止はコース端：</strong>休憩・待ち合わせは見通しの良い端のみ。" data-en="<strong>Stop at trail edges:</strong> Never pause in the middle or below blind rollers."><strong>停止はコース端：</strong>休憩・待ち合わせは見通しの良い端のみ。</li>
+            </ul>
+          </div>
+          <div class="info-box danger">
+            <h3 data-ja="お酒とスキー（滑走前・昼食時の飲酒厳禁）" data-en="Alcohol & Skiing (Strictly Apres-ski)">お酒とスキー（滑走前・昼食時の飲酒厳禁）</h3>
+            <ul class="clean-list">
+              <li data-ja="<strong>① 反応・判断の遅れ：</strong>わずかな量でもエッジ操作・回避が遅れる。" data-en="<strong>1. Delayed reaction:</strong> Even small amounts slow edge recovery and obstacle avoidance."><strong>① 反応・判断の遅れ：</strong>わずかな量でもエッジ操作・回避が遅れる。</li>
+              <li data-ja="<strong>② 隠れ低体温症：</strong>血管拡張で温かく感じるが実際は熱が急速に逃げる。" data-en="<strong>2. Hidden hypothermia:</strong> Vasodilation feels warm while accelerating core heat loss."><strong>② 隠れ低体温症：</strong>血管拡張で温かく感じるが実際は熱が急速に逃げる。</li>
+              <li data-ja="<strong>③ 脱水・足つり：</strong>利尿作用で水分・電解質が失われ攣りやすくなる。" data-en="<strong>3. Dehydration & cramps:</strong> Diuretic effect drains fluids and triggers leg cramps."><strong>③ 脱水・足つり：</strong>利尿作用で水分・電解質が失われ攣りやすくなる。</li>
+              <li data-ja="<strong>④ 過失・補償不利：</strong>事故時に保険・補償が不利になる。滑走後・温泉のあとで楽しむのが鉄則。" data-en="<strong>4. Liability risk:</strong> Compromises insurance claims. Save drinks for Apres-ski after bathing."><strong>④ 過失・補償不利：</strong>事故時に保険・補償が不利になる。滑走後・温泉のあとで楽しむのが鉄則。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="chapter" id="ch07">
         <div class="chapter-head">
           <span class="ch-code">07</span>
@@ -1131,7 +1176,6 @@
         </div>
       </section>
 
-      <!-- 07B: Foot Sole & Arch Pain -->
       <section class="chapter" id="ch07b">
         <div class="chapter-head">
           <span class="ch-code">07B</span>
@@ -1234,55 +1278,10 @@
           <p style="margin-top:8px;font-size:12.5px;" data-ja="※ 鋭い痛み・腫れ・しびれが続く場合は無理をして滑らず、ブーツ交換または専門店・医療機関への相談を優先してください。" data-en="* If sharp pain, swelling, or persistent numbness continues, stop skiing and prioritize swapping boots or consulting a bootfitter or healthcare specialist.">※ 鋭い痛み・腫れ・しびれが続く場合は無理をして滑らず、ブーツ交換または専門店・医療機関への相談を優先してください。</p>
         </div>
       </section>
-
-      <!-- 07C: Dynamic Warm-Up & Post-Ski Cooldown Stretches -->
-      <section class="chapter" id="ch07c">
-        <div class="chapter-head">
-          <span class="ch-code">07C</span>
-          <h2 data-ja="怪我を防ぐウォームアップ ＆ 滑走後ストレッチ（タイマー付き）" data-en="Injury-Prevention Warm-Up &amp; Post-Ski Cooldown Stretches">怪我を防ぐウォームアップ ＆ 滑走後ストレッチ（タイマー付き）</h2>
-        </div>
-        <p class="chapter-lead" data-ja="滑る前は「動きながら関節と筋肉を温める動的ウォームアップ（5分）」で膝・足首の怪我を防ぎ、滑った後は「ゆっくり呼吸しながら伸ばす静的ストレッチ（5分）」で翌日の筋肉痛と張りを軽くします。" data-en="Before Run 1, use a 5-minute dynamic warm-up to wake up joints and protect knees/ankles. After skiing, switch to slow 30-second static stretches to ease next-day soreness and stiffness.">滑る前は「動きながら関節と筋肉を温める動的ウォームアップ（5分）」で膝・足首の怪我を防ぎ、滑った後は「ゆっくり呼吸しながら伸ばす静的ストレッチ（5分）」で翌日の筋肉痛と張りを軽くします。</p>
-
-        <div class="btn-group" role="tablist" aria-label="Stretch routine mode">
-          <button type="button" class="pill-btn active-warm" id="stretchModeWarmBtn" onclick="setStretchMode('warmup')" data-ja="🔥 滑る前：動的ウォームアップ（5種・約3分）" data-en="🔥 Before Skiing: Dynamic Warm-Up (5 Drills)">🔥 滑る前：動的ウォームアップ（5種・約3分）</button>
-          <button type="button" class="pill-btn" id="stretchModeCoolBtn" onclick="setStretchMode('cooldown')" data-ja="🧊 滑った後：静的クールダウン（5種・約3分）" data-en="🧊 After Skiing: Static Cooldown (5 Stretches)">🧊 滑った後：静的クールダウン（5種・約3分）</button>
-        </div>
-
-        <div class="grid-asym">
-          <div class="stage">
-            <div class="stage-title">
-              <span id="stretchStageTitle" data-ja="動きのガイド（対象部位をハイライト）" data-en="Movement Guide (Target Muscles Highlighted)">動きのガイド（対象部位をハイライト）</span>
-              <span class="tag tag-warm" id="stretchTargetBadge">股関節・太もも</span>
-            </div>
-            <div class="live-canvas-box">
-              <canvas id="stretchCanvas" width="960" height="540" aria-label="Animated warm-up and cooldown stretch demonstration with target muscle highlights"></canvas>
-            </div>
-            <div class="timer-bar-box">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span class="timer-clock" id="stretchTimerClock">00:30</span>
-                <span style="font-size:12.5px;color:var(--muted);" id="stretchTimerHint" data-ja="終了すると自動で次の種目へ進みます" data-en="Auto-advances to the next drill when done">終了すると自動で次の種目へ進みます</span>
-              </div>
-              <div class="vskate-ctrl-group">
-                <button type="button" class="pill-btn active-ideal" style="padding:5px 12px;font-size:12.5px;" id="stretchTimerBtn" onclick="toggleStretchTimer()" data-ja="▶ 30秒タイマー開始" data-en="▶ Start 30s Timer">▶ 30秒タイマー開始</button>
-                <button type="button" class="pill-btn" style="padding:5px 10px;font-size:12px;" id="stretchTimerResetBtn" onclick="resetStretchTimer()" data-ja="↺ リセット" data-en="↺ Reset">↺ リセット</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage" style="background:var(--surface);">
-            <div class="stretch-list" id="stretchList" role="listbox" aria-label="Stretch drills"></div>
-            <div id="stretchTipBox" class="info-box primary" style="margin-top:10px;"></div>
-          </div>
-        </div>
-
-        <div class="info-box warn" style="margin-top:12px;">
-          <p data-ja="<strong>安全の目安：</strong>滑る前に寒い屋外で長く静止ストレッチをすると筋温が下がり逆効果です。滑る前は「リズミカルに動かす（反動で痛めない範囲）」、滑った後は「息を止めずに気持ちよく伸びる強さで20〜30秒」が基本です。鋭い関節痛がある動きは中止してください。" data-en="<strong>Safety cue:</strong> Avoid long cold static holds before skiing—warm up with rhythmic controlled motion before Run 1, and save calm 20–30s static holds (steady breathing, zero sharp joint pain) for after skiing."><strong>安全の目安：</strong>滑る前に寒い屋外で長く静止ストレッチをすると筋温が下がり逆効果です。滑る前は「リズミカルに動かす（反動で痛めない範囲）」、滑った後は「息を止めずに気持ちよく伸びる強さで20〜30秒」が基本です。鋭い関節痛がある動きは中止してください。</p>
-        </div>
-      </section>
     </div>
 
-    <!-- ===================== TAB 03: Hakuba47 Route ===================== -->
-    <div id="tab3" class="tab-panel">
+    <!-- ===================== TAB 05: Hakuba47 Route ===================== -->
+    <div id="tab5" class="tab-panel">
       <section class="chapter" id="ch08">
         <div class="chapter-head">
           <span class="ch-code">08</span>
@@ -1390,8 +1389,8 @@
       </section>
     </div>
 
-    <!-- ===================== TAB 04: Photo Annotator ===================== -->
-    <div id="tab4" class="tab-panel">
+    <!-- ===================== TAB 06: Photo Form Coach ===================== -->
+    <div id="tab6" class="tab-panel">
       <section class="chapter" id="ch09">
         <div class="chapter-head">
           <span class="ch-code">09</span>
@@ -1488,6 +1487,13 @@
         </div>
       </section>
     </div>
+
+    <!-- Prev / Next Chapter Pager -->
+    <nav class="chapter-pager" id="chapterPager" aria-label="Chapter navigation">
+      <button type="button" class="pager-btn pager-prev" id="pagerPrevBtn" onclick="stepChapter(-1)"></button>
+      <div class="pager-status" id="pagerStatus"></div>
+      <button type="button" class="pager-btn pager-next" id="pagerNextBtn" onclick="stepChapter(1)"></button>
+    </nav>
   </main>
 
   <footer class="site-footer">

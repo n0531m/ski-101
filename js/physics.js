@@ -6254,7 +6254,7 @@ function onSimInput() {
 }
 
 window.addEventListener('keydown', (e) => {
-  if (state.tab !== 'tab1' || !state.simRunning) return;
+  if (state.activeChapter !== 'ch04b' || !state.simRunning) return;
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   if (e.key === 'ArrowLeft') { simKeys.left = true; e.preventDefault(); }

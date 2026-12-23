@@ -423,7 +423,7 @@ if (liveCamCloseBtnEl) {
   liveCamCloseBtnEl.addEventListener('click', closeHakubaCam);
 }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && state.tab === 'tab3' && state.activeCamId) {
+  if (e.key === 'Escape' && state.tab === 'tab5' && state.activeCamId) {
     closeHakubaCam();
   }
 });
