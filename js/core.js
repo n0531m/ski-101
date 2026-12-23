@@ -396,11 +396,16 @@ function selectChapter(chId, shouldScroll = true, updateHash = true) {
   }
 
   if (shouldScroll) {
-    const bar = document.getElementById('mainTabBar');
-    if (bar) {
-      const targetY = Math.max(0, bar.offsetTop - 58);
-      if (window.scrollY > targetY + 24) {
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
+    const ws = document.getElementById('workspaceScroll');
+    if (ws && getComputedStyle(ws).overflowY === 'auto') {
+      ws.scrollTop = 0;
+    } else {
+      const bar = document.getElementById('mainTabBar');
+      if (bar) {
+        const targetY = Math.max(0, bar.offsetTop - 58);
+        if (window.scrollY > targetY + 24) {
+          window.scrollTo(0, targetY);
+        }
       }
     }
   }

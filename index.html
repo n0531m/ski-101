@@ -91,13 +91,16 @@
     </div>
   </nav>
 
-  <main class="container">
-    <!-- Dynamic Chapter Sub-Nav -->
-    <div class="chapter-nav-shell" id="chapterNavShell">
+  <!-- Dynamic Chapter Sub-Nav (pinned below top tabs on desktop) -->
+  <div class="chapter-nav-wrap" id="chapterNavShell">
+    <div class="chapter-nav-inner">
       <div class="chapter-subnav" id="chapterSubNav" role="tablist" aria-label="Chapters in this section"></div>
     </div>
+  </div>
 
-    <!-- ===================== TAB 01: Basics & Stance ===================== -->
+  <main class="workspace-scroll" id="workspaceScroll">
+    <div class="container">
+      <!-- ===================== TAB 01: Basics & Stance ===================== -->
     <div id="tab1" class="tab-panel active">
       <section class="chapter" id="ch00">
         <div class="chapter-head">
@@ -1441,25 +1444,32 @@
         </div>
       </section>
     </div>
-
-    <!-- Prev / Next Chapter Pager -->
-    <nav class="chapter-pager" id="chapterPager" aria-label="Chapter navigation">
-      <button type="button" class="pager-btn pager-prev" id="pagerPrevBtn" onclick="stepChapter(-1)"></button>
-      <div class="pager-status" id="pagerStatus"></div>
-      <button type="button" class="pager-btn pager-next" id="pagerNextBtn" onclick="stepChapter(1)"></button>
-    </nav>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div>
-      <strong>Ski 101</strong> — <span data-ja="大人向けスキー初心者ロジカル図解ガイド" data-en="Adult Beginner Logical Ski Guide">大人向けスキー初心者ロジカル図解ガイド</span>
-    </div>
-    <div>
-      <a href="https://github.com/n0531m/ski-101" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> ·
-      <span data-ja="ブラウザ完結・インストール不要" data-en="Static Hosting Ready">ブラウザ完結・インストール不要</span>
-    </div>
-  </footer>
+  <div class="bottom-dock" id="bottomDock">
+    <nav class="chapter-pager" id="chapterPager" aria-label="Chapter navigation">
+      <button type="button" class="pager-btn pager-prev" id="pagerPrevBtn" onclick="stepChapter(-1)"></button>
+      <div class="pager-center">
+        <div class="pager-status" id="pagerStatus"></div>
+        <div class="dock-links">
+          <a href="https://github.com/n0531m/ski-101" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+        </div>
+      </div>
+      <button type="button" class="pager-btn pager-next" id="pagerNextBtn" onclick="stepChapter(1)"></button>
+    </nav>
+    <footer class="site-footer">
+      <div>
+        <strong>Ski 101</strong> — <span data-ja="大人向けスキー初心者ロジカル図解ガイド" data-en="Adult Beginner Logical Ski Guide">大人向けスキー初心者ロジカル図解ガイド</span>
+      </div>
+      <div>
+        <a href="https://github.com/n0531m/ski-101" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/n0531m/ski-101/blob/main/skills/adult-ski-coach/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> ·
+        <span data-ja="ブラウザ完結・インストール不要" data-en="Static Hosting Ready">ブラウザ完結・インストール不要</span>
+      </div>
+    </footer>
+  </div>
 
   <script src="js/core.js"></script>
   <script src="js/physics.js"></script>
