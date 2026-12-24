@@ -1984,41 +1984,119 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
   const edgeNorm = edge / 50;
   const turnDir = Math.sin(ph * 0.9); // -1 (left carve) <-> +1 (right carve)
   const activeEdge = edge * Math.abs(turnDir);
-  const turnTight = (0.35 + edgeNorm * 0.95) * (outLoad / 75);
-  const curve = turnDir * turnTight * 1.15;
-  // Athletic carving: eyes stay nearly level (tiny subtle 3.5° lean, NOT inside lean)
-  const headRoll = -turnDir * edgeNorm * 0.065;
+  const radius = Math.max(6.5, (28 * (50 / Math.max(edge, 6)) * (70 / outLoad)) * 0.55);
   const bob = Math.cos(ph * 1.8) * 4;
+  const horizonY = 168 + bob * 0.4;
 
+  // Keep the ski course / boundary poles straight & level — moving the sliders changes
+  // the skier's carving arc on the snow, NOT the shape of the ski run!
   const { proj } = drawPovWorld(ctx, W, H, {
-    horizonY: 168 + bob * 0.4,
-    vpX: W * 0.5 + turnDir * 36 * edgeNorm,
-    roll: headRoll,
-    curve,
+    horizonY,
+    vpX: W * 0.5,
+    roll: 0,
+    curve: 0,
     flowDist: ph * 3.0
   });
-
-  // Projected twin carved rail arcs curving cleanly ahead down the slope
-  ctx.save();
-  [[-0.24, '#2563A6', 3.4], [0.24, '#158056', 4.2]].forEach(([xOff, col, lw]) => {
-    ctx.strokeStyle = col;
-    ctx.globalAlpha = 0.52;
-    ctx.lineWidth = lw;
-    ctx.beginPath();
-    for (let s = 0; s <= 14; s++) {
-      const z = 1.05 + (s / 14) * 9.5;
-      const pt = proj(xOff, z);
-      if (s === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
-    }
-    ctx.stroke();
-  });
-  ctx.restore();
 
   // Determine outside vs inside ski depending on current turn direction
   const rightIsOutside = turnDir <= 0; // turning left -> right ski is outside!
   const signedEdge = (turnDir >= 0 ? -1 : 1) * activeEdge; // tilt skis into the turn arc
   const signedRad = signedEdge * Math.PI / 180;
   const tipShiftX = turnDir * (14 + 34 * edgeNorm);
+
+  // Projected twin carved rail arcs curving cleanly across the STRAIGHT slope
+  // Concentric circular arcs starting right at each ski tip with radius driven by estimated R
+  const slopeH = H - horizonY + 64;
+  const tipYRef = 316 + bob * 0.5;
+  const z0 = Math.max(1.5, (slopeH * 0.66) / Math.max(60, tipYRef - horizonY));
+  const scaleAtTip = 410 / z0;
+  const xTipL = (-72 + tipShiftX) / scaleAtTip;
+  const xTipR = (72 + tipShiftX) / scaleAtTip;
+  const xMid = (xTipL + xTipR) * 0.5;
+  const rWorld = Math.max(2.6, radius * 0.24);
+  const absTurn = Math.abs(turnDir);
+  const dir = turnDir >= 0 ? 1 : -1;
+
+  const sampleRail = (xStart) => {
+    const pts = [];
+    const steps = 32;
+    const maxLen = 9.5;
+    if (absTurn < 0.025) {
+      for (let s = 0; s <= steps; s++) {
+        const z = z0 + (s / steps) * maxLen;
+        pts.push(proj(xStart, z));
+      }
+      return pts;
+    }
+    const rEff = rWorld / absTurn;
+    const cxW = xMid + dir * rEff;
+    const rSki = Math.max(0.6, rEff - dir * (xStart - xMid));
+    const maxBound = 1.40;
+    for (let s = 0; s <= steps; s++) {
+      const u = (s / steps) * maxLen;
+      const ang = u / rEff;
+      if (ang > Math.PI * 0.47) break;
+      const xw = cxW - dir * rSki * Math.cos(ang);
+      const zw = z0 + rSki * Math.sin(ang);
+      if (zw > 14.5) break;
+      if (Math.abs(xw) > maxBound) {
+        // Interpolate cleanly to the piste edge so tracks never pierce past the course ropes
+        if (pts.length > 0) {
+          const prev = pts[pts.length - 1];
+          const clamped = proj(Math.sign(xw) * maxBound, zw);
+          if (Math.hypot(clamped.x - prev.x, clamped.y - prev.y) > 2) pts.push(clamped);
+        }
+        break;
+      }
+      pts.push(proj(xw, zw));
+    }
+    return pts;
+  };
+
+  const railL = sampleRail(xTipL);
+  const railR = sampleRail(xTipR);
+
+  ctx.save();
+  // Subtle translucent ribbon between twin carved rails so arc curvature reads at a glance
+  if (railL.length > 1 && railR.length > 1) {
+    ctx.fillStyle = 'rgba(21,128,86,0.09)';
+    ctx.beginPath();
+    railL.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+    for (let i = railR.length - 1; i >= 0; i--) ctx.lineTo(railR[i].x, railR[i].y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  [
+    [railL, !rightIsOutside ? '#158056' : '#2563A6', !rightIsOutside ? 4.4 : 3.2, !rightIsOutside ? 0.72 : 0.52],
+    [railR, rightIsOutside ? '#158056' : '#2563A6', rightIsOutside ? 4.4 : 3.2, rightIsOutside ? 0.72 : 0.52]
+  ].forEach(([pts, col, lw, alpha]) => {
+    if (pts.length < 2) return;
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+    ctx.stroke();
+  });
+
+  // Crisp arrowhead on the outside (primary) carving rail showing turn trajectory
+  const leadRail = rightIsOutside ? railR : railL;
+  if (leadRail.length >= 3) {
+    const endPt = leadRail[leadRail.length - 1];
+    const prevPt = leadRail[leadRail.length - 2];
+    const ang = Math.atan2(endPt.y - prevPt.y, endPt.x - prevPt.x);
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = '#158056';
+    ctx.beginPath();
+    ctx.moveTo(endPt.x + Math.cos(ang) * 7, endPt.y + Math.sin(ang) * 7);
+    ctx.lineTo(endPt.x + Math.cos(ang + 2.5) * 9, endPt.y + Math.sin(ang + 2.5) * 9);
+    ctx.lineTo(endPt.x + Math.cos(ang - 2.5) * 9, endPt.y + Math.sin(ang - 2.5) * 9);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
 
   const drawCarveSki = (side) => {
     const isOutside = (side > 0) === rightIsOutside;
@@ -2096,16 +2174,15 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
     }
   }, ctx);
 
-  // Callout pointing clearly to loaded outside ski
+  // Callout pointing clearly to loaded outside ski, plus unobstructed arc label above ridge
   const lblX = outSki === sR ? 690 : 270;
   drawPillCanvas(ctx, lblX, 404, t(`外足荷重 ${outLoad}%（しなり）`, `Outside ${outLoad}% (Flex)`), '#158056', 'center', 15);
-  drawPillCanvas(ctx, W * 0.5 + tipShiftX * 0.7, 266, t('くびれがレールを描き自動旋回', 'Sidecut rail carves smoothly'), '#2563A6', 'center', 15);
+  drawPillCanvas(ctx, W * 0.5, 118, t('くびれがレールを描き自動旋回', 'Sidecut rail carves smoothly'), '#2563A6', 'center', 15);
 
   drawComPovHand(ctx, 84, H - 46 + bob, -1, { warning: false });
   drawComPovHand(ctx, W - 84, H - 46 - bob, 1, { warning: false });
 
   drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（カービング）', 'Skier POV (Carving)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.94)');
-  const radius = Math.max(6.5, (28 * (50 / Math.max(edge, 6)) * (70 / outLoad)) * 0.55);
   const ix = 704, iy = 18, iw = 236, ih = 96;
   ctx.save();
   ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
@@ -2786,8 +2863,8 @@ function drawCarveSkidPovPanel(ctx, x0, y0, w, h, driftDeg, ph, particles, stepD
 
   const { proj } = drawPovWorld(ctx, w, h, {
     horizonY: 162,
-    vpX: cx + turnDir * (isCarve ? 28 : 14) * scale,
-    curve: turnDir * (isCarve ? 0.85 : 0.45),
+    vpX: cx,
+    curve: 0,
     flowDist: ph * speedMult,
     clipRect: { x: x0, y: y0, w, h }
   });
@@ -2797,13 +2874,21 @@ function drawCarveSkidPovPanel(ctx, x0, y0, w, h, driftDeg, ph, particles, stepD
   ctx.rect(x0, y0, w, h);
   ctx.clip();
 
+  // Curve only the projected ski track on the snow — keep the ski course boundaries straight!
+  const trackBend = turnDir * (isCarve ? 0.038 : 0.020);
+  const trackX = (xo, z) => {
+    const dz = Math.max(0, z - 1.65);
+    return Math.max(-1.38, Math.min(1.38, xo + trackBend * dz * dz));
+  };
+
   // Projected snow trail ahead: 2 razor rails for Carving vs brushed band for Skidding
   if (isCarve) {
     [[-0.24, '#158056'], [0.24, '#2563A6']].forEach(([xo, col]) => {
-      ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 3.2;
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.62; ctx.lineWidth = 3.2;
       ctx.beginPath();
-      for (let s = 0; s <= 12; s++) {
-        const p = proj(xo, 1.0 + s * 0.75);
+      for (let s = 0; s <= 16; s++) {
+        const z = 1.65 + s * 0.52;
+        const p = proj(trackX(xo, z), z);
         if (s === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
       }
       ctx.stroke();
@@ -2812,12 +2897,14 @@ function drawCarveSkidPovPanel(ctx, x0, y0, w, h, driftDeg, ph, particles, stepD
   } else {
     ctx.fillStyle = `rgba(223,74,38,${0.10 + 0.12 * dNorm})`;
     ctx.beginPath();
-    for (let s = 0; s <= 10; s++) {
-      const p = proj(-0.55 - 0.35 * dNorm, 1.0 + s * 0.75);
+    for (let s = 0; s <= 12; s++) {
+      const z = 1.65 + s * 0.65;
+      const p = proj(trackX(-0.55 - 0.35 * dNorm, z), z);
       if (s === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
     }
-    for (let s = 10; s >= 0; s--) {
-      const p = proj(0.55 + 0.35 * dNorm, 1.0 + s * 0.75);
+    for (let s = 12; s >= 0; s--) {
+      const z = 1.65 + s * 0.65;
+      const p = proj(trackX(0.55 + 0.35 * dNorm, z), z);
       ctx.lineTo(p.x, p.y);
     }
     ctx.closePath(); ctx.fill();
@@ -3700,7 +3787,7 @@ function renderTurnPov(isBack, ph) {
   // Neutral tracks smoothly along the right-hand curve; Backseat shoots straight & drifts off to the outside (left)!
   const cycle = (ph * 0.55) % 1;
   const driftOff = isBack ? Math.sin(cycle * Math.PI) * 0.68 : 0;
-  const curveFollow = isBack ? 0.95 : 0.72;
+  const curveFollow = 0.78;
   const horizonY = isBack ? 228 + Math.sin(ph * 16) * 2.2 : 166 + Math.sin(ph * 3.0) * 3.2;
 
   const { proj } = drawPovWorld(ctx, W, H, {
@@ -6226,14 +6313,13 @@ function renderPovSim(dt = 0) {
   // Camera perspective responds to shin pressure & edge roll
   const backseatAmt = Math.max(0, (48 - state.simShin) / 48);
   const horizonY = 172 + backseatAmt * 52;
-  const roll = -edgeNorm * grip * 0.18;
-  const curve = edgeNorm * grip * 0.85;
+  const roll = -edgeNorm * grip * 0.16;
 
   const world = drawPovWorld(ctx, W, H, {
     horizonY,
-    vpX: W * 0.5,
+    vpX: W * 0.5 - edgeNorm * grip * 28,
     roll,
-    curve,
+    curve: 0,
     flowDist: state.simDist,
     lateralShift: state.simX
   });
