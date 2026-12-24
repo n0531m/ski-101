@@ -423,8 +423,8 @@ function setLang(lang) {
   try { localStorage.setItem('ski101_lang', state.lang); } catch {}
   document.documentElement.lang = state.lang;
   document.title = state.lang === 'ja'
-    ? 'Ski 101 — 大人向けスキー初心者ロジカル図解ガイド | Logical Ski Guide'
-    : 'Ski 101 — Logical Physics-First Ski Guide for Adult Beginners';
+    ? 'Ski 101 — 気合いより、科学。理論で乗る大人のスキー'
+    : 'Ski 101 — Science Over Instinct · Logical Skiing for Adults';
   document.getElementById('langJa').classList.toggle('active', state.lang === 'ja');
   document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
 

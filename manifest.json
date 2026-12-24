@@ -1,7 +1,7 @@
 {
-  "name": "Ski 101 — 大人向けスキー初心者ロジカル図解ガイド",
+  "name": "Ski 101 — 気合いより、科学。理論で乗る大人のスキー",
   "short_name": "Ski 101",
-  "description": "Logical physics-first ski guide with first-person skier POV animations, Hakuba47 beginner route, warm-up/cooldown stretches, and Gemini AI photo form coach.",
+  "description": "Science over instinct — logical ski guide for adults with first-person skier POV animations, chairlift & safe-fall guides, warm-up stretches, Hakuba47 beginner route, and AI photo form coach.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
