@@ -2157,7 +2157,7 @@ function renderPoleGuide(dt = 0) {
     const msgs = [
       t('<strong>① ストラップは「下から上へ」通して握る：</strong>輪の下から手をくぐらせ、上からストラップごとグリップを握ります。手首で重さを支えられるため軽く握るだけで安定し、転倒時も親指の怪我（スキーヤー母指）を防げます。', '<strong>1. Enter Straps From Below:</strong> Pass your hand up through the loop from underneath, then grip the handle together with the webbing. Your wrist carries the load with a relaxed grip, and releasing in a fall protects your thumb (prevents Skier\'s Thumb).'),
       t('<strong>② タイミング＆バランス（持ち上げ → トン！ → グーンと曲がる）：</strong>板は滑走方向、体は滑走方向〜斜面下向きをキープ。ターン前に谷側のストックを前へ持ち上げ始め、軽く雪面に「トン！」と突いて切替の合図を出し、その後に板を傾けてグーンと曲がります。', '<strong>2. Timing &amp; Balance (Lift → Tap → Carve):</strong> Keep skis aligned with travel and torso facing travel/downhill. Before the turn, lift the downhill pole forward, tap the snow lightly to cue unweighting, and THEN roll onto edges to carve a sweeping arc.'),
-      t('<strong>③ 起き上がり＆平地移動の補助（体の後ろではなく「膝〜ブーツの横」に突く）：</strong>転んだ後は板を斜面と直角に揃え、体の後ろではなく膝〜ブーツの横（前寄り）に2本まとめて垂直に突くとしっかり力が入り、上体を前へ運びながら楽に立ち上がれます（06C・04章参照）。', '<strong>3. Stand-Up &amp; Flats (Plant Beside Knees/Boots, Not Behind Back):</strong> Align skis across the slope and plant both poles firmly beside/in front of your knees and boots—never far behind your back—so you can press straight down and bring your chest over your skis (see Ch. 06C &amp; 04).'),
+      t('<strong>③ 起き上がり＆平地移動の補助（つく位置は手前・力が入る範囲で垂直に押す）：</strong>板を斜面と直角に揃え、遠く前へ伸ばさず<strong>太もも〜ブーツ横の手前にほぼ垂直に突く</strong>のがコツ。肘を曲げて力が入る範囲に手を置き、真下へ押しながら上体を前へ運びます（06C・04章参照）。', '<strong>3. Stand-Up &amp; Flats (Plant Closer &amp; Press Straight Down):</strong> Align skis across the slope and plant poles <strong>closer beside your thigh/boots</strong>—never stretched far forward or behind your back. Keep elbows bent inside your strong pushing zone and press straight down to lift hips over boots (see Ch. 06C &amp; 04).'),
       t('<strong>④ リフトに乗るときは「ストラップから手を抜き、2本を片手に束ねる」：</strong>待機列の時点で必ずストラップを外しましょう。万一リフトに引っかかっても手を離せば安全で、空いた片手で椅子をしっかり支えられます（詳しくは06B章）。', '<strong>4. On Chairlifts: Straps Off &amp; Bundle in 1 Hand:</strong> Always slip both hands out of the straps before the loading gate and hold both poles together in one hand. This prevents snagging injuries and leaves your other hand free to catch the chair (see Ch. 06B).'),
       t('<strong>⑤ 実は「ストックなし」でも普通に滑れる：</strong>スキーは足裏の重心とエッジ角で曲がり・止まります。初心者が最初にストックに頼りすぎると後傾の原因になることも。慣れるまで手ぶら（ノーストック）で滑る練習もプロ推奨の王道です。', '<strong>5. You Don\'t Even Need Poles to Ski:</strong> Skis turn and stop through foot balance and edging—not poles. Ski schools often start beginners pole-free to avoid leaning on shafts or dropping hands behind hips. Feel free to ski without them on your first runs!')
     ];
@@ -2342,7 +2342,7 @@ function renderPoleGuide(dt = 0) {
         t('③ グーンと曲がる', '3. Deep Carve')
       ]);
     } else if (step === 2) {
-      // MODE 2: REALISTIC STAND-UP — POLES PLANTED BESIDE KNEES/BOOTS (NOT BEHIND BACK!)
+      // MODE 2: REALISTIC STAND-UP — POLES PLANTED CLOSER BESIDE THIGH/BOOTS, BENT ELBOWS IN POWER ZONE
       const cycle = (ph * 0.34) % 1;
       const riseT = cycle < 0.18 ? 0 : cycle < 0.70 ? liftSmoothstep((cycle - 0.18) / 0.52) : 1;
 
@@ -2352,26 +2352,27 @@ function renderPoleGuide(dt = 0) {
 
       const sp = SPRITES.poleStandup;
       if (spriteReady(sp)) {
-        // Subtle upward & forward rising motion anchored around the boots/pole tips
+        // Subtle upward & forward rising motion anchored around the boots & closer planted pole tips
         ctx.save();
-        ctx.translate(540, 440);
-        ctx.rotate(-riseT * 0.065);
-        ctx.scale(1, 1 + riseT * 0.045);
-        ctx.translate(-540 + riseT * 14, -440 - riseT * 18);
+        ctx.translate(556, 446);
+        ctx.rotate(-riseT * 0.055);
+        ctx.scale(1, 1 + riseT * 0.04);
+        ctx.translate(-556 + riseT * 12, -446 - riseT * 16);
         ctx.drawImage(sp, 0, 0, W, H);
         ctx.restore();
       }
 
-      // Highlight proper pole placement BESIDE knees/boots & upward/forward chest leverage
-      drawPulseRing(ctx, 646, 462, ph * 1.4, '#158056', 12, 26);
-      drawArrowCanvas(ctx, 560, 212 - riseT * 16, 616, 368, '#2563A6', 4.5);
-      drawArrowCanvas(ctx, 356, 344 - riseT * 16, 474, 244 - riseT * 24, '#158056', 5);
+      // Highlight closer pole plant points (beside thigh/boot) & straight downward arm push -> upward hip lift
+      drawPulseRing(ctx, 578, 474, ph * 1.4, '#158056', 11, 24);
+      drawPulseRing(ctx, 434, 386, ph * 1.4, '#158056', 9, 20);
+      drawArrowCanvas(ctx, 558, 198 - riseT * 14, 576, 362, '#2563A6', 4.5);
+      drawArrowCanvas(ctx, 338, 344 - riseT * 14, 456, 246 - riseT * 22, '#158056', 5);
 
       drawPillCanvas(ctx, 20, 32, t('外から（起き上がりの支点）', 'External (Stand-Up Leverage)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, 738, 178, t('✓ 膝〜ブーツの横（前寄り）に2本まとめて突く', '✓ Plant poles beside knees/boots (not behind!)'), '#158056', 'center', 15);
-      drawPillCanvas(ctx, 224, 214, t('上体を前へ運んで一気に立つ', 'Bring chest forward over boots'), '#2563A6', 'center', 14.5, 'rgba(255,255,255,0.94)');
-      drawPillCanvas(ctx, 742, 476, t('板は斜面と直角に揃える', 'Keep skis across slope'), '#142436', 'center', 14.5, 'rgba(255,255,255,0.94)');
-      drawPillCanvas(ctx, W * 0.5, 512, t('体の後ろだと力が入らない！膝の横〜前寄りに垂直に突いて下へ押します', 'Never reach behind your back—plant vertically beside your knees & press straight down'), '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 744, 178, t('✓ 肘を曲げて力が入る範囲で前へ', '✓ Bent elbows inside strong pushing zone'), '#2563A6', 'center', 15);
+      drawPillCanvas(ctx, 754, 362, t('✓ つく位置は少し手前（ほぼ垂直）', '✓ Plant tips closer & nearly vertical'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 204, 212, t('真下へ押して腰を前・上へ', 'Press straight down → lift hips'), '#158056', 'center', 14.5, 'rgba(255,255,255,0.94)');
+      drawPillCanvas(ctx, W * 0.5, 512, t('前に突きすぎず手前にほぼ垂直に突くと、腕の力が真っ直ぐ雪面へ伝わります', 'Planting closer & nearly vertical under bent elbows transmits full push force to lift you up'), '#158056', 'center', 14.5);
     } else if (step === 3) {
       // MODE 3: REALISTIC CHAIRLIFT POLE BUNDLE — STRAPS OFF & BUNDLED IN 1 HAND
       drawDraftingSkyAndSnow(ctx, W, H, 434, 0, 0);
