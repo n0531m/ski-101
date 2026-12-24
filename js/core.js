@@ -29,7 +29,7 @@ const state = {
   wedgePhase: 0,
   wedgeView: 'both',
   carvePlaying: AUTO_PLAY_DEFAULT,
-  carvePhase: 0,
+  carvePhase: (Math.PI * 0.5) / 0.90,
   carveView: 'both',
   carveSkidMode: 'compare',
   carveSkidPlaying: AUTO_PLAY_DEFAULT,
@@ -173,7 +173,6 @@ const visibleCanvases = new Set();
 const CANVAS_SPRITES = {
   comCanvas: ['comIdeal'],
   wedgeCanvas: ['wedgeTop'],
-  carveCanvas: ['carvingArc'],
   turnCanvas: ['comBackseat', 'comIdeal'],
   poleCanvas: ['poleFlat', 'poleReach'],
   poleGuideCanvas: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree'],
@@ -184,7 +183,6 @@ const CANVAS_SPRITES = {
 const CHAPTER_SPRITES = {
   ch00: ['comIdeal', 'comBackseat', 'comInside'],
   ch01b: ['wedgeTop'],
-  ch02: ['carvingArc'],
   ch03: ['comBackseat', 'comIdeal'],
   ch04: ['poleFlat', 'poleReach'],
   ch05b: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree', 'polePovGrip', 'polePovStandup', 'polePovLift', 'polePovFree'],

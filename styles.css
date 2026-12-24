@@ -2030,7 +2030,7 @@ section.chapter.chapter-active {
 }
 
 /* ================= DESKTOP FIXED-FRAME APP SHELL (>= 900px) ================= */
-/* Header, tabs, sub-pills, and footer stay 100% motionless; only the center chapter scrolls */
+/* Header (tier 1), tabs (tier 2), and footer stay fixed; sub-pills scroll with chapter content */
 @media (min-width: 900px) {
   html,
   body {
@@ -2086,12 +2086,11 @@ section.chapter.chapter-active {
     color: #0F172A;
   }
   .tab-bar {
-    position: static;
+    position: relative;
+    top: 0;
+    z-index: 10;
     flex-shrink: 0;
-    box-shadow: none;
-  }
-  .chapter-nav-wrap {
-    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
   }
   .workspace-scroll {
     flex: 1 1 auto;
@@ -2152,5 +2151,15 @@ section.chapter.chapter-active {
     grid-column: 1 / -1;
     order: -1;
   }
+}
+
+.range-ticks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  margin-top: 2px;
 }
 

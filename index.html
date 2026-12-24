@@ -91,14 +91,13 @@
     </div>
   </nav>
 
-  <!-- Dynamic Chapter Sub-Nav (pinned below top tabs on desktop) -->
-  <div class="chapter-nav-wrap" id="chapterNavShell">
-    <div class="chapter-nav-inner">
-      <div class="chapter-subnav" id="chapterSubNav" role="tablist" aria-label="Chapters in this section"></div>
-    </div>
-  </div>
-
   <main class="workspace-scroll" id="workspaceScroll">
+    <!-- Dynamic Chapter Sub-Nav (scrolls with content so fixed header stays 2 tiers max) -->
+    <div class="chapter-nav-wrap" id="chapterNavShell">
+      <div class="chapter-nav-inner">
+        <div class="chapter-subnav" id="chapterSubNav" role="tablist" aria-label="Chapters in this section"></div>
+      </div>
+    </div>
     <div class="container">
       <!-- ===================== TAB 01: Basics & Stance ===================== -->
     <div id="tab1" class="tab-panel active">
@@ -221,15 +220,20 @@
               </div>
               <div class="ctrl-row" style="margin-bottom:8px;">
                 <label class="ctrl-label" for="edgeRange">
-                  <span data-ja="ずらし＆エッジ角 α（雪削りブレーキ）" data-en="Skid &amp; Edge Angle α (Snow Shear)">ずらし＆エッジ角 α（雪削りブレーキ）</span>
-                  <span class="ctrl-val" id="edgeVal">6°</span>
+                  <span data-ja="ずらし＆エッジ角 α（左 ← 0° フラット → 右）" data-en="Skid &amp; Edge Angle α (Left ← 0° Flat → Right)">ずらし＆エッジ角 α（左 ← 0° フラット → 右）</span>
+                  <span class="ctrl-val" id="edgeVal">0° (フラット)</span>
                 </label>
-                <input type="range" id="edgeRange" min="0" max="55" value="6" oninput="updateGlide()" />
+                <input type="range" id="edgeRange" min="-55" max="55" value="0" step="1" oninput="updateGlide()" />
+                <div class="range-ticks" aria-hidden="true">
+                  <span data-ja="← 左エッジ (-55°)" data-en="← Left Edge (-55°)">← 左エッジ (-55°)</span>
+                  <span data-ja="0° フラット" data-en="0° Flat">0° フラット</span>
+                  <span data-ja="右エッジ (+55°) →" data-en="Right Edge (+55°) →">右エッジ (+55°) →</span>
+                </div>
               </div>
               <div class="glide-presets" role="group" aria-label="Glide slope and edge presets">
-                <button type="button" class="pill-btn" onclick="applyGlidePreset(8, 3)" data-ja="緩斜面・直滑降 (8°/3°)" data-en="Gentle Straight (8°/3°)">緩斜面・直滑降 (8°/3°)</button>
-                <button type="button" class="pill-btn" onclick="applyGlidePreset(16, 32)" data-ja="中斜面・ずらし等速 (16°/32°)" data-en="Skid Cruise (16°/32°)">中斜面・ずらし等速 (16°/32°)</button>
-                <button type="button" class="pill-btn" onclick="applyGlidePreset(22, 52)" data-ja="急斜面・ずらし減速 (22°/52°)" data-en="Steep Skid Brake (22°/52°)">急斜面・ずらし減速 (22°/52°)</button>
+                <button type="button" class="pill-btn" onclick="applyGlidePreset(8, 0)" data-ja="緩斜面・直滑降 (8°/0°)" data-en="Gentle Straight (8°/0°)">緩斜面・直滑降 (8°/0°)</button>
+                <button type="button" class="pill-btn" onclick="applyGlidePreset(16, -32)" data-ja="中斜面・ずらし等速 (16°/左32°)" data-en="Skid Cruise (16°/L 32°)">中斜面・ずらし等速 (16°/左32°)</button>
+                <button type="button" class="pill-btn" onclick="applyGlidePreset(22, 52)" data-ja="急斜面・ずらし減速 (22°/右52°)" data-en="Steep Skid Brake (22°/R 52°)">急斜面・ずらし減速 (22°/右52°)</button>
               </div>
               <div class="info-box primary" id="glideNote" style="margin-top:10px;"></div>
             </div>
