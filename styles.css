@@ -41,6 +41,7 @@ body {
   font-size: 15px;
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-anchor: none;
 }
 
 #bgSnowCanvas {
@@ -2096,6 +2097,8 @@ section.chapter.chapter-active {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    overflow-anchor: none;
+    scroll-behavior: auto;
     overscroll-behavior: contain;
     position: relative;
     z-index: 1;

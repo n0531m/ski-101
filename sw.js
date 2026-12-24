@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ski101-offline-v5';
+const CACHE_NAME = 'ski101-offline-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const CORE_ASSETS = [
   './assets/illustrations/pole-lift-bundle-sprite.webp',
   './assets/illustrations/pole-free-sprite.webp',
   './assets/illustrations/pole-pov-grip-sprite.webp',
+  './assets/illustrations/pole-pov-standup-sprite.webp',
   './assets/illustrations/pole-pov-lift-sprite.webp',
   './assets/illustrations/pole-pov-free-sprite.webp',
   './assets/illustrations/doms-anatomy-sprite.webp',

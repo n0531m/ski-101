@@ -54,7 +54,7 @@ function renderCom(dt) {
         <h3>${t('⚠ 滑走中に気づく「後傾の3サイン」→ すぐ直すコツ', '⚠ 3 On-Slope Cues of Backseat — Instant Fix')}</h3>
         <ul class="com-check-list">
           <li><span>🧤</span><span>${t('<strong>両手が視界から消えた：</strong>手が腰の後ろへ落ちると視野から外れる。まずは<strong>両手を視界に戻す</strong>だけで腰が前へ戻る。', '<strong>Hands vanished:</strong> Dropped hands disappear below your view—bringing both hands back into view immediately pulls hips forward.')}</span></li>
-          <li><span>🎿</span><span>${t('<strong>板先が浮いてバタつく：</strong>先端の荷重が抜けて左右に暴れ、曲がらないままスピードだけ上がる。', '<strong>Floating, chattering tips:</strong> Unloaded tips bounce off snow, refusing to steer while speed spikes.')}</span></li>
+          <li><span>🎿</span><span>${t('<strong>トップの接地圧が抜けて暴れる：</strong>先端の荷重が抜けて左右にバタつき、曲がらないままスピードだけ上がる。', '<strong>Unloaded tips wander &amp; chatter:</strong> Loss of tip pressure leaves the front light and unresponsive while speed spikes.')}</span></li>
           <li><span>🥾</span><span>${t('<strong>すねが離れかかとが重い：</strong>ブーツ前面とすねに隙間ができ、太もも前側がプルプル疲弊する。', '<strong>Empty shins &amp; heavy heels:</strong> Shins pull away from boot tongues while quads burn.')}</span></li>
         </ul>`;
     } else {
@@ -64,9 +64,9 @@ function renderCom(dt) {
       readout.innerHTML = `
         <h3>${t('⚠ 滑走中に気づく「内倒の3サイン」→ すぐ直すコツ', '⚠ 3 On-Slope Cues of Inside Lean — Instant Fix')}</h3>
         <ul class="com-check-list">
-          <li><span>👀</span><span>${t('<strong>地平線が斜めに傾く：</strong>頭・上半身ごと内側へ倒れると景色全体が斜めに見える。<strong>目線を水平に保つ</strong>意識が効く。', '<strong>Tilted horizon:</strong> Banking your whole torso tilts the entire world—keep your eyes and shoulders level with the horizon.')}</span></li>
-          <li><span>🧤</span><span>${t('<strong>内側の手だけ雪面へ下がる：</strong>左右の手の高さがズレる。両手を水平に揃え、外手も下げすぎない。', '<strong>Inside hand drops low:</strong> Hand heights go uneven—level both hands across your forward frame.')}</span></li>
-          <li><span>🎿</span><span>${t('<strong>外側の板がズルッと抜ける：</strong>内足に重さが偏り、外板が外へ流れて横滑り・転倒しやすい。', '<strong>Outside ski washes out:</strong> Weight piles onto the inside ski while the outside edge loses grip and slides out.')}</span></li>
+          <li><span>👀</span><span>${t('<strong>遠心力への傾き自体は正常・過度な内傾に注意：</strong>ターン中に内側へ傾くのは物理的に自然ですが、腰のくの字が潰れて上半身ごと倒れ込むと景色が急に傾き不安定になります。', '<strong>Balanced lean is normal—watch collapsed angulation:</strong> Inclining into a turn opposes centrifugal force, but collapsing at the hip tilts the horizon excessively and shifts weight off the outside ski.')}</span></li>
+          <li><span>🧤</span><span>${t('<strong>内側の手だけ雪面へ下がる：</strong>左右の手の高さがズレる。両手を斜面にほぼ水平に揃え、外手も下げすぎない。', '<strong>Inside hand drops low:</strong> Hand heights go uneven—keep both hands level across your forward frame.')}</span></li>
+          <li><span>🎿</span><span>${t('<strong>外板のインエッジが抜ける：</strong>内足に重さが偏り、外板（インエッジ）が噛まずに外へ流れて横滑り・転倒しやすい。', '<strong>Outside ski\'s inside edge washes out:</strong> Weight piles onto the inside ski while the outside ski\'s inside edge loses grip and slides out.')}</span></li>
         </ul>`;
     }
   }
@@ -128,12 +128,12 @@ function renderCom(dt) {
       drawPillCanvas(ctx, 760, 412, t('トップ全面接地 OK', 'Full tip engaged'), '#158056', 'center', 16);
       drawPillCanvas(ctx, 290, 398, t('すねをブーツ前面へ', 'Shins on tongues'), '#2563A6', 'center', 16);
     } else if (m === 'backseat') {
-      const rock = (-3.5 - Math.sin(ph * 4.8) * 3.0) * Math.PI / 180;
-      const chatter = Math.sin(ph * 24) * 1.8;
+      const rock = (-1.6 - Math.sin(ph * 4.8) * 1.4) * Math.PI / 180;
+      const chatter = Math.sin(ph * 24) * 1.4;
       const img = SPRITES.comBackseat;
       if (spriteReady(img)) {
         ctx.save();
-        // Pivot backward around the boot heel (460, 456) so tips visibly bounce/lift!
+        // Pivot gently around boot heel (460, 456) to show front pressure loss without exaggerated wheelie
         ctx.translate(460, 456);
         ctx.rotate(rock);
         ctx.translate(-460, -456 + chatter);
@@ -165,49 +165,55 @@ function renderCom(dt) {
 
       // Quad overload pulsing glow
       drawPulseRing(ctx, 456, 304, ph * 1.7, '#DF4A26', 16, 28);
-      // Tip lifted arrow UP
-      const tipLift = Math.sin(ph * 4.8) * 10;
-      drawArrowCanvas(ctx, 690, 444 + tipLift, 690, 384 + tipLift, '#DF4A26', 4.8);
+      // Tip pressure-loss arrow UP
+      const tipLift = Math.sin(ph * 4.8) * 8;
+      drawArrowCanvas(ctx, 690, 444 + tipLift, 690, 386 + tipLift, '#DF4A26', 4.8);
 
       drawPillCanvas(ctx, 305, 86, t('⚠ 腰がかかと後方へ落下', '⚠ Hips dropped behind heels'), '#DF4A26', 'center', 17.5);
       drawPillCanvas(ctx, 200, 300, t('手が低い', 'Hands dropped'), '#DF4A26', 'center', 16.5);
       drawPillCanvas(ctx, 682, 290, t('太もも前側に激負荷', 'Quad overload'), '#DF4A26', 'center', 16.5);
-      drawPillCanvas(ctx, 735, 368, t('トップ浮き・暴走！', 'Tips float!'), '#DF4A26', 'center', 16.5);
+      drawPillCanvas(ctx, 735, 368, t('トップ荷重抜け・暴走！', 'Tips unloaded!'), '#DF4A26', 'center', 16.5);
       drawPillCanvas(ctx, 426, 512, t('後方ズレ（後傾）', 'Rearward offset'), '#DF4A26', 'center', 15);
     } else {
-      const skidX = Math.sin(ph * 2.2) * 26;
-      const bank = (-2.2 + Math.sin(ph * 2.2) * 2.4) * Math.PI / 180;
+      // Flip com-inside-sprite horizontally around 480 so skier executes a LEFT turn matching comPovCanvas & soleSvg
+      const skidX = -Math.sin(ph * 2.2) * 26;
+      const bank = (2.2 - Math.sin(ph * 2.2) * 2.4) * Math.PI / 180;
       const img = SPRITES.comInside;
       if (spriteReady(img)) {
         ctx.save();
         ctx.translate(480 + skidX, 420);
         ctx.rotate(bank);
+        ctx.scale(-1, 1);
         ctx.drawImage(img, -480, -420, W, H);
         ctx.restore();
       }
       stepParticles(comParticles, stepDt, () => {
         if (comParticles.length < 70 && Math.random() < 0.85) {
           comParticles.push({
-            x: 685 + skidX + Math.random() * 55, y: 405 + Math.random() * 25,
-            vx: 90 + Math.random() * 140, vy: -85 - Math.random() * 110,
+            x: 275 + skidX - Math.random() * 55, y: 405 + Math.random() * 25,
+            vx: -90 - Math.random() * 140, vy: -85 - Math.random() * 110,
             g: 220, r: 2.2 + Math.random() * 4.5, life: 1, decay: 1.3,
             color: '#DCE7F3', stroke: 'rgba(51,65,85,0.4)'
           });
         }
       }, ctx);
 
-      const hx = 430 + skidX, hy = 266;
-      drawArrowCanvas(ctx, hx, hy, hx, 456, '#C97A10', 4.8, true);
+      const hx = 472 + skidX, hy = 290;
+      // Dashed emerald ideal resultant vector toward outside ski's inside edge
+      drawArrowCanvas(ctx, hx, hy, 250 + skidX, 424, '#158056', 3.4, true);
+      // Actual collapsed amber load vector dropping inside onto unloaded stance
+      drawArrowCanvas(ctx, hx, hy, hx, 458, '#C97A10', 4.8, true);
       drawPulseRing(ctx, hx, hy, ph * 1.2, '#C97A10', 12, 26);
       ctx.fillStyle = '#C97A10';
       ctx.beginPath(); ctx.arc(hx, hy, 10, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5; ctx.stroke();
 
-      drawArrowCanvas(ctx, 706 + skidX, 416, 816 + skidX, 386, '#DF4A26', 4.8);
-      drawPillCanvas(ctx, 305, 86, t('⚠ 内側へ倒れすぎ（内倒）', '⚠ Banking inside the turn'), '#C97A10', 'center', 17.5);
-      drawPillCanvas(ctx, 165, 326, t('内手が下がる', 'Inside hand low'), '#DF4A26', 'center', 16.5);
-      drawPillCanvas(ctx, 812, 336, t('外エッジが抜ける！', 'Outside edge slips!'), '#DF4A26', 'center', 16);
-      drawPillCanvas(ctx, 690, 152, t('外足荷重できない', 'Unloaded outside ski'), '#C97A10', 'center', 16);
+      // Outside ski (screen-left) washing outward
+      drawArrowCanvas(ctx, 254 + skidX, 414, 144 + skidX, 384, '#DF4A26', 4.8);
+      drawPillCanvas(ctx, 305, 86, t('⚠ 腰のくの字が潰れた内倒', '⚠ Collapsed hip angulation (inside lean)'), '#C97A10', 'center', 17.5);
+      drawPillCanvas(ctx, 795, 330, t('内手が下がる', 'Inside hand low'), '#DF4A26', 'center', 16.5);
+      drawPillCanvas(ctx, 162, 336, t('外板のインエッジが抜ける！', 'Outside inside-edge slips!'), '#DF4A26', 'center', 15.5);
+      drawPillCanvas(ctx, 205, 152, t('外足荷重できない（破線＝理想軸）', 'Unloaded outside ski (dashed = ideal)'), '#C97A10', 'center', 15);
     }
 
     // Top-left view badge matching Skier POV
@@ -571,10 +577,10 @@ function renderComPovCanvas(dt, m, ph) {
     });
     drawPillCanvas(ctx, 480, 276, t('✓ 板先が雪面に密着・操作OK', '✓ Tips planted & responsive'), '#158056', 'center', 15.5);
   } else if (isBack) {
-    const liftL = 22 + Math.sin(ph * 4.8) * 14;
-    const liftR = 22 + Math.sin(ph * 4.8 + 0.5) * 14;
-    const wobL = Math.sin(ph * 7.2) * 10;
-    const wobR = Math.sin(ph * 6.8 + 1.1) * 10;
+    const liftL = 10 + Math.sin(ph * 4.8) * 7;
+    const liftR = 10 + Math.sin(ph * 4.8 + 0.5) * 7;
+    const wobL = Math.sin(ph * 7.2) * 8;
+    const wobR = Math.sin(ph * 6.8 + 1.1) * 8;
     drawComPovSki(ctx, {
       baseX: 372, tipX: 410 + wobL, baseY, tipY: 344,
       tipLift: liftL, highlightColor: 'rgba(223,74,38,0.48)', isLeft: true
@@ -585,7 +591,7 @@ function renderComPovCanvas(dt, m, ph) {
     });
     drawArrowCanvas(ctx, 410 + wobL, 338, 410 + wobL, 294 - liftL * 0.4, '#DF4A26', 4.2);
     drawArrowCanvas(ctx, 550 + wobR, 338, 550 + wobR, 294 - liftR * 0.4, '#DF4A26', 4.2);
-    drawPillCanvas(ctx, 480, 256, t('⚠ 板先が浮いてバタつく！', '⚠ Ski tips floating & chattering!'), '#DF4A26', 'center', 15.5);
+    drawPillCanvas(ctx, 480, 256, t('⚠ トップの接地圧が抜け暴れる！', '⚠ Unloaded tips wander & chatter!'), '#DF4A26', 'center', 15.5);
   } else {
     const skidOut = 28 + Math.sin(ph * 2.2) * 24;
     // Left (inside) ski overloaded
@@ -688,7 +694,7 @@ function renderComPovCanvas(dt, m, ph) {
   ] : isBack ? [
     [t('視界', 'Horizon'), t('⚠ 上向き・速い', '⚠ Pitched up'), '#DF4A26'],
     [t('両手', 'Hands'),   t('✕ 視界から落下', '✕ Out of view'), '#DF4A26'],
-    [t('板先', 'Tips'),    t('✕ 浮き・暴れ', '✕ Floating'), '#DF4A26']
+    [t('板先', 'Tips'),    t('✕ 荷重抜け・暴れ', '✕ Unloaded'), '#DF4A26']
   ] : [
     [t('視界', 'Horizon'), t('⚠ 約14° 傾く', '⚠ ~14° tilted'), '#C97A10'],
     [t('両手', 'Hands'),   t('⚠ 内手が低い', '⚠ Inside low'), '#DF4A26'],
@@ -772,8 +778,8 @@ function updateGlide() {
 
   document.getElementById('mSin').textContent = `${fSin.toFixed(2)} m/s²`;
   document.getElementById('mCos').textContent = `${fCos.toFixed(2)} m/s²`;
-  document.getElementById('driveBarLabel').textContent = fSin.toFixed(2);
-  document.getElementById('resistBarLabel').textContent = fRes.toFixed(2);
+  document.getElementById('driveBarLabel').textContent = `${fSin.toFixed(2)} m/s²`;
+  document.getElementById('resistBarLabel').textContent = `${fRes.toFixed(2)} m/s²`;
   document.getElementById('driveBar').style.width = `${Math.min(100, (fSin / 6.0) * 100)}%`;
   document.getElementById('resistBar').style.width = `${Math.min(100, (fRes / 6.0) * 100)}%`;
 
@@ -783,17 +789,17 @@ function updateGlide() {
     tag.className = 'tag tag-danger';
     tag.textContent = t('加速中', 'ACCELERATING');
     note.className = 'info-box danger';
-    note.innerHTML = `<p>${t('フラットに近く極薄の水膜が効いています。目線でも斜面がスッと流れて加速します。減速は筋力ではなくエッジ角（α）を上げて雪を削る抵抗を増やしましょう。', 'Flat skis glide over a microscopic melt-water film—feel the slope accelerate in the skier POV. Raise edge angle (α) to add snow shear resistance instead of fighting with muscle.')}</p>`;
+    note.innerHTML = `<p>${t('フラット直滑降に近く極薄の水膜が効いています。目線でも斜面がスッと流れて加速します。減速は筋力ではなく、板を少し斜め〜横へずらしながらエッジ角（α）を立てて雪を削る抵抗を増やしましょう（直滑降のままでは空気が主な抵抗になります）。', 'Near-flat straight gliding rides on a microscopic melt-water film—feel the slope accelerate. To brake, angle skis diagonally/across the path while tipping on edge (α) to add snow shear resistance (straight-line drag is mainly aerodynamic).')}</p>`;
   } else if (net < -0.35) {
     tag.className = 'tag tag-ideal';
     tag.textContent = t('減速 / ブレーキ', 'BRAKING');
     note.className = 'info-box ideal';
-    note.innerHTML = `<p>${t('板を傾けてエッジを立てると雪を削る抵抗が推進力を上回り、目線の流れも緩やかになって自然に減速・停止できます。', 'Tilting skis onto edge creates snow shear resistance that exceeds gravity drive—slowing the view smoothly to a stop.')}</p>`;
+    note.innerHTML = `<p>${t('板をずらしながらエッジを立てると、雪を削るせん断抵抗が推進加速度を上回り、目線の流れも緩やかになって自然に減速・停止できます。', 'Skidding across the travel line with edge angle α creates snow shear resistance exceeding gravity acceleration—slowing you smoothly to a stop.')}</p>`;
   } else {
     tag.className = 'tag tag-primary';
     tag.textContent = t('ほぼ等速', 'STEADY SPEED');
     note.className = 'info-box primary';
-    note.innerHTML = `<p>${t('斜面推進力とエッジ抵抗がつり合い、目線のスピード感も安定したコントロール速度を保てます。', 'Gravity drive and edge resistance balance for steady, controlled cruising speed.')}</p>`;
+    note.innerHTML = `<p>${t('斜面方向の加速度（g sin θ）とずらし＋エッジの抵抗（μ g cos θ）がつり合い、目線のスピード感も安定したコントロール速度を保てます。', 'Downhill gravity acceleration (g sin θ) balances skid-and-edge shear deceleration (μ g cos θ) for steady, controlled cruising speed.')}</p>`;
   }
   renderGlideCanvas(0);
 }
@@ -917,34 +923,56 @@ function renderGlideSideCanvas(dt, phys) {
     if (pt.spray) ctx.stroke();
   }
 
-  // Physics Force Vectors from skier center of gravity
-  const gLen = 148;
-  const sinLen = gLen * Math.sin(rad) * 1.42;
-  const cosLen = gLen * Math.cos(rad) * 0.72;
-  const resLen = Math.min(180, (fRes / 5.5) * 172);
-  const ox = cx - nx * -90, oy = cy - ny * 96;
+  // Physics Force Vectors from skier center of gravity (unified scale = gLen / g)
+  const gLen = 156;
+  const sinLen = gLen * Math.sin(rad);
+  const cosLen = gLen * Math.cos(rad);
+  const resLen = Math.min(180, (fRes / 9.81) * gLen);
+  // nx = -sin(rad), ny = cos(rad) -> outward normal is (-nx, -ny), so hip above skis is (cx - nx*94, cy - ny*94)
+  const ox = cx - nx * 94, oy = cy - ny * 94;
 
-  drawArrowCanvas(ctx, ox, oy, ox, oy + gLen, '#142436', 4.5);
-  drawArrowCanvas(ctx, ox, oy, ox + nx * cosLen, oy + ny * cosLen, '#2563A6', 4);
-  drawArrowCanvas(ctx, ox, oy, ox + dx * sinLen, oy + dy * sinLen, '#DF4A26', 5);
-  drawArrowCanvas(ctx, ox, oy + 20, ox - dx * resLen, oy + 20 - dy * resLen, '#158056', 5);
+  // Parallelogram decomposition helper lines: mg = mg sin θ + mg cos θ
+  const sinTipX = ox + dx * sinLen, sinTipY = oy + dy * sinLen;
+  const cosTipX = ox + nx * cosLen, cosTipY = oy + ny * cosLen;
+  const gTipX = ox, gTipY = oy + gLen;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(71,85,105,0.42)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(sinTipX, sinTipY);
+  ctx.lineTo(gTipX, gTipY);
+  ctx.lineTo(cosTipX, cosTipY);
+  ctx.stroke();
+  ctx.restore();
+
+  // Gravity & its components at center of gravity
+  drawArrowCanvas(ctx, ox, oy, gTipX, gTipY, '#142436', 4.5);
+  drawArrowCanvas(ctx, ox, oy, cosTipX, cosTipY, '#2563A6', 4);
+  drawArrowCanvas(ctx, ox, oy, sinTipX, sinTipY, '#DF4A26', 5);
+  // Normal force N from snow surface acting upward along (-nx, -ny)
+  const nTipX = cx - nx * cosLen, nTipY = cy - ny * cosLen;
+  drawArrowCanvas(ctx, cx, cy, nTipX, nTipY, '#0284C7', 3.6, true);
+  // Snow shear resistance acting uphill along slope at ski-snow contact
+  drawArrowCanvas(ctx, cx, cy, cx - dx * resLen, cy - dy * resLen, '#158056', 5);
 
   const drawHaloText = (txt, x, y, color, align = 'left') => {
     ctx.save();
-    ctx.font = '700 19px "JetBrains Mono", "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+    ctx.font = '700 17.5px "JetBrains Mono", "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
     ctx.textAlign = align;
     ctx.lineJoin = 'round';
     ctx.lineWidth = 5;
-    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.94)';
     ctx.strokeText(txt, x, y);
     ctx.fillStyle = color;
     ctx.fillText(txt, x, y);
     ctx.restore();
   };
-  drawHaloText('mg', ox + 12, oy + gLen - 4, '#142436');
-  drawHaloText('mg cos θ', ox + nx * cosLen - 102, oy + ny * cosLen + 20, '#2563A6');
-  drawHaloText('mg sin θ', ox + dx * sinLen + 12, oy + dy * sinLen + 8, '#DF4A26');
-  drawHaloText(t('エッジ抵抗', 'Edge Resist'), ox - dx * resLen - 10, oy + 8 - dy * resLen, '#158056', 'right');
+  drawHaloText('mg', gTipX + 10, gTipY + 6, '#142436');
+  drawHaloText('mg cos θ', cosTipX - 10, cosTipY + 18, '#2563A6', 'right');
+  drawHaloText('mg sin θ', sinTipX + 10, sinTipY + 6, '#DF4A26');
+  drawHaloText(t('N (垂直抗力)', 'N (Normal)'), nTipX + 10, Math.max(42, nTipY + 6), '#0284C7');
+  drawHaloText(t('雪面抵抗', 'Shear Resist'), cx - dx * resLen - 10, cy - dy * resLen - 10, '#158056', 'right');
 
   ctx.fillStyle = '#334155';
   ctx.font = '700 21px "JetBrains Mono", monospace';
@@ -954,18 +982,18 @@ function renderGlideSideCanvas(dt, phys) {
   drawPillCanvas(ctx, 20, 32, t('横から（側面）', 'Side View'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.94)');
 
   // Magnified Microscopic Snow-Contact Inset (top-right)
-  const ix = 640, iy = 24, iw = 254, ih = 186;
+  const ix = 632, iy = 24, iw = 264, ih = 194;
   ctx.save();
   ctx.fillStyle = 'rgba(255,255,255,0.95)';
   ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 12); ctx.fill(); ctx.stroke();
 
   ctx.fillStyle = '#142436';
-  ctx.font = '700 17px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+  ctx.font = '700 15.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(t(`ミクロ断面  α = ${edgeDeg}°`, `Micro View  α = ${edgeDeg}°`), ix + iw / 2, iy + 28);
+  ctx.fillText(t(`ミクロ断面 (ずらし+角 α=${edgeDeg}°)`, `Micro View (Skid+Edge α=${edgeDeg}°)`), ix + iw / 2, iy + 27);
 
-  const bedY = iy + 120;
+  const bedY = iy + 126;
   ctx.fillStyle = '#E2ECF7';
   ctx.fillRect(ix + 18, bedY, iw - 36, 44);
   ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.4;
@@ -975,17 +1003,36 @@ function renderGlideSideCanvas(dt, phys) {
   ctx.fillStyle = `rgba(14,165,233,${edgeDeg > 25 ? 0.3 : 0.85})`;
   ctx.fillRect(ix + 18, bedY - filmH, iw - 36, filmH);
 
-  const bite = Math.min(28, (edgeDeg / 55) * 28);
+  // Ski cross-section in '/' posture (left uphill edge bites snow, right edge lifts while skidding right →)
+  const bite = Math.min(20, (edgeDeg / 55) * 20);
+  const skiCrossRad = -edgeDeg * 0.65 * Math.PI / 180;
   ctx.save();
-  ctx.translate(ix + iw / 2, bedY - 12 + bite * 0.55);
-  ctx.rotate(-edgeDeg * 0.65 * Math.PI / 180);
-  ctx.fillStyle = '#142436'; ctx.fillRect(-58, -14, 116, 16);
-  ctx.fillStyle = '#94A3B8'; ctx.fillRect(-58, -2, 116, 4);
+  ctx.translate(ix + iw / 2 - 42, bedY - 2 + bite * 0.38);
+  ctx.rotate(skiCrossRad);
+  ctx.fillStyle = '#142436'; ctx.fillRect(0, -14, 96, 14);
+  ctx.fillStyle = '#94A3B8'; ctx.fillRect(0, -3, 96, 4);
+  ctx.fillStyle = edgeDeg > 15 ? '#158056' : '#38BDF8';
+  ctx.beginPath(); ctx.arc(3, -1, 4, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
+  if (edgeDeg > 15) {
+    const skidLen = 28 + (edgeDeg / 55) * 28;
+    drawArrowCanvas(ctx, ix + iw / 2 - 46, bedY - 38, ix + iw / 2 - 46 + skidLen, bedY - 38, '#DF4A26', 3.0);
+    // Small snow mound pushed right ahead of the sliding base
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(ix + iw / 2 + 12, bedY);
+    ctx.quadraticCurveTo(ix + iw / 2 + 34, bedY - 12 - bite * 0.4, ix + iw / 2 + 56, bedY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
   ctx.fillStyle = edgeDeg > 20 ? '#158056' : '#0369A1';
-  ctx.font = '700 16px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
-  ctx.fillText(edgeDeg > 20 ? t('雪を削る抵抗 ↑', 'Shear Resistance ↑') : t('極薄水膜（低摩擦）', 'Melt-Water Film'), ix + iw / 2, iy + 150);
+  ctx.font = '700 14.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+  ctx.fillText(edgeDeg > 20 ? t('ずらし＋角で雪を削る抵抗 ↑', 'Skid + Edge Shear ↑') : t('極薄水膜（低摩擦・直滑降）', 'Melt-Water Film (Straight)'), ix + iw / 2, iy + 156);
   ctx.restore();
 }
 
@@ -1616,13 +1663,13 @@ function renderGlidePovCanvas(dt, phys) {
   drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（一人称）', 'Skier POV (1st Person)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.94)');
   let feelTxt, feelColor;
   if (edgeDeg <= 12) {
-    feelTxt = t('極薄の水膜でスーッと滑走', 'Gliding on Melt-Water Film');
+    feelTxt = t('極薄の水膜でスーッと直滑降', 'Gliding Straight on Melt-Water Film');
     feelColor = '#0369A1';
   } else if (edgeDeg <= 26) {
-    feelTxt = t('エッジが雪を噛み始める', 'Edges Starting to Bite Snow');
+    feelTxt = t('少しずらして雪を噛み始める', 'Starting Skid + Edge Bite');
     feelColor = '#2563A6';
   } else {
-    feelTxt = t('エッジを立てて雪を削り減速', 'High Edge Shear Braking');
+    feelTxt = t('ずらし＋角付けで雪を削り減速', 'Skid + Edge Snow Shear Braking');
     feelColor = '#158056';
   }
   drawPillCanvas(ctx, 20, 68, feelTxt, feelColor, 'left', 14.5, 'rgba(255,255,255,0.92)');
@@ -1671,9 +1718,9 @@ function renderGlidePovCanvas(dt, phys) {
   });
 
   ctx.fillStyle = '#334155';
-  ctx.font = '700 13.5px "JetBrains Mono", "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+  ctx.font = '700 12.8px "JetBrains Mono", "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(t(`板の傾き α = ${edgeDeg}°`, `Ski Edge Tilt α = ${edgeDeg}°`), ix + iw / 2, iy + 52);
+  ctx.fillText(t(`ずらし+角 α = ${edgeDeg}°`, `Skid+Edge α = ${edgeDeg}°`), ix + iw / 2, iy + 52);
 
   // Speed feel bar
   const speedNorm = Math.min(1, Math.max(0.08, (speedPx - 20) / 260));
@@ -1705,8 +1752,9 @@ function setWedgeView(view) {
 
 function updateWedge() {
   const deg = Number(document.getElementById('wedgeWidthRange').value);
-  document.getElementById('wedgeWidthVal').textContent = `${deg}°`;
-  const pct = Math.min(100, Math.round((deg / 36) * 95 + 5));
+  const phi = (deg / 2) * Math.PI / 180;
+  document.getElementById('wedgeWidthVal').textContent = `2φ = ${deg}°`;
+  const pct = Math.min(100, Math.round((Math.sin(phi) / Math.sin(24 * Math.PI / 180)) * 100));
   document.getElementById('wedgeBrakePct').textContent = `${pct}%`;
   document.getElementById('wedgeBrakeBar').style.width = `${pct}%`;
   renderWedge(0);
@@ -1717,8 +1765,9 @@ function renderWedgePov(stepDt, deg, ph) {
   if (!c) return;
   const ctx = c.getContext('2d');
   const W = c.width, H = c.height;
-  const wFrac = (deg - 4) / 32; // 0..1
-  const vib = Math.sin(ph * 11) * (deg > 18 ? 1.8 : 0.8);
+  const phi = (deg / 2) * Math.PI / 180;
+  const wFrac = Math.max(0, Math.min(1, (deg - 8) / 40)); // 0..1
+  const vib = Math.sin(ph * 11) * (deg > 24 ? 1.8 : 0.8);
 
   drawPovWorld(ctx, W, H, {
     horizonY: 162 + vib * 0.4,
@@ -1727,7 +1776,7 @@ function renderWedgePov(stepDt, deg, ph) {
   });
 
   // Wedge ski geometry in first-person POV:
-  // Tips stay a steady fist-width apart (~72px) ahead; tails open outward as deg grows!
+  // Tips stay a steady fist-width apart (~72px) ahead; tails open outward as 2φ grows!
   const tipHalfGap = 36;
   const tailSpread = 128 + wFrac * 150;
   const tipY = 304 + vib * 0.5;
@@ -1802,7 +1851,7 @@ function renderWedgePov(stepDt, deg, ph) {
   const skiL = drawWedgePovSki(-1);
   const skiR = drawWedgePovSki(+1);
 
-  // Symmetrical snow spray off BOTH plowing inside edges
+  // Symmetrical snow spray pushed OUTWARD off both plowing inside edges
   stepParticles(wedgePovParticles, stepDt, () => {
     if (wedgePovParticles.length < 75 && Math.random() < (0.45 + 0.45 * wFrac)) {
       const isL = Math.random() < 0.5;
@@ -1813,7 +1862,7 @@ function renderWedgePov(stepDt, deg, ph) {
       wedgePovParticles.push({
         x: ski.tInX + (ski.bInX - ski.tInX) * u,
         y: ski.tInY + (ski.bInY - ski.tInY) * u,
-        vx: -s * (26 + Math.random() * 68) * pwr,
+        vx: s * (26 + Math.random() * 68) * pwr,
         vy: (-55 - Math.random() * 95) * pwr,
         g: 220, r: 2.5 + Math.random() * (4.5 * pwr), life: 1, decay: 1.35,
         color: '#E2ECF7', stroke: 'rgba(51,65,85,0.48)'
@@ -1846,13 +1895,13 @@ function renderWedgePov(stepDt, deg, ph) {
 
   // Top-left badge & top-right mini HUD
   drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（ハの字）', 'Skier POV (Wedge)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.94)');
-  const pct = Math.min(100, Math.round((deg / 36) * 95 + 5));
-  const ix = 708, iy = 18, iw = 232, ih = 96;
+  const pct = Math.min(100, Math.round((Math.sin(phi) / Math.sin(24 * Math.PI / 180)) * 100));
+  const ix = 696, iy = 18, iw = 244, ih = 96;
   ctx.save();
   ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#142436'; ctx.font = '700 14.5px "JetBrains Mono", "Noto Sans JP", sans-serif';
-  ctx.textAlign = 'left'; ctx.fillText(t(`開き幅 ${deg}°`, `Width ${deg}°`), ix + 14, iy + 28);
+  ctx.fillStyle = '#142436'; ctx.font = '700 14px "JetBrains Mono", "Noto Sans JP", sans-serif';
+  ctx.textAlign = 'left'; ctx.fillText(t(`開き角 2φ=${deg}°`, `Wedge 2φ=${deg}°`), ix + 14, iy + 28);
   ctx.fillStyle = '#158056'; ctx.textAlign = 'right'; ctx.fillText(t(`制動 ${pct}%`, `Brake ${pct}%`), ix + iw - 14, iy + 28);
   ctx.fillStyle = '#475569'; ctx.font = '700 13px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
   ctx.textAlign = 'left'; ctx.fillText(t('両膝を軽く内へ', 'Roll knees gently in'), ix + 14, iy + 56);
@@ -1863,7 +1912,9 @@ function renderWedgePov(stepDt, deg, ph) {
 
 function renderWedge(dt) {
   const deg = Number(document.getElementById('wedgeWidthRange').value);
-  const speedFactor = Math.max(0.25, 1.45 - (deg / 36) * 1.15); // wider wedge = slower!
+  const phi = (deg / 2) * Math.PI / 180;
+  const sinRatio = Math.sin(phi) / Math.sin(24 * Math.PI / 180);
+  const speedFactor = Math.max(0.28, 1.4 - sinRatio * 1.05); // wider wedge = slower!
   const stepDt = state.wedgePlaying ? dt : 0;
   if (stepDt > 0) state.wedgePhase += stepDt * speedFactor;
 
@@ -1886,19 +1937,21 @@ function renderWedge(dt) {
       }
     }
 
-    // Dynamic plowed wedge trenches receding upward
-    const wide = 0.88 + (deg / 36) * 0.24;
+    // Dynamic plowed wedge trenches receding vertically parallel to the fall line (width ∝ sin φ)
+    const wide = 0.88 + sinRatio * 0.24;
+    const trackW = 10 + Math.sin(phi) * 58;
+    const trackOff = 18 * sinRatio;
     ctx.save();
-    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 14 + deg * 0.45;
-    ctx.beginPath(); ctx.moveTo(395, 390); ctx.lineTo(255 - deg * 2.5, -20); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(565, 390); ctx.lineTo(705 + deg * 2.5, -20); ctx.stroke();
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = trackW;
+    ctx.beginPath(); ctx.moveTo(395 - trackOff, 390); ctx.lineTo(395 - trackOff, -20); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(565 + trackOff, 390); ctx.lineTo(565 + trackOff, -20); ctx.stroke();
     ctx.restore();
 
     // Billowing snow spray off both plowing inside edges
     stepParticles(wedgeParticles, stepDt, () => {
       if (state.wedgePlaying && wedgeParticles.length < 75 && Math.random() < 0.72) {
         const side = Math.random() < 0.5 ? -1 : 1;
-        const intensity = 0.4 + (deg / 36) * 0.9;
+        const intensity = 0.4 + sinRatio * 0.9;
         wedgeParticles.push({
           x: 480 + side * (86 + Math.random() * 55) * wide,
           y: 350 - Math.random() * 95,
@@ -1913,7 +1966,7 @@ function renderWedge(dt) {
     // Draw actual wedge-top-sprite gently breathing/widening with slider!
     const sp = SPRITES.wedgeTop;
     if (spriteReady(sp)) {
-      const vib = state.wedgePlaying ? Math.sin(state.wedgePhase * 9) * (deg > 20 ? 1.5 : 0.7) : 0;
+      const vib = state.wedgePlaying ? Math.sin(state.wedgePhase * 9) * (deg > 24 ? 1.5 : 0.7) : 0;
       ctx.save();
       ctx.translate(480 + vib, 270);
       ctx.scale(wide, 0.96 + Math.sin(state.wedgePhase * 2.4) * 0.015);
@@ -1921,27 +1974,28 @@ function renderWedge(dt) {
       ctx.restore();
     }
 
-    // Live bilateral force vectors & lateral cancel ×
+    // Live bilateral force vectors using exact half-angle φ (resultant = strictly 2 * up)
     const pulse = 1 + 0.08 * Math.sin(state.wedgePhase * 3.0);
-    const scale = 0.58 + (deg / 36) * 0.72;
-    const lat = 104 * scale * pulse;
-    const up = 92 * scale * pulse;
+    const mag = 112 * (0.62 + 0.48 * sinRatio);
+    const lat = mag * Math.cos(phi) * pulse;
+    const up = mag * Math.sin(phi) * pulse;
 
     drawArrowCanvas(ctx, 390, 366, 390 + lat, 366 - up, '#158056', 5.5);
     drawArrowCanvas(ctx, 570, 366, 570 - lat, 366 - up, '#158056', 5.5);
-    drawArrowCanvas(ctx, 390, 366, 456, 366, '#475569', 2.8, true);
-    drawArrowCanvas(ctx, 570, 366, 504, 366, '#475569', 2.8, true);
+    drawArrowCanvas(ctx, 390, 366, Math.min(460, 390 + lat), 366, '#475569', 2.8, true);
+    drawArrowCanvas(ctx, 570, 366, Math.max(500, 570 - lat), 366, '#475569', 2.8, true);
     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(480, 366, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#475569'; ctx.font = '800 19px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('×', 480, 367);
 
-    drawArrowCanvas(ctx, 480, 342, 480, Math.max(66, 342 - up * 2.1), '#DF4A26', 7);
+    drawArrowCanvas(ctx, 480, 342, 480, Math.max(66, 342 - up * 2), '#DF4A26', 7);
 
     drawPillCanvas(ctx, 20, 32, t('上から（俯瞰）', 'Top-Down'), '#142436', 'left', 15, 'rgba(255,255,255,0.94)');
-    drawPillCanvas(ctx, 480, 42, t('合力ブレーキ（斜面の上向き）', 'Resultant Uphill Braking Force'), '#DF4A26', 'center', 17.5);
-    drawPillCanvas(ctx, 168, 348, t('左インエッジ反力', 'L edge reaction'), '#158056', 'center', 16);
-    drawPillCanvas(ctx, 792, 348, t('右インエッジ反力', 'R edge reaction'), '#158056', 'center', 16);
+    drawPillCanvas(ctx, 480, 42, t('合力ブレーキ（斜面の上向き = 2F sin φ）', 'Resultant Uphill Brake (= 2F sin φ)'), '#DF4A26', 'center', 17);
+    // Skier faces DOWN (↓), so screen-left is anatomical RIGHT ski and screen-right is anatomical LEFT ski
+    drawPillCanvas(ctx, 168, 348, t('右板インエッジ反力', 'R inside-edge reaction'), '#158056', 'center', 15.5);
+    drawPillCanvas(ctx, 792, 348, t('左板インエッジ反力', 'L inside-edge reaction'), '#158056', 'center', 15.5);
     drawPillCanvas(ctx, 480, 514, t('つま先は拳1つ分（重ねない）', 'Fist-width gap'), '#2563A6', 'center', 15.5);
   }
 
@@ -1964,12 +2018,21 @@ function setCarveView(view) {
   renderCarve(0);
 }
 
+function calcCarveRadius(edgeDeg, outLoad) {
+  const R_SC = 13.5; // 155-160cm beginner all-mountain ski sidecut radius (m)
+  const rad = edgeDeg * Math.PI / 180;
+  const geomR = R_SC * Math.cos(rad);
+  const engageFactor = edgeDeg < 12 ? 1 + Math.pow((12 - edgeDeg) / 7, 1.6) * 0.9 : 1;
+  const loadFactor = 1 + Math.max(0, (78 - outLoad) / 100) * 1.15 - Math.max(0, (outLoad - 78) / 100) * 0.35;
+  return Math.max(6.5, geomR * engageFactor * loadFactor);
+}
+
 function updateCarve() {
   const edge = Number(document.getElementById('carveEdgeRange').value);
   const outLoad = Number(document.getElementById('outsideLoadRange').value);
   document.getElementById('carveEdgeVal').textContent = `${edge}°`;
   document.getElementById('outsideLoadVal').textContent = `${outLoad}%`;
-  const radius = Math.max(6.5, (28 * (50 / Math.max(edge, 6)) * (70 / outLoad)) * 0.55);
+  const radius = calcCarveRadius(edge, outLoad);
   document.getElementById('turnRadiusVal').textContent = `${radius.toFixed(1)} m`;
   document.getElementById('loadSplitVal').textContent = `${outLoad} / ${100 - outLoad}`;
   renderCarve(0);
@@ -1984,7 +2047,7 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
   const edgeNorm = edge / 50;
   const turnDir = Math.sin(ph * 0.9); // -1 (left carve) <-> +1 (right carve)
   const activeEdge = edge * Math.abs(turnDir);
-  const radius = Math.max(6.5, (28 * (50 / Math.max(edge, 6)) * (70 / outLoad)) * 0.55);
+  const radius = calcCarveRadius(edge, outLoad);
   const bob = Math.cos(ph * 1.8) * 4;
   const horizonY = 168 + bob * 0.4;
 
@@ -2000,7 +2063,7 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
 
   // Determine outside vs inside ski depending on current turn direction
   const rightIsOutside = turnDir <= 0; // turning left -> right ski is outside!
-  const signedEdge = (turnDir >= 0 ? -1 : 1) * activeEdge; // tilt skis into the turn arc
+  const signedEdge = (turnDir >= 0 ? 1 : -1) * activeEdge; // tilt skis into the turn arc (+ = right edge down)
   const signedRad = signedEdge * Math.PI / 180;
   const tipShiftX = turnDir * (14 + 34 * edgeNorm);
 
@@ -2209,16 +2272,16 @@ function renderCarve(dt) {
     const W = c.width, H = c.height;
     drawDraftingSkyAndSnow(ctx, W, H, 370, ph * 165, ph * 22);
 
-    // Twin carved snow rail tracks flowing behind the skier
+    // Twin carved snow rail tracks flowing behind the skier (from upper-left into ski tails)
     const sweepX = Math.sin(ph * 1.15) * (20 + edge * 0.8);
     const tilt = ((edge - 25) * 0.22 + Math.sin(ph * 1.15) * 4.5) * Math.PI / 180;
     const bobY = Math.cos(ph * 2.3) * 6;
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(37,99,166,0.34)'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(W + 20, 326); ctx.quadraticCurveTo(540, 400, 320 + sweepX, 444 + bobY); ctx.stroke();
     ctx.strokeStyle = 'rgba(21,128,86,0.45)'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(W + 20, 356); ctx.quadraticCurveTo(500, 434, 240 + sweepX, 468 + bobY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-10, 344); ctx.quadraticCurveTo(130, 384, 240 + sweepX, 412 + bobY); ctx.stroke();
+    ctx.strokeStyle = 'rgba(37,99,166,0.34)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-10, 368); ctx.quadraticCurveTo(185, 404, 385 + sweepX, 408 + bobY); ctx.stroke();
     ctx.restore();
 
     // Draw actual carving-arc-sprite sweeping dynamically along carved arc!
@@ -2267,6 +2330,7 @@ function renderCarve(dt) {
   const sx = mt * mt * p0x + 2 * mt * tPos * pcx + tPos * tPos * p2x;
   const sy = mt * mt * p0y + 2 * mt * tPos * pcy + tPos * tPos * p2y;
 
+  const flexDrop = Math.min(24, bend * 0.44);
   svg.innerHTML = `
     <defs>
       <linearGradient id="skiGrad" x1="0" y1="0" x2="1" y2="0">
@@ -2280,7 +2344,10 @@ function renderCarve(dt) {
     <line x1="90" y1="99" x2="118" y2="99" stroke="#DF4A26" stroke-width="2"/>
     <rect x="66" y="102" width="76" height="16" rx="4" fill="rgba(255,255,255,0.92)"/>
     <text x="104" y="114" fill="#DF4A26" font-size="9.5" font-weight="700" text-anchor="middle">${t('中央が細い', 'Waist')}</text>
-    <path d="M48,184 Q104,${184 - bend * 0.4} 160,184" fill="none" stroke="#158056" stroke-width="3.2"/>
+    <line x1="42" y1="189" x2="166" y2="189" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="104" y1="168" x2="104" y2="${(174 + flexDrop * 0.48).toFixed(1)}" stroke="#DF4A26" stroke-width="1.8"/>
+    <polygon points="104,${(176 + flexDrop * 0.48).toFixed(1)} 100,${(171 + flexDrop * 0.48).toFixed(1)} 108,${(171 + flexDrop * 0.48).toFixed(1)}" fill="#DF4A26"/>
+    <path d="M48,174 Q104,${(174 + flexDrop).toFixed(1)} 160,174" fill="none" stroke="#158056" stroke-width="3.2" stroke-linecap="round"/>
     <line x1="196" y1="12" x2="196" y2="188" stroke="#E2E8F0" stroke-width="1.5"/>
     <text x="334" y="20" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">${t('エッジが描く円弧レール', 'Carved Snow Rail Arc')}</text>
     <line x1="240" y1="25" x2="240" y2="175" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
@@ -2424,8 +2491,11 @@ function drawMiniSkiTopDown(ctx, cx, cy, skiAng, skiLen, halfW, waistW, edgeColo
 
 function drawSnowCrossSectionInset(ctx, bx, by, bw, bh, driftDeg) {
   const isPure = driftDeg <= 4;
-  const ratio = Math.min(1, driftDeg / 36);
-  const edgeAngle = 42 - ratio * 22; // 42° pure carve -> 20° hard skid
+  const ratio = Math.min(1, driftDeg / 40);
+  // Pure carve: high edge angle (42°); gentle drift: flatter (32°→24°); hard braking skid: steep edge + drift (24°→40°)
+  const edgeAngle = isPure
+    ? 42
+    : (driftDeg <= 24 ? 32 - (driftDeg / 24) * 8 : 24 + ((driftDeg - 24) / 16) * 16);
   const accent = isPure ? '#158056' : (driftDeg <= 16 ? '#2563A6' : '#DF4A26');
 
   ctx.save();
@@ -2462,19 +2532,19 @@ function drawSnowCrossSectionInset(ctx, bx, by, bw, bh, driftDeg) {
   ctx.lineWidth = 1.8;
   ctx.beginPath();
   if (isPure) {
-    // Sharp narrow V-notch groove
-    ctx.moveTo(bx + 10, snowY);
-    ctx.lineTo(cx - 4, snowY);
-    ctx.lineTo(cx + 10, snowY + 13);
-    ctx.lineTo(cx + 18, snowY);
-    ctx.lineTo(bx + bw - 10, snowY);
-  } else {
-    // Scraped flat channel + pushed snow mound on right
-    const moundH = 6 + ratio * 15;
+    // Sharp narrow V-notch groove directly under left biting edge (cx - 14)
     ctx.moveTo(bx + 10, snowY);
     ctx.lineTo(cx - 22, snowY);
-    ctx.lineTo(cx + 14, snowY + 5);
-    ctx.quadraticCurveTo(cx + 30, snowY - moundH, cx + 48, snowY);
+    ctx.lineTo(cx - 14, snowY + 13);
+    ctx.lineTo(cx - 4, snowY);
+    ctx.lineTo(bx + bw - 10, snowY);
+  } else {
+    // Scraped flat channel behind '/' base + pushed snow mound on right
+    const moundH = 6 + ratio * 15;
+    ctx.moveTo(bx + 10, snowY);
+    ctx.lineTo(cx - 24, snowY);
+    ctx.lineTo(cx + 12, snowY + 5);
+    ctx.quadraticCurveTo(cx + 28, snowY - moundH, cx + 48, snowY);
     ctx.lineTo(bx + bw - 10, snowY);
     // Fill snow mound
     ctx.fillStyle = '#FFFFFF';
@@ -2482,29 +2552,29 @@ function drawSnowCrossSectionInset(ctx, bx, by, bw, bh, driftDeg) {
   }
   ctx.stroke();
 
-  // Tilted ski cross-section bar (pivoting around lower-right biting edge)
+  // Tilted ski cross-section bar in '/' posture (left uphill edge bites, right downhill edge lifted to skid right →)
   const rad = edgeAngle * Math.PI / 180;
   ctx.save();
-  ctx.translate(cx + 10, isPure ? snowY + 11 : snowY + 4);
-  ctx.rotate(rad); // positive tilts left-end UP, right-end DOWN (\), plowing right
+  ctx.translate(cx - 14, isPure ? snowY + 11 : snowY + 4);
+  ctx.rotate(-rad); // negative rotates CCW: left-end DOWN (biting), right-end UP (/)
   ctx.fillStyle = '#F8FAFC';
   ctx.strokeStyle = '#142436';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.roundRect(-52, -10, 52, 9, 2);
+  ctx.roundRect(0, -10, 52, 9, 2);
   ctx.fill();
   ctx.stroke();
-  // Biting edge dot
+  // Biting uphill edge dot
   ctx.fillStyle = accent;
   ctx.beginPath();
-  ctx.arc(-2, -1, 3.8, 0, Math.PI * 2);
+  ctx.arc(2, -1, 3.8, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
   // Lateral skid arrow when drifting
   if (!isPure) {
-    const arrLen = 18 + ratio * 24;
-    drawArrowCanvas(ctx, cx - 34, snowY - 22, cx - 34 + arrLen, snowY - 22, '#DF4A26', 2.8);
+    const arrLen = 20 + ratio * 24;
+    drawArrowCanvas(ctx, cx - 34, snowY - 28, cx - 34 + arrLen, snowY - 28, '#DF4A26', 2.8);
   }
 
   // Bottom caption
@@ -2924,9 +2994,10 @@ function drawCarveSkidPovPanel(ctx, x0, y0, w, h, driftDeg, ph, particles, stepD
     const bx = cx + side * spacing;
     const tx = cx + side * (spacing * 0.64) + yawPx;
     const color = isCarve ? '#158056' : '#DF4A26';
+    const edgeSign = turnDir >= 0 ? 1 : -1; // right turn -> right edge bites; left turn -> left edge bites
     ctx.save();
     ctx.strokeStyle = color; ctx.lineWidth = isCarve ? 4.5 : 5.5; ctx.globalAlpha = 0.65;
-    ctx.beginPath(); ctx.moveTo(bx - baseHW, baseY); ctx.lineTo(tx - tipHW, tipY + 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx + edgeSign * baseHW, baseY); ctx.lineTo(tx + edgeSign * tipHW, tipY + 4); ctx.stroke();
     ctx.globalAlpha = 1;
 
     ctx.fillStyle = '#142436'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1.6;
@@ -3151,7 +3222,7 @@ function updateSkidPivot() {
       box.innerHTML = `<h3>${t('足元を中心に、トップは内・テールは外へ均等に回転', 'Balanced Pivot Underfoot: Tips In, Tails Out')}</h3><p>${t('胸と両手を谷側へ保ったまま股関節から脚を回旋させると、最小の力で板全体が雪を掃き、安定して減速できます。', 'Keeping your torso facing downhill while rotating your legs in the hip sockets sweeps the entire ski cleanly with minimal effort.')}</p>`;
     } else if (m === 'tip') {
       box.className = 'info-box danger';
-      box.innerHTML = `<h3>${t('NG：トップを固定してテールだけ振る（ワイパー型）', 'Error: Tip-Pinned Tail Whipping')}</h3><p>${t('かかと荷重や無理な振り回しでテールだけがバタつくと、減速がムラになり引っかかり・転倒の原因になります。', 'Leaving tips pinned while kicking only the tails creates chattering, uneven braking, and abrupt edge catches.')}</p>`;
+      box.innerHTML = `<h3>${t('NG：トップを固定してテールだけ振る（ワイパー型）', 'Error: Tip-Pinned Tail Whipping')}</h3><p>${t('前荷重が強すぎたり、トップが雪に刺さったままテールを強引に振り回すと、板の後ろだけがバタつき減速ムラや引っかかりの原因になります。', 'Pushing too hard over the tips or forcing the tails sideways while the tips stay dug in causes chatter, uneven braking, and abrupt edge catches.')}</p>`;
     } else {
       box.className = 'info-box danger';
       box.innerHTML = `<h3>${t('NG：股関節ではなく肩・上半身ごと回す', 'Error: Twisting Shoulders Together With Skis')}</h3><p>${t('上半身が板と一緒に横へ回ると重心がターン外へ振り出され、次のターンへ切り替えにくくなります。', 'Rotating the upper body rigidly with the skis throws your balance off-axis and blocks smooth turn transitions.')}</p>`;
@@ -3466,6 +3537,8 @@ function renderSkidPivot(dt) {
       xPos = 304 + p * 66; // veers off-line when torso twists
     } else if (mode === 'tip') {
       xPos = 304 - Math.sin(p * 18) * 3.5; // slight chatter
+    } else {
+      xPos = 304 - p * 34; // gentle lateral travel toward pointing ski tips
     }
   }
 
@@ -3512,6 +3585,7 @@ function renderSkidPivot(dt) {
         sRot = maxDrift;
         sy = 298 + p * 124;
         if (mode === 'upper') sx = 304 + p * 66;
+        else if (mode === 'underfoot') sx = 304 - p * 34;
       }
       const a = baseAng + sRot;
       const pOff = mode === 'tip' ? skiLen * 0.38 : 0;
@@ -3650,12 +3724,12 @@ function renderSkidPivotPov(stepDt, mode, rotRatio, rotRad, activeStep, ph) {
   const isUpper = mode === 'upper';
   const accent = isIdeal ? '#158056' : '#DF4A26';
 
-  // Key POV teaching insight for Upper-Lower Separation:
-  // - Ideal (underfoot): Horizon & hands stay LOCKED straight downhill while ONLY skis pivot left underneath!
+  // Key POV teaching insight for Upper-Lower Separation (synced with top-down where tips swing to skier's RIGHT):
+  // - Ideal (underfoot): Horizon & hands stay LOCKED straight downhill while ONLY skis pivot right underneath!
   // - Tip-pinned (NG): Tips stay stuck forward while tails violently chatter/whip!
   // - Torso twist (NG): ENTIRE world & hands swing wildly off-line to the left!
-  const worldSwing = isUpper ? rotRatio * 230 : 0;
-  const worldRoll = isUpper ? rotRatio * 0.14 : (isTip && rotRatio > 0.2 ? Math.sin(ph * 26) * 0.025 : 0);
+  const worldSwing = isUpper ? -rotRatio * 230 : 0;
+  const worldRoll = isUpper ? -rotRatio * 0.14 : (isTip && rotRatio > 0.2 ? Math.sin(ph * 26) * 0.025 : 0);
   const chatter = (isTip && rotRatio > 0.18) ? Math.sin(ph * 26) * 5.5 : 0;
 
   drawPovWorld(ctx, W, H, {
@@ -3676,11 +3750,11 @@ function renderSkidPivotPov(stepDt, mode, rotRatio, rotRad, activeStep, ph) {
 
   // Foreground skis pivoting around underfoot vs tip-pinned vs torso-locked
   const tipSwing = isIdeal
-    ? -rotRatio * 105
+    ? rotRatio * 105
     : isTip
       ? chatter * 1.1 // tips stay weirdly pinned straight ahead!
-      : -rotRatio * 30; // skis seem less separated because whole body turned with them
-  const tailShift = isTip ? rotRatio * 68 + chatter : (isIdeal ? rotRatio * 26 : 0);
+      : rotRatio * 30; // skis seem less separated because whole body turned with them
+  const tailShift = isTip ? -rotRatio * 68 + chatter : (isIdeal ? -rotRatio * 26 : 0);
 
   const drawPivotSki = (side) => {
     const bx = W * 0.5 + side * 114 + tailShift;
@@ -3689,10 +3763,10 @@ function renderSkidPivotPov(stepDt, mode, rotRatio, rotRad, activeStep, ph) {
     const baseY = H + 10;
 
     ctx.save();
-    // Snow shear edge glow
+    // Snow shear edge glow (leading left edge pushing snow)
     if (rotRatio > 0.12) {
       ctx.strokeStyle = accent; ctx.lineWidth = 5.5; ctx.globalAlpha = 0.65;
-      ctx.beginPath(); ctx.moveTo(bx + 36, baseY); ctx.lineTo(tx + 19, tipY + 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx - 36, baseY); ctx.lineTo(tx - 19, tipY + 4); ctx.stroke();
       ctx.globalAlpha = 1;
     }
     ctx.fillStyle = '#142436'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 1.7;
@@ -3714,15 +3788,15 @@ function renderSkidPivotPov(stepDt, mode, rotRatio, rotRad, activeStep, ph) {
   const sL = drawPivotSki(-1);
   const sR = drawPivotSki(+1);
 
-  // Lateral snow spray while skidding
+  // Lateral snow spray off left edge while skidding
   stepParticles(skidPivotPovParticles, stepDt, () => {
     if (rotRatio > 0.18 && skidPivotPovParticles.length < 65 && Math.random() < 0.72) {
       const ski = Math.random() < 0.5 ? sL : sR;
       const u = 0.15 + Math.random() * 0.7;
       skidPivotPovParticles.push({
-        x: ski.tx + (ski.bx - ski.tx) * u + 16,
+        x: ski.tx + (ski.bx - ski.tx) * u - 16,
         y: ski.tipY + (ski.baseY - ski.tipY) * u,
-        vx: 65 + Math.random() * 130,
+        vx: -65 - Math.random() * 130,
         vy: -65 - Math.random() * 105,
         g: 220, r: 2.6 + Math.random() * 4.5, life: 1, decay: 1.35,
         color: '#E2ECF7', stroke: isIdeal ? 'rgba(21,128,86,0.45)' : 'rgba(223,74,38,0.48)'
@@ -3731,7 +3805,7 @@ function renderSkidPivotPov(stepDt, mode, rotRatio, rotRad, activeStep, ph) {
   }, ctx);
 
   // Forward hands: locked steady downhill in Ideal; swinging sideways in Torso Twist!
-  const handShiftX = isUpper ? -rotRatio * 125 : 0;
+  const handShiftX = isUpper ? rotRatio * 125 : 0;
   const handShiftY = isUpper ? rotRatio * 24 : 0;
   drawComPovHand(ctx, 118 + handShiftX, H - 56 + handShiftY, -1, { warning: isUpper });
   drawComPovHand(ctx, W - 118 + handShiftX, H - 56 - handShiftY * 0.4, 1, { warning: isUpper });
@@ -3739,7 +3813,7 @@ function renderSkidPivotPov(stepDt, mode, rotRatio, rotRad, activeStep, ph) {
   // Visual teaching cues right in POV
   if (isIdeal) {
     if (rotRatio > 0.12) {
-      drawArrowCanvas(ctx, W * 0.5, 294, W * 0.5 - rotRatio * 105, 294, '#158056', 4.6);
+      drawArrowCanvas(ctx, W * 0.5, 294, W * 0.5 + rotRatio * 105, 294, '#158056', 4.6);
     }
     drawPillCanvas(ctx, W * 0.5, 250, t('✓ 視界と両手は正面固定・足元だけ回る', '✓ Horizon & hands face downhill — only skis pivot'), '#158056', 'center', 15);
   } else if (isTip) {
@@ -3820,17 +3894,17 @@ function renderTurnPov(isBack, ph) {
 
   const baseY = H + 8;
   if (isBack) {
-    // Floating chattering tips refusing to steer into the right bend
-    const liftL = 22 + Math.sin(ph * 5.0) * 12;
-    const liftR = 22 + Math.sin(ph * 5.0 + 0.5) * 12;
-    const wob = Math.sin(ph * 7.5) * 9;
+    // Unloaded chattering tips refusing to steer into the right bend
+    const liftL = 10 + Math.sin(ph * 5.0) * 6;
+    const liftR = 10 + Math.sin(ph * 5.0 + 0.5) * 6;
+    const wob = Math.sin(ph * 7.5) * 7;
     drawComPovSki(ctx, { baseX: 374, tipX: 406 + wob, baseY, tipY: 344, tipLift: liftL, highlightColor: 'rgba(223,74,38,0.55)', isLeft: true });
     drawComPovSki(ctx, { baseX: 586, tipX: 554 + wob, baseY, tipY: 344, tipLift: liftR, highlightColor: 'rgba(223,74,38,0.55)', isLeft: false });
     // Straight runaway red arrow showing overshoot past the green curve
     drawArrowCanvas(ctx, 476, 312, 412, 238, '#DF4A26', 5.2);
     drawComPovHand(ctx, 138, H - 14, -1, { tilt: -0.2, warning: true });
     drawComPovHand(ctx, W - 138, H - 14, 1, { tilt: 0.2, warning: true });
-    drawPillCanvas(ctx, W * 0.5, 134, t('✕ 板先が浮いて曲がれず直進！', '✕ Floating tips overshoot the turn!'), '#DF4A26', 'center', 16);
+    drawPillCanvas(ctx, W * 0.5, 134, t('✕ トップの荷重が抜けて曲がれず直進！', '✕ Unloaded tips overshoot the turn!'), '#DF4A26', 'center', 16);
     drawPillCanvas(ctx, 210, 442, t('手が落ちて視界外', 'Hands dropped'), '#DF4A26', 'center', 14.5);
   } else {
     // Planted ski tips carving smoothly into the right-hand curve!
@@ -3860,8 +3934,8 @@ function renderTurnCompare(dt) {
     drawDraftingSkyAndSnow(ctx, W, H, snowY, ph * (isBack ? 210 : 105), ph * (isBack ? 25 : 12));
 
     if (isBack) {
-      const rock = (-3.8 - Math.sin(ph * 5) * 2.8) * Math.PI / 180;
-      const chatter = Math.sin(ph * 22) * 1.6;
+      const rock = (-1.6 - Math.sin(ph * 5) * 1.4) * Math.PI / 180;
+      const chatter = Math.sin(ph * 22) * 1.3;
       const sp = SPRITES.comBackseat;
       if (spriteReady(sp)) {
         ctx.save();
@@ -3870,10 +3944,10 @@ function renderTurnCompare(dt) {
         ctx.restore();
       }
       drawArrowCanvas(ctx, 378, 300, 378, 464, '#DF4A26', 4.5, true);
-      const tipLift = Math.sin(ph * 5) * 10;
-      drawArrowCanvas(ctx, 692, 446 + tipLift, 692, 384 + tipLift, '#DF4A26', 4.8);
-      drawPillCanvas(ctx, 345, 78, t('✕ 後傾：前輪が浮いた車と同じ状態', '✕ Backseat: Like Front Wheels Off the Road'), '#DF4A26', 'center', 17);
-      drawPillCanvas(ctx, 730, 366, t('トップが浮いて舵が効かない！', 'Tips float — no steering!'), '#DF4A26', 'center', 16);
+      const tipLift = Math.sin(ph * 5) * 8;
+      drawArrowCanvas(ctx, 692, 446 + tipLift, 692, 386 + tipLift, '#DF4A26', 4.8);
+      drawPillCanvas(ctx, 345, 78, t('✕ 後傾：前輪が抜けて後輪が引っかかる車', '✕ Backseat: Light Front Tires, Locked Rear'), '#DF4A26', 'center', 16.5);
+      drawPillCanvas(ctx, 730, 366, t('トップ荷重抜け・テールが舵をロック！', 'Unloaded tips — tails lock steering!'), '#DF4A26', 'center', 15);
       drawPillCanvas(ctx, 210, 314, t('腰と手が後方へ', 'Hips & hands back'), '#DF4A26', 'center', 15.5);
     } else {
       const bob = Math.sin(ph * 3.0) * 5;
@@ -3928,14 +4002,18 @@ function updatePole() {
 
   const tag = document.getElementById('poleModeTag');
   const tip = document.getElementById('poleTip');
-  if (deg <= 50) {
+  if (deg < 28) {
+    tag.className = 'tag tag-warn';
+    tag.textContent = t('注意：硬い雪で滑りやすい', 'CAUTION: HARDPACK SLIP');
+    tip.textContent = t('28°未満は推進効率は高い反面、硬い雪面で先端が後ろへ抜けやすい角度です。実際は65〜75°で突いて30〜45°まで押し切る動作が安全です。', 'Below ~28°, tips tend to slip on hardpack snow despite high cos θ. Plant dynamically near 65–75° and drive back through 30–45°.');
+  } else if (deg <= 50) {
     tag.className = 'tag tag-ideal';
     tag.textContent = t('平地・低速：推進', 'FLAT: PROPULSION');
-    tip.textContent = t('ストックを斜め後ろに寝かせ、おへそを前へ倒す体重で押すと F cos θ が最大化されます。ストラップは下から通して輪ごと握りましょう。', 'Angling poles back maximizes F cos θ thrust using core weight. Pass hands up through straps from underneath.');
+    tip.textContent = t('実際は65〜75°で突き、おへそを前へ倒す体重で30〜45°まで後ろへ押し切ると F cos θ が安全に最大化されます（硬い雪では28°未満で滑りやすい）。', 'Plant near 65–75° and drive back to 30–45° using core weight to maximize F cos θ safely (below ~28° risks slipping on hardpack).');
   } else {
     tag.className = 'tag tag-primary';
     tag.textContent = t('高速：リズム保持', 'FAST: RHYTHM PLANT');
-    tip.textContent = t('高速滑走ではストックを立てて軽く突き、ターンのタイミング取りとバランス保持に集中します（雪への引っかかり防止）。', 'At higher speeds, plant poles upright purely for turn timing and balance without snagging the snow.');
+    tip.textContent = t('高速滑走では65〜75°ほどに立てて手首だけで軽く突き、ターンのタイミング取りとバランス保持に集中します（雪への引っかかり防止）。', 'At higher speeds, plant upright around 65–75° with a light wrist tap purely for turn timing and balance without snagging the snow.');
   }
   renderPole(0);
 }
@@ -4111,8 +4189,9 @@ function renderPole(dt) {
     ctx.fillStyle = '#DF4A26'; ctx.beginPath(); ctx.arc(tipX, snowY, 7, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
-    const thrustLen = 205 * Math.cos(rad);
-    const vertLen = 148 * Math.sin(rad);
+    // Equal scale (175) so horizontal F cos θ and vertical F sin θ share true geometric proportions
+    const thrustLen = 175 * Math.cos(rad);
+    const vertLen = 175 * Math.sin(rad);
     drawArrowCanvas(ctx, 642, 326, Math.min(912, 642 + thrustLen), 326, '#158056', 6.5);
     drawArrowCanvas(ctx, 642, 326, 642, 326 - vertLen, '#2563A6', 4.8, true);
 
@@ -4193,11 +4272,10 @@ function evalVskateFoot(rawP, side) {
 
 function evalVskateWeightRight(u) {
   const p = ((u % 1) + 1) % 1;
-  if (p < 0.08) return 0.5 + 0.5 * vskateSmoothstep(p / 0.08);
-  if (p < 0.42) return 1;
-  if (p < 0.58) return 1 - vskateSmoothstep((p - 0.42) / 0.16);
-  if (p < 0.92) return 0;
-  return 0.5 * vskateSmoothstep((p - 0.92) / 0.08);
+  if (p < 0.28) return vskateSmoothstep(p / 0.28);
+  if (p < 0.50) return 1.0;
+  if (p < 0.78) return 1.0 - vskateSmoothstep((p - 0.50) / 0.28);
+  return 0.0;
 }
 
 function getVskateStepInfo(u) {
@@ -5547,9 +5625,9 @@ function renderVskatePov(ctx, W, H, u, L, R, wR, stepInfo, dt) {
       isLeft: side < 0
     });
 
-    // Push force arrow off inside edge when kicking
+    // Push force arrow off inside edge (action: outward-back against snow, matching top/rear views)
     if (isPushing && foot.edgeBite > 0.2) {
-      drawArrowCanvas(ctx, (baseX + tipX) * 0.5, (baseY + tipY) * 0.5, (baseX + tipX) * 0.5 - side * 56, (baseY + tipY) * 0.5 - 48, '#158056', 4.8);
+      drawArrowCanvas(ctx, (baseX + tipX) * 0.5, (baseY + tipY) * 0.5 - 24, (baseX + tipX) * 0.5 + side * 56, (baseY + tipY) * 0.5 + 24, '#158056', 4.8);
     }
     return { baseX, baseY, tipX, tipY, foot, side };
   };
@@ -6131,7 +6209,7 @@ function renderVskate(dt) {
   }
 
   // Top direction header & bottom live cue pill
-  drawPillCanvas(ctx, cx, 32, t('上から見た図（進行方向 ↑・V字18°）', 'Top-Down View (Forward ↑ · ~18° V)'), '#142436', 'center', 15.5);
+  drawPillCanvas(ctx, cx, 32, t('上から見た図（進行方向 ↑・片足約18°／V字全体約36°）', 'Top-Down (Forward ↑ · ~18°/ski · ~36° V)'), '#142436', 'center', 15);
   const bottomCue = [
     t('① 左インエッジで雪を斜め後ろへ蹴り、右足へ体重移動', '1. Push snow back with L inside edge, shift to R'),
     t('② 右足1本で滑りながら、左足を雪面から浮かせて戻す', '2. Lift L ski clear off snow and return beside R'),
@@ -6177,6 +6255,7 @@ function resetPovSim() {
   state.simEdge = 0;
   state.simShin = 75;
   state.simX = 0;
+  state.simHeading = 0;
   state.simSpeed = 14;
   state.simDist = 0;
   state.simScore = 0;
@@ -6259,20 +6338,27 @@ function renderPovSim(dt = 0) {
   const grip = isBackseat ? 0.18 + (shin / 0.42) * 0.24 : 0.50 + ((shin - 0.42) / 0.58) * 0.50;
 
   if (state.simRunning && dt > 0) {
-    // Backseat unloads tips -> speed builds up; strong edge carving controls speed smoothly
+    // Heading-based carving: edge tilt rotates ski heading; speed follows slope component cos(simHeading)
+    const turnRate = edgeNorm * grip * 1.45;
+    state.simHeading = Math.max(-0.85, Math.min(0.85, state.simHeading + turnRate * dt));
+    const cosH = Math.cos(state.simHeading);
     const targetSpeed = isBackseat
       ? 24 + (1 - shin) * 14
-      : Math.max(11, 21 - Math.abs(edgeNorm) * 7.5);
+      : Math.max(11, 13 + 9 * cosH - Math.abs(edgeNorm) * 1.2);
     state.simSpeed += (targetSpeed - state.simSpeed) * Math.min(1, dt * 2.4);
     const speedWorld = state.simSpeed * 0.36;
-    state.simDist += speedWorld * dt;
-    state.simX += edgeNorm * grip * 1.65 * dt;
-    state.simX = Math.max(-1.18, Math.min(1.18, state.simX));
+    const dz = speedWorld * cosH * dt;
+    state.simDist += dz;
+    state.simX += speedWorld * Math.sin(state.simHeading) * dt * 0.55;
+    if (state.simX <= -1.18 || state.simX >= 1.18) {
+      state.simX = Math.max(-1.18, Math.min(1.18, state.simX));
+      state.simHeading *= 0.85;
+    }
 
-    // Advance gates toward viewer
+    // Advance gates toward viewer along the fall line
     let maxZ = 0;
     for (const g of simGates) {
-      g.z -= speedWorld * dt;
+      g.z -= dz;
       if (!g.passed && g.z <= 1.25) {
         g.passed = true;
         if (Math.abs(g.x - state.simX) <= 0.52) {
@@ -6286,7 +6372,7 @@ function renderPovSim(dt = 0) {
           state.simMissed += 1;
           simFlash = {
             text: isBackseat
-              ? t('⚠ 後傾で板先が浮き、曲がり切れませんでした！', '⚠ Backseat! Unloaded tips washed out!')
+              ? t('⚠ 後傾で板先が抜け、曲がり切れませんでした！', '⚠ Backseat! Unloaded tips washed out!')
               : t('→ もう少し早めにエッジを傾けよう', '→ Roll edges slightly earlier for the gate'),
             color: isBackseat ? '#DF4A26' : '#C97A10',
             life: 1.1
@@ -6310,14 +6396,14 @@ function renderPovSim(dt = 0) {
     }
   }
 
-  // Camera perspective responds to shin pressure & edge roll
+  // Camera perspective responds subtly to shin pressure, edge angle, and carved heading
   const backseatAmt = Math.max(0, (48 - state.simShin) / 48);
   const horizonY = 172 + backseatAmt * 52;
-  const roll = -edgeNorm * grip * 0.16;
+  const roll = -edgeNorm * 0.025;
 
   const world = drawPovWorld(ctx, W, H, {
     horizonY,
-    vpX: W * 0.5 - edgeNorm * grip * 28,
+    vpX: W * 0.5 - state.simHeading * 95,
     roll,
     curve: 0,
     flowDist: state.simDist,
@@ -6392,7 +6478,7 @@ function renderPovSim(dt = 0) {
   }, ctx);
 
   // Skier POV skis & hands
-  const tipLift = backseatAmt * 56;
+  const tipLift = backseatAmt * 26;
   const leanShift = edgeNorm * 58;
   const edgeHighlight = isBackseat ? '#DF4A26' : (Math.abs(edgeNorm) > 0.16 ? '#158056' : null);
 
@@ -6457,7 +6543,7 @@ function renderPovSim(dt = 0) {
   if (simFlash) {
     drawPillCanvas(ctx, W * 0.5, 92, simFlash.text, simFlash.color, 'center', 17);
   } else if (isBackseat) {
-    drawPillCanvas(ctx, W * 0.5, 92, t('⚠ 後傾で板先が浮いています！すね圧を上げよう', '⚠ Backseat! Increase shin pressure to steer'), '#DF4A26', 'center', 16.5);
+    drawPillCanvas(ctx, W * 0.5, 92, t('⚠ 後傾でトップの荷重が抜けています！すね圧を上げよう', '⚠ Backseat! Increase shin pressure to steer'), '#DF4A26', 'center', 16.5);
   } else if (!state.simRunning) {
     drawPillCanvas(ctx, W * 0.5, 92, t('「▶ 滑走スタート」で旗門ターンを体験', 'Press Start Run to carve through the gates'), '#2563A6', 'center', 16.5);
   }
@@ -6484,7 +6570,7 @@ function renderPovSim(dt = 0) {
   if (fbEl) {
     if (isBackseat) {
       fbEl.className = 'info-box danger';
-      fbEl.innerHTML = `<p>${t('<strong>後傾状態（すね圧不足）：</strong>板先が雪面から浮いてしまい、エッジを傾けても曲がらずスピードだけ上がります。すね圧スライダーを65〜90%に戻し、両手を視界へ戻しましょう。', '<strong>Backseat warning:</strong> Ski tips float off the snow, so tilting edges barely turns you while speed climbs. Bring shin pressure back to 65–90% so both hands return to view.')}</p>`;
+      fbEl.innerHTML = `<p>${t('<strong>後傾状態（すね圧不足）：</strong>トップの荷重が抜けてテール寄りになり、エッジを傾けても曲がらずスピードだけ上がります。すね圧スライダーを65〜90%に戻し、両手を視界へ戻しましょう。', '<strong>Backseat warning:</strong> Weight drops toward the tails and unloads the ski tips, so tilting edges barely turns you while speed climbs. Bring shin pressure back to 65–90% so both hands return to view.')}</p>`;
     } else {
       fbEl.className = 'info-box ideal';
       fbEl.innerHTML = `<p>${t('<strong>ニュートラル重心：</strong>すねがブーツ前面に軽く当たっているため、エッジを傾けるだけで板のくびれが素直に曲がります。旗門の手前で早めにエッジを切り替えましょう。', '<strong>Neutral stack:</strong> With steady shin pressure against the boot tongues, tilting your edges immediately engages the sidecut. Switch edges early before each gate.')}</p>`;
