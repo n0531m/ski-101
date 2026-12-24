@@ -40,7 +40,7 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-anchor: none;
 }
 
@@ -182,16 +182,21 @@ code, .mono {
   color: var(--primary);
 }
 
-/* Sticky Tabs below Hero */
-.tab-bar {
+/* Sticky 2-tier menu bar dock below Header (main tabs + chapter sub-pills) */
+.nav-bars-dock {
   position: sticky;
-  top: 58px;
+  top: var(--site-header-h, 58px);
   z-index: 90;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.tab-bar {
+  position: relative;
+  background: transparent;
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .tab-bar-inner {
@@ -1070,8 +1075,8 @@ tbody td:first-child {
   .header-inner {
     padding: 10px 14px;
   }
-  .tab-bar {
-    top: 54px;
+  .nav-bars-dock {
+    top: var(--site-header-h, 54px);
   }
   .brand-sub {
     display: none;
@@ -2030,7 +2035,7 @@ section.chapter.chapter-active {
 }
 
 /* ================= DESKTOP FIXED-FRAME APP SHELL (>= 900px) ================= */
-/* Header (tier 1), tabs (tier 2), and footer stay fixed; sub-pills scroll with chapter content */
+/* Header, 2-tier menu bar (tabs + sub-pills), and footer stay fixed; center chapter scrolls */
 @media (min-width: 900px) {
   html,
   body {
@@ -2085,7 +2090,7 @@ section.chapter.chapter-active {
     background: #FFFFFF;
     color: #0F172A;
   }
-  .tab-bar {
+  .nav-bars-dock {
     position: relative;
     top: 0;
     z-index: 10;
@@ -2131,7 +2136,11 @@ section.chapter.chapter-active {
 
 @media (max-width: 720px) {
   .chapter-nav-inner {
-    padding: 8px 12px;
+    padding: 6px 12px;
+  }
+  .subnav-pill {
+    padding: 4px 10px;
+    font-size: 12px;
   }
   .chapter-subnav {
     flex-wrap: nowrap;

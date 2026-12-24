@@ -91,7 +91,7 @@ const t = (ja, en) => (state.lang === 'ja' ? ja : en);
 const TAB_CHAPTERS = {
   tab1: [
     { id: 'ch00', code: '00', ja: '重心3点', en: '3-Point Balance' },
-    { id: 'ch01', code: '01', ja: '滑る物理', en: 'Gliding Physics' },
+    { id: 'ch01', code: '01', ja: '滑る科学', en: 'Science of Gliding' },
     { id: 'ch01b', code: '01B', ja: 'ハの字ブレーキ', en: 'Wedge Braking' }
   ],
   tab2: [
@@ -324,6 +324,20 @@ function initCanvasObservers() {
     const el = document.getElementById(id);
     if (el) canvasObserver.observe(el);
   });
+}
+
+function initStickyHeaderSync() {
+  const hdr = document.querySelector('.site-header');
+  if (!hdr) return;
+  const sync = () => {
+    const h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--site-header-h', `${h}px`);
+  };
+  sync();
+  window.addEventListener('resize', sync, { passive: true });
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(sync).observe(hdr);
+  }
 }
 
 function renderChapterSubNav() {
