@@ -1681,13 +1681,18 @@ tbody td:first-child {
   flex-shrink: 0;
 }
 
-.step-bar-4 {
+.step-bar-4,
+.step-bar-5 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin: 8px 0 6px;
 }
-.step-bar-4 .pill-btn {
+.step-bar-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.step-bar-4 .pill-btn,
+.step-bar-5 .pill-btn {
   justify-content: center;
   padding: 6px 8px;
   font-size: 12px;
@@ -1847,8 +1852,12 @@ tbody td:first-child {
   .compare-grid {
     grid-template-columns: 1fr;
   }
-  .step-bar-4 {
+  .step-bar-4,
+  .step-bar-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step-bar-5 .pill-btn:last-child {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 520px) {

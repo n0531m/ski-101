@@ -54,6 +54,10 @@ const state = {
   simDist: 0,
   simScore: 0,
   simMissed: 0,
+  poleGuidePlaying: AUTO_PLAY_DEFAULT,
+  poleGuidePhase: 0,
+  poleGuideStep: 0,
+  poleGuideView: 'both',
   liftPlaying: AUTO_PLAY_DEFAULT,
   liftPhase: 0,
   liftStep: 0,
@@ -98,6 +102,7 @@ const TAB_CHAPTERS = {
   ],
   tab3: [
     { id: 'ch05', code: '05', ja: '道具・チェックリスト', en: 'Gear & Checklist' },
+    { id: 'ch05b', code: '05B', ja: 'ストックの使い方', en: 'Ski Pole Guide' },
     { id: 'ch06b', code: '06B', ja: 'リフト乗り降り', en: 'Chairlift Guide' },
     { id: 'ch06c', code: '06C', ja: '転び方＆立ち上がり', en: 'Fall & Stand-Up' }
   ],
@@ -153,6 +158,7 @@ function applyPreferredViewToChapter(chId) {
       if (typeof setSkidPivotView === 'function' && state.skidPivotView !== view) setSkidPivotView(view);
     } else if (chId === 'ch03' && typeof setTurnView === 'function' && state.turnView !== view) setTurnView(view);
     else if (chId === 'ch04' && typeof setPoleView === 'function' && state.poleView !== view) setPoleView(view);
+    else if (chId === 'ch05b' && typeof setPoleGuideView === 'function' && state.poleGuideView !== view) setPoleGuideView(view);
     else if (chId === 'ch06b' && typeof setLiftView === 'function' && state.liftView !== view) setLiftView(view);
     else if (chId === 'ch06c' && typeof setFallView === 'function' && state.fallView !== view) setFallView(view);
   } finally {
@@ -203,6 +209,8 @@ const OBSERVED_CANVASES = [
   'vskateCanvas',
   'vskateRearCanvas',
   'simCanvas',
+  'poleGuideCanvas',
+  'poleGuidePovCanvas',
   'liftCanvas',
   'liftPovCanvas',
   'fallCanvas',
@@ -235,6 +243,8 @@ function refreshChapter(chId) {
   } else if (chId === 'ch05') {
     updateGearCalc();
     if (typeof renderChecklist === 'function') renderChecklist();
+  } else if (chId === 'ch05b') {
+    if (typeof renderPoleGuide === 'function') renderPoleGuide(0);
   } else if (chId === 'ch06') updateFatigue();
   else if (chId === 'ch06b') {
     if (typeof renderLiftGuide === 'function') renderLiftGuide(0);
@@ -279,6 +289,7 @@ function refreshCanvasOnce(id) {
   else if ((id === 'poleCanvas' || id === 'polePovCanvas') && chapterInitialized.ch04) renderPole(0);
   else if ((id === 'vskateCanvas' || id === 'vskateRearCanvas') && chapterInitialized.ch04) renderVskate(0);
   else if (id === 'simCanvas' && chapterInitialized.ch04b && typeof renderPovSim === 'function') renderPovSim(0);
+  else if ((id === 'poleGuideCanvas' || id === 'poleGuidePovCanvas') && chapterInitialized.ch05b && typeof renderPoleGuide === 'function') renderPoleGuide(0);
   else if ((id === 'liftCanvas' || id === 'liftPovCanvas') && chapterInitialized.ch06b && typeof renderLiftGuide === 'function') renderLiftGuide(0);
   else if ((id === 'fallCanvas' || id === 'fallPovCanvas') && chapterInitialized.ch06c && typeof renderFallGuide === 'function') renderFallGuide(0);
   else if (id === 'domsCanvas' && chapterInitialized.ch07) renderDoms(0);
@@ -606,6 +617,8 @@ function updatePlayButtons() {
   if (pb) pb.textContent = state.polePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
   const sb = document.getElementById('simPlayBtn');
   if (sb) sb.textContent = state.simRunning ? t('⏸ 一時停止', '⏸ Pause') : t('▶ 滑走スタート', '▶ Start Run');
+  const pgb = document.getElementById('poleGuidePlayBtn');
+  if (pgb) pgb.textContent = state.poleGuidePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
   const lb = document.getElementById('liftPlayBtn');
   if (lb) lb.textContent = state.liftPlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
   const fb = document.getElementById('fallPlayBtn');

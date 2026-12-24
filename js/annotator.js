@@ -853,6 +853,8 @@ function tick(ts) {
     if (isCanvasVisible('vskateCanvas') || isCanvasVisible('vskateRearCanvas')) renderVskate(dt);
   } else if (ch === 'ch04b') {
     if (isCanvasVisible('simCanvas') && typeof renderPovSim === 'function') renderPovSim(dt);
+  } else if (ch === 'ch05b') {
+    if ((isCanvasVisible('poleGuideCanvas') || isCanvasVisible('poleGuidePovCanvas')) && typeof renderPoleGuide === 'function') renderPoleGuide(dt);
   } else if (ch === 'ch06b') {
     if ((isCanvasVisible('liftCanvas') || isCanvasVisible('liftPovCanvas')) && typeof renderLiftGuide === 'function') renderLiftGuide(dt);
   } else if (ch === 'ch06c') {
