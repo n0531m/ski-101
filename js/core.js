@@ -50,6 +50,7 @@ const state = {
   simEdge: 0,
   simShin: 75,
   simX: 0,
+  simHeading: 0,
   simSpeed: 14,
   simDist: 0,
   simScore: 0,
@@ -176,7 +177,7 @@ const CANVAS_SPRITES = {
   turnCanvas: ['comBackseat', 'comIdeal'],
   poleCanvas: ['poleFlat', 'poleReach'],
   poleGuideCanvas: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree'],
-  poleGuidePovCanvas: ['polePovGrip', 'polePovLift', 'polePovFree'],
+  poleGuidePovCanvas: ['polePovGrip', 'polePovStandup', 'polePovLift', 'polePovFree'],
   domsCanvas: ['doms'],
   hakubaCanvas: ['hakuba']
 };
@@ -186,7 +187,7 @@ const CHAPTER_SPRITES = {
   ch02: ['carvingArc'],
   ch03: ['comBackseat', 'comIdeal'],
   ch04: ['poleFlat', 'poleReach'],
-  ch05b: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree', 'polePovGrip', 'polePovLift', 'polePovFree'],
+  ch05b: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree', 'polePovGrip', 'polePovStandup', 'polePovLift', 'polePovFree'],
   ch07: ['doms'],
   ch08: ['hakuba'],
   ch09: ['comBackseat']
@@ -379,6 +380,26 @@ function renderChapterPager() {
   }
 }
 
+function scrollPageToTop() {
+  const reset = () => {
+    const ws = document.getElementById('workspaceScroll');
+    if (ws) {
+      ws.scrollTop = 0;
+      if (typeof ws.scrollTo === 'function') ws.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+  reset();
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      reset();
+      requestAnimationFrame(reset);
+    });
+  }
+}
+
 function selectChapter(chId, shouldScroll = true, updateHash = true) {
   const meta = CHAPTER_MAP[chId];
   if (!meta) return;
@@ -410,18 +431,7 @@ function selectChapter(chId, shouldScroll = true, updateHash = true) {
   }
 
   if (shouldScroll) {
-    const ws = document.getElementById('workspaceScroll');
-    if (ws && getComputedStyle(ws).overflowY === 'auto') {
-      ws.scrollTop = 0;
-    } else {
-      const bar = document.getElementById('mainTabBar');
-      if (bar) {
-        const targetY = Math.max(0, bar.offsetTop - 58);
-        if (window.scrollY > targetY + 24) {
-          window.scrollTo(0, targetY);
-        }
-      }
-    }
+    scrollPageToTop();
   }
 }
 
@@ -807,6 +817,7 @@ const SPRITE_URLS = {
   poleLiftBundle: 'assets/illustrations/pole-lift-bundle-sprite.webp',
   poleFree: 'assets/illustrations/pole-free-sprite.webp',
   polePovGrip: 'assets/illustrations/pole-pov-grip-sprite.webp',
+  polePovStandup: 'assets/illustrations/pole-pov-standup-sprite.webp',
   polePovLift: 'assets/illustrations/pole-pov-lift-sprite.webp',
   polePovFree: 'assets/illustrations/pole-pov-free-sprite.webp',
   doms: 'assets/illustrations/doms-anatomy-sprite.webp',
@@ -829,7 +840,7 @@ function triggerSpriteRender(k) {
   if (
     (k === 'poleStrap' || k === 'poleTurnPrep' || k === 'poleTurnPlant' || k === 'carvingArc' ||
      k === 'poleStandup' || k === 'poleLiftBundle' || k === 'poleFree' ||
-     k === 'polePovGrip' || k === 'polePovLift' || k === 'polePovFree') &&
+     k === 'polePovGrip' || k === 'polePovStandup' || k === 'polePovLift' || k === 'polePovFree') &&
     typeof renderPoleGuide === 'function'
   ) renderPoleGuide(0);
   if (k === 'doms' && typeof renderDoms === 'function') renderDoms(0);
