@@ -2,7 +2,7 @@
 
 `SKILL.md` を各 AI プラットフォームに登録すると、スキーの写真や動画を送るだけで **「①足裏の圧 → ②腰の位置 → ③両手の前方フレーム」の3点** に基づいた論理的フォーム診断と、次の1本で試すべき改善ポイントを返してくれます。
 
-Attach or install [`SKILL.md`](SKILL.md) in any AI platform below to get concise, physics-first ski coaching grounded in the 3-point Center of Gravity anchor.
+Attach or install [`SKILL.md`](SKILL.md) in any AI platform below to get concise, science-first ski coaching grounded in the 3-point Center of Gravity anchor.
 
 ---
 
@@ -20,7 +20,7 @@ Attach or install [`SKILL.md`](SKILL.md) in any AI platform below to get concise
 1. Gemini の **Skills（スキル）** ページを開き、新規スキルを作成します。
 2. 以下を入力して保存します。
    - **Name / 名前:** `adult-ski-coach`
-   - **Description / 説明:** `Logical, physics-first ski coach for adult beginners (Japanese and English).`（`SKILL.md` フロントマターの `description` をそのまま貼り付けてもOK）
+   - **Description / 説明:** `Logical, science-first ski coach for adult beginners (Japanese and English).`（`SKILL.md` フロントマターの `description` をそのまま貼り付けてもOK）
    - **Instructions / 指示:** [`SKILL.md`](SKILL.md) の本文を貼り付けます。
 3. スキルを有効化しておくと関連する質問や写真アップロード時に自動で呼び出されます。明示的に呼び出したいときはチャット欄で `@adult-ski-coach` と入力して選択します。
 
@@ -124,9 +124,9 @@ cd skills && zip -r adult-ski-coach.zip adult-ski-coach/SKILL.md
 - **JP:** 「この滑走写真を `adult-ski-coach` の手順（足裏→腰→両手）で診断して、次の1本で意識するポイントを1つだけ教えてください。」
 - **EN:** "Diagnose this ski photo using the 3-point balance anchor (foot sole → hip stack → forward arm frame) and give me just one cue for my next run."
 
-### 物理・理論の質問 / Physics Questions
-- **JP:** 「緩やかな連絡コースで止まらないようにするストックの角度と体重の掛け方を物理で説明してください。」
-- **EN:** "Explain with physics how pole angle `θ` affects thrust on a flat cat-track and when to keep poles upright."
+### 科学・理論の質問 / Science & Theory Questions
+- **JP:** 「緩やかな連絡コースで止まらないようにするストックの角度と体重の掛け方を科学的に説明してください。」
+- **EN:** "Explain the science behind how pole angle `θ` affects thrust on a flat cat-track and when to keep poles upright."
 
 ### 道具・筋肉痛・白馬47 / Gear, Soreness & Hakuba47
 - **JP:** 「身長170cm・靴26.0cmの大人初心者です。レンタルで申告すべきサイズと、翌日の太ももの筋肉痛を防ぐ滑り方・アフターケアをまとめて。」

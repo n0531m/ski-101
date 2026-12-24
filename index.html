@@ -62,42 +62,45 @@
     </div>
   </section>
 
-  <nav class="tab-bar" id="mainTabBar" aria-label="Guide sections">
-    <div class="tab-bar-inner">
-      <button type="button" class="tab-btn active" id="tabBtn1" data-tab="tab1" onclick="switchTab('tab1')">
-        <span class="tab-num">01</span>
-        <span data-ja="基礎・重心" data-en="Basics &amp; Stance">基礎・重心</span>
-      </button>
-      <button type="button" class="tab-btn" id="tabBtn2" data-tab="tab2" onclick="switchTab('tab2')">
-        <span class="tab-num">02</span>
-        <span data-ja="ターン・実践" data-en="Turns &amp; Flats">ターン・実践</span>
-      </button>
-      <button type="button" class="tab-btn" id="tabBtn3" data-tab="tab3" onclick="switchTab('tab3')">
-        <span class="tab-num">03</span>
-        <span data-ja="道具・リフト・転び方" data-en="Gear, Lifts &amp; Falls">道具・リフト・転び方</span>
-      </button>
-      <button type="button" class="tab-btn" id="tabBtn4" data-tab="tab4" onclick="switchTab('tab4')">
-        <span class="tab-num">04</span>
-        <span data-ja="体ケア・安全" data-en="Body Care &amp; Safety">体ケア・安全</span>
-      </button>
-      <button type="button" class="tab-btn" id="tabBtn5" data-tab="tab5" onclick="switchTab('tab5')">
-        <span class="tab-num">05</span>
-        <span data-ja="白馬47攻略" data-en="Hakuba47 Route">白馬47攻略</span>
-      </button>
-      <button type="button" class="tab-btn" id="tabBtn6" data-tab="tab6" onclick="switchTab('tab6')">
-        <span class="tab-num">06</span>
-        <span data-ja="写真フォーム解説" data-en="Form Coach">写真フォーム解説</span>
-      </button>
-    </div>
-  </nav>
+  <div class="nav-bars-dock" id="navBarsDock">
+    <nav class="tab-bar" id="mainTabBar" aria-label="Guide sections">
+      <div class="tab-bar-inner">
+        <button type="button" class="tab-btn active" id="tabBtn1" data-tab="tab1" onclick="switchTab('tab1')">
+          <span class="tab-num">01</span>
+          <span data-ja="基礎・重心" data-en="Basics &amp; Stance">基礎・重心</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn2" data-tab="tab2" onclick="switchTab('tab2')">
+          <span class="tab-num">02</span>
+          <span data-ja="ターン・実践" data-en="Turns &amp; Flats">ターン・実践</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn3" data-tab="tab3" onclick="switchTab('tab3')">
+          <span class="tab-num">03</span>
+          <span data-ja="道具・リフト・転び方" data-en="Gear, Lifts &amp; Falls">道具・リフト・転び方</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn4" data-tab="tab4" onclick="switchTab('tab4')">
+          <span class="tab-num">04</span>
+          <span data-ja="体ケア・安全" data-en="Body Care &amp; Safety">体ケア・安全</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn5" data-tab="tab5" onclick="switchTab('tab5')">
+          <span class="tab-num">05</span>
+          <span data-ja="白馬47攻略" data-en="Hakuba47 Route">白馬47攻略</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtn6" data-tab="tab6" onclick="switchTab('tab6')">
+          <span class="tab-num">06</span>
+          <span data-ja="写真フォーム解説" data-en="Form Coach">写真フォーム解説</span>
+        </button>
+      </div>
+    </nav>
 
-  <main class="workspace-scroll" id="workspaceScroll">
-    <!-- Dynamic Chapter Sub-Nav (scrolls with content so fixed header stays 2 tiers max) -->
+    <!-- Dynamic Chapter Sub-Nav (pinned together with main tabs on mobile & desktop) -->
     <div class="chapter-nav-wrap" id="chapterNavShell">
       <div class="chapter-nav-inner">
         <div class="chapter-subnav" id="chapterSubNav" role="tablist" aria-label="Chapters in this section"></div>
       </div>
     </div>
+  </div>
+
+  <main class="workspace-scroll" id="workspaceScroll">
     <div class="container">
       <!-- ===================== TAB 01: Basics & Stance ===================== -->
     <div id="tab1" class="tab-panel active">
@@ -614,7 +617,7 @@
             <thead>
               <tr>
                 <th data-ja="症状" data-en="Symptom">症状</th>
-                <th data-ja="起きている物理的原因" data-en="Physical Root Cause">起きている物理的原因</th>
+                <th data-ja="起きている原因" data-en="Root Cause">起きている原因</th>
                 <th data-ja="即効の修正アクション" data-en="Immediate Cue">即効の修正アクション</th>
               </tr>
             </thead>

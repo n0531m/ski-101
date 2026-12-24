@@ -64,7 +64,7 @@ function renderCom(dt) {
       readout.innerHTML = `
         <h3>${t('⚠ 滑走中に気づく「内倒の3サイン」→ すぐ直すコツ', '⚠ 3 On-Slope Cues of Inside Lean — Instant Fix')}</h3>
         <ul class="com-check-list">
-          <li><span>👀</span><span>${t('<strong>遠心力への傾き自体は正常・過度な内傾に注意：</strong>ターン中に内側へ傾くのは物理的に自然ですが、腰のくの字が潰れて上半身ごと倒れ込むと景色が急に傾き不安定になります。', '<strong>Balanced lean is normal—watch collapsed angulation:</strong> Inclining into a turn opposes centrifugal force, but collapsing at the hip tilts the horizon excessively and shifts weight off the outside ski.')}</span></li>
+          <li><span>👀</span><span>${t('<strong>遠心力への傾き自体は正常・過度な内傾に注意：</strong>ターン中に内側へ傾くのは遠心力とのつり合いで自然ですが、腰のくの字が潰れて上半身ごと倒れ込むと景色が急に傾き不安定になります。', '<strong>Balanced lean is normal—watch collapsed angulation:</strong> Inclining into a turn opposes centrifugal force, but collapsing at the hip tilts the horizon excessively and shifts weight off the outside ski.')}</span></li>
           <li><span>🧤</span><span>${t('<strong>内側の手だけ雪面へ下がる：</strong>左右の手の高さがズレる。両手を斜面にほぼ水平に揃え、外手も下げすぎない。', '<strong>Inside hand drops low:</strong> Hand heights go uneven—keep both hands level across your forward frame.')}</span></li>
           <li><span>🎿</span><span>${t('<strong>外板のインエッジが抜ける：</strong>内足に重さが偏り、外板（インエッジ）が噛まずに外へ流れて横滑り・転倒しやすい。', '<strong>Outside ski\'s inside edge washes out:</strong> Weight piles onto the inside ski while the outside ski\'s inside edge loses grip and slides out.')}</span></li>
         </ul>`;
@@ -3526,7 +3526,7 @@ function drawCarveSkidPanel(ctx, x0, y0, w, h, driftDeg, phase, particles, dt, i
     ctx.fillStyle = '#142436';
     ctx.font = '700 13.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(t('矢印の物理的意味（ベクトル凡例）', 'Vector Legend'), 615, 322);
+    ctx.fillText(t('矢印の意味（ベクトル凡例）', 'Vector Legend'), 615, 322);
 
     const rows = [
       { col: '#2563A6', label: t('進行方向ベクトル v（重心の移動）', 'Travel Vector v (Skier Path)') },
