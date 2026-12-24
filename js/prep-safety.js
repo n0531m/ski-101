@@ -2077,7 +2077,9 @@ function renderStretchCanvas(dt = 0) {
   );
 }
 
-/* ================= 05B: SKI POLE GUIDE (EXTERNAL + SKIER POV) ================= */
+/* ================= 05B: SKI POLE GUIDE (REALISTIC ILLUSTRATED EXTERNAL + SKIER POV) ================= */
+const poleGuideParticles = [];
+
 function setPoleGuideView(view) {
   state.poleGuideView = view;
   applyDualView('poleGuideViewsGrid', 'poleGuideExtBox', 'poleGuidePovBox', 'poleGuideViewBothBtn', 'poleGuideViewExtBtn', 'poleGuideViewPovBtn', view);
@@ -2092,57 +2094,41 @@ function togglePoleGuidePlay() {
 function jumpPoleGuideStep(idx) {
   state.poleGuideStep = Math.max(0, Math.min(4, idx));
   state.poleGuidePhase = 0;
+  poleGuideParticles.length = 0;
+  const needByStep = [
+    ['poleStrap', 'polePovGrip'],
+    ['poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'polePovGrip'],
+    ['poleStandup', 'polePovGrip'],
+    ['poleLiftBundle', 'polePovLift'],
+    ['poleFree', 'polePovFree']
+  ];
+  if (typeof ensureSprites === 'function') {
+    ensureSprites(needByStep[state.poleGuideStep] || [], 'high');
+  }
   renderPoleGuide(0);
 }
 
-function drawGlovedHandOnly(ctx, x, y, side, opts = {}) {
-  const { tilt = 0, accent = '#158056', openPalm = false } = opts;
+function drawPolePhaseStrip(ctx, W, y, activeIdx, labels) {
+  const segW = 248, gap = 14;
+  const totalW = labels.length * segW + (labels.length - 1) * gap;
+  const startX = (W - totalW) * 0.5;
   ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(side * 0.22 + tilt);
-
-  // Forearm sleeve
-  ctx.strokeStyle = '#1E3A5F';
-  ctx.lineWidth = 28;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(side * 8, 22);
-  ctx.lineTo(side * 66, 122);
-  ctx.stroke();
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 20;
-  ctx.beginPath();
-  ctx.moveTo(side * 8, 22);
-  ctx.lineTo(side * 66, 122);
-  ctx.stroke();
-
-  // Glove body
-  ctx.fillStyle = '#1E293B';
-  ctx.strokeStyle = '#0F172A';
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.roundRect(-24, -18, 48, 38, 13);
-  ctx.fill();
-  ctx.stroke();
-
-  // Thumb
-  ctx.beginPath();
-  ctx.roundRect(side < 0 ? 18 : -34, -8, 16, 18, 7);
-  ctx.fill();
-  ctx.stroke();
-
-  if (openPalm) {
-    // Open fingers silhouette indicating free hand
-    for (let f = -1; f <= 1; f++) {
-      ctx.beginPath();
-      ctx.roundRect(f * 13 - 5, -34, 10, 20, 5);
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-
-  ctx.fillStyle = accent;
-  ctx.fillRect(-15, -6, 30, 5);
+  labels.forEach((lbl, idx) => {
+    const x = startX + idx * (segW + gap);
+    const active = idx === activeIdx;
+    ctx.fillStyle = active ? (idx === 1 ? '#158056' : '#2563A6') : 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = active ? (idx === 1 ? '#0F6A46' : '#1D4E89') : '#CBD5E1';
+    ctx.lineWidth = active ? 2.2 : 1.4;
+    ctx.beginPath();
+    ctx.roundRect(x, y, segW, 34, 17);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = active ? '#FFFFFF' : '#475569';
+    ctx.font = '700 13.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lbl, x + segW * 0.5, y + 17.5);
+  });
   ctx.restore();
 }
 
@@ -2151,6 +2137,15 @@ function renderPoleGuide(dt = 0) {
   if (stepDt > 0) state.poleGuidePhase += stepDt;
   const ph = state.poleGuidePhase;
   const step = state.poleGuideStep || 0;
+
+  // Ensure active mode sprites are queued
+  if (typeof loadSprite === 'function') {
+    if (step === 0) { loadSprite('poleStrap', 'high'); loadSprite('polePovGrip', 'high'); }
+    else if (step === 1) { loadSprite('poleTurnPrep', 'high'); loadSprite('poleTurnPlant', 'high'); loadSprite('carvingArc', 'high'); loadSprite('polePovGrip', 'high'); }
+    else if (step === 2) { loadSprite('poleStandup', 'high'); loadSprite('polePovGrip', 'high'); }
+    else if (step === 3) { loadSprite('poleLiftBundle', 'high'); loadSprite('polePovLift', 'high'); }
+    else { loadSprite('poleFree', 'high'); loadSprite('polePovFree', 'high'); }
+  }
 
   for (let i = 0; i < 5; i++) {
     const b = document.getElementById(`poleGuideStep${i}`);
@@ -2161,8 +2156,8 @@ function renderPoleGuide(dt = 0) {
   if (readout) {
     const msgs = [
       t('<strong>① ストラップは「下から上へ」通して握る：</strong>輪の下から手をくぐらせ、上からストラップごとグリップを握ります。手首で重さを支えられるため軽く握るだけで安定し、転倒時も親指の怪我（スキーヤー母指）を防げます。', '<strong>1. Enter Straps From Below:</strong> Pass your hand up through the loop from underneath, then grip the handle together with the webbing. Your wrist carries the load with a relaxed grip, and releasing in a fall protects your thumb (prevents Skier\'s Thumb).'),
-      t('<strong>② タイミング＆バランスのため（杖ではない）：</strong>両手をお盆の位置（視界の下端）に保つと重心が安定します。ターン切替で手首を軽く返して雪面を「トン」と触れるだけで、次のターンへ入るリズムが自然と整います。', '<strong>2. For Timing &amp; Balance (Not Crutches):</strong> Keeping both hands forward in view stabilizes your balance. A light wrist-flick touch on the snow acts as a metronome to trigger each turn transition smoothly—never lean weight onto the shaft.'),
-      t('<strong>③ 起き上がり＆平地移動の心強い補助：</strong>転んだ後は板を斜面と直角（谷側）に揃え、山側の雪にストックを突いてお尻を板の上へ押し上げます。平地・連絡コースでは斜め後ろへ押して推進力に使えます（詳しくは06C・04章）。', '<strong>3. Helpful for Standing Up &amp; Flats:</strong> After a fall, align skis across the slope and plant poles firmly into uphill snow to lift your hips over your boots. On flat cat-tracks, angle poles backward to push smoothly (see Ch. 06C &amp; 04).'),
+      t('<strong>② タイミング＆バランス（持ち上げ → トン！ → グーンと曲がる）：</strong>板は滑走方向、体は滑走方向〜斜面下向きをキープ。ターン前に谷側のストックを前へ持ち上げ始め、軽く雪面に「トン！」と突いて切替の合図を出し、その後に板を傾けてグーンと曲がります。', '<strong>2. Timing &amp; Balance (Lift → Tap → Carve):</strong> Keep skis aligned with travel and torso facing travel/downhill. Before the turn, lift the downhill pole forward, tap the snow lightly to cue unweighting, and THEN roll onto edges to carve a sweeping arc.'),
+      t('<strong>③ 起き上がり＆平地移動の補助（体の後ろではなく「膝〜ブーツの横」に突く）：</strong>転んだ後は板を斜面と直角に揃え、体の後ろではなく膝〜ブーツの横（前寄り）に2本まとめて垂直に突くとしっかり力が入り、上体を前へ運びながら楽に立ち上がれます（06C・04章参照）。', '<strong>3. Stand-Up &amp; Flats (Plant Beside Knees/Boots, Not Behind Back):</strong> Align skis across the slope and plant both poles firmly beside/in front of your knees and boots—never far behind your back—so you can press straight down and bring your chest over your skis (see Ch. 06C &amp; 04).'),
       t('<strong>④ リフトに乗るときは「ストラップから手を抜き、2本を片手に束ねる」：</strong>待機列の時点で必ずストラップを外しましょう。万一リフトに引っかかっても手を離せば安全で、空いた片手で椅子をしっかり支えられます（詳しくは06B章）。', '<strong>4. On Chairlifts: Straps Off &amp; Bundle in 1 Hand:</strong> Always slip both hands out of the straps before the loading gate and hold both poles together in one hand. This prevents snagging injuries and leaves your other hand free to catch the chair (see Ch. 06B).'),
       t('<strong>⑤ 実は「ストックなし」でも普通に滑れる：</strong>スキーは足裏の重心とエッジ角で曲がり・止まります。初心者が最初にストックに頼りすぎると後傾の原因になることも。慣れるまで手ぶら（ノーストック）で滑る練習もプロ推奨の王道です。', '<strong>5. You Don\'t Even Need Poles to Ski:</strong> Skis turn and stop through foot balance and edging—not poles. Ski schools often start beginners pole-free to avoid leaning on shafts or dropping hands behind hips. Feel free to ski without them on your first runs!')
     ];
@@ -2170,7 +2165,14 @@ function renderPoleGuide(dt = 0) {
     readout.innerHTML = `<p>${msgs[step]}</p>`;
   }
 
-  // ================= EXTERNAL / DIAGRAM CANVAS =================
+  // 3-phase cycle shared by External & POV in Mode 1 (Timing & Balance):
+  // 0.00..0.30 = Phase 0 (Lift pole forward before turn)
+  // 0.30..0.52 = Phase 1 (Light wrist-flick pole plant "Tap!")
+  // 0.52..1.00 = Phase 2 (Deep sweeping carving turn AFTER the pole plant!)
+  const turnCycle = (ph * 0.20) % 1;
+  const turnPhaseIdx = turnCycle < 0.30 ? 0 : turnCycle < 0.52 ? 1 : 2;
+
+  // ================= EXTERNAL / ILLUSTRATED CANVAS =================
   const c = document.getElementById('poleGuideCanvas');
   if (c && state.poleGuideView !== 'pov') {
     const ctx = c.getContext('2d');
@@ -2178,12 +2180,11 @@ function renderPoleGuide(dt = 0) {
     ctx.clearRect(0, 0, W, H);
 
     if (step === 0) {
-      // MODE 0: STRAP ENTRY — SIDE-BY-SIDE OK (UP FROM BELOW) vs NG (DOWN FROM TOP)
+      // MODE 0: REALISTIC CLOSE-UP HANDS — OK (UP FROM BELOW) vs NG (DOWN FROM TOP)
       ctx.fillStyle = '#F8FBFF';
       ctx.fillRect(0, 0, W, H);
 
-      // Left OK Card & Right NG Card
-      const drawCard = (x, y, w, h, borderCol, bgCol) => {
+      const drawPanel = (x, y, w, h, borderCol, bgCol) => {
         ctx.save();
         ctx.fillStyle = bgCol;
         ctx.strokeStyle = borderCol;
@@ -2194,448 +2195,256 @@ function renderPoleGuide(dt = 0) {
         ctx.stroke();
         ctx.restore();
       };
-      drawCard(26, 62, 442, 452, '#158056', '#F2FBF7');
-      drawCard(492, 62, 442, 452, '#DF4A26', '#FFF6F4');
+      drawPanel(22, 62, 448, 454, '#158056', '#F2FBF7');
+      drawPanel(490, 62, 448, 454, '#DF4A26', '#FFF6F4');
 
-      // --- LEFT: CORRECT (UP FROM BELOW) ---
-      const cycle = (ph * 0.42) % 1; // 0..0.45 enter up, 0.45..0.75 grip down, 0.75..1.0 hold
-      const upT = liftSmoothstep(Math.min(1, cycle / 0.45));
-      const downT = cycle < 0.45 ? 0 : liftSmoothstep(Math.min(1, (cycle - 0.45) / 0.28));
+      // Realistic technical illustration of gloved hands & straps
+      const sp = SPRITES.poleStrap;
+      if (spriteReady(sp)) {
+        const pulse = Math.sin(ph * 2.2) * 2.5;
+        ctx.save();
+        ctx.drawImage(sp, 0, 26 + pulse * 0.4, W, H - 10);
+        ctx.restore();
+      }
 
-      const gx = 290, gy = 250; // Grip center
-      // Pole shaft extending downward
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 10;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(gx, gy + 66);
-      ctx.lineTo(gx, 488);
-      ctx.stroke();
-      // Grip handle
-      ctx.fillStyle = '#1E293B';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(gx - 22, gy - 66, 44, 134, 14);
-      ctx.fill();
-      ctx.stroke();
-      // Grip cap
-      ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.roundRect(gx - 26, gy - 72, 52, 22, 8);
-      ctx.fill();
+      // Animated subtle emerald upward entry arrow on Left (OK) & red warning pulse on Right thumb (NG)
+      const arrowBounce = Math.sin(ph * 3.0) * 6;
+      drawArrowCanvas(ctx, 196, 408 + arrowBounce, 246, 304 + arrowBounce, '#158056', 4.6);
+      drawPulseRing(ctx, 290, 224, ph * 1.1, '#158056', 14, 24);
+      drawPulseRing(ctx, 682, 224, ph * 1.35, '#DF4A26', 16, 26);
 
-      // Back half of strap loop (behind hand)
-      ctx.strokeStyle = '#158056';
-      ctx.lineWidth = 11;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(gx - 18, gy - 54);
-      ctx.bezierCurveTo(gx - 128, gy - 64, gx - 146, gy + 56, gx - 20, gy + 30);
-      ctx.stroke();
+      drawPillCanvas(ctx, 246, 92, t('✓ 正解：下から手を通して握る', '✓ Correct: Up From Below, Then Grip'), '#158056', 'center', 16);
+      drawPillCanvas(ctx, 152, 434, t('① 下から上へ手を通す', '1. Pass hand up from below'), '#158056', 'center', 14);
+      drawPillCanvas(ctx, 246, 488, t('② ストラップごと握る → 軽く握れて親指も安全', '2. Grip over strap → relaxed hold & safe thumb'), '#158056', 'center', 14);
 
-      // Animated hand entering UP through bottom of loop then resting onto grip
-      const handX = (gx - 115) + upT * 52 + downT * 56;
-      const handY = (gy + 112) - upT * 136 + downT * 36;
-      const handAng = -0.55 + upT * 0.4 + downT * 0.18;
-
-      ctx.save();
-      ctx.translate(handX, handY);
-      ctx.rotate(handAng);
-      // Forearm
-      ctx.strokeStyle = '#2563A6';
-      ctx.lineWidth = 30;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-12, 16);
-      ctx.lineTo(-96, 86);
-      ctx.stroke();
-      // Glove palm
-      ctx.fillStyle = '#1E293B';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.roundRect(-24, -22, 54, 42, 14);
-      ctx.fill();
-      ctx.stroke();
-      // Thumb resting safely on grip side (not trapped!)
-      ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.roundRect(14, -30, 18, 22, 8);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Front webbing of strap resting cleanly OVER wrist / between palm & grip
-      ctx.strokeStyle = '#10B981';
-      ctx.lineWidth = 9;
-      ctx.beginPath();
-      ctx.moveTo(gx - 18, gy - 44);
-      ctx.quadraticCurveTo(gx - 74, gy - 6, gx - 22, gy + 24);
-      ctx.stroke();
-
-      // Clear green directional arrows: ① UP from below -> ② Grip down
-      drawArrowCanvas(ctx, gx - 118, gy + 96, gx - 88, gy - 12, '#158056', 4.5);
-      drawArrowCanvas(ctx, gx - 64, gy - 32, gx - 22, gy - 4, '#158056', 4.2);
-
-      drawPillCanvas(ctx, 247, 94, t('✓ 正解：下から手を通して握る', '✓ Correct: Up From Below, Then Grip'), '#158056', 'center', 16);
-      drawPillCanvas(ctx, 134, 412, t('① 下から上へ通す', '1. Up from bottom'), '#158056', 'center', 14.5);
-      drawPillCanvas(ctx, 332, 152, t('② ストラップごと握る', '2. Grip over strap'), '#158056', 'center', 14.5);
-      drawPillCanvas(ctx, 247, 480, t('手首が支えてくれる＆親指が安全！', 'Wrist supports weight & thumb stays safe!'), '#158056', 'center', 14.5);
-
-      // --- RIGHT: WRONG (DOWN FROM TOP) ---
-      const wx = 754, wy = 250;
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 10;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(wx, wy + 66);
-      ctx.lineTo(wx, 488);
-      ctx.stroke();
-      ctx.fillStyle = '#1E293B';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(wx - 22, wy - 66, 44, 134, 14);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.roundRect(wx - 26, wy - 72, 52, 22, 8);
-      ctx.fill();
-
-      // Twisted wrong strap loop from top
-      ctx.strokeStyle = '#DF4A26';
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(wx - 18, wy - 54);
-      ctx.bezierCurveTo(wx - 115, wy - 102, wx - 115, wy + 22, wx - 20, wy + 18);
-      ctx.stroke();
-
-      // Hand entering DOWN from above (wrong!)
-      const wob = Math.sin(ph * 4.5) * 4;
-      ctx.save();
-      ctx.translate(wx - 20, wy + 6 + wob);
-      ctx.strokeStyle = '#64748B';
-      ctx.lineWidth = 30;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-16, -6);
-      ctx.lineTo(-104, -76);
-      ctx.stroke();
-      ctx.fillStyle = '#334155';
-      ctx.strokeStyle = '#DF4A26';
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.roundRect(-24, -22, 54, 42, 14);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // Red warning pulse at thumb base pinch point
-      drawPulseRing(ctx, wx - 24, wy - 10, ph * 1.3, '#DF4A26', 14, 24);
-      drawArrowCanvas(ctx, wx - 118, wy - 92, wx - 72, wy - 36, '#DF4A26', 4.5);
-
-      drawPillCanvas(ctx, 713, 94, t('✕ NG：上から手を通す', '✕ Wrong: Down From Above'), '#DF4A26', 'center', 16);
-      drawPillCanvas(ctx, 636, 358, t('親指の付け根に食い込む！', 'Traps & twists thumb base!'), '#DF4A26', 'center', 14.5);
-      drawPillCanvas(ctx, 713, 480, t('転倒時に「スキーヤー母指」の原因に', 'Causes Skier\'s Thumb sprain on falls'), '#DF4A26', 'center', 14.5);
+      drawPillCanvas(ctx, 714, 92, t('✕ NG：上から手を通す', '✕ Wrong: Down From Above'), '#DF4A26', 'center', 16);
+      drawPillCanvas(ctx, 774, 434, t('親指の付け根に食い込む！', 'Twists across thumb joint!'), '#DF4A26', 'center', 14);
+      drawPillCanvas(ctx, 714, 488, t('転倒時に「スキーヤー母指」の原因に', 'Risk of Skier\'s Thumb sprain on falls'), '#DF4A26', 'center', 14);
 
       drawPillCanvas(ctx, 20, 32, t('外から図解（ストラップの通し方）', 'External Diagram (Strap Entry)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
     } else if (step === 1) {
-      // MODE 1: TIMING & BALANCE — SMOOTH S-TURN WITH LIGHT WRIST-FLICK POLE TOUCH
-      drawDraftingSkyAndSnow(ctx, W, H, 180, ph * 110, ph * 14);
+      // MODE 1: 3-PHASE REALISTIC TURN ANIMATION (LIFT -> PLANT "TAP!" -> DEEP SWEEPING CARVE)
+      const scrollSpeed = turnPhaseIdx === 2 ? 175 : 118;
+      drawDraftingSkyAndSnow(ctx, W, H, 376, ph * scrollSpeed, ph * 18);
 
-      const turn = Math.sin(ph * 1.45); // -1 (left) <-> +1 (right)
-      const touchWindow = Math.max(0, 1 - Math.abs(Math.abs(turn) - 0.88) * 6.5);
-      const sx = W * 0.5 + turn * 175;
-      const sy = 365 + Math.cos(ph * 2.9) * 8;
+      const spPrep = SPRITES.poleTurnPrep;
+      const spPlant = SPRITES.poleTurnPlant;
+      const spCarve = SPRITES.carvingArc;
 
-      // S-turn carved ribbon behind skier
+      // Clean sweeping snow track lines matching the skier's carving arc
       ctx.save();
-      ctx.strokeStyle = 'rgba(37,99,166,0.28)';
-      ctx.lineWidth = 42;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      for (let i = 0; i <= 24; i++) {
-        const u = i / 24;
-        const px = W * 0.5 + Math.sin(ph * 1.45 - u * 3.1) * (175 * (1 - u * 0.55));
-        const py = sy + 64 - u * 238;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-      ctx.restore();
-
-      // Forward "tray" hands zone indicator around skier hands
-      const torsoLean = turn * 16;
-      const hip = [sx, sy - 22];
-      const sh = [sx + torsoLean * 0.5, sy - 114];
-      const head = [sh[0] + torsoLean * 0.2, sh[1] - 34];
-      const lHand = [sh[0] - 66, sh[1] + 50 + (turn < 0 ? -touchWindow * 10 : 0)];
-      const rHand = [sh[0] + 66, sh[1] + 50 + (turn > 0 ? -touchWindow * 10 : 0)];
-
-      // Skis angled into turn
-      ctx.save();
-      ctx.strokeStyle = '#1B365D';
-      ctx.lineWidth = 9;
-      ctx.lineCap = 'round';
-      const skiAngle = turn * 0.28;
-      [-26, 26].forEach(dx => {
+      if (turnPhaseIdx < 2) {
+        ctx.strokeStyle = 'rgba(37,99,166,0.28)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([8, 6]);
         ctx.beginPath();
-        ctx.moveTo(sx + dx - Math.sin(skiAngle) * 32, sy + 72);
-        ctx.lineTo(sx + dx + Math.sin(skiAngle) * 48, sy + 18);
+        ctx.moveTo(190, 412);
+        ctx.lineTo(660, 468);
         ctx.stroke();
-      });
+        ctx.setLineDash([]);
+      } else {
+        ctx.strokeStyle = 'rgba(21,128,86,0.45)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(W + 10, 358);
+        ctx.quadraticCurveTo(560, 424, 240, 466);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(37,99,166,0.34)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(W + 10, 336);
+        ctx.quadraticCurveTo(575, 400, 290, 444);
+        ctx.stroke();
+      }
       ctx.restore();
 
-      // Legs & torso (athletic upper-lower separation, shoulders level!)
-      const drawSeg = (a, b, w, col) => {
-        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      };
-      drawSeg(hip, [sx - 24 + turn * 12, sy + 20], 16, '#334155');
-      drawSeg([sx - 24 + turn * 12, sy + 20], [sx - 24, sy + 56], 14, '#1E293B');
-      drawSeg(hip, [sx + 24 + turn * 12, sy + 20], 16, '#1E3A5F');
-      drawSeg([sx + 24 + turn * 12, sy + 20], [sx + 24, sy + 56], 14, '#0F172A');
-      drawSeg(hip, sh, 28, '#2563A6');
-      // Arms held forward steadily
-      drawSeg([sh[0] - 18, sh[1] + 8], lHand, 12, '#1E3A5F');
-      drawSeg([sh[0] + 18, sh[1] + 8], rHand, 12, '#1E3A5F');
-      // Helmet head
-      ctx.fillStyle = '#0F172A';
-      ctx.beginPath(); ctx.arc(head[0], head[1], 21, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#38BDF8';
-      ctx.beginPath(); ctx.roundRect(head[0] - 13, head[1] - 6, 26, 10, 4); ctx.fill();
+      // Compute smooth motion & cross-fade across the 3 realistic keyframes
+      let drawX = 0, drawY = 0;
+      if (turnPhaseIdx === 0) {
+        // Phase 1: Gliding diagonally along travel direction, lifting downhill pole forward-upward
+        const p = liftSmoothstep(turnCycle / 0.30);
+        drawX = -32 + p * 32;
+        drawY = -12 + Math.sin(p * Math.PI) * -5;
+        if (spriteReady(spPrep)) {
+          ctx.drawImage(spPrep, drawX, drawY, W, H);
+        }
+        // Highlight the lifted downhill pole with upward arc cue
+        drawArrowCanvas(ctx, 680 + drawX, 434 + drawY, 712 + drawX, 372 + drawY, '#2563A6', 4.5);
+        drawPulseRing(ctx, 646 + drawX, 206 + drawY, ph * 1.6, '#2563A6', 12, 22);
+        drawPillCanvas(ctx, 764, 214, t('① ストックを持ち上げ始める', '1. Lift downhill pole forward'), '#2563A6', 'center', 15);
+        drawPillCanvas(ctx, 218, 220, t('板は滑走方向・体は斜面下向き', 'Skis on travel line · torso faces downhill'), '#142436', 'center', 14.5, 'rgba(255,255,255,0.94)');
+      } else if (turnPhaseIdx === 1) {
+        // Phase 2: Crisp light pole plant ("Tap!") triggering unweighting & edge transition
+        const p = (turnCycle - 0.30) / 0.22;
+        const blendIn = liftSmoothstep(Math.min(1, p / 0.32));
+        drawY = -12 - Math.sin(p * Math.PI) * 10; // subtle unweighting rise right at pole touch!
+        if (blendIn < 1 && spriteReady(spPrep)) {
+          ctx.save(); ctx.globalAlpha = 1 - blendIn;
+          ctx.drawImage(spPrep, 0, drawY, W, H);
+          ctx.restore();
+        }
+        if (spriteReady(spPlant)) {
+          ctx.save(); ctx.globalAlpha = blendIn;
+          ctx.drawImage(spPlant, 0, drawY, W, H);
+          ctx.restore();
+        }
+        // Crisp emerald ripple ring right where the downhill basket touches snow!
+        const tapX = 566, tapY = 412 + drawY;
+        drawPulseRing(ctx, tapX, tapY, ph * 2.8, '#158056', 12, 32);
+        drawArrowCanvas(ctx, 636, 266 + drawY, 588, 372 + drawY, '#158056', 4.5);
+        drawPillCanvas(ctx, 738, 248, t('② 軽く「トン！」と突く（切替の合図）', '2. Light "Tap!" cues turn switch'), '#158056', 'center', 15.5);
+        drawPillCanvas(ctx, 232, 220, t('体重は預けず、手首だけで軽く触れる', 'Wrist flick only — do not lean weight'), '#158056', 'center', 14.5, 'rgba(255,255,255,0.94)');
+      } else {
+        // Phase 3: AFTER the pole touch -> powerful sweeping carve turn ("グーンと曲がる！")
+        const p = (turnCycle - 0.52) / 0.48;
+        const blendIn = liftSmoothstep(Math.min(1, p / 0.20));
+        const sweep = liftSmoothstep(p);
+        const cxOff = 36 - sweep * 88;
+        const cyOff = -14 + Math.sin(sweep * Math.PI) * 12;
+        const leanRot = (-1.5 - Math.sin(sweep * Math.PI) * 3.5) * Math.PI / 180;
 
-      // Poles: light wrist flick on inside pole at turn switch!
-      const lTip = turn < 0
-        ? [lHand[0] - 26 - touchWindow * 18, lHand[1] + 118 + touchWindow * 18]
-        : [lHand[0] - 46, lHand[1] + 104];
-      const rTip = turn > 0
-        ? [rHand[0] + 26 + touchWindow * 18, rHand[1] + 118 + touchWindow * 18]
-        : [rHand[0] + 46, rHand[1] + 104];
-      drawSeg(lHand, lTip, 4.5, '#0F172A');
-      drawSeg(rHand, rTip, 4.5, '#0F172A');
-      // Baskets
-      [lTip, rTip].forEach(pt => {
-        ctx.fillStyle = '#DF4A26';
-        ctx.beginPath(); ctx.ellipse(pt[0], pt[1] - 10, 10, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-      });
+        if (blendIn < 1 && spriteReady(spPlant)) {
+          ctx.save(); ctx.globalAlpha = 1 - blendIn;
+          ctx.drawImage(spPlant, 0, -12, W, H);
+          ctx.restore();
+        }
+        if (spriteReady(spCarve)) {
+          ctx.save();
+          ctx.globalAlpha = blendIn;
+          ctx.translate(W * 0.5 + cxOff, 420 + cyOff);
+          ctx.rotate(leanRot);
+          ctx.drawImage(spCarve, -W * 0.5, -420, W, H);
+          ctx.restore();
+        }
 
-      // Ripple ring at light pole touch moment!
-      if (touchWindow > 0.25) {
-        const tapPt = turn < 0 ? lTip : rTip;
-        drawPulseRing(ctx, tapPt[0], tapPt[1], ph * 3.2, '#158056', 10, 26);
-        drawPillCanvas(ctx, tapPt[0], tapPt[1] - 32, t('トン！（切替の合図）', 'Tap! (Turn cue)'), '#158056', 'center', 14.5);
+        // Dynamic snow spray particles flying off the carving edge!
+        stepParticles(poleGuideParticles, stepDt, () => {
+          if (poleGuideParticles.length < 48 && Math.random() < 0.78) {
+            poleGuideParticles.push({
+              x: 340 + cxOff + Math.random() * 140,
+              y: 425 + cyOff + Math.random() * 24,
+              vx: -115 - Math.random() * 125,
+              vy: -55 - Math.random() * 90,
+              g: 230, r: 2 + Math.random() * 4, life: 0.9, decay: 1.5,
+              color: '#DCE7F3', stroke: 'rgba(51,65,85,0.38)'
+            });
+          }
+        }, ctx);
+
+        drawPillCanvas(ctx, 250, 148, t('③ その後にグーンと曲がる！', '3. THEN carve deeply through the turn!'), '#158056', 'center', 16.5);
+        drawPillCanvas(ctx, 756, 214, t('上体は斜面下向き・両手は前キープ', 'Torso faces downhill · hands steady'), '#2563A6', 'center', 14.5, 'rgba(255,255,255,0.94)');
       }
 
-      // Level balance line across hands
-      ctx.save();
-      ctx.strokeStyle = 'rgba(21,128,86,0.55)';
-      ctx.lineWidth = 2.2;
-      ctx.setLineDash([6, 5]);
-      ctx.beginPath(); ctx.moveTo(lHand[0] - 22, lHand[1]); ctx.lineTo(rHand[0] + 22, rHand[1]); ctx.stroke();
-      ctx.restore();
-
-      drawPillCanvas(ctx, 20, 32, t('外から（リズム＆バランス）', 'External (Rhythm & Balance)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, W - 20, 32, t('体重はかけない・合図だけ', 'Light tap only — no leaning'), '#158056', 'right', 14.5, 'rgba(255,255,255,0.94)');
-      drawPillCanvas(ctx, W * 0.5, 502, t('両手は前で水平キープ → 手首だけ軽く「トン」で次のターンへ', 'Keep hands level in front → light wrist flick triggers the next turn'), '#2563A6', 'center', 15);
+      drawPillCanvas(ctx, 20, 32, t('外から（ストックワーク → ターン連動）', 'External (Pole Plant → Turn Flow)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
+      drawPolePhaseStrip(ctx, W, H - 46, turnPhaseIdx, [
+        t('① 持ち上げ準備', '1. Lift Pole'),
+        t('② 軽く「トン！」と突く', '2. Light Tap!'),
+        t('③ グーンと曲がる', '3. Deep Carve')
+      ]);
     } else if (step === 2) {
-      // MODE 2: STAND-UP & FLATS — PUSHING UP OFF UPHILL SNOW WITH BOTH POLES
+      // MODE 2: REALISTIC STAND-UP — POLES PLANTED BESIDE KNEES/BOOTS (NOT BEHIND BACK!)
       const cycle = (ph * 0.34) % 1;
-      const riseT = cycle < 0.15 ? 0 : cycle < 0.72 ? liftSmoothstep((cycle - 0.15) / 0.57) : 1;
+      const riseT = cycle < 0.18 ? 0 : cycle < 0.70 ? liftSmoothstep((cycle - 0.18) / 0.52) : 1;
 
-      // Sloped snow backdrop (left = uphill, right = downhill)
       const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#E3F0FC'); sky.addColorStop(0.55, '#F5F9FF'); sky.addColorStop(1, '#DCE7F4');
+      sky.addColorStop(0, '#FFFFFF'); sky.addColorStop(0.55, '#F3F8FD'); sky.addColorStop(1, '#E3EDF8');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-      const slopeY = x => 296 + (x / W) * 140;
-      ctx.fillStyle = '#EEF4FB';
-      ctx.beginPath(); ctx.moveTo(0, slopeY(0)); ctx.lineTo(W, slopeY(W)); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(0, slopeY(0)); ctx.lineTo(W, slopeY(W)); ctx.stroke();
 
-      // Skis parked perpendicular across slope (downhill side of body, won't slide!)
-      const bootX = 540, bootY = slopeY(bootX) - 6;
-      ctx.fillStyle = '#1B365D';
-      ctx.beginPath(); ctx.roundRect(bootX - 36, bootY - 6, 72, 12, 5); ctx.fill();
+      const sp = SPRITES.poleStandup;
+      if (spriteReady(sp)) {
+        // Subtle upward & forward rising motion anchored around the boots/pole tips
+        ctx.save();
+        ctx.translate(540, 440);
+        ctx.rotate(-riseT * 0.065);
+        ctx.scale(1, 1 + riseT * 0.045);
+        ctx.translate(-540 + riseT * 14, -440 - riseT * 18);
+        ctx.drawImage(sp, 0, 0, W, H);
+        ctx.restore();
+      }
 
-      // Skier smoothly pushing hips from uphill seated position UP over boots!
-      const hipX = 434 + riseT * 102;
-      const hipY = (slopeY(434) - 24) - riseT * 84;
-      const shX = hipX + 18 + riseT * 8;
-      const shY = hipY - (74 + riseT * 18);
-      const headX = shX + 10;
-      const headY = shY - 30;
-      const kneeX = 496 + riseT * 52;
-      const kneeY = (slopeY(496) - 46) - riseT * 26;
-
-      // Both poles planted firmly into UPHILL snow behind/beside hip
-      const plantX = 354, plantY = slopeY(plantX);
-      const gripX = 386 + riseT * 58;
-      const gripY = (slopeY(386) - 96) - riseT * 36;
-
-      const drawSeg = (a, b, w, col) => {
-        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      };
-      // Twin planted poles into uphill snow
-      drawSeg([gripX - 6, gripY], [plantX - 8, plantY], 5.5, '#0F172A');
-      drawSeg([gripX + 6, gripY + 4], [plantX + 8, plantY + 2], 5.5, '#334155');
-      ctx.fillStyle = '#DF4A26';
-      ctx.beginPath(); ctx.ellipse(plantX, plantY - 8, 13, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-
-      // Skier body
-      drawSeg([hipX, hipY], [kneeX, kneeY], 18, '#334155');
-      drawSeg([kneeX, kneeY], [bootX, bootY - 4], 15, '#1E293B');
-      drawSeg([hipX, hipY], [shX, shY], 24, '#2563A6');
-      drawSeg([shX, shY + 10], [gripX, gripY], 12, '#1E3A5F');
-      drawSeg([shX + 6, shY + 16], [gripX + 8, gripY + 8], 12, '#0F172A');
-      ctx.fillStyle = '#0F172A';
-      ctx.beginPath(); ctx.arc(headX, headY, 20, 0, Math.PI * 2); ctx.fill();
-
-      // Push-up force arrow
-      drawArrowCanvas(ctx, 412, slopeY(412) - 44, 526, slopeY(526) - 134, '#158056', 5);
-      drawPulseRing(ctx, plantX, plantY, ph * 1.4, '#158056', 10, 22);
+      // Highlight proper pole placement BESIDE knees/boots & upward/forward chest leverage
+      drawPulseRing(ctx, 646, 462, ph * 1.4, '#158056', 12, 26);
+      drawArrowCanvas(ctx, 560, 212 - riseT * 16, 616, 368, '#2563A6', 4.5);
+      drawArrowCanvas(ctx, 356, 344 - riseT * 16, 474, 244 - riseT * 24, '#158056', 5);
 
       drawPillCanvas(ctx, 20, 32, t('外から（起き上がりの支点）', 'External (Stand-Up Leverage)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, 250, slopeY(250) - 52, t('山側の雪に2本まとめて突く', 'Plant both poles into uphill snow'), '#158056', 'center', 15);
-      drawPillCanvas(ctx, 735, slopeY(735) - 62, t('板は斜面と直角に置く', 'Keep skis across slope'), '#2563A6', 'center', 14.5);
-      drawPillCanvas(ctx, W * 0.5, 502, t('ストックをテコにしてお尻を板の上へ（平地移動も両手で後ろへ押すだけ）', 'Use poles as leverage to hoist hips over boots (and push backward on flats)'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 738, 178, t('✓ 膝〜ブーツの横（前寄り）に2本まとめて突く', '✓ Plant poles beside knees/boots (not behind!)'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 224, 214, t('上体を前へ運んで一気に立つ', 'Bring chest forward over boots'), '#2563A6', 'center', 14.5, 'rgba(255,255,255,0.94)');
+      drawPillCanvas(ctx, 742, 476, t('板は斜面と直角に揃える', 'Keep skis across slope'), '#142436', 'center', 14.5, 'rgba(255,255,255,0.94)');
+      drawPillCanvas(ctx, W * 0.5, 512, t('体の後ろだと力が入らない！膝の横〜前寄りに垂直に突いて下へ押します', 'Never reach behind your back—plant vertically beside your knees & press straight down'), '#158056', 'center', 14.5);
     } else if (step === 3) {
-      // MODE 3: CHAIRLIFT — STRAPS OFF & BUNDLE BOTH POLES IN ONE HAND
+      // MODE 3: REALISTIC CHAIRLIFT POLE BUNDLE — STRAPS OFF & BUNDLED IN 1 HAND
       drawDraftingSkyAndSnow(ctx, W, H, 434, 0, 0);
 
-      // Incoming chairlift overhead & seat approaching from left
-      const chairShift = Math.sin(ph * 1.1) * 18;
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(0, 88); ctx.lineTo(W, 88); ctx.stroke();
-      const chX = 248 + chairShift;
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 8;
-      ctx.beginPath(); ctx.moveTo(chX, 88); ctx.lineTo(chX, 276); ctx.stroke();
+      // Subtle approaching chairlift overhead & seat on the left side
+      const chairShift = Math.sin(ph * 1.1) * 16;
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(0, 82); ctx.lineTo(W, 82); ctx.stroke();
+      const chX = 186 + chairShift;
+      ctx.strokeStyle = '#64748B'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(chX, 82); ctx.lineTo(chX, 286); ctx.stroke();
       ctx.fillStyle = '#1E3A5F';
-      ctx.beginPath(); ctx.roundRect(chX - 58, 274, 118, 20, 7); ctx.fill();
-      ctx.fillStyle = '#334155';
-      ctx.beginPath(); ctx.roundRect(chX - 58, 204, 18, 86, 6); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(chX - 52, 284, 108, 18, 6); ctx.fill();
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.roundRect(chX - 52, 218, 16, 82, 5); ctx.fill();
 
-      // Yellow "LOAD HERE" line
-      ctx.fillStyle = '#EAB308';
-      ctx.fillRect(540, 428, 120, 10);
+      // Yellow "LOAD HERE" line under skis
+      ctx.fillStyle = 'rgba(234,179,8,0.82)';
+      ctx.fillRect(360, 446, 260, 9);
 
-      // Skier waiting at load line holding BOTH poles bundled in one hand (straps dangling free!)
-      const sx = 600, sy = 428;
-      const drawSeg = (a, b, w, col) => {
-        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      };
-      // Skis parallel
-      ctx.fillStyle = '#1B365D';
-      ctx.beginPath(); ctx.roundRect(sx - 64, sy - 6, 138, 10, 4); ctx.fill();
-      // Body facing right, looking back toward chair on left
-      drawSeg([sx - 4, sy - 10], [sx + 4, sy - 76], 16, '#1E293B');
-      drawSeg([sx + 4, sy - 76], [sx - 4, sy - 134], 18, '#334155');
-      drawSeg([sx - 4, sy - 134], [sx + 4, sy - 218], 26, '#2563A6');
-      // Free inside hand reaching gently back toward approaching chair
-      drawSeg([sx - 4, sy - 208], [sx - 76, sy - 166], 13, '#158056');
-      ctx.fillStyle = '#158056';
-      ctx.beginPath(); ctx.arc(sx - 80, sy - 164, 12, 0, Math.PI * 2); ctx.fill();
-      // Outside hand holding BOTH poles bundled horizontally!
-      const holdX = sx + 68, holdY = sy - 170;
-      drawSeg([sx + 10, sy - 206], [holdX, holdY], 13, '#1E3A5F');
-      // Two parallel bundled poles (tips clear of snow!)
-      drawSeg([holdX - 42, holdY + 12], [holdX + 148, holdY - 22], 5, '#0F172A');
-      drawSeg([holdX - 40, holdY + 20], [holdX + 150, holdY - 14], 5, '#475569');
-      // Loose dangling straps (clearly NOT around wrist!)
-      const swing = Math.sin(ph * 3.2) * 8;
-      ctx.strokeStyle = '#DF4A26'; ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.moveTo(holdX - 38, holdY + 14);
-      ctx.quadraticCurveTo(holdX - 54 + swing, holdY + 56, holdX - 32 + swing, holdY + 70);
-      ctx.quadraticCurveTo(holdX - 18 + swing, holdY + 52, holdX - 30, holdY + 18);
-      ctx.stroke();
-      // Glove holding bundle
-      ctx.fillStyle = '#0F172A';
-      ctx.beginPath(); ctx.arc(holdX, holdY + 6, 13, 0, Math.PI * 2); ctx.fill();
-      // Head looking back toward chair
-      ctx.fillStyle = '#0F172A';
-      ctx.beginPath(); ctx.arc(sx - 2, sy - 252, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#38BDF8';
-      ctx.beginPath(); ctx.roundRect(sx - 20, sy - 258, 16, 10, 4); ctx.fill();
-
-      drawPulseRing(ctx, holdX, holdY + 6, ph * 1.4, '#158056', 16, 26);
-      drawPillCanvas(ctx, 20, 32, t('外から（リフト乗車時の持ち方）', 'External (Chairlift Pole Hold)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, 764, 178, t('✓ 2本を片手に束ねる', '✓ Bundle both poles in 1 hand'), '#158056', 'center', 15);
-      drawPillCanvas(ctx, 764, 344, t('✓ ストラップは必ず外す！', '✓ Straps OFF wrists!'), '#DF4A26', 'center', 15);
-      drawPillCanvas(ctx, 412, 232, t('空いた手で椅子を支える', 'Free hand catches chair'), '#2563A6', 'center', 14.5);
-      drawPillCanvas(ctx, W * 0.5, 502, t('引っかかり事故を防ぐため、リフト待ちの時点でストラップから手を抜いて束ねます', 'Slip straps off in the lift queue and hold both poles in one hand to prevent snagging'), '#C97A10', 'center', 15);
-    } else {
-      // MODE 4: POLE-FREE SKIING — BALANCED SKIER GLIDING SMOOTHLY WITHOUT POLES
-      drawDraftingSkyAndSnow(ctx, W, H, 180, ph * 105, ph * 12);
-
-      const turn = Math.sin(ph * 1.35);
-      const sx = W * 0.5 + turn * 165;
-      const sy = 365 + Math.cos(ph * 2.7) * 7;
-
-      // Clean carved S-tracks on snow
-      ctx.save();
-      ctx.strokeStyle = 'rgba(21,128,86,0.30)';
-      ctx.lineWidth = 38;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      for (let i = 0; i <= 24; i++) {
-        const u = i / 24;
-        const px = W * 0.5 + Math.sin(ph * 1.35 - u * 3.0) * (165 * (1 - u * 0.55));
-        const py = sy + 64 - u * 238;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      const sp = SPRITES.poleLiftBundle;
+      if (spriteReady(sp)) {
+        const breathe = Math.sin(ph * 2.0) * 2.5;
+        ctx.drawImage(sp, 20, -4 + breathe, W, H);
       }
-      ctx.stroke();
+
+      // Callouts pointing directly to bundled poles, dangling red straps, and open free hand!
+      drawPulseRing(ctx, 464, 272, ph * 1.3, '#158056', 14, 24);
+      drawPulseRing(ctx, 578, 282, ph * 1.5, '#DF4A26', 12, 22);
+      drawPulseRing(ctx, 640, 232, ph * 1.2, '#2563A6', 12, 22);
+
+      drawPillCanvas(ctx, 20, 32, t('外から（リフト乗車時の持ち方）', 'External (Chairlift Pole Hold)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 230, 368, t('✓ 2本を片手に束ねる', '✓ Bundle both poles in 1 hand'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 766, 330, t('✓ ストラップは必ず外して垂らす！', '✓ Straps OFF & hanging free!'), '#DF4A26', 'center', 15);
+      drawPillCanvas(ctx, 774, 196, t('✓ もう片手は空けて椅子を支える', '✓ Free hand ready for chair'), '#2563A6', 'center', 15);
+      drawPillCanvas(ctx, W * 0.5, 512, t('引っかかり事故を防ぐため、リフト待ちの時点でストラップから手を抜いて束ねます', 'Slip straps off in the lift queue and hold both poles in one hand to prevent snagging'), '#C97A10', 'center', 14.5);
+    } else {
+      // MODE 4: REALISTIC POLE-FREE SKIER — BALANCED CARVING WITHOUT POLES
+      drawDraftingSkyAndSnow(ctx, W, H, 378, ph * 135, ph * 15);
+
+      const bob = Math.sin(ph * 2.8) * 5;
+      const sway = Math.sin(ph * 1.4) * 28;
+      // Clean emerald carved track behind skier
+      ctx.save();
+      ctx.strokeStyle = 'rgba(21,128,86,0.34)'; ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(0, 366); ctx.quadraticCurveTo(220, 412, 400 + sway, 444 + bob * 0.4); ctx.stroke();
+      ctx.strokeStyle = 'rgba(37,99,166,0.28)'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(0, 384); ctx.quadraticCurveTo(210, 434, 376 + sway, 464 + bob * 0.4); ctx.stroke();
       ctx.restore();
 
-      const hip = [sx, sy - 22];
-      const sh = [sx + turn * 8, sy - 114];
-      const head = [sh[0] + turn * 3, sh[1] - 34];
-      const lHand = [sh[0] - 62, sh[1] + 46];
-      const rHand = [sh[0] + 62, sh[1] + 46];
+      const sp = SPRITES.poleFree;
+      if (spriteReady(sp)) {
+        ctx.save();
+        ctx.translate(W * 0.5 + sway, 420);
+        ctx.rotate(Math.sin(ph * 1.4) * 0.03);
+        ctx.drawImage(sp, -W * 0.5, -420 + bob * 0.5, W, H);
+        ctx.restore();
+      }
 
-      const drawSeg = (a, b, w, col) => {
-        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      };
-      // Skis carving cleanly
-      ctx.strokeStyle = '#158056'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-      const skiAng = turn * 0.28;
-      [-26, 26].forEach(dx => {
-        ctx.beginPath();
-        ctx.moveTo(sx + dx - Math.sin(skiAng) * 32, sy + 72);
-        ctx.lineTo(sx + dx + Math.sin(skiAng) * 48, sy + 18);
-        ctx.stroke();
-      });
-      drawSeg(hip, [sx - 24 + turn * 10, sy + 20], 16, '#334155');
-      drawSeg([sx - 24 + turn * 10, sy + 20], [sx - 24, sy + 56], 14, '#1E293B');
-      drawSeg(hip, [sx + 24 + turn * 10, sy + 20], 16, '#1E3A5F');
-      drawSeg([sx + 24 + turn * 10, sy + 20], [sx + 24, sy + 56], 14, '#0F172A');
-      drawSeg(hip, sh, 28, '#158056');
-      // Empty hands held lightly forward ("invisible tray")
-      drawSeg([sh[0] - 18, sh[1] + 8], lHand, 12, '#1E3A5F');
-      drawSeg([sh[0] + 18, sh[1] + 8], rHand, 12, '#1E3A5F');
-      [lHand, rHand].forEach(pt => {
-        ctx.fillStyle = '#0F172A';
-        ctx.beginPath(); ctx.arc(pt[0], pt[1], 11, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.fillStyle = '#0F172A';
-      ctx.beginPath(); ctx.arc(head[0], head[1], 21, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#38BDF8';
-      ctx.beginPath(); ctx.roundRect(head[0] - 13, head[1] - 6, 26, 10, 4); ctx.fill();
-
-      // Vertical emerald plumb line from hip straight to boots
-      drawArrowCanvas(ctx, hip[0], hip[1], sx, sy + 52, '#158056', 4, true);
+      // Vertical emerald balance line showing midfoot control without poles
+      const cx = 486 + sway;
+      drawArrowCanvas(ctx, cx, 266 + bob * 0.5, cx, 436, '#158056', 4.2, true);
+      drawPulseRing(ctx, 616 + sway, 240 + bob * 0.5, ph * 1.2, '#158056', 14, 24);
 
       drawPillCanvas(ctx, 20, 32, t('外から（ノーストック滑走）', 'External (Pole-Free Skiing)'), '#142436', 'left', 15.5, 'rgba(255,255,255,0.95)');
       drawPillCanvas(ctx, W - 20, 32, t('✓ ストックなしでも自在に曲がれる', '✓ Full control without poles'), '#158056', 'right', 14.5, 'rgba(255,255,255,0.94)');
-      drawPillCanvas(ctx, W * 0.5, 502, t('曲がる・止まるのは「足と重心」！初日に手ぶらで練習するのも王道です', 'Balance & edging steer your skis—pole-free practice on Day 1 is a classic pro drill!'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 760, 214, t('両手は軽く前でバランス', 'Empty hands held forward'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 224, 250, t('重心は足裏中央へ', 'Balance over midfoot'), '#2563A6', 'center', 15);
+      drawPillCanvas(ctx, W * 0.5, 512, t('曲がる・止まるのは「足と重心」！初日に手ぶらで練習するのも王道です', 'Balance & edging steer your skis—pole-free practice on Day 1 is a classic pro drill!'), '#158056', 'center', 14.5);
     }
   }
 
-  // ================= SKIER POV CANVAS =================
+  // ================= SKIER POV CANVAS (REALISTIC HANDS + STRAIGHT SLOPE) =================
   const p = document.getElementById('poleGuidePovCanvas');
   if (p && state.poleGuideView !== 'ext') {
     const ctx = p.getContext('2d');
@@ -2643,139 +2452,180 @@ function renderPoleGuide(dt = 0) {
     ctx.clearRect(0, 0, W, H);
 
     if (step === 0) {
-      // POV 0: LOOKING AT YOUR OWN GLOVED HANDS WITH PROPER UNDER-LOOP STRAP GRIP
+      // POV 0: REALISTIC GLOVED HANDS HOLDING POLE STRAPS PROPERLY FROM BELOW
       drawPovWorld(ctx, W, H, { horizonY: 174, vpX: W * 0.5, roll: 0, curve: 0, flowDist: 0, isFlat: true });
       drawComPovSki(ctx, { baseX: 374, tipX: 416, baseY: H + 8, tipY: 326, highlightColor: 'rgba(21,128,86,0.32)', isLeft: true });
       drawComPovSki(ctx, { baseX: 586, tipX: 544, baseY: H + 8, tipY: 326, highlightColor: 'rgba(21,128,86,0.32)', isLeft: false });
 
-      const relax = Math.sin(ph * 2.4) * 4;
-      // Draw both hands holding poles with green strap cleanly wrapping from UNDER palm
-      [-1, 1].forEach(side => {
-        const hx = side < 0 ? 226 : 734;
-        const hy = 398 + relax;
-        drawComPovHand(ctx, hx, hy, side, { warning: false });
-        // Highlight visible green strap cradling wrist/palm from below
-        ctx.save();
-        ctx.strokeStyle = '#10B981';
-        ctx.lineWidth = 7;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(hx - side * 8, hy - 22);
-        ctx.quadraticCurveTo(hx + side * 34, hy + 2, hx + side * 18, hy + 28);
-        ctx.stroke();
-        ctx.restore();
-      });
+      const sp = SPRITES.polePovGrip;
+      const relax = Math.sin(ph * 2.2) * 4;
+      if (spriteReady(sp)) {
+        ctx.drawImage(sp, 0, 12 + relax, W, H);
+      }
 
       drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（正しい握り）', 'Skier POV (Proper Grip)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, W * 0.5, 250, t('✓ ストラップが手のひらを下から支える → 軽く握るだけでOK', '✓ Strap cradles palm from below → relaxed light grip'), '#158056', 'center', 15);
-      drawPillCanvas(ctx, 226, 336, t('下から通して握る', 'Up from underneath'), '#158056', 'center', 14);
-      drawPillCanvas(ctx, 734, 336, t('親指が自由に動く', 'Thumb stays free'), '#158056', 'center', 14);
+      drawPillCanvas(ctx, W * 0.5, 118, t('✓ ストラップが手のひらを下から支える → 軽く握るだけでOK', '✓ Strap cradles palm from below → relaxed light grip'), '#158056', 'center', 15);
+      drawPillCanvas(ctx, 236, 224, t('下から通して握る', 'Up from underneath'), '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 724, 224, t('親指が自由で安全', 'Thumb stays free'), '#158056', 'center', 14.5);
     } else if (step === 1) {
-      // POV 1: TIMING & BALANCE — HANDS IN FORWARD FRAME + LIGHT WRIST-FLICK TOUCH
-      const turn = Math.sin(ph * 1.45);
-      const touchWindow = Math.max(0, 1 - Math.abs(Math.abs(turn) - 0.88) * 6.5);
-      const bob = Math.cos(ph * 2.9) * 3;
-      drawPovWorld(ctx, W, H, { horizonY: 168 + bob * 0.4, vpX: W * 0.5, roll: 0, curve: 0, flowDist: ph * 2.8 });
+      // POV 1: SYNCHRONIZED 3-PHASE POLE PLANT -> DEEP CARVE ON STRAIGHT SLOPE
+      const bob = Math.cos(ph * 2.6) * 2.5;
+      const horizonY = 168 + bob * 0.4;
+      const { proj } = drawPovWorld(ctx, W, H, {
+        horizonY,
+        vpX: W * 0.5,
+        roll: 0,
+        curve: 0,
+        flowDist: ph * (turnPhaseIdx === 2 ? 3.2 : 2.2)
+      });
 
-      // Skis gently tracking turns
-      const tipShift = turn * 28;
-      drawComPovSki(ctx, { baseX: 374, tipX: 416 + tipShift, baseY: H + 8, tipY: 322, highlightColor: 'rgba(21,128,86,0.42)', isLeft: true });
-      drawComPovSki(ctx, { baseX: 586, tipX: 544 + tipShift, baseY: H + 8, tipY: 322, highlightColor: 'rgba(21,128,86,0.42)', isLeft: false });
+      // Phase-driven ski tip yaw & carved rail tracks on the STRAIGHT slope!
+      let tipShift = 18; // Phase 0: gliding slightly right
+      let carveAmt = 0;
+      if (turnPhaseIdx === 0) {
+        tipShift = 22;
+      } else if (turnPhaseIdx === 1) {
+        const p1 = liftSmoothstep((turnCycle - 0.30) / 0.22);
+        tipShift = 22 - p1 * 26;
+      } else {
+        const p2 = liftSmoothstep((turnCycle - 0.52) / 0.48);
+        carveAmt = Math.sin(p2 * Math.PI);
+        tipShift = -4 - carveAmt * 42;
+      }
 
-      // Forward "tray" zones
-      ctx.save();
-      ctx.strokeStyle = 'rgba(21,128,86,0.5)';
-      ctx.lineWidth = 2.2;
-      ctx.setLineDash([7, 5]);
-      ctx.beginPath(); ctx.arc(178, 424, 46, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(782, 424, 46, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-
-      // Subtle wrist-flick pole tap on the inside side at turn switch!
-      const flickL = turn < 0 ? touchWindow : 0;
-      const flickR = turn > 0 ? touchWindow : 0;
-      drawComPovHand(ctx, 178 + flickL * 18, 424 - flickL * 16 + bob, -1, { tilt: flickL * 0.34, warning: false });
-      drawComPovHand(ctx, 782 - flickR * 18, 424 - flickR * 16 + bob, 1, { tilt: -flickR * 0.34, warning: false });
-
-      if (touchWindow > 0.25) {
-        const tapX = turn < 0 ? 278 : 682;
-        const tapY = 336;
-        // Brief visible pole shaft flicking out to tap snow ahead-side
+      // Draw projected carved rail arcs sweeping left ONLY during Phase 3 ("その後にグーンと曲がる！")
+      if (carveAmt > 0.05) {
+        const slopeH = H - horizonY + 64;
+        const z0 = (slopeH * 0.66) / (322 - horizonY);
+        const sAtTip = 410 / z0;
+        const xL0 = (-68 + tipShift) / sAtTip;
+        const xR0 = (68 + tipShift) / sAtTip;
+        const xMid = (xL0 + xR0) * 0.5;
+        const rEff = 3.8 / Math.max(0.15, carveAmt);
+        const sampleArc = (xStart) => {
+          const pts = [];
+          const cxW = xMid - rEff;
+          const rSki = Math.max(0.6, rEff + (xStart - xMid));
+          for (let s = 0; s <= 28; s++) {
+            const u = (s / 28) * 8.0;
+            const ang = u / rEff;
+            if (ang > Math.PI * 0.46) break;
+            const xw = cxW + rSki * Math.cos(ang);
+            const zw = z0 + rSki * Math.sin(ang);
+            if (Math.abs(xw) > 1.38 || zw > 13.5) break;
+            pts.push(proj(xw, zw));
+          }
+          return pts;
+        };
+        const rL = sampleArc(xL0);
+        const rR = sampleArc(xR0);
         ctx.save();
-        ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(turn < 0 ? 196 : 764, 408);
-        ctx.lineTo(tapX, tapY);
-        ctx.stroke();
-        ctx.fillStyle = '#DF4A26';
-        ctx.beginPath(); ctx.ellipse(tapX, tapY, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+        if (rL.length > 1 && rR.length > 1) {
+          ctx.fillStyle = 'rgba(21,128,86,0.11)';
+          ctx.beginPath();
+          rL.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          for (let i = rR.length - 1; i >= 0; i--) ctx.lineTo(rR[i].x, rR[i].y);
+          ctx.closePath();
+          ctx.fill();
+        }
+        [[rL, '#2563A6', 3.4], [rR, '#158056', 4.6]].forEach(([pts, col, lw]) => {
+          if (pts.length < 2) return;
+          ctx.strokeStyle = col; ctx.globalAlpha = 0.75; ctx.lineWidth = lw; ctx.lineCap = 'round';
+          ctx.beginPath();
+          pts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          ctx.stroke();
+        });
         ctx.restore();
-        drawPulseRing(ctx, tapX, tapY, ph * 3.4, '#158056', 10, 26);
-        drawPillCanvas(ctx, tapX, tapY - 30, t('トン！→ ターン切替', 'Tap! → Switch turn'), '#158056', 'center', 14.5);
+      }
+
+      drawComPovSki(ctx, { baseX: 374, tipX: 416 + tipShift, baseY: H + 8, tipY: 322, highlightColor: turnPhaseIdx === 2 ? 'rgba(21,128,86,0.58)' : 'rgba(37,99,166,0.36)', isLeft: true });
+      drawComPovSki(ctx, { baseX: 586, tipX: 544 + tipShift, baseY: H + 8, tipY: 322, highlightColor: turnPhaseIdx === 2 ? 'rgba(21,128,86,0.58)' : 'rgba(37,99,166,0.36)', isLeft: false });
+
+      // Realistic POV hands: split left half & right half of polePovGrip so left hand visibly lifts (Phase 1) & flicks forward (Phase 2)!
+      const sp = SPRITES.polePovGrip;
+      let leftLiftY = 0, leftShiftX = 0;
+      if (turnPhaseIdx === 0) {
+        const p0 = liftSmoothstep(turnCycle / 0.30);
+        leftLiftY = -26 * p0;
+        leftShiftX = 14 * p0;
+      } else if (turnPhaseIdx === 1) {
+        const p1 = liftSmoothstep((turnCycle - 0.30) / 0.22);
+        leftLiftY = -26 + p1 * 32;
+        leftShiftX = 14 + p1 * 18;
+      }
+      if (spriteReady(sp)) {
+        // Left hand (cropped left half of sprite, animated independently!)
+        ctx.save();
+        ctx.drawImage(sp, 0, 0, sp.width * 0.5, sp.height, leftShiftX, 34 + leftLiftY + bob, W * 0.5, H);
+        // Right hand (cropped right half, stays calm & steady!)
+        ctx.drawImage(sp, sp.width * 0.5, 0, sp.width * 0.5, sp.height, W * 0.5, 34 + bob, W * 0.5, H);
+        ctx.restore();
+      }
+
+      // Phase-specific snow cues in Skier POV
+      if (turnPhaseIdx === 0) {
+        drawArrowCanvas(ctx, 240, 348, 266, 286, '#2563A6', 4.4);
+        drawPillCanvas(ctx, W * 0.5, 118, t('① ターン前：内側のストックを持ち上げ始める', '1. Before turn: lift inside pole forward'), '#2563A6', 'center', 15);
+      } else if (turnPhaseIdx === 1) {
+        const tapX = 294, tapY = 304;
+        ctx.save();
+        ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(270, 356); ctx.lineTo(tapX, tapY); ctx.stroke();
+        ctx.fillStyle = '#DF4A26';
+        ctx.beginPath(); ctx.ellipse(tapX, tapY, 10, 3.8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        drawPulseRing(ctx, tapX, tapY, ph * 3.0, '#158056', 10, 28);
+        drawPillCanvas(ctx, tapX + 20, tapY - 32, t('② トン！（切替の合図）', '2. Tap! (Switch cue)'), '#158056', 'center', 15);
+        drawPillCanvas(ctx, W * 0.5, 118, t('② 手首だけ軽く「トン！」と雪面へ触れる', '2. Light wrist flick taps the snow ahead'), '#158056', 'center', 15);
+      } else {
+        drawPillCanvas(ctx, W * 0.5, 118, t('③ その後にグーンと曲がる！（両手は視界内で水平キープ）', '3. THEN carve smoothly! (Keep both hands level in view)'), '#158056', 'center', 15);
       }
 
       drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（タイミング＆バランス）', 'Skier POV (Timing & Balance)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, W * 0.5, 118, t('両手を視界の下端にキープ → 軽く「トン」でリズム取り', 'Keep both hands in lower view → light tap sets turn rhythm'), '#158056', 'center', 15);
     } else if (step === 2) {
-      // POV 2: RISING SMOOTHLY FROM SEATED TO STANDING USING POLES PLANTED IN UPHILL SNOW
+      // POV 2: RISING SMOOTHLY WITH REALISTIC HANDS PRESSING FORWARD BESIDE KNEES/BOOTS
       const cycle = (ph * 0.34) % 1;
-      const riseT = cycle < 0.15 ? 0 : cycle < 0.72 ? liftSmoothstep((cycle - 0.15) / 0.57) : 1;
+      const riseT = cycle < 0.18 ? 0 : cycle < 0.70 ? liftSmoothstep((cycle - 0.18) / 0.52) : 1;
       const horizonY = 128 + riseT * 46;
-      const roll = (1 - riseT) * 0.14;
+      const roll = (1 - riseT) * 0.10;
       drawPovWorld(ctx, W, H, { horizonY, vpX: W * 0.5, roll, curve: 0, flowDist: 0, isFlat: false });
 
-      // Skis across view coming neatly underfoot as you stand
-      drawComPovSki(ctx, { baseX: 374, tipX: 416, baseY: H + 8, tipY: 386 - riseT * 60, highlightColor: 'rgba(21,128,86,0.4)', isLeft: true });
-      drawComPovSki(ctx, { baseX: 586, tipX: 544, baseY: H + 8, tipY: 386 - riseT * 60, highlightColor: 'rgba(21,128,86,0.4)', isLeft: false });
+      drawComPovSki(ctx, { baseX: 374, tipX: 416, baseY: H + 8, tipY: 386 - riseT * 60, highlightColor: 'rgba(21,128,86,0.42)', isLeft: true });
+      drawComPovSki(ctx, { baseX: 586, tipX: 544, baseY: H + 8, tipY: 386 - riseT * 60, highlightColor: 'rgba(21,128,86,0.42)', isLeft: false });
 
-      // Both poles planted into uphill snow on left pushing body upward
-      const pushY = 390 + riseT * 52;
-      drawComPovHand(ctx, 186, pushY, -1, { tilt: -0.15, warning: false });
-      drawComPovHand(ctx, 248, pushY + 12, -1, { tilt: -0.05, warning: false });
-      drawArrowCanvas(ctx, 480, 340 - riseT * 40, 480, 246 - riseT * 40, '#158056', 5);
+      // Realistic hands pressing down forward beside boots to lift torso smoothly up
+      const sp = SPRITES.polePovGrip;
+      if (spriteReady(sp)) {
+        ctx.drawImage(sp, 0, 26 + riseT * 36, W, H);
+      }
+      drawArrowCanvas(ctx, 480, 324 - riseT * 34, 480, 232 - riseT * 34, '#158056', 5);
 
       drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（起き上がり）', 'Skier POV (Standing Up)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.95)');
       drawPillCanvas(ctx, W * 0.5, 118, riseT > 0.72
         ? t('✓ 板の真上へスムーズに起き上がり完了！', '✓ Standing smoothly centered over skis!')
-        : t('山側に2本まとめて突いて腰を前・上へ押し上げる', 'Plant both poles uphill & push hips forward/up'), '#158056', 'center', 15);
+        : t('体の前寄り（膝・ブーツ横）に突いて真っ直ぐ押し上げる', 'Plant forward beside knees/boots & press straight up'), '#158056', 'center', 15);
     } else if (step === 3) {
-      // POV 3: CHAIRLIFT — STRAPS OFF, BOTH POLES BUNDLED IN LEFT HAND, RIGHT HAND FREE
+      // POV 3: REALISTIC CHAIRLIFT HANDS — BUNDLED POLES WITH LOOSE RED STRAPS + OPEN RIGHT HAND
       drawPovWorld(ctx, W, H, { horizonY: 176, vpX: W * 0.5, roll: 0, curve: 0, flowDist: 0, isFlat: true });
 
-      // Yellow Load Here line on snow ahead
       ctx.fillStyle = 'rgba(234,179,8,0.85)';
-      ctx.fillRect(280, 336, 400, 12);
-      drawPillCanvas(ctx, W * 0.5, 314, t('乗車位置ライン', 'LOAD HERE LINE'), '#854D0E', 'center', 14, 'rgba(254,249,195,0.95)');
+      ctx.fillRect(280, 318, 400, 12);
+      drawPillCanvas(ctx, W * 0.5, 296, t('乗車位置ライン', 'LOAD HERE LINE'), '#854D0E', 'center', 14, 'rgba(254,249,195,0.95)');
 
       drawComPovSki(ctx, { baseX: 374, tipX: 416, baseY: H + 8, tipY: 348, highlightColor: 'rgba(21,128,86,0.35)', isLeft: true });
       drawComPovSki(ctx, { baseX: 586, tipX: 544, baseY: H + 8, tipY: 348, highlightColor: 'rgba(21,128,86,0.35)', isLeft: false });
 
-      // Left hand holding BOTH poles bundled diagonally + dangling straps visibly OFF wrist!
-      const bx = 216, by = 422;
-      ctx.save();
-      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(bx - 120, by + 44); ctx.lineTo(bx + 150, by - 58); ctx.stroke();
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 6.5;
-      ctx.beginPath(); ctx.moveTo(bx - 114, by + 56); ctx.lineTo(bx + 156, by - 46); ctx.stroke();
-      // Loose straps swinging underneath
-      const sw = Math.sin(ph * 3.0) * 8;
-      ctx.strokeStyle = '#DF4A26'; ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(bx - 42, by + 18);
-      ctx.quadraticCurveTo(bx - 52 + sw, by + 76, bx - 22 + sw, by + 84);
-      ctx.quadraticCurveTo(bx - 8 + sw, by + 62, bx - 26, by + 16);
-      ctx.stroke();
-      ctx.restore();
-      drawGlovedHandOnly(ctx, bx, by, -1, { accent: '#158056' });
-
-      // Right hand completely FREE & OPEN to catch the chair!
-      drawGlovedHandOnly(ctx, 764, 412 + Math.sin(ph * 2.2) * 5, 1, { accent: '#2563A6', openPalm: true });
+      const sp = SPRITES.polePovLift;
+      const sway = Math.sin(ph * 2.1) * 4;
+      if (spriteReady(sp)) {
+        ctx.drawImage(sp, 0, 14 + sway, W, H);
+      }
 
       drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（リフト待機）', 'Skier POV (Lift Queue)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.95)');
-      drawPillCanvas(ctx, 232, 344, t('✓ ストラップを外して2本まとめ持ち', '✓ Straps off & 2 poles bundled'), '#158056', 'center', 14.5);
-      drawPillCanvas(ctx, 758, 336, t('✓ もう片手は空けて椅子を支える', '✓ Free hand ready for chair'), '#2563A6', 'center', 14.5);
+      drawPillCanvas(ctx, 310, 86, t('✓ ストラップを外して2本まとめ持ち', '✓ Straps off & 2 poles bundled'), '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 742, 236, t('✓ もう片手は空けて椅子を支える', '✓ Free hand ready for chair'), '#2563A6', 'center', 14.5);
     } else {
-      // POV 4: POLE-FREE SKIING — EMPTY GLOVED HANDS HELD CALMLY IN VIEW!
+      // POV 4: REALISTIC EMPTY GLOVED HANDS — POLE-FREE SKIING
       const turn = Math.sin(ph * 1.35);
       const bob = Math.cos(ph * 2.7) * 3;
       drawPovWorld(ctx, W, H, { horizonY: 168 + bob * 0.4, vpX: W * 0.5, roll: 0, curve: 0, flowDist: ph * 2.6 });
@@ -2784,16 +2634,18 @@ function renderPoleGuide(dt = 0) {
       drawComPovSki(ctx, { baseX: 374, tipX: 416 + tipShift, baseY: H + 8, tipY: 322, highlightColor: 'rgba(21,128,86,0.45)', isLeft: true });
       drawComPovSki(ctx, { baseX: 586, tipX: 544 + tipShift, baseY: H + 8, tipY: 322, highlightColor: 'rgba(21,128,86,0.45)', isLeft: false });
 
-      // Empty gloved hands held calmly in the forward frame (NO poles!)
-      drawGlovedHandOnly(ctx, 184, 424 + bob, -1, { accent: '#158056' });
-      drawGlovedHandOnly(ctx, 776, 424 + bob, 1, { accent: '#158056' });
+      const sp = SPRITES.polePovFree;
+      if (spriteReady(sp)) {
+        ctx.drawImage(sp, 0, 22 + bob, W, H);
+      }
 
       drawPillCanvas(ctx, 20, 32, t('スキーヤー目線（ノーストック）', 'Skier POV (Pole-Free)'), '#2563A6', 'left', 15.5, 'rgba(255,255,255,0.95)');
       drawPillCanvas(ctx, W * 0.5, 118, t('✓ 手ぶらでもOK！視界と足裏の感覚に集中できる', '✓ Totally fine pole-free! Focus purely on balance & feet'), '#158056', 'center', 15);
-      drawPillCanvas(ctx, 198, 356, t('手は「お盆位置」に軽く置くだけ', 'Rest empty hands forward'), '#158056', 'center', 14);
+      drawPillCanvas(ctx, 236, 250, t('手は「お盆位置」に軽く置くだけ', 'Rest empty hands forward'), '#158056', 'center', 14.5);
     }
   }
 }
+
 
 
 

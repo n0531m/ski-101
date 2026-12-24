@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ski101-offline-v4';
+const CACHE_NAME = 'ski101-offline-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,15 @@ const CORE_ASSETS = [
   './assets/illustrations/carving-arc-sprite.webp',
   './assets/illustrations/pole-flat-sprite.webp',
   './assets/illustrations/pole-flat-reach-sprite.webp',
+  './assets/illustrations/pole-strap-sprite.webp',
+  './assets/illustrations/pole-turn-prep-sprite.webp',
+  './assets/illustrations/pole-turn-plant-sprite.webp',
+  './assets/illustrations/pole-standup-sprite.webp',
+  './assets/illustrations/pole-lift-bundle-sprite.webp',
+  './assets/illustrations/pole-free-sprite.webp',
+  './assets/illustrations/pole-pov-grip-sprite.webp',
+  './assets/illustrations/pole-pov-lift-sprite.webp',
+  './assets/illustrations/pole-pov-free-sprite.webp',
   './assets/illustrations/doms-anatomy-sprite.webp',
   './assets/illustrations/hakuba47-map.webp'
 ];

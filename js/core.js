@@ -175,6 +175,8 @@ const CANVAS_SPRITES = {
   carveCanvas: ['carvingArc'],
   turnCanvas: ['comBackseat', 'comIdeal'],
   poleCanvas: ['poleFlat', 'poleReach'],
+  poleGuideCanvas: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree'],
+  poleGuidePovCanvas: ['polePovGrip', 'polePovLift', 'polePovFree'],
   domsCanvas: ['doms'],
   hakubaCanvas: ['hakuba']
 };
@@ -184,6 +186,7 @@ const CHAPTER_SPRITES = {
   ch02: ['carvingArc'],
   ch03: ['comBackseat', 'comIdeal'],
   ch04: ['poleFlat', 'poleReach'],
+  ch05b: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree', 'polePovGrip', 'polePovLift', 'polePovFree'],
   ch07: ['doms'],
   ch08: ['hakuba'],
   ch09: ['comBackseat']
@@ -797,6 +800,15 @@ const SPRITE_URLS = {
   carvingArc: 'assets/illustrations/carving-arc-sprite.webp',
   poleFlat: 'assets/illustrations/pole-flat-sprite.webp',
   poleReach: 'assets/illustrations/pole-flat-reach-sprite.webp',
+  poleStrap: 'assets/illustrations/pole-strap-sprite.webp',
+  poleTurnPrep: 'assets/illustrations/pole-turn-prep-sprite.webp',
+  poleTurnPlant: 'assets/illustrations/pole-turn-plant-sprite.webp',
+  poleStandup: 'assets/illustrations/pole-standup-sprite.webp',
+  poleLiftBundle: 'assets/illustrations/pole-lift-bundle-sprite.webp',
+  poleFree: 'assets/illustrations/pole-free-sprite.webp',
+  polePovGrip: 'assets/illustrations/pole-pov-grip-sprite.webp',
+  polePovLift: 'assets/illustrations/pole-pov-lift-sprite.webp',
+  polePovFree: 'assets/illustrations/pole-pov-free-sprite.webp',
   doms: 'assets/illustrations/doms-anatomy-sprite.webp',
   hakuba: 'assets/illustrations/hakuba47-map.webp'
 };
@@ -814,6 +826,12 @@ function triggerSpriteRender(k) {
   if (k === 'wedgeTop' && typeof renderWedge === 'function') renderWedge(0);
   if (k === 'carvingArc' && typeof renderCarve === 'function') renderCarve(0);
   if ((k === 'poleFlat' || k === 'poleReach') && typeof renderPole === 'function') renderPole(0);
+  if (
+    (k === 'poleStrap' || k === 'poleTurnPrep' || k === 'poleTurnPlant' || k === 'carvingArc' ||
+     k === 'poleStandup' || k === 'poleLiftBundle' || k === 'poleFree' ||
+     k === 'polePovGrip' || k === 'polePovLift' || k === 'polePovFree') &&
+    typeof renderPoleGuide === 'function'
+  ) renderPoleGuide(0);
   if (k === 'doms' && typeof renderDoms === 'function') renderDoms(0);
   if (k === 'hakuba' && typeof renderHakuba === 'function') renderHakuba(0);
 }
