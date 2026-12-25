@@ -59,6 +59,10 @@ const state = {
   poleGuidePhase: 0,
   poleGuideStep: 0,
   poleGuideView: 'both',
+  skiCarryPlaying: AUTO_PLAY_DEFAULT,
+  skiCarryPhase: 0,
+  skiCarryStep: 0,
+  skiCarryView: 'both',
   liftPlaying: AUTO_PLAY_DEFAULT,
   liftPhase: 0,
   liftStep: 0,
@@ -99,6 +103,7 @@ const CHAPTER_DEFS = {
   ch04b: { id: 'ch04b', code: '04B', ja: 'S字ターン体験',              en: 'S-Turn Sim',          level: 'shokyu' },
   ch05:  { id: 'ch05',  code: '05',  ja: '道具・チェックリスト',       en: 'Gear & Checklist',    level: 'nyumon' },
   ch05b: { id: 'ch05b', code: '05B', ja: 'ストックの使い方',           en: 'Ski Pole Guide',      level: 'nyumon' },
+  ch05c: { id: 'ch05c', code: '05C', ja: 'スキーの持ち方',             en: 'Carrying Skis',       level: 'nyumon' },
   ch06b: { id: 'ch06b', code: '06B', ja: 'リフト乗り降り',             en: 'Chairlift Guide',     level: 'nyumon' },
   ch06c: { id: 'ch06c', code: '06C', ja: '転び方＆立ち上がり',         en: 'Fall & Stand-Up',     level: 'nyumon' },
   ch07c: { id: 'ch07c', code: '07C', ja: 'ウォームアップ＆ストレッチ', en: 'Warm-Up & Stretches', level: 'both'   },
@@ -117,7 +122,7 @@ const LEVEL_CONFIGS = {
     ja: '入門者',
     en: 'First-Timer',
     tabs: [
-      { id: 'ny1', num: '01', ja: '準備・道具',         en: 'Gear & Warm-Up',    chapters: ['ch05', 'ch05b', 'ch07c'] },
+      { id: 'ny1', num: '01', ja: '準備・道具',         en: 'Gear & Warm-Up',    chapters: ['ch05', 'ch05b', 'ch05c', 'ch07c'] },
       { id: 'ny2', num: '02', ja: 'リフト・転び方',     en: 'Lifts & Falls',     chapters: ['ch06b', 'ch06c'] },
       { id: 'ny3', num: '03', ja: '重心・ハの字',       en: 'Balance & Wedge',   chapters: ['ch00', 'ch01b'] },
       { id: 'ny4', num: '04', ja: '安全・足裏・白馬47', en: 'Safety & Hakuba47', chapters: ['ch06', 'ch07b', 'ch08'] }
@@ -145,7 +150,7 @@ const LEVEL_CONFIGS = {
     tabs: [
       { id: 'tab1', num: '01', ja: '基礎・重心',           en: 'Basics & Stance',     chapters: ['ch00', 'ch01', 'ch01b'] },
       { id: 'tab2', num: '02', ja: 'ターン・実践',         en: 'Turns & Flats',       chapters: ['ch02', 'ch02b', 'ch03', 'ch04', 'ch04b'] },
-      { id: 'tab3', num: '03', ja: '道具・リフト・転び方', en: 'Gear, Lifts & Falls', chapters: ['ch05', 'ch05b', 'ch06b', 'ch06c'] },
+      { id: 'tab3', num: '03', ja: '道具・リフト・転び方', en: 'Gear, Lifts & Falls', chapters: ['ch05', 'ch05b', 'ch05c', 'ch06b', 'ch06c'] },
       { id: 'tab4', num: '04', ja: '体ケア・安全',         en: 'Body Care & Safety',  chapters: ['ch07c', 'ch06', 'ch07', 'ch07b'] },
       { id: 'tab5', num: '05', ja: '白馬47攻略',           en: 'Hakuba47 Route',      chapters: ['ch08'] },
       { id: 'tab6', num: '06', ja: '写真フォーム解説',     en: 'Form Coach',          chapters: ['ch09'] }
@@ -218,6 +223,7 @@ function applyPreferredViewToChapter(chId) {
     } else if (chId === 'ch03' && typeof setTurnView === 'function' && state.turnView !== view) setTurnView(view);
     else if (chId === 'ch04' && typeof setPoleView === 'function' && state.poleView !== view) setPoleView(view);
     else if (chId === 'ch05b' && typeof setPoleGuideView === 'function' && state.poleGuideView !== view) setPoleGuideView(view);
+    else if (chId === 'ch05c' && typeof setSkiCarryView === 'function' && state.skiCarryView !== view) setSkiCarryView(view);
     else if (chId === 'ch06b' && typeof setLiftView === 'function' && state.liftView !== view) setLiftView(view);
     else if (chId === 'ch06c' && typeof setFallView === 'function' && state.fallView !== view) setFallView(view);
   } finally {
@@ -235,6 +241,7 @@ const CANVAS_SPRITES = {
   poleCanvas: ['poleFlat', 'poleReach'],
   poleGuideCanvas: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree'],
   poleGuidePovCanvas: ['polePovGrip', 'polePovStandup', 'polePovLift', 'polePovFree'],
+  skiCarryCanvas: ['skiCarryBundle', 'skiCarryShoulder', 'skiCarryVertical', 'skiCarryPlace'],
   domsCanvas: ['doms'],
   hakubaCanvas: ['hakuba']
 };
@@ -244,6 +251,7 @@ const CHAPTER_SPRITES = {
   ch03: ['comBackseat', 'comIdeal'],
   ch04: ['poleFlat', 'poleReach'],
   ch05b: ['poleStrap', 'poleTurnPrep', 'poleTurnPlant', 'carvingArc', 'poleStandup', 'poleLiftBundle', 'poleFree', 'polePovGrip', 'polePovStandup', 'polePovLift', 'polePovFree'],
+  ch05c: ['skiCarryBundle', 'skiCarryShoulder', 'skiCarryVertical', 'skiCarryPlace'],
   ch07: ['doms'],
   ch08: ['hakuba'],
   ch09: ['comBackseat']
@@ -270,6 +278,8 @@ const OBSERVED_CANVASES = [
   'simCanvas',
   'poleGuideCanvas',
   'poleGuidePovCanvas',
+  'skiCarryCanvas',
+  'skiCarryDetailCanvas',
   'liftCanvas',
   'liftPovCanvas',
   'fallCanvas',
@@ -304,6 +314,8 @@ function refreshChapter(chId) {
     if (typeof renderChecklist === 'function') renderChecklist();
   } else if (chId === 'ch05b') {
     if (typeof renderPoleGuide === 'function') renderPoleGuide(0);
+  } else if (chId === 'ch05c') {
+    if (typeof renderSkiCarry === 'function') renderSkiCarry(0);
   } else if (chId === 'ch06') updateFatigue();
   else if (chId === 'ch06b') {
     if (typeof renderLiftGuide === 'function') renderLiftGuide(0);
@@ -349,6 +361,7 @@ function refreshCanvasOnce(id) {
   else if ((id === 'vskateCanvas' || id === 'vskateRearCanvas') && chapterInitialized.ch04) renderVskate(0);
   else if (id === 'simCanvas' && chapterInitialized.ch04b && typeof renderPovSim === 'function') renderPovSim(0);
   else if ((id === 'poleGuideCanvas' || id === 'poleGuidePovCanvas') && chapterInitialized.ch05b && typeof renderPoleGuide === 'function') renderPoleGuide(0);
+  else if ((id === 'skiCarryCanvas' || id === 'skiCarryDetailCanvas') && chapterInitialized.ch05c && typeof renderSkiCarry === 'function') renderSkiCarry(0);
   else if ((id === 'liftCanvas' || id === 'liftPovCanvas') && chapterInitialized.ch06b && typeof renderLiftGuide === 'function') renderLiftGuide(0);
   else if ((id === 'fallCanvas' || id === 'fallPovCanvas') && chapterInitialized.ch06c && typeof renderFallGuide === 'function') renderFallGuide(0);
   else if (id === 'domsCanvas' && chapterInitialized.ch07) renderDoms(0);
@@ -854,6 +867,8 @@ function updatePlayButtons() {
   if (sb) sb.textContent = state.simRunning ? t('⏸ 一時停止', '⏸ Pause') : t('▶ 滑走スタート', '▶ Start Run');
   const pgb = document.getElementById('poleGuidePlayBtn');
   if (pgb) pgb.textContent = state.poleGuidePlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
+  const scb = document.getElementById('skiCarryPlayBtn');
+  if (scb) scb.textContent = state.skiCarryPlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
   const lb = document.getElementById('liftPlayBtn');
   if (lb) lb.textContent = state.liftPlaying ? t('⏸ 停止', '⏸ Pause') : t('▶ 再生', '▶ Play');
   const fb = document.getElementById('fallPlayBtn');
@@ -1042,6 +1057,10 @@ const SPRITE_URLS = {
   polePovStandup: 'assets/illustrations/pole-pov-standup-sprite.webp',
   polePovLift: 'assets/illustrations/pole-pov-lift-sprite.webp',
   polePovFree: 'assets/illustrations/pole-pov-free-sprite.webp',
+  skiCarryBundle: 'assets/illustrations/ski-carry-bundle-sprite.webp',
+  skiCarryShoulder: 'assets/illustrations/ski-carry-shoulder-sprite.webp',
+  skiCarryVertical: 'assets/illustrations/ski-carry-vertical-sprite.webp',
+  skiCarryPlace: 'assets/illustrations/ski-carry-place-sprite.webp',
   doms: 'assets/illustrations/doms-anatomy-sprite.webp',
   hakuba: 'assets/illustrations/hakuba47-map.webp'
 };
@@ -1064,6 +1083,10 @@ function triggerSpriteRender(k) {
      k === 'polePovGrip' || k === 'polePovStandup' || k === 'polePovLift' || k === 'polePovFree') &&
     typeof renderPoleGuide === 'function'
   ) renderPoleGuide(0);
+  if (
+    (k === 'skiCarryBundle' || k === 'skiCarryShoulder' || k === 'skiCarryVertical' || k === 'skiCarryPlace') &&
+    typeof renderSkiCarry === 'function'
+  ) renderSkiCarry(0);
   if (k === 'doms' && typeof renderDoms === 'function') renderDoms(0);
   if (k === 'hakuba' && typeof renderHakuba === 'function') renderHakuba(0);
 }

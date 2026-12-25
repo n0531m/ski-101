@@ -1,15 +1,15 @@
-const CACHE_NAME = 'ski101-offline-v14';
+const CACHE_NAME = 'ski101-offline-v15';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=14',
+  './styles.css?v=15',
   './manifest.json',
   './assets/icon.svg',
-  './js/core.js?v=14',
-  './js/physics.js?v=14',
-  './js/prep-safety.js?v=14',
-  './js/hakuba.js?v=14',
-  './js/annotator.js?v=14',
+  './js/core.js?v=15',
+  './js/physics.js?v=15',
+  './js/prep-safety.js?v=15',
+  './js/hakuba.js?v=15',
+  './js/annotator.js?v=15',
   './assets/illustrations/com-ideal-sprite.webp',
   './assets/illustrations/com-backseat-sprite.webp',
   './assets/illustrations/com-inside-sprite.webp',
@@ -27,6 +27,10 @@ const CORE_ASSETS = [
   './assets/illustrations/pole-pov-standup-sprite.webp',
   './assets/illustrations/pole-pov-lift-sprite.webp',
   './assets/illustrations/pole-pov-free-sprite.webp',
+  './assets/illustrations/ski-carry-bundle-sprite.webp',
+  './assets/illustrations/ski-carry-shoulder-sprite.webp',
+  './assets/illustrations/ski-carry-vertical-sprite.webp',
+  './assets/illustrations/ski-carry-place-sprite.webp',
   './assets/illustrations/doms-anatomy-sprite.webp',
   './assets/illustrations/hakuba47-map.webp'
 ];

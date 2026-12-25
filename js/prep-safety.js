@@ -3146,6 +3146,649 @@ function renderPoleGuide(dt = 0) {
   }
 }
 
+/* ================= 05C: SKI CARRYING & HANDLING GUIDE ================= */
+function setSkiCarryView(view) {
+  state.skiCarryView = view;
+  applyDualView('skiCarryViewsGrid', 'skiCarryExtBox', 'skiCarryDetailBox', 'skiCarryViewBothBtn', 'skiCarryViewExtBtn', 'skiCarryViewPovBtn', view);
+  renderSkiCarry(0);
+}
+
+function toggleSkiCarryPlay() {
+  state.skiCarryPlaying = !state.skiCarryPlaying;
+  updatePlayButtons();
+}
+
+function jumpSkiCarryStep(idx) {
+  state.skiCarryStep = Math.max(0, Math.min(3, idx));
+  state.skiCarryPhase = 0;
+  if (typeof ensureSprites === 'function') {
+    const map = ['skiCarryBundle', 'skiCarryShoulder', 'skiCarryVertical', 'skiCarryPlace'];
+    const k = map[state.skiCarryStep];
+    if (k) ensureSprites([k], 'high');
+  }
+  renderSkiCarry(0);
+}
+
+function renderSkiCarry(dt = 0) {
+  const stepDt = state.skiCarryPlaying ? dt : 0;
+  if (stepDt > 0) state.skiCarryPhase += stepDt;
+  const ph = state.skiCarryPhase;
+  const step = state.skiCarryStep || 0;
+
+  if (typeof loadSprite === 'function') {
+    const spriteKeys = ['skiCarryBundle', 'skiCarryShoulder', 'skiCarryVertical', 'skiCarryPlace'];
+    loadSprite(spriteKeys[step], 'high');
+  }
+
+  for (let i = 0; i < 4; i++) {
+    const b = document.getElementById(`skiCarryStep${i}`);
+    if (b) {
+      b.className = 'pill-btn' + (i === step ? ' active-primary' : '');
+      b.setAttribute('aria-pressed', i === step ? 'true' : 'false');
+    }
+  }
+
+  const readout = document.getElementById('skiCarryReadout');
+  if (readout) {
+    const msgs = [
+      t('<strong>① 束ね方（滑走面合わせ＆ブレーキ噛み合わせ）：</strong>必ず<strong>グローブを装着</strong>し、2本の板の滑走面（裏側）同士を向かい合わせて、金属ブレーキを互い違いにカチッと引っ掛けます。これで片肩でもバラけず、エッジ同士の傷も防げます。', '<strong>1. Lock Brakes (Base-to-Base):</strong> Keep <strong>gloves on</strong> to protect hands from sharp edges. Press both ski bases flat together and cross the metal brake arms so they click-lock into one tidy bundle.'),
+      t('<strong>② 肩担ぎ（基本・見通しの良い移動）：</strong>1束にした板を<strong>板先（反った先端）を前</strong>にして肩へ乗せ、<strong>前のビンディング金具を肩のすぐ後ろに引っ掛ける</strong>と滑り落ちません。同じ側の手で前方を軽く下へ押さえ、反対の手にストック2本をまとめます。背後へ1m以上突き出すため振り返り時は要注意！', '<strong>2. Shoulder Carry (Open Walks):</strong> Place the bundled skis on one shoulder with <strong>tips forward</strong> and the <strong>front toe-piece hooked right behind your shoulder</strong> as a stopper. Rest your same-side hand lightly on the front shovel and hold both poles in your other hand. Watch the 1 m+ tail behind you whenever turning!'),
+      t('<strong>③ 縦抱え・脇抱え（人混み・屋内・階段）：</strong>リフト待ち・レストハウス周辺・狭い通路では必ず肩から下ろし、<strong>胸の高さで体に密着させて縦抱え</strong>にします。占有スペースが最小になり、振り返っても周囲の人の顔や子供に当たりません（短距離はビンディング中央の小脇抱えも可）。', '<strong>3. Vertical Carry (Crowds &amp; Indoors):</strong> In lift lines, lodge plazas, and stairs, always lower skis off your shoulder and hug them <strong>vertically close to your chest</strong>. Your footprint stays minimal so turning never strikes nearby people (for short clear walks, carrying under-arm at the bindings also works).'),
+      t('<strong>④ 置き方＆NGマナー：</strong>雪面へ置くときは<strong>滑走面を下（ブレーキが雪に刺さる状態）で平ら・斜面に横向き</strong>に置きます（流れ板防止）。雪に垂直に突き刺すと倒れて危険なうえ板も傷むため、休憩時は必ず<strong>スキーラック</strong>へ立てかけましょう。', '<strong>4. Setting Down &amp; Don\'ts:</strong> On snow, lay skis <strong>flat bases-down across the slope</strong> so brakes bite and prevent runaway skis. Never stab skis upright into snow—they topple onto people and damage tails. Always use a <strong>ski rack</strong> during lodge breaks.')
+    ];
+    readout.className = 'info-box ' + (step === 0 ? 'ideal' : step === 1 ? 'primary' : step === 2 ? 'ideal' : 'warn');
+    readout.innerHTML = `<p>${msgs[step]}</p>`;
+  }
+
+  const drawPanelBox = (ctx, x, y, w, h, borderCol, bgCol) => {
+    ctx.save();
+    ctx.fillStyle = bgCol;
+    ctx.strokeStyle = borderCol;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  // ================= LEFT CANVAS: EXTERNAL ILLUSTRATED GUIDE =================
+  const cExt = document.getElementById('skiCarryCanvas');
+  if (cExt && state.skiCarryView !== 'pov') {
+    const ctx = cExt.getContext('2d');
+    const W = cExt.width, H = cExt.height;
+    ctx.clearRect(0, 0, W, H);
+
+    if (step === 0) {
+      // STEP 0: BUNDLING & INTERLOCKING BRAKES
+      ctx.fillStyle = '#F7FBFF';
+      ctx.fillRect(0, 0, W, H);
+      drawPanelBox(ctx, 20, 56, W - 40, H - 76, '#158056', '#F2FBF7');
+
+      const sp = SPRITES.skiCarryBundle;
+      const pulse = Math.sin(ph * 2.4) * 2.5;
+      if (spriteReady(sp)) {
+        ctx.save();
+        ctx.drawImage(sp, 10, 14 + pulse * 0.4, W - 20, H - 12);
+        ctx.restore();
+      }
+
+      // Compression arrows & brake interlock ring
+      const squeeze = Math.sin(ph * 2.8) * 5;
+      drawArrowCanvas(ctx, 720, 168 + squeeze, 720, 232 + squeeze, '#158056', 4.5);
+      drawArrowCanvas(ctx, 720, 384 - squeeze, 720, 320 - squeeze, '#158056', 4.5);
+      drawPulseRing(ctx, 368, 278, ph * 1.25, '#158056', 16, 30);
+
+      drawPillCanvas(ctx, 20, 30, t('外から図解（束ね方）', 'External Diagram (Bundling)'), '#142436', 'left', 15, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 480, 92, t('✓ 滑走面（裏側）同士をピタッと合わせる', '✓ Press Both Ski Bases Flat Together'), '#158056', 'center', 16);
+      drawPillCanvas(ctx, 224, 434, t('① ブレーキ同士を互い違いに噛み合わせる', '1. Cross & interlock metal brakes'), '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 720, 434, t('② エッジは鋭い！必ずグローブ着用', '2. Sharp steel edges — wear gloves!'), '#C97A10', 'center', 14.5);
+      drawPillCanvas(ctx, 480, 488, t('先端付近をスキーバンド（マジックテープ）で留めるとさらに安定', 'Tip: Add a Velcro ski strap near the tips for extra stability'), '#2563A6', 'center', 13.8);
+    } else if (step === 1) {
+      // STEP 1: SHOULDER CARRY (TIPS FORWARD, BINDING BEHIND SHOULDER)
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#E3F0FC');
+      sky.addColorStop(0.76, '#F8FBFF');
+      sky.addColorStop(1, '#E9F2FA');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle distant alpine ridge & snow ground
+      ctx.fillStyle = '#DAE8F6';
+      ctx.beginPath();
+      ctx.moveTo(0, 388);
+      ctx.lineTo(180, 316);
+      ctx.lineTo(350, 368);
+      ctx.lineTo(590, 294);
+      ctx.lineTo(790, 356);
+      ctx.lineTo(W, 318);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#F2F7FC';
+      ctx.fillRect(0, 452, W, H - 452);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 452);
+      ctx.lineTo(W, 452);
+      ctx.stroke();
+
+      const walkBob = Math.sin(ph * 3.2) * 3;
+      const sp = SPRITES.skiCarryShoulder;
+      if (spriteReady(sp)) {
+        ctx.drawImage(sp, 0, 8 + walkBob, W, H);
+      }
+
+      // Key mechanical callouts
+      drawPulseRing(ctx, 432, 104 + walkBob, ph * 1.15, '#158056', 14, 24);
+      drawArrowCanvas(ctx, 326, 206, 412, 122 + walkBob, '#158056', 3.4);
+      drawArrowCanvas(ctx, 622, 92 + walkBob, 612, 134 + walkBob, '#2563A6', 4.4);
+      drawPulseRing(ctx, 304, 70 + walkBob, ph * 1.45, '#DF4A26', 14, 26);
+
+      drawPillCanvas(ctx, 20, 30, t('外から図解（肩担ぎ）', 'External Diagram (Shoulder Carry)'), '#142436', 'left', 15, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 186, 122, t('⚠ 背後へ約1m突出（振り返り注意）', '⚠ Tail sticks out ~1 m behind!'), '#DF4A26', 'center', 13.8);
+      drawPillCanvas(ctx, 212, 224, t('✓ 前金具を肩のすぐ後ろに引っ掛ける', '✓ Front binding hooks behind shoulder'), '#158056', 'center', 13.6);
+      drawPillCanvas(ctx, 742, 102, t('✓ 板先を前・手で軽く下へ押さえる', '✓ Tips forward, light hand rest'), '#2563A6', 'center', 14.2);
+      drawPillCanvas(ctx, 754, 232, t('肩（重心）で支えるので腕が疲れにくい', 'Balanced on shoulder — minimal arm strain'), '#2563A6', 'center', 13.4);
+      drawPillCanvas(ctx, 214, 344, t('✓ 反対の手にストック2本まとめ持ち', '✓ Hold both poles in other hand'), '#158056', 'center', 13.8);
+    } else if (step === 2) {
+      // STEP 2: VERTICAL CARRY IN CROWDS
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#E8F2FC');
+      sky.addColorStop(0.8, '#F9FCFF');
+      sky.addColorStop(1, '#ECF4FB');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle crowd silhouettes on left & right showing tight plaza environment
+      const drawBgPerson = (px, py, sc) => {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.scale(sc, sc);
+        ctx.fillStyle = 'rgba(148,163,184,0.28)';
+        ctx.beginPath(); ctx.arc(0, -142, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-24, -122, 48, 72, 16); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-20, -52, 16, 62, 6); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(4, -52, 16, 62, 6); ctx.fill();
+        ctx.restore();
+      };
+      drawBgPerson(176, 446, 0.96);
+      drawBgPerson(260, 440, 0.88);
+      drawBgPerson(736, 444, 0.92);
+      drawBgPerson(822, 448, 0.98);
+
+      ctx.fillStyle = '#F2F7FC';
+      ctx.fillRect(0, 456, W, H - 456);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 456); ctx.lineTo(W, 456); ctx.stroke();
+
+      // Compact emerald safety envelope around skier
+      const sway = Math.sin(ph * 2.6) * 2.5;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(21,128,86,0.55)';
+      ctx.fillStyle = 'rgba(21,128,86,0.06)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([9, 7]);
+      ctx.beginPath();
+      ctx.roundRect(368, 34, 248, 434, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      const sp = SPRITES.skiCarryVertical;
+      if (spriteReady(sp)) {
+        ctx.drawImage(sp, 0, 6 + sway, W, H);
+      }
+
+      drawPulseRing(ctx, 466, 232 + sway, ph * 1.2, '#158056', 14, 26);
+
+      drawPillCanvas(ctx, 20, 30, t('外から図解（人混み・縦抱え）', 'External Diagram (Vertical Carry)'), '#142436', 'left', 15, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 186, 130, t('✓ 占有幅が最小で安全！', '✓ Minimal width — crowd-safe!'), '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 774, 152, t('胸の高さで体に密着して抱える', 'Hug snugly at chest height'), '#158056', 'center', 14);
+      drawPillCanvas(ctx, 774, 294, t('ストックも体側へ垂直に揃える', 'Keep poles vertical & tucked'), '#2563A6', 'center', 13.8);
+      drawPillCanvas(ctx, 492, 504, t('テールを雪面から少し浮かせて歩けば、振り返っても周囲に当たらない', 'Keep tails off the ground — turning around will not strike anyone'), '#158056', 'center', 13.8);
+    } else {
+      // STEP 3: SETTING DOWN — OK (FLAT BASES DOWN) vs NG (STABBED UPRIGHT)
+      ctx.fillStyle = '#F8FBFF';
+      ctx.fillRect(0, 0, W, H);
+      drawPanelBox(ctx, 22, 58, 448, 458, '#158056', '#F2FBF7');
+      drawPanelBox(ctx, 490, 58, 448, 458, '#DF4A26', '#FFF6F4');
+
+      const sp = SPRITES.skiCarryPlace;
+      if (spriteReady(sp)) {
+        const wob = Math.sin(ph * 3.8) * 2.2;
+        // Draw left half steadily
+        ctx.save();
+        ctx.beginPath(); ctx.rect(24, 60, 444, 454); ctx.clip();
+        ctx.drawImage(sp, 0, 20, W, H - 14);
+        ctx.restore();
+        // Draw right half with subtle precarious wobble around base
+        ctx.save();
+        ctx.beginPath(); ctx.rect(492, 60, 444, 454); ctx.clip();
+        ctx.translate(720, 445);
+        ctx.rotate(wob * 0.008);
+        ctx.drawImage(sp, -720, -425, W, H - 14);
+        ctx.restore();
+      }
+
+      drawPulseRing(ctx, 276, 368, ph * 1.15, '#158056', 14, 24);
+      drawPulseRing(ctx, 780, 210, ph * 1.45, '#DF4A26', 16, 28);
+
+      drawPillCanvas(ctx, 20, 30, t('外から図解（雪面での置き方）', 'External Diagram (Placing Skis)'), '#142436', 'left', 15, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 246, 92, t('✓ OK：滑走面を下（ブレーキ接地）', '✓ OK: Flat Bases Down (Brakes In)'), '#158056', 'center', 15.5);
+      drawPillCanvas(ctx, 246, 486, t('ブレーキが雪に刺さり、流れ板を防止', 'Brakes bite snow — no runaway skis'), '#158056', 'center', 14);
+
+      drawPillCanvas(ctx, 714, 92, t('✕ NG：雪に垂直に突き刺す', '✕ Avoid: Stabbed Upright in Snow'), '#DF4A26', 'center', 15.5);
+      drawPillCanvas(ctx, 714, 486, t('倒れて危険＆板のテールを傷める', 'Topples onto people & damages tails'), '#DF4A26', 'center', 14);
+    }
+  }
+
+  // ================= RIGHT CANVAS: SAFETY ZONE / MECHANICAL / CROWD DETAIL =================
+  const cDet = document.getElementById('skiCarryDetailCanvas');
+  if (cDet && state.skiCarryView !== 'ext') {
+    const ctx = cDet.getContext('2d');
+    const W = cDet.width, H = cDet.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#F8FBFF';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle drafting grid
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148,163,184,0.13)';
+    ctx.lineWidth = 1;
+    for (let gx = 40; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+    for (let gy = 40; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+    ctx.restore();
+
+    if (step === 0) {
+      // DETAIL 0: ANIMATED BRAKE INTERLOCK MECHANISM + SHARP EDGE CROSS-SECTION
+      drawPanelBox(ctx, 24, 62, W - 48, 250, '#2563A6', '#FFFFFF');
+      drawPanelBox(ctx, 24, 330, W - 48, 186, '#C97A10', '#FFFBF2');
+
+      // Animated press-together cycle (0..1)
+      const cycle = (ph * 0.45) % 1;
+      const closeT = cycle < 0.42 ? Math.min(1, cycle / 0.36) : (cycle < 0.85 ? 1 : 1 - (cycle - 0.85) / 0.15);
+      const ease = closeT * closeT * (3 - 2 * closeT);
+      const gap = (1 - ease) * 44;
+      const cy = 188;
+
+      // Top ski (base facing DOWN)
+      const topY = cy - 11 - gap;
+      ctx.save();
+      ctx.fillStyle = '#3B82F6';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(120, topY - 10);
+      ctx.lineTo(750, topY - 10);
+      ctx.quadraticCurveTo(818, topY - 10, 842, topY - 38);
+      ctx.lineTo(848, topY - 31);
+      ctx.quadraticCurveTo(822, topY + 2, 750, topY + 2);
+      ctx.lineTo(120, topY + 2);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Base stripe (black graphite)
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(120, topY - 1, 630, 3.5);
+      // Top binding block
+      ctx.fillStyle = '#334155';
+      ctx.beginPath(); ctx.roundRect(350, topY - 32, 86, 22, 5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(496, topY - 28, 72, 18, 5); ctx.fill(); ctx.stroke();
+      // Top brake arm reaching down-right
+      ctx.strokeStyle = ease > 0.88 ? '#158056' : '#1E293B';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(418, topY - 14);
+      ctx.lineTo(458, topY + 28 - ease * 6);
+      ctx.stroke();
+      ctx.restore();
+
+      // Bottom ski (base facing UP)
+      const botY = cy + 11 + gap;
+      ctx.save();
+      ctx.fillStyle = '#60A5FA';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(120, botY + 10);
+      ctx.lineTo(750, botY + 10);
+      ctx.quadraticCurveTo(818, botY + 10, 842, botY + 38);
+      ctx.lineTo(848, botY + 31);
+      ctx.quadraticCurveTo(822, botY - 2, 750, botY - 2);
+      ctx.lineTo(120, botY - 2);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(120, botY - 2.5, 630, 3.5);
+      // Bottom binding block
+      ctx.fillStyle = '#334155';
+      ctx.beginPath(); ctx.roundRect(350, botY + 10, 86, 22, 5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(496, botY + 10, 72, 18, 5); ctx.fill(); ctx.stroke();
+      // Bottom brake arm reaching up-left (crossing top brake!)
+      ctx.strokeStyle = ease > 0.88 ? '#158056' : '#1E293B';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(462, botY + 14);
+      ctx.lineTo(422, botY - 28 + ease * 6);
+      ctx.stroke();
+      ctx.restore();
+
+      if (ease > 0.88) {
+        drawPulseRing(ctx, 440, cy, ph * 2.2, '#158056', 14, 30);
+        drawPillCanvas(ctx, 440, 102, t('✓ カチッ！ブレーキ同士がロック完了', '✓ CLICK! Brakes Interlocked Solidly'), '#158056', 'center', 15);
+      } else {
+        drawPillCanvas(ctx, 440, 102, t('2本の滑走面（黒い底面）を向かい合わせて近づける', 'Bring both flat black ski bases face-to-face'), '#2563A6', 'center', 14.5);
+      }
+
+      // Bottom card: Cross-section showing razor-sharp steel edges
+      ctx.save();
+      const ex = 210, ey = 424;
+      // Stacked cross-section of 2 skis
+      ctx.fillStyle = '#3B82F6'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(ex - 96, ey - 24, 192, 20, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#60A5FA';
+      ctx.beginPath(); ctx.roundRect(ex - 96, ey + 4, 192, 20, 4); ctx.fill(); ctx.stroke();
+      // Black bases touching in middle
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(ex - 88, ey - 5, 176, 10);
+      // Glowing steel edges on left & right corners!
+      [ex - 94, ex + 94].forEach(sx => {
+        ctx.fillStyle = '#DF4A26';
+        ctx.beginPath(); ctx.arc(sx, ey - 5, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, ey + 5, 6, 0, Math.PI * 2); ctx.fill();
+      });
+      drawPulseRing(ctx, ex + 94, ey, ph * 1.6, '#DF4A26', 8, 18);
+      ctx.restore();
+
+      drawPillCanvas(ctx, 210, 362, t('断面イメージ（2本重ね）', 'Cross-Section (2 Skis)'), '#142436', 'center', 13.5);
+      drawPillCanvas(ctx, 210, 480, t('黒い滑走面が内側 → 傷つきにくい', 'Bases protected inside'), '#158056', 'center', 13);
+
+      // Right text explanation inside bottom card
+      ctx.save();
+      ctx.fillStyle = '#92400E';
+      ctx.font = '700 17px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t('⚠ 側面の金属エッジはナイフ同様の鋭さ', '⚠ Steel Side Edges Are Razor-Sharp'), 370, 384);
+      ctx.fillStyle = '#334155';
+      ctx.font = '500 14.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(t('• 素手で握って滑ると指をスパッと切る危険があります', '• Bare hands can be sliced easily if skis slip'), 370, 418);
+      ctx.fillText(t('• 車・レンタル受取直後から必ずグローブを着けて運ぶ', '• Put gloves on BEFORE picking up skis'), 370, 446);
+      ctx.fillText(t('• スキーバンドを先端側に巻くとさらに安定します', '• Add a ski strap near the tips for zero slip'), 370, 474);
+      ctx.restore();
+
+      drawPillCanvas(ctx, 20, 30, t('仕組み拡大（ブレーキ固定＆エッジ注意）', 'Detail View (Brake Lock & Edge Safety)'), '#2563A6', 'left', 15, 'rgba(255,255,255,0.95)');
+    } else if (step === 1) {
+      // DETAIL 1: OVERHEAD SWING RADIUS DANGER ZONE (SHOULDER CARRY)
+      drawPanelBox(ctx, 24, 58, W - 48, H - 78, '#DF4A26', '#FFFFFF');
+
+      const cx = 460, cy = 286;
+      const turnAng = Math.sin(ph * 1.15) * 0.62; // swings ±35 deg
+      const skiFwd = 104;  // front protrusion
+      const skiRear = 184; // long rear tail protrusion (~1m+!)
+
+      // Danger rear sweep sector
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = 'rgba(223,74,38,0.11)';
+      ctx.strokeStyle = 'rgba(223,74,38,0.55)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, skiRear + 16, Math.PI - 0.72, Math.PI + 0.72);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Forward safe visibility cone
+      ctx.fillStyle = 'rgba(21,128,86,0.08)';
+      ctx.strokeStyle = 'rgba(21,128,86,0.40)';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 128, -0.58, 0.58);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Bystander behind skier (who could get hit!)
+      const bX = cx - 178, bY = cy - 72;
+      const tailX = cx - Math.cos(turnAng) * skiRear;
+      const tailY = cy - Math.sin(turnAng) * skiRear;
+      const distToBystander = Math.hypot(tailX - bX, tailY - bY);
+      const nearHit = distToBystander < 66;
+
+      ctx.save();
+      ctx.fillStyle = nearHit ? 'rgba(223,74,38,0.18)' : 'rgba(100,116,139,0.16)';
+      ctx.strokeStyle = nearHit ? '#DF4A26' : '#64748B';
+      ctx.lineWidth = nearHit ? 3 : 2;
+      ctx.beginPath(); ctx.ellipse(bX, bY, 22, 32, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = nearHit ? '#DF4A26' : '#475569';
+      ctx.beginPath(); ctx.arc(bX, bY, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      if (nearHit) {
+        drawPulseRing(ctx, bX, bY, ph * 3.0, '#DF4A26', 18, 42);
+      }
+
+      // Second bystander further behind
+      const b2X = cx - 186, b2Y = cy + 88;
+      ctx.save();
+      ctx.fillStyle = 'rgba(100,116,139,0.16)';
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(b2X, b2Y, 22, 32, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.arc(b2X, b2Y, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Overhead skier + shoulder-carried skis pivoting
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(turnAng);
+      // Shoulders
+      ctx.fillStyle = '#E2E8F0';
+      ctx.strokeStyle = '#142436';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(0, 0, 22, 42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Helmet top
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(2, 0, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Facing visor direction
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath(); ctx.roundRect(14, -10, 6, 20, 3); ctx.fill();
+
+      // Skis resting on left shoulder (top side y=-24)
+      ctx.fillStyle = '#2563A6';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(-skiRear, -30, skiRear + skiFwd, 12, 5);
+      ctx.fill();
+      ctx.stroke();
+      // Front binding stopper behind shoulder
+      ctx.fillStyle = '#158056';
+      ctx.fillRect(-38, -32, 22, 16);
+      // Rear tail danger tip highlight
+      ctx.fillStyle = '#DF4A26';
+      ctx.beginPath();
+      ctx.roundRect(-skiRear, -30, 32, 12, 4);
+      ctx.fill();
+      ctx.restore();
+
+      drawPillCanvas(ctx, 20, 30, t('真上ビュー（肩担ぎの回転半径）', 'Top-Down View (Tail Swing Radius)'), '#DF4A26', 'left', 15, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 210, 118, nearHit ? t('⚠ 背後で顔面に接触リスク！', '⚠ Tail swings right into bystanders!') : t('背後の死角（約1.0〜1.2m突出）', 'Rear blind spot (~1.0–1.2 m)'), '#DF4A26', 'center', 14.5);
+      drawPillCanvas(ctx, 738, 178, t('✓ 前方の板先は視界に入って安全', '✓ Front tips stay visible ahead'), '#158056', 'center', 14);
+      drawPillCanvas(ctx, 738, 250, t('振り返る時は周囲確認 or 縦に下ろす', 'Check behind or lower skis to turn'), '#2563A6', 'center', 13.8);
+      drawPillCanvas(ctx, 480, 486, t('ポイント：後ろへ約1m以上突き出すため、人混みに入ったら必ず「③ 縦抱え」へ切替！', 'Key: Skis extend 1 m+ behind you — always switch to Vertical Carry in crowds!'), '#142436', 'center', 13.8);
+    } else if (step === 2) {
+      // DETAIL 2: CROWD FOOTPRINT COMPARISON (SHOULDER vs VERTICAL)
+      drawPanelBox(ctx, 22, 60, 448, 456, '#DF4A26', '#FFF6F4');
+      drawPanelBox(ctx, 490, 60, 448, 456, '#158056', '#F2FBF7');
+
+      const spin = Math.sin(ph * 1.4) * 0.55;
+
+      // Left: Shoulder carry in crowd (wide collision circle)
+      const lx = 246, ly = 276;
+      ctx.save();
+      ctx.fillStyle = 'rgba(223,74,38,0.12)';
+      ctx.strokeStyle = '#DF4A26';
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.arc(lx, ly, 124, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Nearby crowd dots getting hit
+      [[lx - 110, ly - 58], [lx + 108, ly + 56], [lx - 96, ly + 86]].forEach(([px, py]) => {
+        ctx.fillStyle = '#94A3B8';
+        ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(spin);
+      ctx.fillStyle = '#CBD5E1'; ctx.strokeStyle = '#142436'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 18, 32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#DF4A26';
+      ctx.beginPath(); ctx.roundRect(-118, -22, 200, 10, 4); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Right: Vertical carry in crowd (compact footprint!)
+      const rx = 714, ry = 276;
+      ctx.save();
+      ctx.fillStyle = 'rgba(21,128,86,0.14)';
+      ctx.strokeStyle = '#158056';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.arc(rx, ry, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Same crowd dots — plenty of room!
+      [[rx - 110, ry - 58], [rx + 108, ry + 56], [rx - 96, ry + 86], [rx + 96, ry - 66]].forEach(([px, py]) => {
+        ctx.fillStyle = '#94A3B8';
+        ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.save();
+      ctx.translate(rx, ry);
+      ctx.rotate(spin);
+      ctx.fillStyle = '#CBD5E1'; ctx.strokeStyle = '#142436'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, 18, 32, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Vertical ski cross-section tucked right beside chest!
+      ctx.fillStyle = '#158056';
+      ctx.beginPath(); ctx.roundRect(12, 12, 16, 12, 3); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      drawPillCanvas(ctx, 20, 30, t('真上比較（人混みでの占有幅）', 'Top-Down Footprint in Crowds'), '#2563A6', 'left', 15, 'rgba(255,255,255,0.95)');
+      drawPillCanvas(ctx, 246, 94, t('✕ 肩担ぎ：回転半径が約1.7m！', '✕ Shoulder: ~1.7 m Swing Circle'), '#DF4A26', 'center', 15);
+      drawPillCanvas(ctx, 246, 468, t('リフト待ち・通路では周囲に当たりやすい', 'Hits nearby skiers in queues & plazas'), '#DF4A26', 'center', 13.8);
+
+      drawPillCanvas(ctx, 714, 94, t('✓ 縦抱え：自分の肩幅（約0.6m）以内', '✓ Vertical: Within Shoulder Width (~0.6 m)'), '#158056', 'center', 14.5);
+      drawPillCanvas(ctx, 714, 444, t('振り返っても周囲の人と十分な余裕！', 'Plenty of clearance even when turning'), '#158056', 'center', 13.8);
+      drawPillCanvas(ctx, 714, 486, t('※短距離・小柄な方はビンディング中央の小脇抱えも◎', 'Tip: Under-arm carry at bindings works for short walks'), '#2563A6', 'center', 12.8);
+    } else {
+      // DETAIL 3: RUNAWAY SKI SLOPE SAFETY + SKI RACK & GONDOLA GUIDE
+      drawPanelBox(ctx, 24, 60, W - 48, 224, '#2563A6', '#FFFFFF');
+      drawPanelBox(ctx, 24, 302, W - 48, 214, '#158056', '#F2FBF7');
+
+      // Top panel: Gentle snow slope comparison (Brakes engaged vs Runaway ski!)
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(26, 62, W - 52, 220, 14); ctx.clip();
+      ctx.fillStyle = '#EAF3FC';
+      ctx.beginPath();
+      ctx.moveTo(26, 178);
+      ctx.lineTo(W - 26, 258);
+      ctx.lineTo(W - 26, 282);
+      ctx.lineTo(26, 282);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(26, 178); ctx.lineTo(W - 26, 258); ctx.stroke();
+
+      // Left: Safe ski perpendicular / brakes digging in
+      ctx.save();
+      ctx.translate(218, 194);
+      ctx.fillStyle = '#158056'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-22, -10, 44, 11, 3); ctx.fill(); ctx.stroke();
+      // Brake prongs biting deep into snow
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(-8, 1); ctx.lineTo(-10, 18); ctx.moveTo(8, 1); ctx.lineTo(10, 18); ctx.stroke();
+      ctx.restore();
+      drawPulseRing(ctx, 218, 206, ph * 1.2, '#158056', 10, 20);
+
+      // Right: Runaway ski accelerating downhill!
+      const slideT = (ph * 0.55) % 1;
+      const runX = 540 + slideT * slideT * 270;
+      const runY = 216 + slideT * slideT * 23;
+      ctx.save();
+      ctx.translate(runX, runY);
+      ctx.rotate(0.088);
+      ctx.fillStyle = '#DF4A26'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-52, -7, 104, 9, 4); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      drawArrowCanvas(ctx, 560, 174, 760, 192, '#DF4A26', 4, true);
+      ctx.restore();
+
+      drawPillCanvas(ctx, 232, 106, t('✓ 斜面に横向き＆ブレーキ下 ＝ 動かない', '✓ Across Slope & Brakes Down = Locked'), '#158056', 'center', 14);
+      drawPillCanvas(ctx, 696, 106, t('✕ 下向き／ブレーキ浮き ＝ 流れ板（危険!）', '✕ Pointed Downhill / No Brake = Runaway!'), '#DF4A26', 'center', 14);
+
+      // Bottom panel: Ski Rack & Cable Lock diagram + Lodge / Gondola tips
+      // Draw stylized wooden/metal ski rack on left
+      ctx.save();
+      const rx0 = 76, ry0 = 342;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      // Rack frame
+      ctx.beginPath();
+      ctx.moveTo(rx0, ry0 + 138); ctx.lineTo(rx0 + 220, ry0 + 138);
+      ctx.moveTo(rx0 + 18, ry0 + 138); ctx.lineTo(rx0 + 28, ry0 + 26);
+      ctx.moveTo(rx0 + 202, ry0 + 138); ctx.lineTo(rx0 + 192, ry0 + 26);
+      ctx.moveTo(rx0 + 12, ry0 + 42); ctx.lineTo(rx0 + 208, ry0 + 42);
+      ctx.stroke();
+      // 3 neatly parked ski pairs in rack
+      [rx0 + 62, rx0 + 112, rx0 + 162].forEach((sx, idx) => {
+        ctx.fillStyle = idx === 1 ? '#158056' : '#3B82F6';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(sx - 7, ry0 + 4, 14, 132, 6);
+        ctx.fill(); ctx.stroke();
+      });
+      // Cable lock highlight on center pair
+      ctx.strokeStyle = '#C97A10'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(rx0 + 112, ry0 + 52, 13, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = '#065F46';
+      ctx.font = '700 16.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t('休憩・移動時の3つの安心マナー', '3 Essential Lodge &amp; Lift Etiquette Habits').replace('&amp;', '&'), 344, 348);
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '500 14.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(t('① 休憩時は通路に寝かせず「スキーラック」へ立てかける', '1. Always park skis in designated ski racks—never across walkways'), 344, 386);
+      ctx.fillText(t('② 簡易ワイヤー錠があると取り違え・盗難予防に効果的', '2. Use a pocket cable lock to prevent rental mix-ups or theft'), 344, 420);
+      ctx.fillText(t('③ ゴンドラは外側ポケットへ縦に差し、ストックは車内へ', '3. On gondolas, place skis in outside slots &amp; keep poles inside').replace('&amp;', '&'), 344, 454);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 13px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.fillText(t('※外した板を少し離れて置くときは必ず滑走面を下（ブレーキ接地）に！', 'Note: Whenever stepping out on snow, keep bases down so brakes bite.'), 344, 490);
+      ctx.restore();
+
+      drawPillCanvas(ctx, 20, 30, t('安全ポイント（流れ板防止 ＆ ラック）', 'Safety Details (Runaway Risk & Racks)'), '#2563A6', 'left', 15, 'rgba(255,255,255,0.95)');
+    }
+  }
+}
+
+
 
 
 
