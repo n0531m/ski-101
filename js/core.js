@@ -6,7 +6,8 @@ const AUTO_PLAY_DEFAULT = !PREFERS_REDUCED_MOTION;
 
 const state = {
   lang: 'ja',
-  tab: 'tab1',
+  level: 'nyumon',
+  tab: 'ny1',
   allPovMode: 'both',
   comMode: 'ideal',
   comPlaying: AUTO_PLAY_DEFAULT,
@@ -82,56 +83,115 @@ const state = {
   annotColor: '#DF4A26',
   skillPlatform: 'gemini',
   snowEnabled: AUTO_PLAY_DEFAULT,
-  activeChapter: 'ch00'
+  activeChapter: 'ch05'
 };
 
 const t = (ja, en) => (state.lang === 'ja' ? ja : en);
 
-const TAB_CHAPTERS = {
-  tab1: [
-    { id: 'ch00', code: '00', ja: '重心3点', en: '3-Point Balance' },
-    { id: 'ch01', code: '01', ja: '滑る科学', en: 'Science of Gliding' },
-    { id: 'ch01b', code: '01B', ja: 'ハの字ブレーキ', en: 'Wedge Braking' }
-  ],
-  tab2: [
-    { id: 'ch02', code: '02', ja: 'カービング', en: 'Carving Arc' },
-    { id: 'ch02b', code: '02B', ja: 'カーブ vs ずらし', en: 'Carve vs. Skid' },
-    { id: 'ch03', code: '03', ja: '後傾・内倒修正', en: 'Backseat Fix' },
-    { id: 'ch04', code: '04', ja: '平地＆スケーティング', en: 'Flats & Skating' },
-    { id: 'ch04b', code: '04B', ja: 'S字ターン体験', en: 'S-Turn Sim' }
-  ],
-  tab3: [
-    { id: 'ch05', code: '05', ja: '道具・チェックリスト', en: 'Gear & Checklist' },
-    { id: 'ch05b', code: '05B', ja: 'ストックの使い方', en: 'Ski Pole Guide' },
-    { id: 'ch06b', code: '06B', ja: 'リフト乗り降り', en: 'Chairlift Guide' },
-    { id: 'ch06c', code: '06C', ja: '転び方＆立ち上がり', en: 'Fall & Stand-Up' }
-  ],
-  tab4: [
-    { id: 'ch07c', code: '07C', ja: 'ウォームアップ＆ストレッチ', en: 'Warm-Up & Stretches' },
-    { id: 'ch06', code: '06', ja: '疲労曲線＆お酒', en: 'Fatigue & Alcohol' },
-    { id: 'ch07', code: '07', ja: '筋肉痛対策', en: 'Muscle Soreness' },
-    { id: 'ch07b', code: '07B', ja: '足裏の痛み対策', en: 'Foot Sole Pain' }
-  ],
-  tab5: [
-    { id: 'ch08', code: '08', ja: '白馬47攻略ルート', en: 'Hakuba47 Route' }
-  ],
-  tab6: [
-    { id: 'ch09', code: '09', ja: '写真フォーム解説', en: 'Photo Form Coach' }
-  ]
+const CHAPTER_DEFS = {
+  ch00:  { id: 'ch00',  code: '00',  ja: '重心3点',                   en: '3-Point Balance',     level: 'nyumon' },
+  ch01:  { id: 'ch01',  code: '01',  ja: '滑る科学',                   en: 'Science of Gliding',  level: 'shokyu' },
+  ch01b: { id: 'ch01b', code: '01B', ja: 'ハの字ブレーキ',             en: 'Wedge Braking',       level: 'nyumon' },
+  ch02:  { id: 'ch02',  code: '02',  ja: 'カービング',                 en: 'Carving Arc',         level: 'shokyu' },
+  ch02b: { id: 'ch02b', code: '02B', ja: 'カーブ vs ずらし',           en: 'Carve vs. Skid',      level: 'shokyu' },
+  ch03:  { id: 'ch03',  code: '03',  ja: '後傾・内倒修正',             en: 'Backseat Fix',        level: 'shokyu' },
+  ch04:  { id: 'ch04',  code: '04',  ja: '平地＆スケーティング',       en: 'Flats & Skating',     level: 'shokyu' },
+  ch04b: { id: 'ch04b', code: '04B', ja: 'S字ターン体験',              en: 'S-Turn Sim',          level: 'shokyu' },
+  ch05:  { id: 'ch05',  code: '05',  ja: '道具・チェックリスト',       en: 'Gear & Checklist',    level: 'nyumon' },
+  ch05b: { id: 'ch05b', code: '05B', ja: 'ストックの使い方',           en: 'Ski Pole Guide',      level: 'nyumon' },
+  ch06b: { id: 'ch06b', code: '06B', ja: 'リフト乗り降り',             en: 'Chairlift Guide',     level: 'nyumon' },
+  ch06c: { id: 'ch06c', code: '06C', ja: '転び方＆立ち上がり',         en: 'Fall & Stand-Up',     level: 'nyumon' },
+  ch07c: { id: 'ch07c', code: '07C', ja: 'ウォームアップ＆ストレッチ', en: 'Warm-Up & Stretches', level: 'both'   },
+  ch06:  { id: 'ch06',  code: '06',  ja: '疲労曲線＆お酒',             en: 'Fatigue & Alcohol',   level: 'nyumon' },
+  ch07:  { id: 'ch07',  code: '07',  ja: '筋肉痛対策',                 en: 'Muscle Soreness',     level: 'shokyu' },
+  ch07b: { id: 'ch07b', code: '07B', ja: '足裏の痛み対策',             en: 'Foot Sole Pain',      level: 'nyumon' },
+  ch08:  { id: 'ch08',  code: '08',  ja: '白馬47攻略ルート',           en: 'Hakuba47 Route',      level: 'both'   },
+  ch09:  { id: 'ch09',  code: '09',  ja: '写真フォーム解説',           en: 'Photo Form Coach',    level: 'shokyu' }
 };
 
-const ALL_CHAPTERS = Object.entries(TAB_CHAPTERS).flatMap(([tab, list]) =>
-  list.map(ch => ({ ...ch, tab }))
-);
-const CHAPTER_MAP = Object.fromEntries(ALL_CHAPTERS.map(ch => [ch.id, ch]));
-const tabLastChapter = {
-  tab1: 'ch00',
-  tab2: 'ch02',
-  tab3: 'ch05',
-  tab4: 'ch07c',
-  tab5: 'ch08',
-  tab6: 'ch09'
+const LEVEL_CONFIGS = {
+  nyumon: {
+    id: 'nyumon',
+    shortJa: '入門',
+    shortEn: 'Day 1',
+    ja: '入門者',
+    en: 'First-Timer',
+    tabs: [
+      { id: 'ny1', num: '01', ja: '準備・道具',         en: 'Gear & Warm-Up',    chapters: ['ch05', 'ch05b', 'ch07c'] },
+      { id: 'ny2', num: '02', ja: 'リフト・転び方',     en: 'Lifts & Falls',     chapters: ['ch06b', 'ch06c'] },
+      { id: 'ny3', num: '03', ja: '重心・ハの字',       en: 'Balance & Wedge',   chapters: ['ch00', 'ch01b'] },
+      { id: 'ny4', num: '04', ja: '安全・足裏・白馬47', en: 'Safety & Hakuba47', chapters: ['ch06', 'ch07b', 'ch08'] }
+    ]
+  },
+  shokyu: {
+    id: 'shokyu',
+    shortJa: '初級',
+    shortEn: 'Beginner',
+    ja: '初級者',
+    en: 'Beginner',
+    tabs: [
+      { id: 'sh1', num: '01', ja: '滑走・ターンの科学', en: 'Glide & Turn Science', chapters: ['ch01', 'ch02', 'ch02b'] },
+      { id: 'sh2', num: '02', ja: 'フォーム修正・実践', en: 'Form Fix & Flats',     chapters: ['ch03', 'ch04', 'ch04b'] },
+      { id: 'sh3', num: '03', ja: '筋肉痛・ケア',       en: 'Recovery & Mobility',  chapters: ['ch07', 'ch07c'] },
+      { id: 'sh4', num: '04', ja: '白馬47・写真診断',   en: 'Hakuba47 & AI Coach',  chapters: ['ch08', 'ch09'] }
+    ]
+  },
+  all: {
+    id: 'all',
+    shortJa: '全章',
+    shortEn: 'All',
+    ja: 'すべて',
+    en: 'All',
+    tabs: [
+      { id: 'tab1', num: '01', ja: '基礎・重心',           en: 'Basics & Stance',     chapters: ['ch00', 'ch01', 'ch01b'] },
+      { id: 'tab2', num: '02', ja: 'ターン・実践',         en: 'Turns & Flats',       chapters: ['ch02', 'ch02b', 'ch03', 'ch04', 'ch04b'] },
+      { id: 'tab3', num: '03', ja: '道具・リフト・転び方', en: 'Gear, Lifts & Falls', chapters: ['ch05', 'ch05b', 'ch06b', 'ch06c'] },
+      { id: 'tab4', num: '04', ja: '体ケア・安全',         en: 'Body Care & Safety',  chapters: ['ch07c', 'ch06', 'ch07', 'ch07b'] },
+      { id: 'tab5', num: '05', ja: '白馬47攻略',           en: 'Hakuba47 Route',      chapters: ['ch08'] },
+      { id: 'tab6', num: '06', ja: '写真フォーム解説',     en: 'Form Coach',          chapters: ['ch09'] }
+    ]
+  }
 };
+
+const CHAPTER_MAP = CHAPTER_DEFS;
+const tabLastChapter = {};
+const levelLastChapter = {
+  nyumon: 'ch05',
+  shokyu: 'ch01',
+  all: 'ch00'
+};
+
+function getLevelConfig(level = state.level) {
+  return LEVEL_CONFIGS[level] || LEVEL_CONFIGS.nyumon;
+}
+
+function getLevelChapters(level = state.level) {
+  const cfg = getLevelConfig(level);
+  const out = [];
+  for (const tab of cfg.tabs) {
+    for (const chId of tab.chapters) {
+      const def = CHAPTER_DEFS[chId];
+      if (def) out.push({ ...def, tab: tab.id });
+    }
+  }
+  return out;
+}
+
+function findTabForChapter(chId, level = state.level) {
+  const cfg = getLevelConfig(level);
+  for (const tab of cfg.tabs) {
+    if (tab.chapters.includes(chId)) return tab;
+  }
+  return null;
+}
+
+function preferredLevelForChapter(chId) {
+  const def = CHAPTER_DEFS[chId];
+  if (!def) return 'nyumon';
+  if (def.level === 'nyumon') return 'nyumon';
+  if (def.level === 'shokyu') return 'shokyu';
+  return state.level || 'nyumon';
+}
 
 let isSyncingPreferredView = false;
 
@@ -337,10 +397,90 @@ function initStickyHeaderSync() {
   }
 }
 
+function handleTablistKeydown(event) {
+  const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+  if (!keys.includes(event.key)) return;
+  const list = event.currentTarget;
+  const tabs = Array.from(list.querySelectorAll('[role="tab"]:not([disabled])'));
+  if (!tabs.length) return;
+  const idx = tabs.indexOf(document.activeElement);
+  if (idx < 0) return;
+  event.preventDefault();
+  let nextIdx = idx;
+  if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+  else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+  else if (event.key === 'Home') nextIdx = 0;
+  else if (event.key === 'End') nextIdx = tabs.length - 1;
+  const nextTab = tabs[nextIdx];
+  tabs.forEach(tb => { tb.tabIndex = tb === nextTab ? 0 : -1; });
+  nextTab.focus();
+  try { nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch {}
+}
+
+function bindTablistKeyboard(el) {
+  if (!el || el.dataset.kbBound === '1') return;
+  el.dataset.kbBound = '1';
+  el.addEventListener('keydown', handleTablistKeydown);
+}
+
+function renderLevelControls() {
+  document.documentElement.dataset.level = state.level;
+  document.querySelectorAll('[data-level-btn]').forEach(btn => {
+    const isActive = btn.getAttribute('data-level-btn') === state.level;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+function renderChapterLevelBadge(chId) {
+  const sec = document.getElementById(chId);
+  if (!sec) return;
+  const head = sec.querySelector('.chapter-head');
+  if (!head) return;
+  const def = CHAPTER_DEFS[chId];
+  if (!def) return;
+  let badge = head.querySelector('.ch-level-badge');
+  if (!badge) {
+    badge = document.createElement('span');
+    badge.className = 'ch-level-badge';
+    const h2 = head.querySelector('h2');
+    if (h2) head.insertBefore(badge, h2);
+    else head.appendChild(badge);
+  }
+  badge.dataset.badgeLevel = def.level;
+  if (def.level === 'nyumon') {
+    badge.textContent = t('入門', 'Day 1');
+  } else if (def.level === 'shokyu') {
+    badge.textContent = t('初級', 'Beginner');
+  } else {
+    badge.textContent = t('入門・初級 共通', 'Day 1 & Beginner');
+  }
+}
+
+function renderMainTabs() {
+  const container = document.getElementById('mainTabBarInner');
+  if (!container) return;
+  const cfg = getLevelConfig();
+  container.innerHTML = cfg.tabs.map(tab => {
+    const active = tab.id === state.tab;
+    return `<button type="button" class="tab-btn${active ? ' active' : ''}" role="tab" aria-selected="${active}" tabindex="${active ? '0' : '-1'}" data-tab="${tab.id}" onclick="switchTab('${tab.id}')">
+      <span class="tab-num">${tab.num}</span>
+      <span>${t(tab.ja, tab.en)}</span>
+    </button>`;
+  }).join('');
+  bindTablistKeyboard(container);
+  const activeBtn = container.querySelector('.tab-btn.active');
+  if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+    try { activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch {}
+  }
+}
+
 function renderChapterSubNav() {
   const nav = document.getElementById('chapterSubNav');
   const shell = document.getElementById('chapterNavShell');
-  const list = TAB_CHAPTERS[state.tab] || [];
+  const cfg = getLevelConfig();
+  const tabObj = cfg.tabs.find(tb => tb.id === state.tab) || cfg.tabs[0];
+  const list = tabObj ? tabObj.chapters.map(id => CHAPTER_DEFS[id]).filter(Boolean) : [];
 
   if (nav) {
     if (list.length <= 1) {
@@ -350,11 +490,16 @@ function renderChapterSubNav() {
       nav.hidden = false;
       nav.innerHTML = list.map(ch => {
         const active = ch.id === state.activeChapter;
-        return `<button type="button" class="subnav-pill${active ? ' active' : ''}" role="tab" aria-selected="${active}" onclick="selectChapter('${ch.id}')">
+        return `<button type="button" class="subnav-pill${active ? ' active' : ''}" role="tab" aria-selected="${active}" tabindex="${active ? '0' : '-1'}" onclick="selectChapter('${ch.id}')">
           <span class="subnav-code">${ch.code}</span>
           <span>${t(ch.ja, ch.en)}</span>
         </button>`;
       }).join('');
+      bindTablistKeyboard(nav);
+      const activePill = nav.querySelector('.subnav-pill.active');
+      if (activePill && typeof activePill.scrollIntoView === 'function') {
+        try { activePill.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch {}
+      }
     }
   }
   if (shell) {
@@ -363,29 +508,43 @@ function renderChapterSubNav() {
 }
 
 function renderChapterPager() {
-  const idx = ALL_CHAPTERS.findIndex(ch => ch.id === state.activeChapter);
+  const chapters = getLevelChapters();
+  const idx = chapters.findIndex(ch => ch.id === state.activeChapter);
   const prevBtn = document.getElementById('pagerPrevBtn');
   const nextBtn = document.getElementById('pagerNextBtn');
   const statusEl = document.getElementById('pagerStatus');
   if (idx < 0) return;
 
-  const prev = idx > 0 ? ALL_CHAPTERS[idx - 1] : null;
-  const next = idx < ALL_CHAPTERS.length - 1 ? ALL_CHAPTERS[idx + 1] : null;
+  const prev = idx > 0 ? chapters[idx - 1] : null;
+  const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
+  const canGraduate = !next && state.level === 'nyumon';
+  const canReturnBasics = !prev && state.level === 'shokyu';
+  const cfg = getLevelConfig();
 
   if (prevBtn) {
-    prevBtn.disabled = !prev;
-    prevBtn.innerHTML = prev
-      ? `<span class="pager-dir">← ${t('前の章', 'Prev')}</span><span class="pager-title">${prev.code} ${t(prev.ja, prev.en)}</span>`
-      : `<span class="pager-dir">${t('最初の章です', 'Start of Guide')}</span>`;
+    prevBtn.classList.toggle('pager-level-cta', canReturnBasics);
+    prevBtn.disabled = !prev && !canReturnBasics;
+    if (prev) {
+      prevBtn.innerHTML = `<span class="pager-dir">← ${t('前の章', 'Prev')}</span><span class="pager-title">${prev.code} ${t(prev.ja, prev.en)}</span>`;
+    } else if (canReturnBasics) {
+      prevBtn.innerHTML = `<span class="pager-dir">← ${t('基礎から復習', 'Review Basics')}</span><span class="pager-title">${t('入門者コースへ', 'First-Timer Track')}</span>`;
+    } else {
+      prevBtn.innerHTML = `<span class="pager-dir">${t('最初の章です', 'Start of Track')}</span>`;
+    }
   }
   if (nextBtn) {
-    nextBtn.disabled = !next;
-    nextBtn.innerHTML = next
-      ? `<span class="pager-dir">${t('次の章', 'Next')} →</span><span class="pager-title">${next.code} ${t(next.ja, next.en)}</span>`
-      : `<span class="pager-dir">${t('最後の章です', 'End of Guide')}</span>`;
+    nextBtn.classList.toggle('pager-level-cta', canGraduate);
+    nextBtn.disabled = !next && !canGraduate;
+    if (next) {
+      nextBtn.innerHTML = `<span class="pager-dir">${t('次の章', 'Next')} →</span><span class="pager-title">${next.code} ${t(next.ja, next.en)}</span>`;
+    } else if (canGraduate) {
+      nextBtn.innerHTML = `<span class="pager-dir">${t('入門完了！次へ', 'Day 1 Done!')} →</span><span class="pager-title">${t('初級者コースへ進む', 'Go to Beginner Track')}</span>`;
+    } else {
+      nextBtn.innerHTML = `<span class="pager-dir">${t('最後の章です', 'End of Track')}</span>`;
+    }
   }
   if (statusEl) {
-    statusEl.textContent = `${idx + 1} / ${ALL_CHAPTERS.length}`;
+    statusEl.textContent = `${t(cfg.shortJa, cfg.shortEn)} ${idx + 1} / ${chapters.length}`;
   }
 }
 
@@ -409,29 +568,63 @@ function scrollPageToTop() {
   }
 }
 
-function selectChapter(chId, shouldScroll = true, updateHash = true) {
-  const meta = CHAPTER_MAP[chId];
-  if (!meta) return;
-  const prevTab = state.tab;
-  state.tab = meta.tab;
-  state.activeChapter = chId;
-  tabLastChapter[meta.tab] = chId;
+function setLevel(level, opts = {}) {
+  const nextLevel = LEVEL_CONFIGS[level] ? level : 'nyumon';
+  const prevLevel = state.level;
+  if (state.activeChapter && findTabForChapter(state.activeChapter, prevLevel)) {
+    levelLastChapter[prevLevel] = state.activeChapter;
+  }
+  state.level = nextLevel;
+  try { localStorage.setItem('ski101_level', nextLevel); } catch {}
 
-  if (prevTab === 'tab5' && meta.tab !== 'tab5' && state.activeCamId && typeof closeHakubaCam === 'function') {
+  let targetCh = opts.chapterId;
+  if (!targetCh || !findTabForChapter(targetCh, nextLevel)) {
+    if (!opts.forceStart && state.activeChapter && findTabForChapter(state.activeChapter, nextLevel)) {
+      targetCh = state.activeChapter;
+    } else if (!opts.forceStart && levelLastChapter[nextLevel] && findTabForChapter(levelLastChapter[nextLevel], nextLevel)) {
+      targetCh = levelLastChapter[nextLevel];
+    } else {
+      targetCh = getLevelConfig(nextLevel).tabs[0].chapters[0];
+    }
+  }
+  selectChapter(targetCh, opts.shouldScroll !== false, opts.updateHash !== false);
+}
+
+function selectChapter(chId, shouldScroll = true, updateHash = true) {
+  const def = CHAPTER_DEFS[chId];
+  if (!def) return;
+
+  let tabObj = findTabForChapter(chId, state.level);
+  if (!tabObj) {
+    state.level = preferredLevelForChapter(chId);
+    try { localStorage.setItem('ski101_level', state.level); } catch {}
+    tabObj = findTabForChapter(chId, state.level) || findTabForChapter(chId, 'all');
+  }
+  if (!tabObj) return;
+
+  const prevChapter = state.activeChapter;
+  state.tab = tabObj.id;
+  state.activeChapter = chId;
+  tabLastChapter[`${state.level}:${tabObj.id}`] = chId;
+  levelLastChapter[state.level] = chId;
+
+  if (prevChapter === 'ch08' && chId !== 'ch08' && state.activeCamId && typeof closeHakubaCam === 'function') {
     closeHakubaCam();
   }
 
+  const targetSec = document.getElementById(chId);
+  const targetPanel = targetSec ? targetSec.closest('.tab-panel') : null;
   document.querySelectorAll('.tab-panel').forEach(p => {
-    p.classList.toggle('active', p.id === meta.tab);
-  });
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.toggle('active', b.getAttribute('data-tab') === meta.tab);
+    p.classList.toggle('active', p === targetPanel);
   });
   document.querySelectorAll('section.chapter').forEach(sec => {
     sec.classList.toggle('chapter-active', sec.id === chId);
   });
 
+  renderLevelControls();
+  renderMainTabs();
   renderChapterSubNav();
+  renderChapterLevelBadge(chId);
   renderChapterPager();
   initChapter(chId);
 
@@ -445,10 +638,23 @@ function selectChapter(chId, shouldScroll = true, updateHash = true) {
 }
 
 function stepChapter(delta) {
-  const idx = ALL_CHAPTERS.findIndex(ch => ch.id === state.activeChapter);
+  const chapters = getLevelChapters();
+  const idx = chapters.findIndex(ch => ch.id === state.activeChapter);
+  if (idx < 0) return;
   const nextIdx = idx + delta;
-  if (nextIdx < 0 || nextIdx >= ALL_CHAPTERS.length) return;
-  selectChapter(ALL_CHAPTERS[nextIdx].id, true, true);
+  if (nextIdx >= chapters.length) {
+    if (state.level === 'nyumon') {
+      setLevel('shokyu', { forceStart: true, shouldScroll: true, updateHash: true });
+    }
+    return;
+  }
+  if (nextIdx < 0) {
+    if (state.level === 'shokyu') {
+      setLevel('nyumon', { forceStart: true, shouldScroll: true, updateHash: true });
+    }
+    return;
+  }
+  selectChapter(chapters[nextIdx].id, true, true);
 }
 
 function setLang(lang) {
@@ -471,7 +677,12 @@ function setLang(lang) {
     }
   });
 
+  renderLevelControls();
+  renderMainTabs();
   renderChapterSubNav();
+  if (state.activeChapter) {
+    renderChapterLevelBadge(state.activeChapter);
+  }
   renderChapterPager();
   if (state.activeChapter) {
     refreshChapter(state.activeChapter);
@@ -480,14 +691,16 @@ function setLang(lang) {
 }
 
 function switchTab(tabId, shouldScroll = true) {
-  const list = TAB_CHAPTERS[tabId];
-  if (!list || !list.length) return;
-  const chId = tabLastChapter[tabId] || list[0].id;
+  const cfg = getLevelConfig();
+  const tabObj = cfg.tabs.find(tb => tb.id === tabId);
+  if (!tabObj || !tabObj.chapters.length) return;
+  const remembered = tabLastChapter[`${state.level}:${tabId}`];
+  const chId = (remembered && tabObj.chapters.includes(remembered)) ? remembered : tabObj.chapters[0];
   selectChapter(chId, shouldScroll, true);
 }
 
 function jumpToSection(tabId, sectionId) {
-  if (CHAPTER_MAP[sectionId]) {
+  if (CHAPTER_DEFS[sectionId]) {
     selectChapter(sectionId, true, true);
   } else {
     switchTab(tabId, true);

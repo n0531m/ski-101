@@ -44,6 +44,19 @@
         </span>
       </a>
       <div class="header-actions">
+        <div class="level-toggle" role="group" aria-label="Skill level">
+          <button type="button" class="level-btn active" data-level-btn="nyumon" aria-pressed="true" onclick="setLevel('nyumon')">
+            <span class="level-dot level-dot-nyumon" aria-hidden="true"></span>
+            <span data-ja="入門者" data-en="Day 1">入門者</span>
+          </button>
+          <button type="button" class="level-btn" data-level-btn="shokyu" aria-pressed="false" onclick="setLevel('shokyu')">
+            <span class="level-dot level-dot-shokyu" aria-hidden="true"></span>
+            <span data-ja="初級者" data-en="Beginner">初級者</span>
+          </button>
+          <button type="button" class="level-btn" data-level-btn="all" aria-pressed="false" onclick="setLevel('all')">
+            <span data-ja="すべて" data-en="All">すべて</span>
+          </button>
+        </div>
         <button type="button" class="snow-btn active" id="snowToggleBtn" aria-pressed="true" title="Toggle falling snow / 雪アニメーション切替" onclick="toggleSnow()">❄</button>
         <div class="lang-toggle" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" id="langJa" onclick="setLang('ja')">JP</button>
@@ -56,38 +69,53 @@
   <section class="hero" id="top">
     <canvas id="heroSnowCanvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <div class="hero-badge" data-ja="動かして学ぶスキー図解 · 日英切替" data-en="INTERACTIVE · ANIMATED · JP / EN">動かして学ぶスキー図解 · 日英切替</div>
+      <div class="hero-badge" data-ja="レベル別スキー図解 · 日英切替" data-en="LEVEL-BASED · INTERACTIVE · JP / EN">レベル別スキー図解 · 日英切替</div>
       <h1 data-ja="気合いより、科学。<br>理論で乗る大人のスキー" data-en="Science Over Instinct —<br>Logical Skiing for Adults">気合いより、科学。<br>理論で乗る大人のスキー</h1>
-      <p data-ja="図解を動かしながら、基礎・ターン・リフトと転び方・体ケア・白馬47攻略・写真フォーム解説までを6タブ・1章ずつ見やすく整理。" data-en="Interactive science diagrams, chairlift &amp; fall guides, warm-up stretches, Hakuba47 routing, and AI form coaching—organized into 6 focused tabs, one chapter at a time.">図解を動かしながら、基礎・ターン・リフトと転び方・体ケア・白馬47攻略・写真フォーム解説までを6タブ・1章ずつ見やすく整理。</p>
+      <p data-ja="一度に全部覚える必要はありません。まずは今のレベルを選んで、必要な章だけを1章ずつ進めましょう。" data-en="No need to absorb everything at once. Pick your level below and focus only on the chapters that match where you are right now.">一度に全部覚える必要はありません。まずは今のレベルを選んで、必要な章だけを1章ずつ進めましょう。</p>
+
+      <div class="hero-level-picker" role="group" aria-label="Choose your ski level">
+        <button type="button" class="level-card active" data-level-btn="nyumon" aria-pressed="true" onclick="setLevel('nyumon', { forceStart: false })">
+          <span class="level-card-top">
+            <span class="level-card-tag level-tag-nyumon" data-ja="STEP 1 · 初日" data-en="STEP 1 · DAY 1">STEP 1 · 初日</span>
+            <span class="level-card-count" data-ja="10章" data-en="10 ch.">10章</span>
+          </span>
+          <strong class="level-card-title" data-ja="入門者（はじめて〜ハの字停止）" data-en="First-Timer (Day 1 to Wedge Stop)">入門者（はじめて〜ハの字停止）</strong>
+          <span class="level-card-desc" data-ja="道具・リフト・転び方・重心3点・ハの字ブレーキ・足裏痛・白馬47" data-en="Gear, chairlifts, falling safely, 3-point balance, wedge stop &amp; Hakuba47">道具・リフト・転び方・重心3点・ハの字ブレーキ・足裏痛・白馬47</span>
+        </button>
+
+        <button type="button" class="level-card" data-level-btn="shokyu" aria-pressed="false" onclick="setLevel('shokyu', { forceStart: false })">
+          <span class="level-card-top">
+            <span class="level-card-tag level-tag-shokyu" data-ja="STEP 2 · 上達" data-en="STEP 2 · LEVEL UP">STEP 2 · 上達</span>
+            <span class="level-card-count" data-ja="10章" data-en="10 ch.">10章</span>
+          </span>
+          <strong class="level-card-title" data-ja="初級者（ターン習得・後傾修正）" data-en="Beginner (Turns, Physics &amp; Form)">初級者（ターン習得・後傾修正）</strong>
+          <span class="level-card-desc" data-ja="滑走理論・カービング vs ずらし・後傾修正・平地V字・S字体験・AI写真診断" data-en="Gliding physics, carve vs. skid, backseat fix, V-skating &amp; AI Form Coach">滑走理論・カービング vs ずらし・後傾修正・平地V字・S字体験・AI写真診断</span>
+        </button>
+      </div>
+      <div class="hero-level-all-wrap">
+        <button type="button" class="level-all-link" data-level-btn="all" aria-pressed="false" onclick="setLevel('all')" data-ja="全18章を一覧で見る（すべて表示）" data-en="Browse all 18 chapters (Show all)">全18章を一覧で見る（すべて表示）</button>
+      </div>
     </div>
   </section>
 
   <div class="nav-bars-dock" id="navBarsDock">
     <nav class="tab-bar" id="mainTabBar" aria-label="Guide sections">
-      <div class="tab-bar-inner">
-        <button type="button" class="tab-btn active" id="tabBtn1" data-tab="tab1" onclick="switchTab('tab1')">
+      <div class="tab-bar-inner" id="mainTabBarInner" role="tablist" aria-label="Guide sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" tabindex="0" data-tab="ny1" onclick="switchTab('ny1')">
           <span class="tab-num">01</span>
-          <span data-ja="基礎・重心" data-en="Basics &amp; Stance">基礎・重心</span>
+          <span data-ja="準備・道具" data-en="Gear &amp; Warm-Up">準備・道具</span>
         </button>
-        <button type="button" class="tab-btn" id="tabBtn2" data-tab="tab2" onclick="switchTab('tab2')">
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="ny2" onclick="switchTab('ny2')">
           <span class="tab-num">02</span>
-          <span data-ja="ターン・実践" data-en="Turns &amp; Flats">ターン・実践</span>
+          <span data-ja="リフト・転び方" data-en="Lifts &amp; Falls">リフト・転び方</span>
         </button>
-        <button type="button" class="tab-btn" id="tabBtn3" data-tab="tab3" onclick="switchTab('tab3')">
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="ny3" onclick="switchTab('ny3')">
           <span class="tab-num">03</span>
-          <span data-ja="道具・リフト・転び方" data-en="Gear, Lifts &amp; Falls">道具・リフト・転び方</span>
+          <span data-ja="重心・ハの字" data-en="Balance &amp; Wedge">重心・ハの字</span>
         </button>
-        <button type="button" class="tab-btn" id="tabBtn4" data-tab="tab4" onclick="switchTab('tab4')">
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="ny4" onclick="switchTab('ny4')">
           <span class="tab-num">04</span>
-          <span data-ja="体ケア・安全" data-en="Body Care &amp; Safety">体ケア・安全</span>
-        </button>
-        <button type="button" class="tab-btn" id="tabBtn5" data-tab="tab5" onclick="switchTab('tab5')">
-          <span class="tab-num">05</span>
-          <span data-ja="白馬47攻略" data-en="Hakuba47 Route">白馬47攻略</span>
-        </button>
-        <button type="button" class="tab-btn" id="tabBtn6" data-tab="tab6" onclick="switchTab('tab6')">
-          <span class="tab-num">06</span>
-          <span data-ja="写真フォーム解説" data-en="Form Coach">写真フォーム解説</span>
+          <span data-ja="安全・足裏・白馬47" data-en="Safety &amp; Hakuba47">安全・足裏・白馬47</span>
         </button>
       </div>
     </nav>

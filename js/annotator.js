@@ -1042,18 +1042,34 @@ function downloadSkillMd() {
 (function initApp() {
   let savedLang = null;
   let savedView = null;
+  let savedLevel = null;
   try {
     savedLang = localStorage.getItem('ski101_lang');
     savedView = localStorage.getItem('ski101_view');
+    savedLevel = localStorage.getItem('ski101_level');
   } catch {}
   if (savedView === 'both' || savedView === 'pov' || savedView === 'ext') {
     state.allPovMode = savedView;
+  }
+  let urlLevel = null;
+  try {
+    urlLevel = new URLSearchParams(window.location.search).get('level');
+  } catch {}
+  if (urlLevel && typeof LEVEL_CONFIGS !== 'undefined' && LEVEL_CONFIGS[urlLevel]) {
+    state.level = urlLevel;
+  } else if (savedLevel && typeof LEVEL_CONFIGS !== 'undefined' && LEVEL_CONFIGS[savedLevel]) {
+    state.level = savedLevel;
+  } else {
+    state.level = 'nyumon';
   }
   if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
     try { history.scrollRestoration = 'manual'; } catch {}
   }
   const hashId = (window.location.hash || '').replace('#', '');
-  const initialChapter = (typeof CHAPTER_MAP !== 'undefined' && CHAPTER_MAP[hashId]) ? hashId : 'ch00';
+  const defaultCh = (typeof getLevelConfig === 'function')
+    ? getLevelConfig(state.level).tabs[0].chapters[0]
+    : 'ch05';
+  const initialChapter = (typeof CHAPTER_MAP !== 'undefined' && CHAPTER_MAP[hashId]) ? hashId : defaultCh;
   selectChapter(initialChapter, true, false);
   if (savedLang === 'en') {
     setLang('en');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ski101-offline-v12';
+const CACHE_NAME = 'ski101-offline-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
