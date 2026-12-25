@@ -30,7 +30,6 @@ const state = {
   wedgeView: 'both',
   carvePlaying: AUTO_PLAY_DEFAULT,
   carvePhase: (Math.PI * 0.5) / 0.90,
-  carveView: 'both',
   carveSkidMode: 'compare',
   carveSkidPlaying: AUTO_PLAY_DEFAULT,
   carveSkidPhase: 0,
@@ -153,7 +152,6 @@ function applyPreferredViewToChapter(chId) {
     if (chId === 'ch00' && typeof setComView === 'function' && state.comView !== view) setComView(view);
     else if (chId === 'ch01' && typeof setGlideView === 'function' && state.glideView !== glideView) setGlideView(glideView);
     else if (chId === 'ch01b' && typeof setWedgeView === 'function' && state.wedgeView !== view) setWedgeView(view);
-    else if (chId === 'ch02' && typeof setCarveView === 'function' && state.carveView !== view) setCarveView(view);
     else if (chId === 'ch02b') {
       if (typeof setCarveSkidView === 'function' && state.carveSkidView !== view) setCarveSkidView(view);
       if (typeof setSkidPivotView === 'function' && state.skidPivotView !== view) setSkidPivotView(view);
@@ -198,7 +196,6 @@ const OBSERVED_CANVASES = [
   'glidePovCanvas',
   'wedgeCanvas',
   'wedgePovCanvas',
-  'carveCanvas',
   'carvePovCanvas',
   'carveSkidCanvas',
   'carveSkidPovCanvas',
@@ -284,7 +281,7 @@ function refreshCanvasOnce(id) {
   if ((id === 'comCanvas' || id === 'comPovCanvas') && chapterInitialized.ch00) renderCom(0);
   else if ((id === 'glideCanvas' || id === 'glidePovCanvas') && chapterInitialized.ch01) renderGlideCanvas(0);
   else if ((id === 'wedgeCanvas' || id === 'wedgePovCanvas') && chapterInitialized.ch01b) renderWedge(0);
-  else if ((id === 'carveCanvas' || id === 'carvePovCanvas') && chapterInitialized.ch02) renderCarve(0);
+  else if (id === 'carvePovCanvas' && chapterInitialized.ch02) renderCarve(0);
   else if ((id === 'carveSkidCanvas' || id === 'carveSkidPovCanvas') && chapterInitialized.ch02b) renderCarveSkid(0);
   else if ((id === 'skidPivotCanvas' || id === 'skidPivotPovCanvas') && chapterInitialized.ch02b) renderSkidPivot(0);
   else if ((id === 'turnCanvas' || id === 'turnPovCanvas') && chapterInitialized.ch03) renderTurnCompare(0);
@@ -847,7 +844,6 @@ const SPRITES = {};
 function triggerSpriteRender(k) {
   if ((k === 'comIdeal' || k === 'comBackseat' || k === 'comInside') && typeof renderCom === 'function') renderCom(0);
   if (k === 'wedgeTop' && typeof renderWedge === 'function') renderWedge(0);
-  if (k === 'carvingArc' && typeof renderCarve === 'function') renderCarve(0);
   if ((k === 'poleFlat' || k === 'poleReach') && typeof renderPole === 'function') renderPole(0);
   if (
     (k === 'poleStrap' || k === 'poleTurnPrep' || k === 'poleTurnPlant' || k === 'carvingArc' ||

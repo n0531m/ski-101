@@ -2043,18 +2043,11 @@ function renderWedge(dt) {
   }
 }
 
-/* ================= 02: CARVING & SIDECUT (SYNCED EXTERNAL + SKIER POV) ================= */
-const carveParticles = [];
+/* ================= 02: CARVING & SIDECUT (SKIER POV) ================= */
 const carvePovParticles = [];
 function toggleCarvePlay() {
   state.carvePlaying = !state.carvePlaying;
   updatePlayButtons();
-}
-
-function setCarveView(view) {
-  state.carveView = view;
-  applyDualView('carveViewsGrid', 'carveExtBox', 'carvePovBox', 'carveViewBothBtn', 'carveViewExtBtn', 'carveViewPovBtn', view);
-  renderCarve(0);
 }
 
 function calcCarveRadius(edgeDeg, outLoad) {
@@ -2188,424 +2181,6 @@ function drawEdgeCrossSectionMini(ctx, x, y, w, h, rollRad, signedEdge, isTransi
   ctx.restore();
 }
 
-// Rear chase-cam technical-drafting carving skier for Ch 02 External View
-// Viewer watches from behind looking downhill (same left/right as Skier POV):
-// screen-left = skier's LEFT, screen-right = skier's RIGHT.
-function drawCarveExternalSkier(ctx, opts) {
-  const {
-    cx,
-    snowY,
-    signedEdge,
-    headingVel,
-    isTransition,
-    rightIsOutside
-  } = opts;
-
-  const rearRollDeg = signedEdge; // right carve (signedEdge > 0) leans hips/knees screen-right (+X, CW roll)
-  const rearRollRad = rearRollDeg * Math.PI / 180;
-  const absRoll = Math.abs(rearRollRad);
-  const absDeg = Math.abs(signedEdge);
-  const sinR = Math.sin(rearRollRad);
-  const cosR = Math.cos(rearRollRad);
-
-  const kneeShift = sinR * 68;
-  const hipShift = sinR * 102;
-  const dropY = (1 - cosR) * 78;
-
-  const hipY = snowY - 168 + dropY;
-  const hipX = cx + hipShift;
-  const shoulderX = cx + hipShift * 0.42; // counter-angulation keeps torso & shoulders balanced over outside ski
-  const shoulderY = hipY - 76;
-  const headX = shoulderX + hipShift * 0.06;
-  const headY = shoulderY - 36;
-  const stanceHalf = 46;
-  const yawX = headingVel * 26; // moving right (+headingVel) points ski tips screen-right downhill
-
-  // Ground contact shadow
-  ctx.save();
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.13)';
-  ctx.beginPath();
-  ctx.ellipse(cx + kneeShift * 0.18, snowY + 8, 98, 15, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // 3D rolled twin skis seen from behind: tips point away downhill (upper), tails sit in foreground (lower)
-  const drawSkiRear = (side) => {
-    const isRightAnat = side > 0; // screen-left (-1) = anatomical LEFT; screen-right (+1) = anatomical RIGHT
-    const isOutside = !isTransition && (isRightAnat === rightIsOutside);
-    const edgeColor = isOutside ? '#158056' : '#2563A6';
-    const sx = cx + side * stanceHalf + kneeShift * 0.14;
-    const tipX = sx + yawX * 0.95;
-    const tailX = sx - yawX * 0.72;
-    const tipY = snowY - 34;
-    const tailY = snowY + 14;
-
-    // Cross-section roll width & edge drop (rear view: CW +rearRollRad drops screen-right edge, lifts screen-left edge)
-    const halfW = 14;
-    const dxW = halfW * Math.max(0.45, cosR);
-    const dyW = halfW * 0.95 * sinR;
-    const biteSide = sinR >= 0 ? 1 : -1;
-    const liftSide = -biteSide;
-    const baseThick = 4 + absRoll * 14;
-
-    ctx.save();
-    // Subtle dark lifted base / sidewall wedge underneath topsheet
-    if (absDeg > 3) {
-      ctx.fillStyle = '#334155';
-      ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(tipX + liftSide * dxW * 0.84, tipY + liftSide * dyW * 0.84);
-      ctx.lineTo(tailX + liftSide * dxW, tailY + liftSide * dyW);
-      ctx.lineTo(tailX + liftSide * dxW, tailY + liftSide * dyW + baseThick);
-      ctx.lineTo(tipX + liftSide * dxW * 0.84, tipY + liftSide * dyW * 0.84 + baseThick * 0.72);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    // Subtle red upturned ski tip peeking ahead downhill
-    ctx.fillStyle = '#DF4A26';
-    ctx.beginPath();
-    ctx.ellipse(tipX, tipY - 2, 6.2, 4.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Main ski topsheet quad (wider at foreground tail, narrower toward distant downhill tip)
-    const topGrad = ctx.createLinearGradient(tailX - dxW, tailY, tailX + dxW, tailY);
-    topGrad.addColorStop(0, '#0F1C2E');
-    topGrad.addColorStop(0.55, isOutside ? '#155E4B' : '#1E3A5F');
-    topGrad.addColorStop(1, '#2563A6');
-    ctx.fillStyle = topGrad;
-    ctx.strokeStyle = '#0F172A';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(tipX - dxW * 0.84, tipY - dyW * 0.84);
-    ctx.lineTo(tipX + dxW * 0.84, tipY + dyW * 0.84);
-    ctx.lineTo(tailX + dxW, tailY + dyW);
-    ctx.lineTo(tailX - dxW, tailY - dyW);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Crisp dark tail bumper bar at the foreground end of the ski
-    ctx.strokeStyle = '#0F172A';
-    ctx.lineWidth = 3.2;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(tailX - dxW * 0.86, tailY - dyW * 0.86);
-    ctx.lineTo(tailX + dxW * 0.86, tailY + dyW * 0.86);
-    ctx.stroke();
-
-    // Glowing steel biting edge along the snow-contact edge (or flat full tail edge during transition)
-    ctx.strokeStyle = isOutside ? '#34D399' : '#60A5FA';
-    ctx.lineWidth = isOutside ? 4.4 : 2.8;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    if (isTransition) {
-      ctx.moveTo(tailX - dxW, tailY);
-      ctx.lineTo(tailX + dxW, tailY);
-    } else {
-      ctx.moveTo(tipX + biteSide * dxW * 0.84, tipY + biteSide * dyW * 0.84 + 1.5);
-      ctx.lineTo(tailX + biteSide * dxW, tailY + biteSide * dyW + 1.5);
-    }
-    ctx.stroke();
-
-    // Crisp outer glow aura on active outside biting edge
-    if (isOutside) {
-      ctx.strokeStyle = 'rgba(21,128,86,0.42)';
-      ctx.lineWidth = 9;
-      ctx.beginPath();
-      ctx.moveTo(tipX + biteSide * dxW * 0.84, tipY + biteSide * dyW * 0.84 + 2);
-      ctx.lineTo(tailX + biteSide * dxW, tailY + biteSide * dyW + 2);
-      ctx.stroke();
-    }
-
-    // On-snow edge-angle arc indicator directly on the foreground tail of the active outside ski
-    if (isOutside && absDeg >= 5) {
-      const pivotX = tailX + biteSide * (dxW + 2);
-      const pivotY = tailY + 1;
-      const arcR = 46;
-      ctx.strokeStyle = 'rgba(100,116,139,0.75)';
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(pivotX - 8 * biteSide, pivotY);
-      ctx.lineTo(pivotX + (sinR >= 0 ? -58 : 58), pivotY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = 'rgba(21,128,86,0.20)';
-      ctx.beginPath();
-      ctx.moveTo(pivotX, pivotY);
-      if (sinR >= 0) {
-        ctx.arc(pivotX, pivotY, arcR, Math.PI, Math.PI + rearRollRad, false);
-      } else {
-        ctx.arc(pivotX, pivotY, arcR, 0, rearRollRad, true);
-      }
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = edgeColor;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      if (sinR >= 0) {
-        ctx.arc(pivotX, pivotY, arcR, Math.PI, Math.PI + rearRollRad, false);
-      } else {
-        ctx.arc(pivotX, pivotY, arcR, 0, rearRollRad, true);
-      }
-      ctx.stroke();
-
-      // Readout hugging the angle arc (opens cleanly outward away from the skier)
-      const lblX = pivotX + (sinR >= 0 ? -arcR - 22 : arcR + 22);
-      const lblY = pivotY - 10 - Math.min(28, absDeg * 0.45);
-      ctx.fillStyle = '#158056';
-      ctx.font = '700 12px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${Math.round(absDeg)}°`, lblX, lblY);
-    }
-
-    ctx.restore();
-    return { bootX: sx, bootY: snowY - 8, tailX, tailY, isOutside };
-  };
-
-  const sLeft = drawSkiRear(-1);  // screen-left = skier's LEFT
-  const sRight = drawSkiRear(+1); // screen-right = skier's RIGHT
-
-  // Arms & calm level poles drawn BEFORE torso so hands/poles tuck naturally forward (facing away)
-  const drawArmRear = (side) => {
-    const shX = shoulderX + side * 34;
-    const shY = shoulderY + 8;
-    const elX = shX + side * 27;
-    const elY = shY + 42;
-    const hX = shX + side * 46;
-    const hY = shY + 40;
-    const tipX = hX + side * 56 - sinR * 10;
-    const tipY = snowY - 14 - absRoll * 14;
-
-    ctx.save();
-    // Pole shaft & basket trailing gently back/outward
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(hX, hY - 10);
-    ctx.lineTo(tipX, tipY);
-    ctx.stroke();
-    ctx.fillStyle = '#0F172A';
-    ctx.beginPath();
-    ctx.ellipse(tipX, tipY, 9.5, 3.8, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Gloved hand (partially forward of torso)
-    ctx.fillStyle = '#1E293B';
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(hX, hY, 9.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Sleeve outline & fill
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#142436';
-    ctx.lineWidth = 22;
-    ctx.beginPath();
-    ctx.moveTo(shX, shY); ctx.lineTo(elX, elY); ctx.lineTo(hX, hY);
-    ctx.stroke();
-    ctx.strokeStyle = '#F8FAFC';
-    ctx.lineWidth = 17;
-    ctx.beginPath();
-    ctx.moveTo(shX, shY); ctx.lineTo(elX, elY); ctx.lineTo(hX, hY);
-    ctx.stroke();
-    ctx.restore();
-  };
-  drawArmRear(-1);
-  drawArmRear(+1);
-
-  // Legs (rear view ski pants + tilted ski boot heels & rear spoilers)
-  const drawLegRear = (side, boot) => {
-    const hSx = hipX + side * 19;
-    const hSy = hipY + 8;
-    const kX = cx + side * stanceHalf * 0.72 + kneeShift;
-    const kY = (hSy + boot.bootY) * 0.5 + dropY * 0.14;
-    const isOutside = boot.isOutside;
-
-    ctx.save();
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    // Outer ink stroke
-    ctx.strokeStyle = '#142436';
-    ctx.lineWidth = 28;
-    ctx.beginPath();
-    ctx.moveTo(hSx, hSy);
-    ctx.lineTo(kX, kY);
-    ctx.lineTo(boot.bootX, boot.bootY - 16);
-    ctx.stroke();
-    // Pants fill (subtle tint highlight on loaded outside leg)
-    ctx.strokeStyle = isOutside ? '#B8D6F0' : '#D4E1EE';
-    ctx.lineWidth = 23;
-    ctx.beginPath();
-    ctx.moveTo(hSx, hSy);
-    ctx.lineTo(kX, kY);
-    ctx.lineTo(boot.bootX, boot.bootY - 16);
-    ctx.stroke();
-    // Subtle back-of-leg seam & knee bend crease
-    ctx.strokeStyle = 'rgba(71,85,105,0.28)';
-    ctx.lineWidth = 2.6;
-    ctx.beginPath();
-    ctx.moveTo(hSx, hSy + 8);
-    ctx.lineTo(kX, kY);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(kX - 7, kY + 2);
-    ctx.lineTo(kX + 7, kY + 2);
-    ctx.stroke();
-
-    // Tilted ski boot HEEL & rear spoiler matching rearRollRad
-    ctx.save();
-    ctx.translate(boot.bootX, boot.bootY - 8);
-    ctx.rotate(rearRollRad * 0.78);
-    // Upper boot cuff
-    ctx.fillStyle = '#334155';
-    ctx.strokeStyle = '#142436';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.roundRect(-14.5, -18, 29, 32, 8);
-    ctx.fill();
-    ctx.stroke();
-    // Rear cuff power strap band
-    ctx.fillStyle = '#1E293B';
-    ctx.beginPath();
-    ctx.roundRect(-13.5, -14, 27, 7, 3);
-    ctx.fill();
-    // Molded heel cup & rear spine ridge
-    ctx.fillStyle = '#475569';
-    ctx.beginPath();
-    ctx.roundRect(-10, -3, 20, 14, 5);
-    ctx.fill();
-    // Binding heel-piece clamp highlight
-    ctx.fillStyle = isOutside ? '#34D399' : '#94A3B8';
-    ctx.beginPath();
-    ctx.roundRect(-8, 8, 16, 5.5, 2.5);
-    ctx.fill();
-    ctx.restore();
-    ctx.restore();
-  };
-  drawLegRear(-1, sLeft);
-  drawLegRear(+1, sRight);
-
-  // Torso (BACK of white ski jacket — shoulder yoke, back center seam, collar, no front zipper)
-  const shoulderTiltY = sinR * 5;
-  ctx.save();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.strokeStyle = '#142436';
-  ctx.lineWidth = 2.8;
-  ctx.beginPath();
-  ctx.moveTo(shoulderX - 38, shoulderY - shoulderTiltY);
-  ctx.lineTo(shoulderX + 38, shoulderY + shoulderTiltY);
-  ctx.lineTo(hipX + 30, hipY + 14);
-  ctx.lineTo(hipX - 30, hipY + 14);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Slate upper-back shoulder yoke + folded jacket hood resting across upper back
-  ctx.fillStyle = '#E2E8F0';
-  ctx.beginPath();
-  ctx.moveTo(shoulderX - 35, shoulderY + 2 - shoulderTiltY);
-  ctx.lineTo(shoulderX + 35, shoulderY + 2 + shoulderTiltY);
-  ctx.lineTo(shoulderX + 27, shoulderY + 25 + shoulderTiltY * 0.7);
-  ctx.lineTo(shoulderX - 27, shoulderY + 25 - shoulderTiltY * 0.7);
-  ctx.closePath();
-  ctx.fill();
-
-  // Folded ski-jacket hood draping down the upper back (instant rear-view silhouette cue)
-  ctx.fillStyle = '#CBD5E1';
-  ctx.strokeStyle = '#64748B';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(shoulderX - 20, shoulderY - 2);
-  ctx.quadraticCurveTo(shoulderX, shoulderY + 24, shoulderX + 20, shoulderY - 2);
-  ctx.quadraticCurveTo(shoulderX, shoulderY + 6, shoulderX - 20, shoulderY - 2);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Subtle back center panel seam & waist hem (no front zipper)
-  ctx.strokeStyle = '#CBD5E1';
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.moveTo(shoulderX, shoulderY + 20);
-  ctx.lineTo(hipX, hipY + 12);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(hipX - 28, hipY + 6);
-  ctx.lineTo(hipX + 28, hipY + 6);
-  ctx.stroke();
-
-  // Level-shoulders dashed reference line across shoulder blades when carving
-  if (!isTransition && absDeg >= 8) {
-    ctx.strokeStyle = '#0284C7';
-    ctx.lineWidth = 2.2;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(shoulderX - 50, shoulderY + 2);
-    ctx.lineTo(shoulderX + 50, shoulderY + 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  ctx.restore();
-
-  // Helmet seen from BEHIND: smooth white dome, twin rear air vents, slim goggle strap + rear retainer clip
-  ctx.save();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.strokeStyle = '#142436';
-  ctx.lineWidth = 2.8;
-  ctx.beginPath();
-  ctx.arc(headX, headY, 27, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Smooth lower rear occipital shell rim (curls naturally around the back of the head)
-  ctx.fillStyle = '#E2E8F0';
-  ctx.beginPath();
-  ctx.arc(headX, headY, 25.4, Math.PI * 0.16, Math.PI * 0.84);
-  ctx.quadraticCurveTo(headX, headY + 11, headX + 22.3, headY + 12.2);
-  ctx.closePath();
-  ctx.fill();
-
-  // Twin sleek rear helmet air vents near upper crown
-  ctx.fillStyle = '#94A3B8';
-  ctx.beginPath();
-  ctx.ellipse(headX - 8, headY - 12, 5.2, 2.2, -0.22, 0, Math.PI * 2);
-  ctx.ellipse(headX + 8, headY - 12, 5.2, 2.2, 0.22, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Slim dark goggle elastic strap wrapping around the back of the helmet
-  ctx.fillStyle = '#1E293B';
-  ctx.beginPath();
-  ctx.roundRect(headX - 26.2, headY + 1, 52.4, 5.5, 2.5);
-  ctx.fill();
-
-  // Centered rear goggle-strap retainer clip
-  ctx.fillStyle = '#475569';
-  ctx.strokeStyle = '#0F172A';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.roundRect(headX - 5, headY - 1.5, 10, 10.5, 2.5);
-  ctx.fill();
-  ctx.stroke();
-  ctx.restore();
-
-  return {
-    outsideSkiX: rightIsOutside ? sRight.tailX : sLeft.tailX,
-    outsideSkiY: snowY + 10,
-    hipX,
-    hipY
-  };
-}
-
 function renderCarvePov(stepDt, edge, outLoad, ph) {
   const c = document.getElementById('carvePovCanvas');
   if (!c) return;
@@ -2617,9 +2192,15 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
   const bob = Math.cos(k.theta * 2) * 3.5;
   const horizonY = 168 + bob * 0.4;
 
-  // Traverse left <-> right genuinely across the straight ski course!
-  const ampW = 0.42 + edgeNorm * 0.28;
-  const lateralShift = k.latPos * ampW;
+  // Single exact world path xPath(z) shared by viewer, boots, ski tips, and carved rails
+  const ampW = 0.42 + edgeNorm * 0.26;
+  const kWorld = Math.max(0.30, Math.min(0.75, 0.36 + (13.5 / k.maxRadius - 0.85) * 0.28));
+  const zBoot = 0.78;
+  const zTip = 1.92;
+  const halfStanceW = 0.25;
+  const xPath = (z) => ampW * Math.sin(k.theta + kWorld * (z - zBoot));
+  const lateralShift = xPath(zBoot);
+
   const { proj } = drawPovWorld(ctx, W, H, {
     horizonY,
     vpX: W * 0.5,
@@ -2629,32 +2210,18 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
     flowDist: ph * 2.5
   });
 
-  // Twin continuous S-curve carved rails starting seamlessly from both ski tips
-  const slopeH = H - horizonY + 64;
-  const tipYRef = 316 + bob * 0.5;
-  const z0 = Math.max(1.5, (slopeH * 0.66) / Math.max(60, tipYRef - horizonY));
-  const scaleAtTip = 410 / z0;
-  const bootShiftX = -k.turnCurv * (12 + 24 * edgeNorm);
-  const tipYawX = k.headingVel * (24 + 28 * edgeNorm) + k.turnCurv * (10 + 16 * edgeNorm);
-  const halfStanceW = 72 / scaleAtTip;
-  const kWorld = Math.max(0.30, Math.min(0.75, 0.36 + (13.5 / k.maxRadius - 0.85) * 0.28));
+  // Twin continuous S-curve carved rails emerging EXACTLY from both ski tips (zero kink!)
   const maxBound = 1.38;
-
   const railL = [];
   const railR = [];
   const samples = 44;
-  const maxLen = 10.5;
-  const tipOffsetW0 = (bootShiftX * 0.45 + tipYawX) / scaleAtTip;
+  const maxLen = 11.2;
   for (let s = 0; s <= samples; s++) {
-    const z = z0 + (s / samples) * maxLen;
-    const tipDecay = Math.exp(-(z - z0) * 1.45);
-    const xCenterW = ampW * Math.sin(k.theta + kWorld * (z - z0));
-    const xTrackW = xCenterW + tipOffsetW0 * tipDecay;
-    const xL = xTrackW - halfStanceW;
-    const xR = xTrackW + halfStanceW;
-    const cL = Math.max(-maxBound, Math.min(maxBound, xL));
-    const cR = Math.max(-maxBound, Math.min(maxBound, xR));
+    const z = zTip + (s / samples) * maxLen;
     if (z > 14.8) break;
+    const xCenterW = xPath(z);
+    const cL = Math.max(-maxBound, Math.min(maxBound, xCenterW - halfStanceW));
+    const cR = Math.max(-maxBound, Math.min(maxBound, xCenterW + halfStanceW));
     railL.push({ pt: proj(cL, z), xCenterW });
     railR.push({ pt: proj(cR, z), xCenterW });
   }
@@ -2679,7 +2246,7 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
       const segFlat = Math.abs(segCurv) < 0.08;
       const segOutside = !segFlat && ((segCurv <= 0) === isRightRail);
       ctx.strokeStyle = segOutside ? '#158056' : '#2563A6';
-      ctx.globalAlpha = segOutside ? 0.78 : 0.48;
+      ctx.globalAlpha = segOutside ? 0.80 : 0.48;
       ctx.lineWidth = segOutside ? 4.4 : 3.2;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -2691,14 +2258,14 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
   drawSegRail(railL, false);
   drawSegRail(railR, true);
 
-  // Crisp arrowhead at tip of primary active rail
+  // Crisp arrowhead along primary active rail
   const leadRail = k.rightIsOutside ? railR : railL;
   if (leadRail.length >= 6) {
     const idx = Math.min(leadRail.length - 1, 14);
     const endPt = leadRail[idx].pt;
     const prevPt = leadRail[idx - 1].pt;
     const ang = Math.atan2(endPt.y - prevPt.y, endPt.x - prevPt.x);
-    ctx.globalAlpha = 0.85;
+    ctx.globalAlpha = 0.86;
     ctx.fillStyle = k.isTransition ? '#2563A6' : '#158056';
     ctx.beginPath();
     ctx.moveTo(endPt.x + Math.cos(ang) * 7, endPt.y + Math.sin(ang) * 7);
@@ -2709,7 +2276,7 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
   }
   ctx.restore();
 
-  // 3D rolled skis in POV showing topsheet narrowing, lifted sidewall bevel, and biting steel edge
+  // Perspective-parallel 3D rolled skis aligned directly from xPath(zBoot) to xPath(zTip)
   const povRollRad = k.signedEdge * Math.PI / 180;
   const sinE = Math.sin(povRollRad);
   const absSin = Math.abs(sinE);
@@ -2717,11 +2284,13 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
 
   const drawCarveSki = (side) => {
     const isOutside = !k.isTransition && ((side > 0) === k.rightIsOutside);
-    const baseX = W * 0.5 + side * 118 + bootShiftX;
-    const tipX = W * 0.5 + side * 72 + bootShiftX * 0.45 + tipYawX;
-    const tipY = 316 + bob * 0.5;
-    const baseY = H + 10;
-    const bw = 36, tw = 19;
+    const pBase = proj(xPath(zBoot) + side * halfStanceW, zBoot);
+    const pTip = proj(xPath(zTip) + side * halfStanceW, zTip);
+    const baseX = pBase.x;
+    const baseY = pBase.y + 8;
+    const tipX = pTip.x;
+    const tipY = pTip.y;
+    const bw = 34, tw = 17;
 
     const widthScale = Math.max(0.46, cosE);
     const bLx = baseX - bw * widthScale;
@@ -2733,7 +2302,7 @@ function renderCarvePov(stepDt, edge, outLoad, ph) {
     const bRy = baseY + (sinE > 0 ? 4 : -bw * 1.45 * absSin);
     const tLy = tipY + (sinE < 0 ? 3 : -tw * 1.45 * absSin);
     const tRy = tipY + (sinE > 0 ? 3 : -tw * 1.45 * absSin);
-    const apexX = (tLx + tRx) * 0.5 + (tipYawX * 0.16);
+    const apexX = (tLx + tRx) * 0.5 + (tipX - baseX) * 0.08;
     const apexY = (tLy + tRy) * 0.5 - 22;
 
     const biteLeft = sinE <= 0;
@@ -2891,236 +2460,7 @@ function renderCarve(dt) {
   const ph = state.carvePhase;
   const k = computeCarveKinematics(edge, outLoad, ph);
 
-  const c = document.getElementById('carveCanvas');
-  if (c && state.carveView !== 'pov') {
-    const ctx = c.getContext('2d');
-    const W = c.width, H = c.height;
-    const horizonY = 308;
-    const snowY = 408;
-
-    // Technical-drafting downhill chase-cam sky, alpine ridge, and groomed piste
-    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-    sky.addColorStop(0, '#FFFFFF');
-    sky.addColorStop(1, '#F2F7FC');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, horizonY);
-
-    ctx.save();
-    const ridgeShift = -k.latPos * 16;
-    ctx.strokeStyle = 'rgba(100,116,139,0.24)';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(-40 + ridgeShift, horizonY - 72);
-    ctx.lineTo(130 + ridgeShift, horizonY - 156);
-    ctx.lineTo(280 + ridgeShift, horizonY - 96);
-    ctx.lineTo(470 + ridgeShift, horizonY - 188);
-    ctx.lineTo(660 + ridgeShift, horizonY - 112);
-    ctx.lineTo(830 + ridgeShift, horizonY - 166);
-    ctx.lineTo(1000 + ridgeShift, horizonY - 80);
-    ctx.stroke();
-    ctx.restore();
-
-    const sg = ctx.createLinearGradient(0, horizonY, 0, H);
-    sg.addColorStop(0, '#F8FBFF');
-    sg.addColorStop(1, '#E6EEF7');
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, horizonY, W, H - horizonY);
-
-    ctx.strokeStyle = '#94A3B8';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, horizonY); ctx.lineTo(W, horizonY); ctx.stroke();
-
-    // Subtle converging downhill piste edges, poles, and downward-flowing snow dashes
-    ctx.save();
-    const vpX = W * 0.5;
-    ctx.strokeStyle = 'rgba(148,163,184,0.34)';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([7, 7]);
-    ctx.beginPath();
-    ctx.moveTo(vpX - 165, horizonY); ctx.lineTo(26, H);
-    ctx.moveTo(vpX + 165, horizonY); ctx.lineTo(W - 26, H);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    const flow = (ph * 1.15) % 1;
-    for (let i = 0; i < 6; i++) {
-      const f = (i + flow) / 6;
-      const depth = Math.pow(f, 1.7);
-      const py = horizonY + 8 + depth * (H - horizonY - 10);
-      const halfSpan = 165 + depth * (vpX - 26 - 165);
-      const poleH = 8 + depth * 22;
-      const col = i % 2 === 0 ? 'rgba(37,99,166,0.45)' : 'rgba(223,74,38,0.42)';
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 1.6 + depth * 1.4;
-      [-1, 1].forEach((side) => {
-        const px = vpX + side * halfSpan;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px, py - poleH);
-        ctx.stroke();
-      });
-      // Subtle snow speed dashes flowing toward viewer
-      ctx.strokeStyle = 'rgba(71,85,105,0.16)';
-      ctx.lineWidth = 1.2 + depth * 0.6;
-      const dashW = 14 + depth * 26;
-      [-0.55, 0, 0.55].forEach((lane) => {
-        const dx = vpX + lane * halfSpan * 1.15;
-        ctx.beginPath();
-        ctx.moveTo(dx - dashW * 0.5, py);
-        ctx.lineTo(dx + dashW * 0.5, py);
-        ctx.stroke();
-      });
-    }
-    ctx.restore();
-
-    // Real S-curve lateral sweep across slope (rear view: screen-left = LEFT side of piste, matches POV!)
-    const ampX = 115 + (edge / 50) * 95;
-    const skierX = W * 0.5 + k.latPos * ampX;
-    const rearRollRad = k.signedEdge * Math.PI / 180;
-    const kneeShift = Math.sin(rearRollRad) * 68;
-    const yawX = k.headingVel * 26;
-    const tipMidOff = kneeShift * 0.14 + yawX * 0.95;
-    const tailMidOff = kneeShift * 0.14 - yawX * 0.72;
-
-    // Subtle dashed S-curve path continuing AHEAD downhill from ski tips toward horizon
-    const aheadSteps = 28;
-    const aheadSpan = 1.7 + (edge / 50) * 1.1;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(37,99,166,0.22)';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 6]);
-    [-46, 46].forEach((sideOffset) => {
-      ctx.beginPath();
-      for (let i = 0; i <= aheadSteps; i++) {
-        const u = i / aheadSteps;
-        const thetaAhead = k.theta + u * aheadSpan;
-        const p = Math.max(0.24, 1 - 0.76 * Math.pow(u, 0.85));
-        const y = (snowY - 34) - ((snowY - 34) - (horizonY + 8)) * Math.pow(u, 0.88);
-        const decay = Math.exp(-u * 5.0);
-        const x = W * 0.5 + Math.sin(thetaAhead) * ampX * p + tipMidOff * decay + sideOffset * p;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-    ctx.restore();
-
-    // Bold continuous twin S-curve carved snow rails trailing BEHIND the ski tails into the foreground
-    const trackSteps = 44;
-    const backSpan = 1.55 + (edge / 50) * 1.1;
-    const buildBackTrack = (sideOffset) => {
-      const pts = [];
-      for (let i = 0; i <= trackSteps; i++) {
-        const u = i / trackSteps;
-        const thetaBack = k.theta - u * backSpan;
-        const p = 1 + 0.55 * Math.pow(u, 1.3);
-        const y = (snowY + 14) + (H + 14 - (snowY + 14)) * Math.pow(u, 1.08);
-        const decay = Math.exp(-u * 5.0);
-        const x = W * 0.5 + Math.sin(thetaBack) * ampX * p + tailMidOff * decay + sideOffset * p;
-        const segSignedEdge = -Math.sin(thetaBack) * edge;
-        pts.push({ x, y, segSignedEdge });
-      }
-      return pts;
-    };
-    const trLeft = buildBackTrack(-46);  // screen-left ski track (anatomical LEFT)
-    const trRight = buildBackTrack(+46); // screen-right ski track (anatomical RIGHT)
-
-    ctx.save();
-    // Translucent ribbon between twin carved rails
-    ctx.fillStyle = k.isTransition ? 'rgba(37,99,166,0.08)' : 'rgba(21,128,86,0.10)';
-    ctx.beginPath();
-    trLeft.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
-    for (let i = trRight.length - 1; i >= 0; i--) ctx.lineTo(trRight[i].x, trRight[i].y);
-    ctx.closePath();
-    ctx.fill();
-
-    const strokeTrack = (arr, isRightAnat) => {
-      for (let i = 1; i < arr.length; i++) {
-        const segEdge = arr[i].segSignedEdge;
-        const segFlat = Math.abs(segEdge) < 3.5;
-        const isOut = !segFlat && ((segEdge <= 0) === isRightAnat);
-        ctx.strokeStyle = isOut ? 'rgba(21,128,86,0.72)' : 'rgba(37,99,166,0.45)';
-        ctx.lineWidth = isOut ? 5.0 : 3.4;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(arr[i - 1].x, arr[i - 1].y);
-        ctx.lineTo(arr[i].x, arr[i].y);
-        ctx.stroke();
-      }
-    };
-    strokeTrack(trLeft, false);
-    strokeTrack(trRight, true);
-    ctx.restore();
-
-    const sk = drawCarveExternalSkier(ctx, {
-      cx: skierX,
-      snowY,
-      signedEdge: k.signedEdge,
-      headingVel: k.headingVel,
-      isTransition: k.isTransition,
-      rightIsOutside: k.rightIsOutside
-    });
-
-    // Snow spray erupting off the active outside ski ONLY while carving (matches POV outward direction)
-    stepParticles(carveParticles, stepDt, () => {
-      if (state.carvePlaying && !k.isTransition && k.liveEdgeAbs > 6 && carveParticles.length < 95 && Math.random() < 0.88) {
-        const outDirScreen = k.signedEdge < 0 ? 1 : -1; // left carve -> spray flies right (outward)
-        const pwr = 0.45 + (k.liveEdgeAbs / 50) * 1.15;
-        carveParticles.push({
-          x: sk.outsideSkiX + outDirScreen * (8 + Math.random() * 14),
-          y: sk.outsideSkiY + Math.random() * 10,
-          vx: outDirScreen * (85 + Math.random() * 135) * pwr,
-          vy: (-95 - Math.random() * 125) * pwr,
-          g: 250, r: 2 + Math.random() * 4.2,
-          life: 1, decay: 1.25, color: '#E2ECF7', stroke: 'rgba(51,65,85,0.4)'
-        });
-      }
-    }, ctx);
-
-    drawPillCanvas(ctx, 20, 32, t('後ろから（Sターン＆エッジ角変化）', 'Rear View (S-Turn & Live Edge)'), '#142436', 'left', 14.5, 'rgba(255,255,255,0.95)');
-
-    // Top-right HUD card with live turn phase, cross-section ski tilt (exact same orientation as POV!), and live load split
-    const ix = 684, iy = 16, iw = 258, ih = 122;
-    const turnLabel = k.isTransition
-      ? t('切替フラット', 'Flat Switch')
-      : k.signedEdge < 0
-        ? t('左ターン', 'Left Turn')
-        : t('右ターン', 'Right Turn');
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.strokeStyle = k.isTransition ? '#2563A6' : '#158056';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = k.isTransition ? '#2563A6' : '#142436';
-    ctx.font = '700 13.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
-    ctx.textAlign = 'left'; ctx.fillText(turnLabel, ix + 14, iy + 25);
-    ctx.fillStyle = '#158056'; ctx.font = '700 13.5px "JetBrains Mono", monospace';
-    ctx.textAlign = 'right'; ctx.fillText(`R ≈ ${k.maxRadius.toFixed(1)}m`, ix + iw - 14, iy + 25);
-    drawEdgeCrossSectionMini(ctx, ix + 14, iy + 34, 118, 52, rearRollRad, k.signedEdge, k.isTransition, k.rightIsOutside, false);
-    ctx.fillStyle = '#142436'; ctx.font = '700 15px "JetBrains Mono", monospace';
-    ctx.textAlign = 'left'; ctx.fillText(k.isTransition ? '0°' : `${Math.round(k.liveEdgeAbs)}°`, ix + 144, iy + 58);
-    ctx.fillStyle = '#64748B'; ctx.font = '700 11.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
-    ctx.fillText(t(`最大 ${edge}°`, `Max ${edge}°`), ix + 144, iy + 78);
-    ctx.fillStyle = '#142436'; ctx.font = '700 12.2px "JetBrains Mono", "Noto Sans JP", sans-serif';
-    ctx.fillText(t(`外足 ${k.liveOutLoad}% / 内足 ${k.liveInLoad}%`, `Out ${k.liveOutLoad}% / In ${k.liveInLoad}%`), ix + 14, iy + 109);
-    ctx.restore();
-
-    // Dynamic load callout pills tracking active outside vs inside skis (left/right matched to rear view)
-    const clampX = (val) => Math.max(140, Math.min(820, val));
-    if (k.isTransition || k.liveEdgeAbs < 6) {
-      drawPillCanvas(ctx, W * 0.5, 496, t('切替：板をフラット（0°）にして両足 50 / 50', 'Switch: Flatten skis (0°) — balanced 50 / 50'), '#2563A6', 'center', 15);
-    } else {
-      const outLblX = clampX(skierX + (k.rightIsOutside ? 185 : -185));
-      const inLblX = clampX(skierX + (k.rightIsOutside ? -185 : 185));
-      drawPillCanvas(ctx, outLblX, 252, t(`外足荷重 ${k.liveOutLoad}%`, `Outside ${k.liveOutLoad}%`), '#158056', 'center', 16);
-      drawPillCanvas(ctx, inLblX, 338, t(`内足 ${k.liveInLoad}%`, `Inside ${k.liveInLoad}%`), '#2563A6', 'center', 15.5);
-    }
-  }
-
-  if (state.carveView !== 'ext') {
-    renderCarvePov(stepDt, edge, outLoad, ph);
-  }
+  renderCarvePov(stepDt, edge, outLoad, ph);
 
   const svg = document.getElementById('carveSvg');
   const bend = 8 + (edge / 50) * 44 * (outLoad / 75);

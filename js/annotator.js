@@ -842,7 +842,7 @@ function tick(ts) {
   } else if (ch === 'ch01b') {
     if (isCanvasVisible('wedgeCanvas') || isCanvasVisible('wedgePovCanvas')) renderWedge(dt);
   } else if (ch === 'ch02') {
-    if (isCanvasVisible('carveCanvas') || isCanvasVisible('carvePovCanvas')) renderCarve(dt);
+    if (isCanvasVisible('carvePovCanvas')) renderCarve(dt);
   } else if (ch === 'ch02b') {
     if (isCanvasVisible('carveSkidCanvas') || isCanvasVisible('carveSkidPovCanvas')) renderCarveSkid(dt);
     if (isCanvasVisible('skidPivotCanvas') || isCanvasVisible('skidPivotPovCanvas')) renderSkidPivot(dt);

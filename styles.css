@@ -536,6 +536,8 @@ code, .mono {
   background: var(--primary-soft);
   padding: 2px 7px;
   border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 input[type="range"] {
