@@ -1,15 +1,15 @@
-const CACHE_NAME = 'ski101-offline-v13';
+const CACHE_NAME = 'ski101-offline-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
+  './styles.css?v=14',
   './manifest.json',
   './assets/icon.svg',
-  './js/core.js',
-  './js/physics.js',
-  './js/prep-safety.js',
-  './js/hakuba.js',
-  './js/annotator.js',
+  './js/core.js?v=14',
+  './js/physics.js?v=14',
+  './js/prep-safety.js?v=14',
+  './js/hakuba.js?v=14',
+  './js/annotator.js?v=14',
   './assets/illustrations/com-ideal-sprite.webp',
   './assets/illustrations/com-backseat-sprite.webp',
   './assets/illustrations/com-inside-sprite.webp',
@@ -72,9 +72,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML/CSS/JS so updates appear immediately, falling back to cache offline
+  // Network-first (revalidating HTTP cache) for HTML/CSS/JS so updates appear immediately without HTML/JS skew
   event.respondWith(
-    fetch(req)
+    fetch(req.url, { cache: 'no-cache' })
       .then(resp => {
         if (resp && resp.ok) {
           const copy = resp.clone();

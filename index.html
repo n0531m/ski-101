@@ -25,13 +25,13 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#142436" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <canvas id="bgSnowCanvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" onclick="if (typeof scrollPageToTop === 'function') { scrollPageToTop(); return false; }">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M5 19 L12 5 L19 19" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1558,10 +1558,10 @@
     </nav>
   </footer>
 
-  <script src="js/core.js"></script>
-  <script src="js/physics.js"></script>
-  <script src="js/prep-safety.js"></script>
-  <script src="js/hakuba.js"></script>
-  <script src="js/annotator.js"></script>
+  <script src="js/core.js?v=14"></script>
+  <script src="js/physics.js?v=14"></script>
+  <script src="js/prep-safety.js?v=14"></script>
+  <script src="js/hakuba.js?v=14"></script>
+  <script src="js/annotator.js?v=14"></script>
 </body>
 </html>
