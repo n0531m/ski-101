@@ -1,15 +1,15 @@
-const CACHE_NAME = 'ski101-offline-v15';
+const CACHE_NAME = 'ski101-offline-v16';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=15',
+  './styles.css?v=16',
   './manifest.json',
   './assets/icon.svg',
-  './js/core.js?v=15',
-  './js/physics.js?v=15',
-  './js/prep-safety.js?v=15',
-  './js/hakuba.js?v=15',
-  './js/annotator.js?v=15',
+  './js/core.js?v=16',
+  './js/physics.js?v=16',
+  './js/prep-safety.js?v=16',
+  './js/hakuba.js?v=16',
+  './js/annotator.js?v=16',
   './assets/illustrations/com-ideal-sprite.webp',
   './assets/illustrations/com-backseat-sprite.webp',
   './assets/illustrations/com-inside-sprite.webp',

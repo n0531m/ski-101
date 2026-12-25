@@ -3405,7 +3405,7 @@ function renderSkiCarry(dt = 0) {
     ctx.restore();
 
     if (step === 0) {
-      // DETAIL 0: ANIMATED BRAKE INTERLOCK MECHANISM + SHARP EDGE CROSS-SECTION
+      // DETAIL 0: ANIMATED BRAKE INTERLOCK MECHANISM (X-CROSS) + SHARP EDGE CROSS-SECTION
       drawPanelBox(ctx, 24, 62, W - 48, 250, '#2563A6', '#FFFFFF');
       drawPanelBox(ctx, 24, 330, W - 48, 186, '#C97A10', '#FFFBF2');
 
@@ -3413,77 +3413,97 @@ function renderSkiCarry(dt = 0) {
       const cycle = (ph * 0.45) % 1;
       const closeT = cycle < 0.42 ? Math.min(1, cycle / 0.36) : (cycle < 0.85 ? 1 : 1 - (cycle - 0.85) / 0.15);
       const ease = closeT * closeT * (3 - 2 * closeT);
-      const gap = (1 - ease) * 44;
-      const cy = 188;
+      const gap = (1 - ease) * 26;
+      const cy = 208;
 
-      // Top ski (base facing DOWN)
-      const topY = cy - 11 - gap;
+      // Top ski (base facing DOWN, tip pointing RIGHT)
+      const topY = cy - 1 - gap;
       ctx.save();
       ctx.fillStyle = '#3B82F6';
       ctx.strokeStyle = '#0F172A';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(120, topY - 10);
-      ctx.lineTo(750, topY - 10);
-      ctx.quadraticCurveTo(818, topY - 10, 842, topY - 38);
-      ctx.lineTo(848, topY - 31);
-      ctx.quadraticCurveTo(822, topY + 2, 750, topY + 2);
-      ctx.lineTo(120, topY + 2);
+      ctx.moveTo(120, topY - 11);
+      ctx.lineTo(750, topY - 11);
+      ctx.quadraticCurveTo(818, topY - 11, 842, topY - 37);
+      ctx.lineTo(848, topY - 30);
+      ctx.quadraticCurveTo(822, topY, 750, topY);
+      ctx.lineTo(120, topY);
       ctx.closePath();
       ctx.fill(); ctx.stroke();
-      // Base stripe (black graphite)
+      // Base stripe (black graphite facing down)
       ctx.fillStyle = '#0F172A';
-      ctx.fillRect(120, topY - 1, 630, 3.5);
-      // Top binding block
+      ctx.fillRect(120, topY - 2.5, 630, 3);
+      // Top binding blocks: heelpiece (left) & toe piece (right)
       ctx.fillStyle = '#334155';
-      ctx.beginPath(); ctx.roundRect(350, topY - 32, 86, 22, 5); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(496, topY - 28, 72, 18, 5); ctx.fill(); ctx.stroke();
-      // Top brake arm reaching down-right
-      ctx.strokeStyle = ease > 0.88 ? '#158056' : '#1E293B';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(418, topY - 14);
-      ctx.lineTo(458, topY + 28 - ease * 6);
-      ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(334, topY - 33, 86, 22, 5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(496, topY - 29, 72, 18, 5); ctx.fill(); ctx.stroke();
       ctx.restore();
 
-      // Bottom ski (base facing UP)
-      const botY = cy + 11 + gap;
+      // Bottom ski (flipped base facing UP, tip STILL pointing RIGHT)
+      const botY = cy + 1 + gap;
       ctx.save();
       ctx.fillStyle = '#60A5FA';
       ctx.strokeStyle = '#0F172A';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(120, botY + 10);
-      ctx.lineTo(750, botY + 10);
-      ctx.quadraticCurveTo(818, botY + 10, 842, botY + 38);
-      ctx.lineTo(848, botY + 31);
-      ctx.quadraticCurveTo(822, botY - 2, 750, botY - 2);
-      ctx.lineTo(120, botY - 2);
+      ctx.moveTo(120, botY + 11);
+      ctx.lineTo(750, botY + 11);
+      ctx.quadraticCurveTo(818, botY + 11, 842, botY + 37);
+      ctx.lineTo(848, botY + 30);
+      ctx.quadraticCurveTo(822, botY, 750, botY);
+      ctx.lineTo(120, botY);
       ctx.closePath();
       ctx.fill(); ctx.stroke();
+      // Base stripe (black graphite facing up)
       ctx.fillStyle = '#0F172A';
-      ctx.fillRect(120, botY - 2.5, 630, 3.5);
-      // Bottom binding block
+      ctx.fillRect(120, botY - 0.5, 630, 3);
+      // Bottom binding blocks: heelpiece (left) & toe piece (right)
       ctx.fillStyle = '#334155';
-      ctx.beginPath(); ctx.roundRect(350, botY + 10, 86, 22, 5); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(496, botY + 10, 72, 18, 5); ctx.fill(); ctx.stroke();
-      // Bottom brake arm reaching up-left (crossing top brake!)
-      ctx.strokeStyle = ease > 0.88 ? '#158056' : '#1E293B';
-      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.roundRect(334, botY + 11, 86, 22, 5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(496, botY + 11, 72, 18, 5); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // Draw BOTH brake arms in foreground so their X-cross interlock is unmistakable!
+      // On real alpine skis, each brake pivots at the front of the heelpiece and angles rearward toward the tail:
+      // Top ski brake slopes down-left (/), Bottom ski brake slopes up-left (\) => clean X cross!
+      const brakeColor = ease > 0.88 ? '#158056' : '#1E293B';
+      const armReachX = 56;
+      const armReachY = 30 - ease * 3;
+      ctx.save();
       ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(462, botY + 14);
-      ctx.lineTo(422, botY - 28 + ease * 6);
-      ctx.stroke();
+      ctx.lineJoin = 'round';
+      // Top ski brake arm: heelpiece front-side -> down-left (/)
+      const tPivotX = 414, tPivotY = topY - 14;
+      const tTipX = tPivotX - armReachX, tTipY = topY + armReachY;
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(tPivotX, tPivotY); ctx.lineTo(tTipX, tTipY); ctx.lineTo(tTipX - 9, tTipY); ctx.stroke();
+      ctx.strokeStyle = brakeColor; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(tPivotX, tPivotY); ctx.lineTo(tTipX, tTipY); ctx.lineTo(tTipX - 9, tTipY); ctx.stroke();
+
+      // Bottom ski brake arm: heelpiece front-side -> up-left (\) crossing the top brake in an X!
+      const bPivotX = 414, bPivotY = botY + 14;
+      const bTipX = bPivotX - armReachX, bTipY = botY - armReachY;
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(bPivotX, bPivotY); ctx.lineTo(bTipX, bTipY); ctx.lineTo(bTipX - 9, bTipY); ctx.stroke();
+      ctx.strokeStyle = brakeColor; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(bPivotX, bPivotY); ctx.lineTo(bTipX, bTipY); ctx.lineTo(bTipX - 9, bTipY); ctx.stroke();
+      ctx.restore();
+
+      // Subtle binding labels (heel vs toe)
+      ctx.save();
+      ctx.fillStyle = '#64748B';
+      ctx.font = '600 12.5px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(t('ブレーキ（×字に交差）', 'Brakes (Form an "X")'), 378, 296);
+      ctx.fillText(t('前金具（トゥ）', 'Toe Piece'), 532, 296);
       ctx.restore();
 
       if (ease > 0.88) {
-        drawPulseRing(ctx, 440, cy, ph * 2.2, '#158056', 14, 30);
-        drawPillCanvas(ctx, 440, 102, t('✓ カチッ！ブレーキ同士がロック完了', '✓ CLICK! Brakes Interlocked Solidly'), '#158056', 'center', 15);
+        drawPulseRing(ctx, 394, cy, ph * 2.2, '#158056', 14, 30);
+        drawPillCanvas(ctx, 480, 92, t('✓ カチッ！ブレーキ同士が「×」字に交差してロック', '✓ CLICK! Brakes Cross Into an "X" & Lock'), '#158056', 'center', 14.8);
       } else {
-        drawPillCanvas(ctx, 440, 102, t('2本の滑走面（黒い底面）を向かい合わせて近づける', 'Bring both flat black ski bases face-to-face'), '#2563A6', 'center', 14.5);
+        drawPillCanvas(ctx, 480, 92, t('2本の滑走面（黒い底面）を合わせてブレーキを交差させる', 'Press bases face-to-face so opposing brakes form a cross'), '#2563A6', 'center', 14.4);
       }
 
       // Bottom card: Cross-section showing razor-sharp steel edges
