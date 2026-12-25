@@ -1,0 +1,65 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloud-run
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: Deploy ski-101 to Cloud Run
+    runs-on: ubuntu-latest
+    env:
+      GCP_PROJECT_ID: noted-trail-489613-k5
+      GCP_REGION: asia-northeast1
+      CLOUD_RUN_SERVICE: ski-101
+      WIF_PROVIDER: projects/200156779454/locations/global/workloadIdentityPools/github-actions/providers/github-ski-101
+      DEPLOY_SERVICE_ACCOUNT: github-actions-ski-101@noted-trail-489613-k5.iam.gserviceaccount.com
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Authenticate to Google Cloud via WIF
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+          install_components: alpha
+
+      - name: Deploy to Cloud Run
+        run: |
+          CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF gcloud alpha run deploy "${CLOUD_RUN_SERVICE}" \
+            --project="${GCP_PROJECT_ID}" \
+            --source . \
+            --no-build \
+            --base-image=nodejs24 \
+            --run-upload \
+            --region="${GCP_REGION}" \
+            --allow-unauthenticated \
+            --labels=managed-by=antigravity \
+            --quiet
+
+      - name: Verify service Ready status
+        run: |
+          gcloud run services describe "${CLOUD_RUN_SERVICE}" \
+            --project="${GCP_PROJECT_ID}" \
+            --region="${GCP_REGION}" \
+            --format="yaml(status.latestReadyRevisionName,status.url,status.conditions)" \
+            --quiet
