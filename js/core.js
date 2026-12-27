@@ -110,7 +110,8 @@ const CHAPTER_DEFS = {
   ch06:  { id: 'ch06',  code: '06',  ja: '疲労曲線＆お酒',             en: 'Fatigue & Alcohol',   level: 'nyumon' },
   ch07:  { id: 'ch07',  code: '07',  ja: '筋肉痛対策',                 en: 'Muscle Soreness',     level: 'shokyu' },
   ch07b: { id: 'ch07b', code: '07B', ja: '足裏の痛み対策',             en: 'Foot Sole Pain',      level: 'nyumon' },
-  ch08:  { id: 'ch08',  code: '08',  ja: '白馬47攻略ルート',           en: 'Hakuba47 Route',      level: 'both'   },
+  ch08:  { id: 'ch08',  code: '08',  ja: '白馬47攻略ルート',           en: 'Hakuba47 Route',      level: 'hakuba' },
+  ch08b: { id: 'ch08b', code: '08B', ja: 'KUMA近隣マップ',             en: 'KUMA Area Map',       level: 'hakuba' },
   ch09:  { id: 'ch09',  code: '09',  ja: '写真フォーム解説',           en: 'Photo Form Coach',    level: 'shokyu' }
 };
 
@@ -125,7 +126,7 @@ const LEVEL_CONFIGS = {
       { id: 'ny1', num: '01', ja: '準備・道具',         en: 'Gear & Warm-Up',    chapters: ['ch05', 'ch05b', 'ch05c', 'ch07c'] },
       { id: 'ny2', num: '02', ja: 'リフト・転び方',     en: 'Lifts & Falls',     chapters: ['ch06b', 'ch06c'] },
       { id: 'ny3', num: '03', ja: '重心・ハの字',       en: 'Balance & Wedge',   chapters: ['ch00', 'ch01b'] },
-      { id: 'ny4', num: '04', ja: '安全・足裏・白馬47', en: 'Safety & Hakuba47', chapters: ['ch06', 'ch07b', 'ch08'] }
+      { id: 'ny4', num: '04', ja: '安全・足裏',         en: 'Safety & Feet',     chapters: ['ch06', 'ch07b'] }
     ]
   },
   shokyu: {
@@ -138,7 +139,18 @@ const LEVEL_CONFIGS = {
       { id: 'sh1', num: '01', ja: '滑走・ターンの科学', en: 'Glide & Turn Science', chapters: ['ch01', 'ch02', 'ch02b'] },
       { id: 'sh2', num: '02', ja: 'フォーム修正・実践', en: 'Form Fix & Flats',     chapters: ['ch03', 'ch04', 'ch04b'] },
       { id: 'sh3', num: '03', ja: '筋肉痛・ケア',       en: 'Recovery & Mobility',  chapters: ['ch07', 'ch07c'] },
-      { id: 'sh4', num: '04', ja: '白馬47・写真診断',   en: 'Hakuba47 & AI Coach',  chapters: ['ch08', 'ch09'] }
+      { id: 'sh4', num: '04', ja: '写真フォーム診断',   en: 'AI Form Coach',        chapters: ['ch09'] }
+    ]
+  },
+  hakuba: {
+    id: 'hakuba',
+    shortJa: '白馬',
+    shortEn: 'Hakuba',
+    ja: '白馬案内',
+    en: 'Hakuba Guide',
+    tabs: [
+      { id: 'hk1', num: '01', ja: '白馬47攻略＆ライブカメラ', en: 'Hakuba47 & Live Cams', chapters: ['ch08'] },
+      { id: 'hk2', num: '02', ja: 'KUMA近隣ファミリーマップ', en: 'KUMA Family Area Map', chapters: ['ch08b'] }
     ]
   },
   all: {
@@ -152,7 +164,7 @@ const LEVEL_CONFIGS = {
       { id: 'tab2', num: '02', ja: 'ターン・実践',         en: 'Turns & Flats',       chapters: ['ch02', 'ch02b', 'ch03', 'ch04', 'ch04b'] },
       { id: 'tab3', num: '03', ja: '道具・リフト・転び方', en: 'Gear, Lifts & Falls', chapters: ['ch05', 'ch05b', 'ch05c', 'ch06b', 'ch06c'] },
       { id: 'tab4', num: '04', ja: '体ケア・安全',         en: 'Body Care & Safety',  chapters: ['ch07c', 'ch06', 'ch07', 'ch07b'] },
-      { id: 'tab5', num: '05', ja: '白馬47攻略',           en: 'Hakuba47 Route',      chapters: ['ch08'] },
+      { id: 'tab5', num: '05', ja: '白馬・KUMA案内',       en: 'Hakuba & KUMA',       chapters: ['ch08', 'ch08b'] },
       { id: 'tab6', num: '06', ja: '写真フォーム解説',     en: 'Form Coach',          chapters: ['ch09'] }
     ]
   }
@@ -163,6 +175,7 @@ const tabLastChapter = {};
 const levelLastChapter = {
   nyumon: 'ch05',
   shokyu: 'ch01',
+  hakuba: 'ch08',
   all: 'ch00'
 };
 
@@ -195,6 +208,7 @@ function preferredLevelForChapter(chId) {
   if (!def) return 'nyumon';
   if (def.level === 'nyumon') return 'nyumon';
   if (def.level === 'shokyu') return 'shokyu';
+  if (def.level === 'hakuba') return 'hakuba';
   return state.level || 'nyumon';
 }
 
@@ -329,6 +343,8 @@ function refreshChapter(chId) {
   } else if (chId === 'ch08') {
     renderHakuba(0);
     updateHakubaCamUI();
+  } else if (chId === 'ch08b') {
+    if (typeof refreshKumaAreaMap === 'function') refreshKumaAreaMap();
   } else if (chId === 'ch09') {
     renderSkillGuide();
     const pre = document.getElementById('skillRawPre');
@@ -465,6 +481,8 @@ function renderChapterLevelBadge(chId) {
     badge.textContent = t('入門', 'Day 1');
   } else if (def.level === 'shokyu') {
     badge.textContent = t('初級', 'Beginner');
+  } else if (def.level === 'hakuba') {
+    badge.textContent = t('白馬ガイド', 'Hakuba Guide');
   } else {
     badge.textContent = t('入門・初級 共通', 'Day 1 & Beginner');
   }

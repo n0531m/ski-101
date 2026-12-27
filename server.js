@@ -7,6 +7,13 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname);
+const LOADER_DIST_DIR = path.resolve(ROOT_DIR, 'node_modules/@googlemaps/js-api-loader/dist');
+
+try {
+  process.loadEnvFile?.(path.join(__dirname, '.env'));
+} catch (err) {
+  if (err?.code !== 'ENOENT') throw err;
+}
 
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
@@ -34,6 +41,7 @@ const BLOCKED_TOP_LEVEL = new Set([
   'package-lock.json',
   'bun.lock',
   'bun.lockb',
+  'node_modules',
   '.git',
   '.gitignore',
   '.gcloudignore',
@@ -146,11 +154,11 @@ function isAllowedOrigin(origin, hostHeader) {
   return false;
 }
 
-function setCorsHeaders(res, origin, allowed) {
+function setCorsHeaders(res, origin, allowed, methods = 'POST, OPTIONS') {
   res.setHeader('Vary', 'Origin');
   if (origin && allowed) {
     res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', methods);
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
     res.setHeader('Access-Control-Max-Age', '86400');
   }
@@ -711,11 +719,28 @@ function serveStatic(req, res, pathname) {
     return;
   }
 
-  const filePath = path.resolve(ROOT_DIR, normalized);
-  if (!filePath.startsWith(ROOT_DIR + path.sep)) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not Found');
-    return;
+  let filePath;
+  if (normalized.startsWith('vendor/js-api-loader/')) {
+    const rel = normalized.slice('vendor/js-api-loader/'.length);
+    const relSegments = rel.split('/');
+    if (!rel || relSegments.some(seg => !seg || seg.startsWith('.') || seg === '..')) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
+    filePath = path.resolve(LOADER_DIST_DIR, rel);
+    if (!filePath.startsWith(LOADER_DIST_DIR + path.sep)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
+  } else {
+    filePath = path.resolve(ROOT_DIR, normalized);
+    if (!filePath.startsWith(ROOT_DIR + path.sep)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
   }
 
   fs.stat(filePath, (err, stat) => {
@@ -854,6 +879,33 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === '/api/health' && (req.method === 'GET' || req.method === 'HEAD')) {
     sendJson(res, 200, { ok: true, service: 'ski-101' });
+    return;
+  }
+
+  if (url.pathname === '/api/maps-config') {
+    setCorsHeaders(res, origin, originAllowed, 'GET, OPTIONS');
+    if (req.method === 'OPTIONS') {
+      if (origin && !originAllowed) {
+        res.writeHead(403);
+        res.end();
+        return;
+      }
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    if (req.method === 'GET') {
+      if (origin && !originAllowed) {
+        sendJson(res, 403, { ok: false, error: 'Origin not allowed' });
+        return;
+      }
+      sendJson(res, 200, {
+        apiKey: (process.env.GOOGLE_MAPS_CLIENT_KEY || '').trim(),
+        mapId: (process.env.GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID').trim()
+      });
+      return;
+    }
+    sendJson(res, 405, { ok: false, error: 'Method Not Allowed' });
     return;
   }
 

@@ -25,7 +25,15 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#142436" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=18" />
+  <script>window.process = { env: { NODE_ENV: 'production' } };</script>
+  <script type="importmap">
+    {
+      "imports": {
+        "@googlemaps/js-api-loader": "./vendor/js-api-loader/index.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <canvas id="bgSnowCanvas" aria-hidden="true"></canvas>
@@ -44,7 +52,7 @@
         </span>
       </a>
       <div class="header-actions">
-        <div class="level-toggle" role="group" aria-label="Skill level">
+        <div class="level-toggle" role="group" aria-label="Guide section">
           <button type="button" class="level-btn active" data-level-btn="nyumon" aria-pressed="true" onclick="setLevel('nyumon')">
             <span class="level-dot level-dot-nyumon" aria-hidden="true"></span>
             <span data-ja="入門者" data-en="Day 1">入門者</span>
@@ -52,6 +60,10 @@
           <button type="button" class="level-btn" data-level-btn="shokyu" aria-pressed="false" onclick="setLevel('shokyu')">
             <span class="level-dot level-dot-shokyu" aria-hidden="true"></span>
             <span data-ja="初級者" data-en="Beginner">初級者</span>
+          </button>
+          <button type="button" class="level-btn" data-level-btn="hakuba" aria-pressed="false" onclick="setLevel('hakuba')">
+            <span class="level-dot level-dot-hakuba" aria-hidden="true"></span>
+            <span data-ja="白馬案内" data-en="Hakuba">白馬案内</span>
           </button>
           <button type="button" class="level-btn" data-level-btn="all" aria-pressed="false" onclick="setLevel('all')">
             <span data-ja="すべて" data-en="All">すべて</span>
@@ -69,31 +81,40 @@
   <section class="hero" id="top">
     <canvas id="heroSnowCanvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <div class="hero-badge" data-ja="レベル別スキー図解 · 日英切替" data-en="LEVEL-BASED · INTERACTIVE · JP / EN">レベル別スキー図解 · 日英切替</div>
+      <div class="hero-badge" data-ja="レベル別スキー図解 ＆ 白馬現地ガイド · 日英切替" data-en="LEVEL-BASED SKI GUIDE &amp; HAKUBA LOCAL · JP / EN">レベル別スキー図解 ＆ 白馬現地ガイド · 日英切替</div>
       <h1 data-ja="気合いより、科学。<br>理論で乗る大人のスキー" data-en="Science Over Instinct —<br>Logical Skiing for Adults">気合いより、科学。<br>理論で乗る大人のスキー</h1>
-      <p data-ja="一度に全部覚える必要はありません。まずは今のレベルを選んで、必要な章だけを1章ずつ進めましょう。" data-en="No need to absorb everything at once. Pick your level below and focus only on the chapters that match where you are right now.">一度に全部覚える必要はありません。まずは今のレベルを選んで、必要な章だけを1章ずつ進めましょう。</p>
+      <p data-ja="一度に全部覚える必要はありません。今のレベルに合うスキー講座、または白馬のゲレンデ＆KUMA近隣ガイドから選んで進めましょう。" data-en="No need to absorb everything at once. Pick your ski level below—or jump straight to the Hakuba &amp; KUMA local guide.">一度に全部覚える必要はありません。今のレベルに合うスキー講座、または白馬のゲレンデ＆KUMA近隣ガイドから選んで進めましょう。</p>
 
-      <div class="hero-level-picker" role="group" aria-label="Choose your ski level">
+      <div class="hero-level-picker" role="group" aria-label="Choose your track or Hakuba guide">
         <button type="button" class="level-card active" data-level-btn="nyumon" aria-pressed="true" onclick="setLevel('nyumon', { forceStart: false })">
           <span class="level-card-top">
             <span class="level-card-tag level-tag-nyumon" data-ja="STEP 1 · 初日" data-en="STEP 1 · DAY 1">STEP 1 · 初日</span>
-            <span class="level-card-count" data-ja="11章" data-en="11 ch.">11章</span>
+            <span class="level-card-count" data-ja="10章" data-en="10 ch.">10章</span>
           </span>
           <strong class="level-card-title" data-ja="入門者（はじめて〜ハの字停止）" data-en="First-Timer (Day 1 to Wedge Stop)">入門者（はじめて〜ハの字停止）</strong>
-          <span class="level-card-desc" data-ja="道具・板の持ち方・リフト・転び方・重心3点・ハの字ブレーキ・足裏痛・白馬47" data-en="Gear, carrying skis, chairlifts, falling safely, 3-point balance, wedge stop &amp; Hakuba47">道具・板の持ち方・リフト・転び方・重心3点・ハの字ブレーキ・足裏痛・白馬47</span>
+          <span class="level-card-desc" data-ja="道具・板の持ち方・リフト・転び方・重心3点・ハの字ブレーキ・安全＆足裏痛" data-en="Gear, carrying skis, chairlifts, falling safely, 3-point balance, wedge stop &amp; foot care">道具・板の持ち方・リフト・転び方・重心3点・ハの字ブレーキ・安全＆足裏痛</span>
         </button>
 
         <button type="button" class="level-card" data-level-btn="shokyu" aria-pressed="false" onclick="setLevel('shokyu', { forceStart: false })">
           <span class="level-card-top">
             <span class="level-card-tag level-tag-shokyu" data-ja="STEP 2 · 上達" data-en="STEP 2 · LEVEL UP">STEP 2 · 上達</span>
-            <span class="level-card-count" data-ja="10章" data-en="10 ch.">10章</span>
+            <span class="level-card-count" data-ja="9章" data-en="9 ch.">9章</span>
           </span>
           <strong class="level-card-title" data-ja="初級者（ターン習得・後傾修正）" data-en="Beginner (Turns, Physics &amp; Form)">初級者（ターン習得・後傾修正）</strong>
           <span class="level-card-desc" data-ja="滑走理論・カービング vs ずらし・後傾修正・平地V字・S字体験・AI写真診断" data-en="Gliding physics, carve vs. skid, backseat fix, V-skating &amp; AI Form Coach">滑走理論・カービング vs ずらし・後傾修正・平地V字・S字体験・AI写真診断</span>
         </button>
+
+        <button type="button" class="level-card" data-level-btn="hakuba" aria-pressed="false" onclick="setLevel('hakuba', { forceStart: false })">
+          <span class="level-card-top">
+            <span class="level-card-tag level-tag-hakuba" data-ja="現地ガイド · 白馬" data-en="LOCAL GUIDE · HAKUBA">現地ガイド · 白馬</span>
+            <span class="level-card-count" data-ja="2マップ" data-en="2 maps">2マップ</span>
+          </span>
+          <strong class="level-card-title" data-ja="白馬・KUMA案内（山＆近隣マップ）" data-en="Hakuba &amp; KUMA (Slopes &amp; Area Map)">白馬・KUMA案内（山＆近隣マップ）</strong>
+          <span class="level-card-desc" data-ja="白馬47攻略＆ライブカメラ＋小学生ファミリー向けKUMA近隣マップ（飲食・コンビニ・温泉・話題＆隠れ家）" data-en="Hakuba47 route &amp; live cams + family-friendly KUMA neighborhood map (dining, shops, onsen, trending &amp; hidden gems)">白馬47攻略＆ライブカメラ＋小学生ファミリー向けKUMA近隣マップ（飲食・コンビニ・温泉・話題＆隠れ家）</span>
+        </button>
       </div>
       <div class="hero-level-all-wrap">
-        <button type="button" class="level-all-link" data-level-btn="all" aria-pressed="false" onclick="setLevel('all')" data-ja="全19章を一覧で見る（すべて表示）" data-en="Browse all 19 chapters (Show all)">全19章を一覧で見る（すべて表示）</button>
+        <button type="button" class="level-all-link" data-level-btn="all" aria-pressed="false" onclick="setLevel('all')" data-ja="全20章を一覧で見る（すべて表示）" data-en="Browse all 20 chapters (Show all)">全20章を一覧で見る（すべて表示）</button>
       </div>
     </div>
   </section>
@@ -115,7 +136,7 @@
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="ny4" onclick="switchTab('ny4')">
           <span class="tab-num">04</span>
-          <span data-ja="安全・足裏・白馬47" data-en="Safety &amp; Hakuba47">安全・足裏・白馬47</span>
+          <span data-ja="安全・足裏" data-en="Safety &amp; Feet">安全・足裏</span>
         </button>
       </div>
     </nav>
@@ -1445,7 +1466,10 @@
               <span class="tag map-spot-tag" data-ja="📍 宿泊拠点" data-en="📍 STAY">📍 宿泊拠点</span>
               <span data-ja="<strong>KUMA</strong>（みそら野・平川沿い）— ベースまで車で約5分（約2.7km・地図上のピンをクリック可）" data-en="<strong>KUMA</strong> (Misorano, Hirakawa River) — ~5 min drive (~2.7 km) to Base (click pin on map)"><strong>KUMA</strong>（みそら野・平川沿い）— ベースまで車で約5分（約2.7km・地図上のピンをクリック可）</span>
             </div>
-            <a id="hakubaKumaBarLink" class="map-spot-link" href="https://maps.app.goo.gl/FoLkZTRyeWKKe42T8" target="_blank" rel="noopener noreferrer" data-ja="Google Maps で開く ↗" data-en="Open in Google Maps ↗">Google Maps で開く ↗</a>
+            <div class="map-spot-actions">
+              <button type="button" class="map-spot-link map-spot-link-secondary" onclick="selectChapter('ch08b')" data-ja="🗺 KUMA近隣マップを見る →" data-en="🗺 Open KUMA Area Map →">🗺 KUMA近隣マップを見る →</button>
+              <a id="hakubaKumaBarLink" class="map-spot-link" href="https://maps.app.goo.gl/FoLkZTRyeWKKe42T8" target="_blank" rel="noopener noreferrer" data-ja="Google Maps で開く ↗" data-en="Open in Google Maps ↗">Google Maps で開く ↗</a>
+            </div>
           </div>
           <div class="livecam-bar" role="region" aria-label="Hakuba47 and Goryu Live Cameras">
             <div class="livecam-bar-head">
@@ -1520,6 +1544,75 @@
           <a class="source-link" href="https://www.hakuba47.co.jp/" target="_blank" rel="noopener noreferrer">↗ Hakuba47 Official</a>
           <a class="source-link" href="https://www.vill.hakuba.nagano.jp/livecamera/" target="_blank" rel="noopener noreferrer">↗ Hakuba Village Live Cams</a>
           <a class="source-link" href="https://www.hakubagoryu.jp/live-camera/" target="_blank" rel="noopener noreferrer">↗ Able Hakuba Goryu Live Cams</a>
+        </div>
+      </section>
+
+      <section class="chapter" id="ch08b">
+        <div class="chapter-head">
+          <span class="ch-code">08B</span>
+          <h2 data-ja="KUMA近隣ファミリーマップ（小学生連れ・話題＆隠れ家スポット）" data-en="KUMA Family Neighborhood Map (Elementary Kids · Trending &amp; Hidden Gems)">KUMA近隣ファミリーマップ（小学生連れ・話題＆隠れ家スポット）</h2>
+        </div>
+        <p class="chapter-lead" data-ja="宿泊拠点「KUMA（白馬・みそら野）」を中心に、小学生のいるファミリーが使いやすい飲食店・コンビニ＆スーパー・日帰り温泉・話題の新スポット＆体験施設・森の隠れ家まで実地図にまとめました。ピンやカードを押すと KUMA からのルートをすぐ開けます。" data-en="Centered on KUMA in Misorano, Hakuba—an interactive real-street map curated for families with elementary-school kids: kid-friendly dining, convenience stores &amp; supermarkets, day-use onsen, trending 2025–26 spots &amp; activities, and cozy forest hideaways.">宿泊拠点「KUMA（白馬・みそら野）」を中心に、小学生のいるファミリーが使いやすい飲食店・コンビニ＆スーパー・日帰り温泉・話題の新スポット＆体験施設・森の隠れ家まで実地図にまとめました。ピンやカードを押すと KUMA からのルートをすぐ開けます。</p>
+
+        <div class="kuma-filter-bar" id="kumaCategoryBar" role="group" aria-label="Filter nearby spots by category"></div>
+
+        <div class="kuma-scenario-bar" id="kumaScenarioBar" role="group" aria-label="Quick family presets"></div>
+
+        <div class="stage kuma-map-stage">
+          <div class="kuma-map-toolbar">
+            <div class="kuma-map-legend">
+              <span class="kuma-legend-dot kuma-legend-home"></span>
+              <span data-ja="KUMA（みそら野）— 円：徒歩圏 500m / 車約5分圏 2km" data-en="KUMA (Misorano) — Rings: 500m walk / 2km (~5 min drive)">KUMA（みそら野）— 円：徒歩圏 500m / 車約5分圏 2km</span>
+            </div>
+            <div class="kuma-map-tools">
+              <div class="kuma-tile-switch" role="group" aria-label="Google Maps view style">
+                <button type="button" class="kuma-tool-btn active" id="kumaTileRoadmap" onclick="setKumaMapTile('roadmap')" data-ja="標準地図" data-en="Map">標準地図</button>
+                <button type="button" class="kuma-tool-btn" id="kumaTileTerrain" onclick="setKumaMapTile('terrain')" data-ja="地形図" data-en="Terrain">地形図</button>
+                <button type="button" class="kuma-tool-btn" id="kumaTileHybrid" onclick="setKumaMapTile('hybrid')" data-ja="航空写真" data-en="Satellite">航空写真</button>
+              </div>
+              <button type="button" class="kuma-tool-btn" onclick="centerKumaMap()" data-ja="🏠 KUMAへ戻る" data-en="🏠 Center KUMA">🏠 KUMAへ戻る</button>
+              <button type="button" class="kuma-tool-btn" onclick="fitKumaMapBounds()" data-ja="🗺 全体表示" data-en="🗺 Fit All">🗺 全体表示</button>
+            </div>
+          </div>
+
+          <div class="kuma-map-layout">
+            <div class="kuma-map-canvas-wrap">
+              <div id="kumaMapAlert" class="kuma-map-alert" role="alert" hidden></div>
+              <div id="kumaGoogleMap" class="kuma-google-map" role="region" aria-label="Interactive Google Map around KUMA in Hakuba"></div>
+            </div>
+            <aside class="kuma-detail-panel" id="kumaDetailPanel" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <div class="kuma-spot-list-head">
+          <h3 id="kumaSpotListTitle" data-ja="掲載スポット一覧" data-en="Featured Spots">掲載スポット一覧</h3>
+          <span class="kuma-spot-count" id="kumaSpotCount"></span>
+        </div>
+        <div class="kuma-spot-grid" id="kumaSpotGrid"></div>
+
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="info-box primary">
+            <h3 data-ja="🛒 買い出し＆テイクアウト動線" data-en="🛒 Groceries &amp; Easy Takeout">🛒 買い出し＆テイクアウト動線</h3>
+            <p data-ja="朝の飲み物・カイロは徒歩約5分の「セブン-イレブン白馬みそら野店」、朝食食材や夜のおやつまとめ買いは車約2分の「ザ・ビッグ白馬店」が鉄板。夕食は「&amp;Deli」のロティサリーチキン＆ピザや「ほがらか」をテイクアウトして KUMA でくつろぐのも小学生連れに人気です。" data-en="Walk ~5 min to 7-Eleven Misorano for morning essentials and hand warmers, or drive ~2 min to The Big Hakuba for full family groceries. Takeout from &amp;Deli (rotisserie chicken &amp; pizza) or Hogaraka makes relaxed chalet dinners easy with kids.">朝の飲み物・カイロは徒歩約5分の「セブン-イレブン白馬みそら野店」、朝食食材や夜のおやつまとめ買いは車約2分の「ザ・ビッグ白馬店」が鉄板。夕食は「&amp;Deli」のロティサリーチキン＆ピザや「ほがらか」をテイクアウトして KUMA でくつろぐのも小学生連れに人気です。</p>
+          </div>
+          <div class="info-box ideal">
+            <h3 data-ja="♨ 滑走後〜温泉〜夕食のコツ" data-en="♨ Post-Ski Onsen &amp; Dinner Timing">♨ 滑走後〜温泉〜夕食のコツ</h3>
+            <p data-ja="Hakuba47・五竜の帰りはエスカルプラザ地下の「竜神の湯」、八方エリアなら広くて清潔な「八方の湯」や絶景露天の「みみずくの湯」が子連れ向き。冬期のエコーランド人気店は18時台に満席になりやすいため、早めの入店か事前予約が安心です。" data-en="Soak right after skiing at Ryujin-no-Yu (Goryu Escal Plaza), or head to spacious Happo-no-Yu / scenic Mimizuku-no-Yu. Popular Echoland restaurants fill up around 18:00 in winter—arrive early or book ahead.">Hakuba47・五竜の帰りはエスカルプラザ地下の「竜神の湯」、八方エリアなら広くて清潔な「八方の湯」や絶景露天の「みみずくの湯」が子連れ向き。冬期のエコーランド人気店は18時台に満席になりやすいため、早めの入店か事前予約が安心です。</p>
+          </div>
+          <div class="info-box warn">
+            <h3 data-ja="❄ 吹雪の日・滑らない半日の遊び方" data-en="❄ Storm Days &amp; Non-Ski Half-Days">❄ 吹雪の日・滑らない半日の遊び方</h3>
+            <p data-ja="スキー休養日や午後フリーの日は、観光ゴンドラで登れる岩岳「WHITE PARK &amp; MOUNTAIN HARBOR」、五輪ラージヒル見学の「白馬ジャンプ競技場」、小学生も挑戦できる「白馬ガラス工房GAKU」、雪遊び＆スタバの「Snow Peak」を組み合わせると満足度抜群です。" data-en="On rest days or storm afternoons, mix Iwatake's non-skier gondola &amp; White Park, the 1998 Olympic Ski Jumping Stadium tower, hands-on glassblowing at Studio GAKU, and snow play + Starbucks at Snow Peak Land Station.">スキー休養日や午後フリーの日は、観光ゴンドラで登れる岩岳「WHITE PARK &amp; MOUNTAIN HARBOR」、五輪ラージヒル見学の「白馬ジャンプ競技場」、小学生も挑戦できる「白馬ガラス工房GAKU」、雪遊び＆スタバの「Snow Peak」を組み合わせると満足度抜群です。</p>
+          </div>
+        </div>
+
+        <p class="kuma-disclaimer" data-ja="※ 営業時間・定休日・冬季営業は天候や季節により変動する場合があります。訪問前に Google Maps または各店舗の最新情報をご確認ください。所要時間は KUMA（みそら野）からの目安です。" data-en="* Winter hours and holidays vary with snow and season—check Google Maps or official pages before heading out. Walk/drive times are approximate estimates from KUMA (Misorano).">※ 営業時間・定休日・冬季営業は天候や季節により変動する場合があります。訪問前に Google Maps または各店舗の最新情報をご確認ください。所要時間は KUMA（みそら野）からの目安です。</p>
+
+        <div class="source-links">
+          <a class="source-link" href="https://maps.app.goo.gl/FoLkZTRyeWKKe42T8" target="_blank" rel="noopener noreferrer">↗ KUMA (Google Maps)</a>
+          <a class="source-link" href="https://hakubameshi.net/shop_category/children/" target="_blank" rel="noopener noreferrer">↗ ハクバメシ（子連れ歓迎）</a>
+          <a class="source-link" href="https://hakuba-happo-onsen.jp/dayuse/" target="_blank" rel="noopener noreferrer">↗ 白馬八方温泉 日帰り案内</a>
+          <a class="source-link" href="https://www.snowpeak.co.jp/landstation/hakuba/" target="_blank" rel="noopener noreferrer">↗ Snow Peak LAND STATION HAKUBA</a>
+          <a class="source-link" href="https://iwatake-mountain-resort.com/winter/whitepark" target="_blank" rel="noopener noreferrer">↗ IWATAKE WHITE PARK</a>
         </div>
       </section>
     </div>
@@ -1639,10 +1732,11 @@
     </nav>
   </footer>
 
-  <script src="js/core.js?v=16"></script>
-  <script src="js/physics.js?v=16"></script>
-  <script src="js/prep-safety.js?v=16"></script>
-  <script src="js/hakuba.js?v=16"></script>
-  <script src="js/annotator.js?v=16"></script>
+  <script src="js/core.js?v=18"></script>
+  <script src="js/physics.js?v=18"></script>
+  <script src="js/prep-safety.js?v=18"></script>
+  <script src="js/hakuba.js?v=18"></script>
+  <script type="module" src="js/hakuba-area.js?v=18"></script>
+  <script src="js/annotator.js?v=18"></script>
 </body>
 </html>
