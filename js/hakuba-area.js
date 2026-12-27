@@ -565,12 +565,121 @@ const kumaAreaState = {
   markers3d: [],
   routeLine3d: null,
   initializing3d: false,
+  isFullscreen: false,
+  fsPanelOpen: false,
   initialized: false,
   initializing: false,
   optionsConfigured: false,
   configPromise: null,
   authError: null
 };
+
+function getNativeFullscreenEl() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function syncKumaFullscreenUi() {
+  const stage = document.getElementById('kumaMapStage');
+  const fsBtn = document.getElementById('kumaFsBtn');
+  const panelBtn = document.getElementById('kumaFsPanelBtn');
+  const active = kumaAreaState.isFullscreen;
+
+  if (stage) {
+    stage.classList.toggle('is-fullscreen', active);
+    stage.classList.toggle('fs-panel-open', active && kumaAreaState.fsPanelOpen);
+  }
+  document.body.classList.toggle('kuma-fs-lock', active);
+
+  if (fsBtn) {
+    fsBtn.classList.toggle('active', active);
+    fsBtn.setAttribute('aria-pressed', String(active));
+    fsBtn.textContent = active
+      ? t('✕ 全画面終了', '✕ Exit')
+      : t('⛶ 全画面', '⛶ Fullscreen');
+  }
+
+  if (panelBtn) {
+    panelBtn.hidden = !active;
+    panelBtn.classList.toggle('active', active && kumaAreaState.fsPanelOpen);
+    panelBtn.setAttribute('aria-pressed', String(active && kumaAreaState.fsPanelOpen));
+    panelBtn.textContent = (active && kumaAreaState.fsPanelOpen)
+      ? t('📋 詳細を隠す', '📋 Hide Info')
+      : t('📋 詳細', '📋 Details');
+  }
+
+  if (kumaAreaState.map && window.google?.maps?.event) {
+    requestAnimationFrame(() => {
+      window.google.maps.event.trigger(kumaAreaState.map, 'resize');
+    });
+  }
+}
+
+function setKumaFsPanelOpen(open) {
+  kumaAreaState.fsPanelOpen = Boolean(open);
+  syncKumaFullscreenUi();
+}
+
+function toggleKumaFsPanel() {
+  setKumaFsPanelOpen(!kumaAreaState.fsPanelOpen);
+}
+
+async function toggleKumaFullscreen() {
+  const stage = document.getElementById('kumaMapStage');
+  if (!stage) return;
+
+  const nativeEl = getNativeFullscreenEl();
+  if (nativeEl === stage || kumaAreaState.isFullscreen) {
+    kumaAreaState.isFullscreen = false;
+    kumaAreaState.fsPanelOpen = false;
+    if (nativeEl === stage) {
+      try {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch {
+        // Fallback already clears CSS fullscreen below
+      }
+    }
+    syncKumaFullscreenUi();
+    return;
+  }
+
+  kumaAreaState.isFullscreen = true;
+  syncKumaFullscreenUi();
+
+  try {
+    if (stage.requestFullscreen) {
+      await stage.requestFullscreen();
+    } else if (stage.webkitRequestFullscreen) {
+      stage.webkitRequestFullscreen();
+    }
+  } catch {
+    // Keep CSS viewport fullscreen fallback active (e.g., iOS Safari or restricted iframe)
+  }
+}
+
+function handleFullscreenChange() {
+  const stage = document.getElementById('kumaMapStage');
+  if (!stage) return;
+  const nativeEl = getNativeFullscreenEl();
+  if (nativeEl === stage) {
+    kumaAreaState.isFullscreen = true;
+    syncKumaFullscreenUi();
+  } else if (!nativeEl && kumaAreaState.isFullscreen && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    kumaAreaState.isFullscreen = false;
+    kumaAreaState.fsPanelOpen = false;
+    syncKumaFullscreenUi();
+  }
+}
+
+document.addEventListener('fullscreenchange', handleFullscreenChange);
+document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && kumaAreaState.isFullscreen && !getNativeFullscreenEl()) {
+    kumaAreaState.isFullscreen = false;
+    kumaAreaState.fsPanelOpen = false;
+    syncKumaFullscreenUi();
+  }
+});
 
 function getKumaCat(catId) {
   return KUMA_CATEGORIES.find(c => c.id === catId) || KUMA_CATEGORIES[0];
@@ -1105,7 +1214,7 @@ async function initKumaGoogleMap() {
       mapTypeId: kumaAreaState.mapTypeId === '3d' ? 'roadmap' : kumaAreaState.mapTypeId,
       mapTypeControl: false,
       streetViewControl: true,
-      fullscreenControl: true,
+      fullscreenControl: false,
       zoomControl: true,
       gestureHandling: 'cooperative',
       internalUsageAttributionIds: ['gmp_git_agentskills_v1']
@@ -1469,6 +1578,10 @@ function selectKumaSpot(id, opts = {}) {
   renderKumaDetailPanel();
   renderKumaSpotGrid();
 
+  if (kumaAreaState.isFullscreen && id !== 'home') {
+    setKumaFsPanelOpen(true);
+  }
+
   if (opts.pan) {
     if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.map3d) {
       sync3dCameraToSelection();
@@ -1493,7 +1606,7 @@ function selectKumaSpot(id, opts = {}) {
     }
   }
 
-  if (opts.scrollMap) {
+  if (opts.scrollMap && !kumaAreaState.isFullscreen) {
     const stage = document.querySelector('#ch08b .kuma-map-stage');
     if (stage && typeof stage.getBoundingClientRect === 'function') {
       const rect = stage.getBoundingClientRect();
@@ -1569,6 +1682,7 @@ function refreshKumaAreaMap() {
   renderKumaSpotGrid();
   renderKumaMapAlert();
   syncKumaTileButtons();
+  syncKumaFullscreenUi();
 
   if (!kumaAreaState.initialized) {
     initKumaGoogleMap();
@@ -1584,6 +1698,8 @@ window.selectKumaSpot = selectKumaSpot;
 window.setKumaMapTile = setKumaMapTile;
 window.rotateKumaMap = rotateKumaMap;
 window.toggleKumaTilt = toggleKumaTilt;
+window.toggleKumaFullscreen = toggleKumaFullscreen;
+window.toggleKumaFsPanel = toggleKumaFsPanel;
 window.centerKumaMap = centerKumaMap;
 window.fitKumaMapBounds = fitKumaMapBounds;
 window.resetKumaFilters = resetKumaFilters;

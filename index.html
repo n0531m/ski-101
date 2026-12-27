@@ -25,7 +25,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#142436" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
   <script>window.process = { env: { NODE_ENV: 'production' } };</script>
   <script type="importmap">
     {
@@ -1558,7 +1558,7 @@
 
         <div class="kuma-scenario-bar" id="kumaScenarioBar" role="group" aria-label="Quick family presets"></div>
 
-        <div class="stage kuma-map-stage">
+        <div class="stage kuma-map-stage" id="kumaMapStage">
           <div class="kuma-map-toolbar">
             <div class="kuma-map-legend">
               <span class="kuma-legend-dot kuma-legend-home"></span>
@@ -1575,6 +1575,8 @@
               <button type="button" class="kuma-tool-btn" id="kumaTiltBtn" onclick="toggleKumaTilt()" data-ja="📐 チルト" data-en="📐 Tilt">📐 チルト</button>
               <button type="button" class="kuma-tool-btn" onclick="centerKumaMap()" data-ja="🏠 KUMA" data-en="🏠 KUMA">🏠 KUMA</button>
               <button type="button" class="kuma-tool-btn" onclick="fitKumaMapBounds()" data-ja="🗺 全体" data-en="🗺 Fit">🗺 全体</button>
+              <button type="button" class="kuma-tool-btn kuma-fs-panel-btn" id="kumaFsPanelBtn" onclick="toggleKumaFsPanel()" aria-pressed="false" data-ja="📋 詳細" data-en="📋 Details" hidden>📋 詳細</button>
+              <button type="button" class="kuma-tool-btn kuma-fs-btn" id="kumaFsBtn" onclick="toggleKumaFullscreen()" aria-pressed="false" data-ja="⛶ 全画面" data-en="⛶ Fullscreen">⛶ 全画面</button>
             </div>
           </div>
 
@@ -1739,11 +1741,11 @@
     </nav>
   </footer>
 
-  <script src="js/core.js?v=19"></script>
-  <script src="js/physics.js?v=19"></script>
-  <script src="js/prep-safety.js?v=19"></script>
-  <script src="js/hakuba.js?v=19"></script>
-  <script type="module" src="js/hakuba-area.js?v=19"></script>
-  <script src="js/annotator.js?v=19"></script>
+  <script src="js/core.js?v=20"></script>
+  <script src="js/physics.js?v=20"></script>
+  <script src="js/prep-safety.js?v=20"></script>
+  <script src="js/hakuba.js?v=20"></script>
+  <script type="module" src="js/hakuba-area.js?v=20"></script>
+  <script src="js/annotator.js?v=20"></script>
 </body>
 </html>
