@@ -25,7 +25,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#142436" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <script>window.process = { env: { NODE_ENV: 'production' } };</script>
   <script type="importmap">
     {
@@ -1552,7 +1552,7 @@
           <span class="ch-code">08B</span>
           <h2 data-ja="KUMA近隣ファミリーマップ（小学生連れ・話題＆隠れ家スポット）" data-en="KUMA Family Neighborhood Map (Elementary Kids · Trending &amp; Hidden Gems)">KUMA近隣ファミリーマップ（小学生連れ・話題＆隠れ家スポット）</h2>
         </div>
-        <p class="chapter-lead" data-ja="宿泊拠点「KUMA（白馬・みそら野）」を中心に、小学生のいるファミリーが使いやすい飲食店・コンビニ＆スーパー・日帰り温泉・話題の新スポット＆体験施設・森の隠れ家まで実地図にまとめました。ピンやカードを押すと KUMA からのルートをすぐ開けます。" data-en="Centered on KUMA in Misorano, Hakuba—an interactive real-street map curated for families with elementary-school kids: kid-friendly dining, convenience stores &amp; supermarkets, day-use onsen, trending 2025–26 spots &amp; activities, and cozy forest hideaways.">宿泊拠点「KUMA（白馬・みそら野）」を中心に、小学生のいるファミリーが使いやすい飲食店・コンビニ＆スーパー・日帰り温泉・話題の新スポット＆体験施設・森の隠れ家まで実地図にまとめました。ピンやカードを押すと KUMA からのルートをすぐ開けます。</p>
+        <p class="chapter-lead" data-ja="宿泊拠点「KUMA（白馬・みそら野）」を中心に、小学生のいるファミリーが使いやすい飲食店・コンビニ＆スーパー・日帰り温泉・話題の新スポット＆体験施設・森の隠れ家・近隣のペットホテルまで実地図にまとめました。ベクター地図の回転・チルトや「🏔 3D地形」で北アルプスの立体地形も確認できます。" data-en="Centered on KUMA in Misorano, Hakuba—an interactive Google Vector &amp; 3D Terrain map curated for families with elementary-school kids: kid-friendly dining, convenience stores &amp; supermarkets, day-use onsen, trending spots, forest hideaways, and nearby pet hotels. Rotate/tilt the vector map or switch to 3D Terrain to explore the Northern Alps in 3D.">宿泊拠点「KUMA（白馬・みそら野）」を中心に、小学生のいるファミリーが使いやすい飲食店・コンビニ＆スーパー・日帰り温泉・話題の新スポット＆体験施設・森の隠れ家・近隣のペットホテルまで実地図にまとめました。ベクター地図の回転・チルトや「🏔 3D地形」で北アルプスの立体地形も確認できます。</p>
 
         <div class="kuma-filter-bar" id="kumaCategoryBar" role="group" aria-label="Filter nearby spots by category"></div>
 
@@ -1562,23 +1562,27 @@
           <div class="kuma-map-toolbar">
             <div class="kuma-map-legend">
               <span class="kuma-legend-dot kuma-legend-home"></span>
-              <span data-ja="KUMA（みそら野）— 円：徒歩圏 500m / 車約5分圏 2km" data-en="KUMA (Misorano) — Rings: 500m walk / 2km (~5 min drive)">KUMA（みそら野）— 円：徒歩圏 500m / 車約5分圏 2km</span>
+              <span data-ja="KUMA（みそら野）— 500m / 2km圏 · Shift+ドラッグまたは2本指で回転＆チルト" data-en="KUMA (Misorano) — 500m / 2km rings · Shift+drag or two-finger gesture to rotate &amp; tilt">KUMA（みそら野）— 500m / 2km圏 · Shift+ドラッグまたは2本指で回転＆チルト</span>
             </div>
             <div class="kuma-map-tools">
               <div class="kuma-tile-switch" role="group" aria-label="Google Maps view style">
-                <button type="button" class="kuma-tool-btn active" id="kumaTileRoadmap" onclick="setKumaMapTile('roadmap')" data-ja="標準地図" data-en="Map">標準地図</button>
-                <button type="button" class="kuma-tool-btn" id="kumaTileTerrain" onclick="setKumaMapTile('terrain')" data-ja="地形図" data-en="Terrain">地形図</button>
+                <button type="button" class="kuma-tool-btn active" id="kumaTileRoadmap" onclick="setKumaMapTile('roadmap')" data-ja="ベクター" data-en="Vector">ベクター</button>
+                <button type="button" class="kuma-tool-btn" id="kumaTile3d" onclick="setKumaMapTile('3d')" data-ja="🏔 3D地形" data-en="🏔 3D Terrain">🏔 3D地形</button>
                 <button type="button" class="kuma-tool-btn" id="kumaTileHybrid" onclick="setKumaMapTile('hybrid')" data-ja="航空写真" data-en="Satellite">航空写真</button>
+                <button type="button" class="kuma-tool-btn" id="kumaTileTerrain" onclick="setKumaMapTile('terrain')" data-ja="地形図" data-en="Topo">地形図</button>
               </div>
-              <button type="button" class="kuma-tool-btn" onclick="centerKumaMap()" data-ja="🏠 KUMAへ戻る" data-en="🏠 Center KUMA">🏠 KUMAへ戻る</button>
-              <button type="button" class="kuma-tool-btn" onclick="fitKumaMapBounds()" data-ja="🗺 全体表示" data-en="🗺 Fit All">🗺 全体表示</button>
+              <button type="button" class="kuma-tool-btn" id="kumaRotateBtn" onclick="rotateKumaMap()" data-ja="↻ 回転" data-en="↻ Rotate">↻ 回転</button>
+              <button type="button" class="kuma-tool-btn" id="kumaTiltBtn" onclick="toggleKumaTilt()" data-ja="📐 チルト" data-en="📐 Tilt">📐 チルト</button>
+              <button type="button" class="kuma-tool-btn" onclick="centerKumaMap()" data-ja="🏠 KUMA" data-en="🏠 KUMA">🏠 KUMA</button>
+              <button type="button" class="kuma-tool-btn" onclick="fitKumaMapBounds()" data-ja="🗺 全体" data-en="🗺 Fit">🗺 全体</button>
             </div>
           </div>
 
           <div class="kuma-map-layout">
             <div class="kuma-map-canvas-wrap">
               <div id="kumaMapAlert" class="kuma-map-alert" role="alert" hidden></div>
-              <div id="kumaGoogleMap" class="kuma-google-map" role="region" aria-label="Interactive Google Map around KUMA in Hakuba"></div>
+              <div id="kumaGoogleMap" class="kuma-google-map" role="region" aria-label="Interactive Google Vector Map around KUMA in Hakuba"></div>
+              <div id="kumaGoogleMap3d" class="kuma-google-map kuma-google-map-3d" role="region" aria-label="Interactive Google 3D Terrain Map around KUMA in Hakuba" hidden></div>
             </div>
             <aside class="kuma-detail-panel" id="kumaDetailPanel" aria-live="polite"></aside>
           </div>
@@ -1600,8 +1604,8 @@
             <p data-ja="Hakuba47・五竜の帰りはエスカルプラザ地下の「竜神の湯」、八方エリアなら広くて清潔な「八方の湯」や絶景露天の「みみずくの湯」が子連れ向き。冬期のエコーランド人気店は18時台に満席になりやすいため、早めの入店か事前予約が安心です。" data-en="Soak right after skiing at Ryujin-no-Yu (Goryu Escal Plaza), or head to spacious Happo-no-Yu / scenic Mimizuku-no-Yu. Popular Echoland restaurants fill up around 18:00 in winter—arrive early or book ahead.">Hakuba47・五竜の帰りはエスカルプラザ地下の「竜神の湯」、八方エリアなら広くて清潔な「八方の湯」や絶景露天の「みみずくの湯」が子連れ向き。冬期のエコーランド人気店は18時台に満席になりやすいため、早めの入店か事前予約が安心です。</p>
           </div>
           <div class="info-box warn">
-            <h3 data-ja="❄ 吹雪の日・滑らない半日の遊び方" data-en="❄ Storm Days &amp; Non-Ski Half-Days">❄ 吹雪の日・滑らない半日の遊び方</h3>
-            <p data-ja="スキー休養日や午後フリーの日は、観光ゴンドラで登れる岩岳「WHITE PARK &amp; MOUNTAIN HARBOR」、五輪ラージヒル見学の「白馬ジャンプ競技場」、小学生も挑戦できる「白馬ガラス工房GAKU」、雪遊び＆スタバの「Snow Peak」を組み合わせると満足度抜群です。" data-en="On rest days or storm afternoons, mix Iwatake's non-skier gondola &amp; White Park, the 1998 Olympic Ski Jumping Stadium tower, hands-on glassblowing at Studio GAKU, and snow play + Starbucks at Snow Peak Land Station.">スキー休養日や午後フリーの日は、観光ゴンドラで登れる岩岳「WHITE PARK &amp; MOUNTAIN HARBOR」、五輪ラージヒル見学の「白馬ジャンプ競技場」、小学生も挑戦できる「白馬ガラス工房GAKU」、雪遊び＆スタバの「Snow Peak」を組み合わせると満足度抜群です。</p>
+            <h3 data-ja="❄ 吹雪の日＆🐾 ペット連れのポイント" data-en="❄ Storm Days &amp; 🐾 Pet Boarding Tips">❄ 吹雪の日＆🐾 ペット連れのポイント</h3>
+            <p data-ja="休養日は岩岳「WHITE PARK」・白馬ジャンプ競技場・ガラス工房GAKU・Snow Peak が定番。ペット連れは白馬村内の一時預かり「みなみや動物病院（要初診）」や「ドッグハウス82's」、満室時は小谷「PAWPAW」や大町エリアのホテルが頼れます（1年以内の混合＆狂犬病ワクチン証明書を要持参）。" data-en="On rest days, try Iwatake White Park, Olympic Ski Jump, Studio GAKU, or Snow Peak. Traveling with pets? Book Hakuba's Minamiya Animal Clinic (daycare, first visit req.) or Dog House 82's early, with Cortina's PAWPAW and Omachi pet hotels as backups (bring current rabies &amp; combo vaccine certificates).">休養日は岩岳「WHITE PARK」・白馬ジャンプ競技場・ガラス工房GAKU・Snow Peak が定番。ペット連れは白馬村内の一時預かり「みなみや動物病院（要初診）」や「ドッグハウス82's」、満室時は小谷「PAWPAW」や大町エリアのホテルが頼れます（1年以内の混合＆狂犬病ワクチン証明書を要持参）。</p>
           </div>
         </div>
 
@@ -1613,6 +1617,9 @@
           <a class="source-link" href="https://hakuba-happo-onsen.jp/dayuse/" target="_blank" rel="noopener noreferrer">↗ 白馬八方温泉 日帰り案内</a>
           <a class="source-link" href="https://www.snowpeak.co.jp/landstation/hakuba/" target="_blank" rel="noopener noreferrer">↗ Snow Peak LAND STATION HAKUBA</a>
           <a class="source-link" href="https://iwatake-mountain-resort.com/winter/whitepark" target="_blank" rel="noopener noreferrer">↗ IWATAKE WHITE PARK</a>
+          <a class="source-link" href="https://www.animal-hospital-minamiya-hakuba.com/" target="_blank" rel="noopener noreferrer">↗ 白馬 みなみや動物病院</a>
+          <a class="source-link" href="https://hakuba-sci.jp/members/%E3%83%89%E3%83%83%E3%82%B0%E3%83%8F%E3%82%A6%E3%82%B982s/" target="_blank" rel="noopener noreferrer">↗ ドッグハウス82's (白馬商工会)</a>
+          <a class="source-link" href="http://hakubacortina.jp/pawpaw/hotel/" target="_blank" rel="noopener noreferrer">↗ ドッグハウス PAWPAW</a>
         </div>
       </section>
     </div>
@@ -1732,11 +1739,11 @@
     </nav>
   </footer>
 
-  <script src="js/core.js?v=18"></script>
-  <script src="js/physics.js?v=18"></script>
-  <script src="js/prep-safety.js?v=18"></script>
-  <script src="js/hakuba.js?v=18"></script>
-  <script type="module" src="js/hakuba-area.js?v=18"></script>
-  <script src="js/annotator.js?v=18"></script>
+  <script src="js/core.js?v=19"></script>
+  <script src="js/physics.js?v=19"></script>
+  <script src="js/prep-safety.js?v=19"></script>
+  <script src="js/hakuba.js?v=19"></script>
+  <script type="module" src="js/hakuba-area.js?v=19"></script>
+  <script src="js/annotator.js?v=19"></script>
 </body>
 </html>

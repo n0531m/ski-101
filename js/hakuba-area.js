@@ -29,7 +29,8 @@ const KUMA_CATEGORIES = [
   { id: 'shop',   icon: '🏪', labelJa: 'コンビニ・買出し', labelEn: 'Shops & Marts', color: '#0284C7', soft: '#EBF7FF' },
   { id: 'onsen',  icon: '♨',  labelJa: '温泉',             labelEn: 'Onsen',         color: '#0D9488', soft: '#EBFAF8' },
   { id: 'hot',    icon: '✨', labelJa: '話題・お出かけ',   labelEn: 'Trending & Fun', color: '#E11D48', soft: '#FFF0F3' },
-  { id: 'hidden', icon: '🌿', labelJa: '隠れ家・穴場',     labelEn: 'Hidden Gems',   color: '#158056', soft: '#EAF6F0' }
+  { id: 'hidden', icon: '🌿', labelJa: '隠れ家・穴場',     labelEn: 'Hidden Gems',   color: '#158056', soft: '#EAF6F0' },
+  { id: 'pet',    icon: '🐾', labelJa: 'ペットホテル',     labelEn: 'Pet Hotels',    color: '#B45309', soft: '#FEF3C7' }
 ];
 
 const KUMA_SCENARIOS = [
@@ -439,6 +440,98 @@ const KUMA_POIS = [
     familyTipJa: '2025年春に古民家リゾート内へ進出した世田谷発の人気店（10席だけの隠れ家）。おむすび・味噌汁・季節の和菓子＆珈琲で、岩岳帰りにほっと一息。',
     familyTipEn: 'Opened spring 2025 inside a historic kominka lodge (just 10 seats). Serves warm rice balls, miso soup, seasonal Japanese sweets, and craft coffee.',
     mapQuery: 'City Coffee Hakuba 長野県白馬村北城10833'
+  },
+
+  /* ---- PET: Nearby Pet Hotels & Daycare ---- */
+  {
+    id: 'minamiya-animal-clinic',
+    cat: 'pet',
+    lat: 36.695140, lng: 137.846043,
+    distKm: 2.0, walkMin: 28, driveMin: 4,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: '白馬 みなみや動物病院（日中一時預かり＆動物病院）',
+    nameEn: 'Minamiya Animal Clinic Hakuba (Daycare & Vet)',
+    areaJa: '瑞穂（エコーランド北）', areaEn: 'Mizuho (North of Echoland)',
+    badgeJa: '最寄り・動物病院併設', badgeEn: 'Nearest · Vet-Backed',
+    hoursJa: '一時預かり 9:00〜19:00目安（10:00〜16:00 5,000円〜・要初診＆予約／水・金休診目安）', hoursEn: 'Daycare ~9:00–19:00 (10:00–16:00 ¥5,000, first visit & booking req., Closed Wed/Fri)',
+    familyTipJa: '2025年4月開院の白馬村唯一の動物病院（評価4.5★）。スキー中の日中一時預かりに対応し、大型犬もゆったり預けられます（要初診＆事前予約）。獣医師・愛玩動物看護士が見守るため、雪山滞在中の体調チェックや急病時にも最寄りで安心です。',
+    familyTipEn: 'Hakuba’s only veterinary clinic (opened Apr 2025, 4.5★). Offers daytime pet sitting while you ski (spacious cages incl. large dogs; first vet check & advance booking required), plus peace of mind if your pet needs medical care.',
+    mapQuery: '白馬 みなみや動物病院 長野県白馬村北城3020-26'
+  },
+  {
+    id: 'doghouse-82s',
+    cat: 'pet',
+    lat: 36.699673, lng: 137.863190,
+    distKm: 2.9, walkMin: 41, driveMin: 6,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'ドッグハウス 82\'s（バーニーズ）',
+    nameEn: 'Dog House 82\'s (Hakuba Dog Hotel)',
+    areaJa: '白馬駅北側（北城7078）', areaEn: 'North of Hakuba Station',
+    badgeJa: '白馬村内・宿泊＆一時預かり', badgeEn: 'In Hakuba · Boarding & Day',
+    hoursJa: '要事前予約（電話 090-8925-8282）', hoursEn: 'Advance reservation required (Tel: 090-8925-8282)',
+    familyTipJa: '白馬商工会登録の村内ドッグホテル。犬の宿泊預かり・日中のみの一時預かりに対応し、時期によっては白馬・小谷エリアでのペットシッター相談も可能です。白馬村内で宿泊対応できる貴重な施設のため、冬期は早めの連絡がおすすめです。',
+    familyTipEn: 'Registered local Hakuba dog hotel offering overnight boarding and daytime drop-off (plus seasonal pet-sitting in Hakuba/Otari). One of the very few overnight options right inside Hakuba Village—book ahead in winter.',
+    mapQuery: 'ドッグハウス82s 長野県白馬村北城7078-7'
+  },
+  {
+    id: 'doghouse-pawpaw',
+    cat: 'pet',
+    lat: 36.775469, lng: 137.887537,
+    distKm: 14.5, walkMin: 180, driveMin: 22,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'ドッグハウス PAWPAW（ホテルグリーンプラザ白馬）',
+    nameEn: 'Dog House PAWPAW (Hakuba Cortina)',
+    areaJa: '小谷・白馬コルチナ隣', areaEn: 'Otari · Hakuba Cortina',
+    badgeJa: '日中ケージフリー・冬期営業', badgeEn: 'Cage-Free Day · Winter',
+    hoursJa: '8:30〜17:30（冬期 12月中旬〜3月末・金土＆年末年始宿泊可・要予約）', hoursEn: '8:30–17:30 (Winter mid-Dec–Mar; Fri/Sat & New Year stays; booking req.)',
+    familyTipJa: 'ホテルグリーンプラザ白馬（コルチナスキー場）隣のペットホテル。日中はスタッフ見守りのケージフリーでのびのび過ごせ、夜は個別ケージで休息。小・中・大型犬対応（1年以内の混合＆狂犬病ワクチン証明書持参・要事前予約）。',
+    familyTipEn: 'Slopeside pet hotel next to Hotel Green Plaza Hakuba (Cortina). Cage-free supervised play during the day and private cages at night for small to large dogs. Bring current combo & rabies vaccine certificates.',
+    mapQuery: 'ホテルグリーンプラザ白馬 ドッグハウスPAWPAW 長野県小谷村千国乙12860-1'
+  },
+  {
+    id: 'lovely-whine',
+    cat: 'pet',
+    lat: 36.519958, lng: 137.852325,
+    distKm: 21.0, walkMin: 260, driveMin: 26,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'ペットトリミング＆ホテル ラブリーワイン',
+    nameEn: 'Pet Hotel & Trimming Lovely Wine (Omachi)',
+    areaJa: '大町市（国道148号・白馬アクセス線上）', areaEn: 'Omachi (Along Route 148)',
+    badgeJa: '早朝8時相談可・犬専用', badgeEn: '8am Drop-Off · Dogs',
+    hoursJa: '9:00〜16:30（預かり早朝8:00〜相談可・水曜＆12/30〜1/3休・完全予約制）', hoursEn: '9:00–16:30 (8:00 drop-off by request; Closed Wed & Dec 30–Jan 3; booking req.)',
+    familyTipJa: '安曇野IC方面から白馬へ向かう国道148号沿いの犬専用ホテル＆一時預かり（小・中・大型犬OK、朝夕散歩付き）。白馬村内が満室時の有力候補で、早朝8時から預けてゲレンデへ向かう相談も可能です（5種以上混合＋狂犬病ワクチン必須）。',
+    familyTipEn: 'Dogs-only boarding & daycare along Route 148 between Azumino IC and Hakuba (small–large dogs, morning/evening walks). Great backup when Hakuba is booked; 8:00 AM drop-off available by request.',
+    mapQuery: 'ペットトリミング＆ホテル ラブリーワイン 長野県大町市俵町1860-3'
+  },
+  {
+    id: 'pet-salon-gina',
+    cat: 'pet',
+    lat: 36.510098, lng: 137.839096,
+    distKm: 22.0, walkMin: 270, driveMin: 27,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'ペットサロン ジーナ（Gina）',
+    nameEn: 'Pet Salon Gina (Omachi)',
+    areaJa: '大町市北原町', areaEn: 'Omachi (Kitahara)',
+    badgeJa: 'ペットタクシー併設・評価4.5★', badgeEn: 'Pet Taxi · 4.5★',
+    hoursJa: '9:00〜17:00（日・月・祝定休・要予約）', hoursEn: '9:00–17:00 (Closed Sun/Mon/Holidays; booking req.)',
+    familyTipJa: '大町市観光協会掲載のペットホテル・一時預かり・トリミングサロン（評価4.5★）。大町市唯一のペットタクシーも運行しており移動相談もしやすいのが魅力。火〜土曜の滞在時のバックアップ先として頼れます。',
+    familyTipEn: '4.5★ boarding, daycare, and grooming salon listed by the Omachi Tourism Association—also operates Omachi’s only pet taxi. Reliable Tue–Sat backup near Hakuba.',
+    mapQuery: 'ペットサロンジーナ 長野県大町市大町5040-11'
+  },
+  {
+    id: 'petshop-chime',
+    cat: 'pet',
+    lat: 36.489307, lng: 137.844666,
+    distKm: 24.5, walkMin: 300, driveMin: 30,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'Petshop チャイム（ペットショップチャイム）',
+    nameEn: 'Petshop Chime (Dogs & Cats · 24h Care)',
+    areaJa: '大町市常盤', areaEn: 'Omachi (Tokiwa)',
+    badgeJa: '評価4.9★・犬猫OK＆24h見守り', badgeEn: '4.9★ · Dogs & Cats 24h',
+    hoursJa: '10:00〜19:00（火曜定休・時間外相談可・LINE事前予約制）', hoursEn: '10:00–19:00 (Closed Tue; after-hours by request; advance LINE booking)',
+    familyTipJa: '1996年創業・評価4.9★の老舗ペットホテル。自宅兼店舗で夜間も24時間見守り＆朝夕散歩付き、さらに猫ちゃんの宿泊にも対応する貴重な存在！安曇野IC〜白馬間の行き帰りに預けやすい立地です（1年以内のワクチン証明書必須）。',
+    familyTipEn: 'Established 1996 (4.9★) family-run pet hotel with 24-hour live-in overnight care, daily walks, and rare cat boarding alongside dogs. Convenient along the Azumino IC–Hakuba route (vaccine certificate required).',
+    mapQuery: 'ペットショップチャイム 長野県大町市常盤6918-20'
   }
 ];
 
@@ -449,13 +542,17 @@ const MAPS_CONFIG_ENDPOINT = (
   window.location.hostname.endsWith('.run.app')
 ) ? '/api/maps-config' : REMOTE_MAPS_CONFIG_URL;
 
-const VALID_MAP_TYPES = new Set(['roadmap', 'terrain', 'hybrid']);
+const VALID_MAP_TYPES = new Set(['roadmap', '3d', 'hybrid', 'terrain']);
+const DEFAULT_VECTOR_HEADING = 325;
+const DEFAULT_VECTOR_TILT = 45;
+const DEFAULT_3D_HEADING = -45;
+const DEFAULT_3D_TILT = 62;
 
 const kumaAreaState = {
   category: 'all',
   scenario: 'none',
   selectedId: 'home',
-  mapTypeId: 'roadmap', // 'roadmap' | 'terrain' | 'hybrid'
+  mapTypeId: 'roadmap', // 'roadmap' (Vector) | '3d' (Photorealistic 3D Terrain) | 'hybrid' | 'terrain'
   map: null,
   libs: null,
   markers: {},
@@ -463,6 +560,11 @@ const kumaAreaState = {
   refMarker: null,
   routeLine: null,
   rings: [],
+  map3d: null,
+  libs3d: null,
+  markers3d: [],
+  routeLine3d: null,
+  initializing3d: false,
   initialized: false,
   initializing: false,
   optionsConfigured: false,
@@ -474,26 +576,126 @@ function getKumaCat(catId) {
   return KUMA_CATEGORIES.find(c => c.id === catId) || KUMA_CATEGORIES[0];
 }
 
+function approxGroundAlt(lat, lng) {
+  if (lat > 36.75) return 830; // Cortina / Otari
+  if (lat < 36.60) return 720; // Omachi valley
+  if (lng < 137.835) return 820; // Hakuba47 / Goryu slope base
+  return 740; // Misorano / Echoland / Happo / Hakuba floor
+}
+
 function syncKumaTileButtons() {
   const active = kumaAreaState.mapTypeId;
   const mapIds = {
     roadmap: 'kumaTileRoadmap',
-    terrain: 'kumaTileTerrain',
-    hybrid: 'kumaTileHybrid'
+    '3d': 'kumaTile3d',
+    hybrid: 'kumaTileHybrid',
+    terrain: 'kumaTileTerrain'
   };
   Object.entries(mapIds).forEach(([k, id]) => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('active', k === active);
   });
+
+  const is3d = active === '3d';
+  const el2d = document.getElementById('kumaGoogleMap');
+  const el3d = document.getElementById('kumaGoogleMap3d');
+  if (el2d) el2d.hidden = is3d;
+  if (el3d) el3d.hidden = !is3d;
 }
 
-function setKumaMapTile(kind) {
+async function setKumaMapTile(kind) {
   if (!VALID_MAP_TYPES.has(kind)) return;
   kumaAreaState.mapTypeId = kind;
   syncKumaTileButtons();
+
+  if (kind === '3d') {
+    const existed = Boolean(kumaAreaState.map3d);
+    await ensureKuma3dMap();
+    if (kumaAreaState.map3d) {
+      renderKuma3dOverlays();
+      if (existed || kumaAreaState.selectedId !== 'home') {
+        sync3dCameraToSelection();
+      }
+    }
+    return;
+  }
+
   if (kumaAreaState.map) {
     kumaAreaState.map.setMapTypeId(kind);
+    if (kind === 'roadmap' || kind === 'hybrid') {
+      kumaAreaState.map.setTiltInteractionEnabled?.(true);
+      kumaAreaState.map.setHeadingInteractionEnabled?.(true);
+    }
   }
+}
+
+function rotateKumaMap() {
+  if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.map3d) {
+    const m3 = kumaAreaState.map3d;
+    const curHeading = Number.isFinite(m3.heading) ? m3.heading : DEFAULT_3D_HEADING;
+    const nextHeading = ((curHeading + 45 + 180) % 360) - 180;
+    const center = m3.center || { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng, altitude: 740 };
+    if (typeof m3.flyCameraTo === 'function') {
+      m3.flyCameraTo({
+        endCamera: {
+          center,
+          range: m3.range || 3200,
+          tilt: Number.isFinite(m3.tilt) ? m3.tilt : DEFAULT_3D_TILT,
+          heading: nextHeading
+        },
+        durationMillis: 650
+      });
+    } else {
+      m3.heading = nextHeading;
+    }
+    return;
+  }
+
+  const map = kumaAreaState.map;
+  if (!map) return;
+  if (kumaAreaState.mapTypeId === 'terrain') {
+    // Terrain mapTypeId is 2D raster; switch back to Vector roadmap so rotation is visible
+    setKumaMapTile('roadmap');
+  }
+  const curHeading = map.getHeading() || 0;
+  const curTilt = map.getTilt() || 0;
+  map.moveCamera({
+    heading: (curHeading + 45) % 360,
+    tilt: curTilt < 20 ? DEFAULT_VECTOR_TILT : curTilt
+  });
+}
+
+function toggleKumaTilt() {
+  if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.map3d) {
+    const m3 = kumaAreaState.map3d;
+    const curTilt = Number.isFinite(m3.tilt) ? m3.tilt : DEFAULT_3D_TILT;
+    const nextTilt = curTilt > 55 ? 35 : 67.5;
+    const center = m3.center || { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng, altitude: 740 };
+    if (typeof m3.flyCameraTo === 'function') {
+      m3.flyCameraTo({
+        endCamera: {
+          center,
+          range: m3.range || 3200,
+          tilt: nextTilt,
+          heading: Number.isFinite(m3.heading) ? m3.heading : DEFAULT_3D_HEADING
+        },
+        durationMillis: 650
+      });
+    } else {
+      m3.tilt = nextTilt;
+    }
+    return;
+  }
+
+  const map = kumaAreaState.map;
+  if (!map) return;
+  if (kumaAreaState.mapTypeId === 'terrain') {
+    setKumaMapTile('roadmap');
+  }
+  const curTilt = map.getTilt() || 0;
+  map.moveCamera({
+    tilt: curTilt >= 20 ? 0 : DEFAULT_VECTOR_TILT
+  });
 }
 
 function renderKumaMapAlert() {
@@ -647,6 +849,207 @@ function fetchMapsConfig() {
   return kumaAreaState.configPromise;
 }
 
+async function ensureKuma3dMap() {
+  if (kumaAreaState.map3d || kumaAreaState.initializing3d || kumaAreaState.authError) return;
+  const container = document.getElementById('kumaGoogleMap3d');
+  if (!container) return;
+
+  if (!kumaAreaState.initialized) {
+    await initKumaGoogleMap();
+  }
+  if (!kumaAreaState.optionsConfigured || kumaAreaState.authError) return;
+
+  kumaAreaState.initializing3d = true;
+  try {
+    const [maps3dLib, markerLib] = await Promise.all([
+      importLibrary('maps3d'),
+      importLibrary('marker')
+    ]);
+    const {
+      Map3DElement,
+      Marker3DInteractiveElement,
+      Polyline3DElement,
+      MapMode,
+      AltitudeMode
+    } = maps3dLib;
+    const { PinElement } = markerLib;
+
+    const map3d = new Map3DElement({
+      center: { lat: 36.6875, lng: 137.8485, altitude: 740 },
+      range: 3400,
+      tilt: DEFAULT_3D_TILT,
+      heading: DEFAULT_3D_HEADING,
+      mode: MapMode?.HYBRID || 'HYBRID',
+      gestureHandling: 'COOPERATIVE'
+    });
+    map3d.setAttribute('internal-usage-attribution-ids', 'gmp_git_agentskills_v1');
+
+    container.replaceChildren(map3d);
+    kumaAreaState.map3d = map3d;
+    kumaAreaState.libs3d = {
+      Map3DElement,
+      Marker3DInteractiveElement,
+      Polyline3DElement,
+      MapMode,
+      AltitudeMode,
+      PinElement
+    };
+    renderKuma3dOverlays();
+  } catch (err) {
+    console.error('[hakuba-area] 3D Terrain Map init failed:', err);
+    kumaAreaState.mapTypeId = 'roadmap';
+    syncKumaTileButtons();
+  } finally {
+    kumaAreaState.initializing3d = false;
+  }
+}
+
+function renderKuma3dOverlays() {
+  const map3d = kumaAreaState.map3d;
+  const libs3d = kumaAreaState.libs3d;
+  if (!map3d || !libs3d) return;
+
+  const { Marker3DInteractiveElement, Polyline3DElement, AltitudeMode, PinElement } = libs3d;
+  const relMode = AltitudeMode?.RELATIVE_TO_GROUND || 'RELATIVE_TO_GROUND';
+
+  // Clear previous 3D overlays
+  kumaAreaState.markers3d.forEach(el => el.remove());
+  kumaAreaState.markers3d = [];
+  if (kumaAreaState.routeLine3d) {
+    kumaAreaState.routeLine3d.remove();
+    kumaAreaState.routeLine3d = null;
+  }
+
+  const add3dPin = ({ id, lat, lng, label, title, bg, glyphText, isSel, alt }) => {
+    const pin = new PinElement({
+      background: bg,
+      borderColor: '#FFFFFF',
+      glyphColor: '#FFFFFF',
+      glyphText,
+      scale: isSel ? 1.35 : 1.05
+    });
+    const m = new Marker3DInteractiveElement({
+      position: { lat, lng, altitude: alt },
+      altitudeMode: relMode,
+      extruded: true,
+      label,
+      title
+    });
+    m.append(pin);
+    m.addEventListener('gmp-click', () => selectKumaSpot(id, { pan: true }));
+    map3d.append(m);
+    kumaAreaState.markers3d.push(m);
+  };
+
+  // KUMA home 3D pin
+  add3dPin({
+    id: 'home',
+    lat: KUMA_HOME.lat,
+    lng: KUMA_HOME.lng,
+    label: t('KUMA 宿泊拠点', 'KUMA Stay'),
+    title: t(KUMA_HOME.nameJa, KUMA_HOME.nameEn),
+    bg: '#6D28D9',
+    glyphText: '🏠',
+    isSel: kumaAreaState.selectedId === 'home',
+    alt: 45
+  });
+
+  // Hakuba47 reference 3D pin
+  add3dPin({
+    id: 'ref-hakuba47',
+    lat: HAKUBA47_REF.lat,
+    lng: HAKUBA47_REF.lng,
+    label: t('Hakuba47 ベース', 'Hakuba47 Base'),
+    title: t(HAKUBA47_REF.nameJa, HAKUBA47_REF.nameEn),
+    bg: '#142436',
+    glyphText: '⛷',
+    isSel: kumaAreaState.selectedId === 'ref-hakuba47',
+    alt: 40
+  });
+
+  // Filtered POI 3D pins
+  const list = getFilteredKumaPois();
+  list.forEach(poi => {
+    const cat = getKumaCat(poi.cat);
+    const isSel = kumaAreaState.selectedId === poi.id;
+    const shortName = t(poi.nameJa, poi.nameEn).split('（')[0].split('(')[0].trim();
+    add3dPin({
+      id: poi.id,
+      lat: poi.lat,
+      lng: poi.lng,
+      label: shortName,
+      title: t(poi.nameJa, poi.nameEn),
+      bg: cat.color,
+      glyphText: cat.icon,
+      isSel,
+      alt: isSel ? 50 : 24
+    });
+  });
+
+  // 3D Route connector polyline
+  let target = null;
+  let lineColor = '#2563A6';
+  const selPoi = list.find(p => p.id === kumaAreaState.selectedId);
+  if (selPoi) {
+    target = { lat: selPoi.lat, lng: selPoi.lng };
+    lineColor = getKumaCat(selPoi.cat).color;
+  } else if (kumaAreaState.selectedId === 'ref-hakuba47') {
+    target = { lat: HAKUBA47_REF.lat, lng: HAKUBA47_REF.lng };
+    lineColor = '#2563A6';
+  }
+
+  if (target && Polyline3DElement) {
+    const poly = new Polyline3DElement({
+      path: [
+        { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng, altitude: 18 },
+        { lat: target.lat, lng: target.lng, altitude: 18 }
+      ],
+      altitudeMode: relMode,
+      strokeColor: lineColor,
+      strokeWidth: 5,
+      outerColor: '#FFFFFF',
+      outerWidth: 0.35,
+      drawsOccludedSegments: true
+    });
+    map3d.append(poly);
+    kumaAreaState.routeLine3d = poly;
+  }
+}
+
+function fly3dCameraTo(lat, lng, range = 2200, tilt = DEFAULT_3D_TILT) {
+  const m3 = kumaAreaState.map3d;
+  if (!m3) return;
+  const endCamera = {
+    center: { lat, lng, altitude: approxGroundAlt(lat, lng) },
+    range,
+    tilt,
+    heading: Number.isFinite(m3.heading) ? m3.heading : DEFAULT_3D_HEADING
+  };
+  if (typeof m3.flyCameraTo === 'function') {
+    m3.flyCameraTo({ endCamera, durationMillis: 850 });
+  } else {
+    m3.center = endCamera.center;
+    m3.range = endCamera.range;
+    m3.tilt = endCamera.tilt;
+  }
+}
+
+function sync3dCameraToSelection() {
+  if (!kumaAreaState.map3d) return;
+  const id = kumaAreaState.selectedId;
+  if (id === 'home') {
+    fly3dCameraTo(KUMA_HOME.lat, KUMA_HOME.lng, 2200, DEFAULT_3D_TILT);
+  } else if (id === 'ref-hakuba47') {
+    fly3dCameraTo((KUMA_HOME.lat + HAKUBA47_REF.lat) / 2, (KUMA_HOME.lng + HAKUBA47_REF.lng) / 2, 4200, 65);
+  } else {
+    const poi = KUMA_POIS.find(p => p.id === id);
+    if (poi) {
+      const range = poi.walkable ? 1200 : (poi.distKm > 10 ? 3500 : 2200);
+      fly3dCameraTo(poi.lat, poi.lng, range, DEFAULT_3D_TILT);
+    }
+  }
+}
+
 async function initKumaGoogleMap() {
   if (kumaAreaState.initialized || kumaAreaState.initializing || kumaAreaState.authError) return;
   const el = document.getElementById('kumaGoogleMap');
@@ -685,15 +1088,21 @@ async function initKumaGoogleMap() {
       importLibrary('core')
     ]);
 
-    const { Map, Circle, Polyline } = mapsLib;
-    const { AdvancedMarkerElement } = markerLib;
+    const { Map, Circle, Polyline, RenderingType } = mapsLib;
+    const { AdvancedMarkerElement, PinElement } = markerLib;
     const { LatLngBounds } = coreLib;
 
     const map = new Map(el, {
-      center: { lat: 36.6895, lng: 137.8495 },
-      zoom: 14,
+      center: { lat: 36.6885, lng: 137.8485 },
+      zoom: 14.5,
       mapId,
-      mapTypeId: kumaAreaState.mapTypeId,
+      renderingType: RenderingType?.VECTOR || 'VECTOR',
+      tilt: DEFAULT_VECTOR_TILT,
+      heading: DEFAULT_VECTOR_HEADING,
+      tiltInteractionEnabled: true,
+      headingInteractionEnabled: true,
+      rotateControl: true,
+      mapTypeId: kumaAreaState.mapTypeId === '3d' ? 'roadmap' : kumaAreaState.mapTypeId,
       mapTypeControl: false,
       streetViewControl: true,
       fullscreenControl: true,
@@ -702,8 +1111,11 @@ async function initKumaGoogleMap() {
       internalUsageAttributionIds: ['gmp_git_agentskills_v1']
     });
 
+    map.setTiltInteractionEnabled?.(true);
+    map.setHeadingInteractionEnabled?.(true);
+
     kumaAreaState.map = map;
-    kumaAreaState.libs = { Map, Circle, Polyline, AdvancedMarkerElement, LatLngBounds };
+    kumaAreaState.libs = { Map, Circle, Polyline, RenderingType, AdvancedMarkerElement, PinElement, LatLngBounds };
     syncKumaTileButtons();
 
     // Distance rings around KUMA (500m walkable, 2000m ~5 min drive)
@@ -768,80 +1180,84 @@ async function initKumaGoogleMap() {
 function renderKumaMarkers() {
   const map = kumaAreaState.map;
   const libs = kumaAreaState.libs;
-  if (!map || !libs) return;
+  if (map && libs) {
+    const { AdvancedMarkerElement, Polyline } = libs;
 
-  const { AdvancedMarkerElement, Polyline } = libs;
-
-  // Clear old POI markers
-  Object.values(kumaAreaState.markers).forEach(m => {
-    m.map = null;
-  });
-  kumaAreaState.markers = {};
-
-  if (kumaAreaState.homeMarker) {
-    kumaAreaState.homeMarker.title = t(KUMA_HOME.nameJa, KUMA_HOME.nameEn);
-    kumaAreaState.homeMarker.replaceChildren(buildHomeMarkerNode(kumaAreaState.selectedId === 'home'));
-  }
-  if (kumaAreaState.refMarker) {
-    kumaAreaState.refMarker.title = t(HAKUBA47_REF.nameJa, HAKUBA47_REF.nameEn);
-    kumaAreaState.refMarker.replaceChildren(buildRefMarkerNode());
-  }
-
-  const list = getFilteredKumaPois();
-  list.forEach(poi => {
-    const isSel = kumaAreaState.selectedId === poi.id;
-    const marker = new AdvancedMarkerElement({
-      map,
-      position: { lat: poi.lat, lng: poi.lng },
-      title: t(poi.nameJa, poi.nameEn),
-      zIndex: isSel ? 800 : (poi.trending ? 450 : 200)
+    // Clear old POI markers
+    Object.values(kumaAreaState.markers).forEach(m => {
+      m.map = null;
     });
-    marker.append(buildPoiMarkerNode(poi, isSel));
-    marker.addListener('click', () => selectKumaSpot(poi.id, { pan: true }));
-    kumaAreaState.markers[poi.id] = marker;
-  });
+    kumaAreaState.markers = {};
 
-  // Update dashed route connector line from KUMA to selected spot
-  if (kumaAreaState.routeLine) {
-    kumaAreaState.routeLine.setMap(null);
-    kumaAreaState.routeLine = null;
-  }
+    if (kumaAreaState.homeMarker) {
+      kumaAreaState.homeMarker.title = t(KUMA_HOME.nameJa, KUMA_HOME.nameEn);
+      kumaAreaState.homeMarker.replaceChildren(buildHomeMarkerNode(kumaAreaState.selectedId === 'home'));
+    }
+    if (kumaAreaState.refMarker) {
+      kumaAreaState.refMarker.title = t(HAKUBA47_REF.nameJa, HAKUBA47_REF.nameEn);
+      kumaAreaState.refMarker.replaceChildren(buildRefMarkerNode());
+    }
 
-  let target = null;
-  let lineColor = '#2563A6';
-  const selPoi = KUMA_POIS.find(p => p.id === kumaAreaState.selectedId);
-  if (selPoi && kumaAreaState.markers[selPoi.id]) {
-    target = { lat: selPoi.lat, lng: selPoi.lng };
-    lineColor = getKumaCat(selPoi.cat).color;
-  } else if (kumaAreaState.selectedId === 'ref-hakuba47') {
-    target = { lat: HAKUBA47_REF.lat, lng: HAKUBA47_REF.lng };
-    lineColor = '#2563A6';
-  }
-
-  if (target) {
-    kumaAreaState.routeLine = new Polyline({
-      map,
-      path: [
-        { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng },
-        target
-      ],
-      strokeOpacity: 0,
-      icons: [
-        {
-          icon: {
-            path: 'M 0,-1 0,1',
-            strokeOpacity: 0.9,
-            strokeColor: lineColor,
-            strokeWeight: 3,
-            scale: 3
-          },
-          offset: '0',
-          repeat: '14px'
-        }
-      ],
-      clickable: false,
-      zIndex: 50
+    const list = getFilteredKumaPois();
+    list.forEach(poi => {
+      const isSel = kumaAreaState.selectedId === poi.id;
+      const marker = new AdvancedMarkerElement({
+        map,
+        position: { lat: poi.lat, lng: poi.lng },
+        title: t(poi.nameJa, poi.nameEn),
+        zIndex: isSel ? 800 : (poi.trending ? 450 : 200)
+      });
+      marker.append(buildPoiMarkerNode(poi, isSel));
+      marker.addListener('click', () => selectKumaSpot(poi.id, { pan: true }));
+      kumaAreaState.markers[poi.id] = marker;
     });
+
+    // Update dashed route connector line from KUMA to selected spot
+    if (kumaAreaState.routeLine) {
+      kumaAreaState.routeLine.setMap(null);
+      kumaAreaState.routeLine = null;
+    }
+
+    let target = null;
+    let lineColor = '#2563A6';
+    const selPoi = KUMA_POIS.find(p => p.id === kumaAreaState.selectedId);
+    if (selPoi && kumaAreaState.markers[selPoi.id]) {
+      target = { lat: selPoi.lat, lng: selPoi.lng };
+      lineColor = getKumaCat(selPoi.cat).color;
+    } else if (kumaAreaState.selectedId === 'ref-hakuba47') {
+      target = { lat: HAKUBA47_REF.lat, lng: HAKUBA47_REF.lng };
+      lineColor = '#2563A6';
+    }
+
+    if (target) {
+      kumaAreaState.routeLine = new Polyline({
+        map,
+        path: [
+          { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng },
+          target
+        ],
+        strokeOpacity: 0,
+        icons: [
+          {
+            icon: {
+              path: 'M 0,-1 0,1',
+              strokeOpacity: 0.9,
+              strokeColor: lineColor,
+              strokeWeight: 3,
+              scale: 3
+            },
+            offset: '0',
+            repeat: '14px'
+          }
+        ],
+        clickable: false,
+        zIndex: 50
+      });
+    }
+  }
+
+  if (kumaAreaState.map3d) {
+    renderKuma3dOverlays();
   }
 }
 
@@ -899,6 +1315,8 @@ function renderKumaDetailPanel() {
   if (!poi) {
     const walkCount = KUMA_POIS.filter(p => p.walkable).length;
     const trendCount = KUMA_POIS.filter(p => p.trending).length;
+    const onsenCount = KUMA_POIS.filter(p => p.cat === 'onsen').length;
+    const petCount = KUMA_POIS.filter(p => p.cat === 'pet').length;
     panel.innerHTML = `
       <div class="kuma-detail-head">
         <span class="kuma-detail-cat" style="background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE;">🏠 ${t('宿泊拠点', 'BASE STAY')}</span>
@@ -917,14 +1335,18 @@ function renderKumaDetailPanel() {
           <span>${t('話題・注目', 'Trending')}</span>
         </button>
         <button type="button" class="kuma-stat-pill" onclick="setKumaCategory('onsen')">
-          <strong>${KUMA_POIS.filter(p => p.cat === 'onsen').length}</strong>
+          <strong>${onsenCount}</strong>
           <span>${t('日帰り温泉', 'Onsen')}</span>
+        </button>
+        <button type="button" class="kuma-stat-pill" onclick="setKumaCategory('pet')">
+          <strong>${petCount}</strong>
+          <span>${t('ペットホテル', 'Pet Hotels')}</span>
         </button>
       </div>
       <div class="kuma-detail-actions">
         <a class="kuma-action-primary" href="${KUMA_HOME.url}" target="_blank" rel="noopener noreferrer">${t('KUMA を Google Maps で開く ↗', 'Open KUMA in Google Maps ↗')}</a>
       </div>
-      <p class="kuma-detail-hint">${t('💡 地図上のピンまたは下のカードを押すと、KUMAからの距離・子ども向けポイント・経路リンクが表示されます。', '💡 Tap any map pin or card below to view distance from KUMA, family tips, and turn-by-turn directions.')}</p>
+      <p class="kuma-detail-hint">${t('💡 地図上のピンまたは下のカードを押すと、KUMAからの距離・利用ポイント・経路リンクが表示されます。', '💡 Tap any map pin or card below to view distance from KUMA, tips, and turn-by-turn directions.')}</p>
     `;
     return;
   }
@@ -936,6 +1358,10 @@ function renderKumaDetailPanel() {
   if (poi.restday) tags.push(`<span class="kuma-mini-tag tag-rest">${t('❄ 休養日◎', '❄ Rest Day')}</span>`);
   if (poi.takeout) tags.push(`<span class="kuma-mini-tag tag-takeout">${t('🥡 テイクアウト', '🥡 Takeout')}</span>`);
 
+  const tipHeading = poi.cat === 'pet'
+    ? t('🐾 ペット連れ・お預かりのポイント', '🐾 Pet Boarding & Care Notes')
+    : t('👨‍👩‍👧‍👦 小学生ファミリーのおすすめポイント', '👨‍👩‍👧‍👦 Why Elementary Families Love It');
+
   panel.innerHTML = `
     <div class="kuma-detail-head">
       <span class="kuma-detail-cat" style="background:${cat.soft};color:${cat.color};border-color:${cat.color}33;">${cat.icon} ${t(cat.labelJa, cat.labelEn)}</span>
@@ -945,7 +1371,7 @@ function renderKumaDetailPanel() {
     <p class="kuma-detail-area">📍 ${t(poi.areaJa, poi.areaEn)} · <strong>${t(poi.badgeJa, poi.badgeEn)}</strong></p>
     ${tags.length ? `<div class="kuma-detail-tags">${tags.join('')}</div>` : ''}
     <div class="kuma-detail-family-box">
-      <div class="kuma-detail-family-label">${t('👨‍👩‍👧‍👦 小学生ファミリーのおすすめポイント', '👨‍👩‍👧‍👦 Why Elementary Families Love It')}</div>
+      <div class="kuma-detail-family-label">${tipHeading}</div>
       <p>${t(poi.familyTipJa, poi.familyTipEn)}</p>
     </div>
     <div class="kuma-detail-hours">
@@ -996,6 +1422,24 @@ function renderKumaSpotGrid() {
 }
 
 function fitPointsWithMaxZoom(points, maxZoom) {
+  if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.map3d && points.length) {
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    points.forEach(pt => {
+      minLat = Math.min(minLat, pt.lat);
+      maxLat = Math.max(maxLat, pt.lat);
+      minLng = Math.min(minLng, pt.lng);
+      maxLng = Math.max(maxLng, pt.lng);
+    });
+    const centerLat = (minLat + maxLat) / 2;
+    const centerLng = (minLng + maxLng) / 2;
+    const latSpanM = (maxLat - minLat) * 111000;
+    const lngSpanM = (maxLng - minLng) * 89000;
+    const span = Math.max(latSpanM, lngSpanM, 800);
+    const range = Math.min(48000, Math.max(1800, span * 2.1));
+    fly3dCameraTo(centerLat, centerLng, range, range > 15000 ? 52 : DEFAULT_3D_TILT);
+    return;
+  }
+
   const map = kumaAreaState.map;
   const libs = kumaAreaState.libs;
   if (!map || !libs || !points.length) return;
@@ -1025,22 +1469,26 @@ function selectKumaSpot(id, opts = {}) {
   renderKumaDetailPanel();
   renderKumaSpotGrid();
 
-  const map = kumaAreaState.map;
-  if (map && opts.pan) {
-    if (id === 'home') {
-      map.panTo({ lat: KUMA_HOME.lat, lng: KUMA_HOME.lng });
-      map.setZoom(15);
-    } else if (id === 'ref-hakuba47') {
-      fitPointsWithMaxZoom([
-        { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng },
-        { lat: HAKUBA47_REF.lat, lng: HAKUBA47_REF.lng }
-      ], 15);
-    } else {
-      const poi = KUMA_POIS.find(p => p.id === id);
-      if (poi) {
-        const targetZoom = poi.walkable ? 16 : Math.max(map.getZoom() || 14, 14);
-        map.panTo({ lat: poi.lat, lng: poi.lng });
-        map.setZoom(targetZoom);
+  if (opts.pan) {
+    if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.map3d) {
+      sync3dCameraToSelection();
+    } else if (kumaAreaState.map) {
+      const map = kumaAreaState.map;
+      if (id === 'home') {
+        map.panTo({ lat: KUMA_HOME.lat, lng: KUMA_HOME.lng });
+        map.setZoom(15);
+      } else if (id === 'ref-hakuba47') {
+        fitPointsWithMaxZoom([
+          { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng },
+          { lat: HAKUBA47_REF.lat, lng: HAKUBA47_REF.lng }
+        ], 15);
+      } else {
+        const poi = KUMA_POIS.find(p => p.id === id);
+        if (poi) {
+          const targetZoom = poi.walkable ? 16 : (poi.distKm > 10 ? 13 : Math.max(map.getZoom() || 14, 14));
+          map.panTo({ lat: poi.lat, lng: poi.lng });
+          map.setZoom(targetZoom);
+        }
       }
     }
   }
@@ -1103,11 +1551,13 @@ function centerKumaMap() {
 }
 
 function fitKumaMapBounds() {
-  const map = kumaAreaState.map;
-  if (!map) return;
   const list = getFilteredKumaPois();
+  // Keep default "All" view framed on Hakuba Valley unless a specific wide category (e.g. Pet Hotels) is active
+  const visibleForBounds = (kumaAreaState.category === 'all' && kumaAreaState.scenario === 'none')
+    ? list.filter(p => p.distKm <= 10)
+    : list;
   const pts = [{ lat: KUMA_HOME.lat, lng: KUMA_HOME.lng }];
-  list.forEach(p => pts.push({ lat: p.lat, lng: p.lng }));
+  visibleForBounds.forEach(p => pts.push({ lat: p.lat, lng: p.lng }));
   const maxZ = kumaAreaState.scenario === 'walk' ? 16 : 15;
   fitPointsWithMaxZoom(pts, maxZ);
 }
@@ -1122,7 +1572,7 @@ function refreshKumaAreaMap() {
 
   if (!kumaAreaState.initialized) {
     initKumaGoogleMap();
-  } else if (kumaAreaState.map) {
+  } else {
     renderKumaMarkers();
   }
 }
@@ -1132,6 +1582,8 @@ window.setKumaCategory = setKumaCategory;
 window.setKumaScenario = setKumaScenario;
 window.selectKumaSpot = selectKumaSpot;
 window.setKumaMapTile = setKumaMapTile;
+window.rotateKumaMap = rotateKumaMap;
+window.toggleKumaTilt = toggleKumaTilt;
 window.centerKumaMap = centerKumaMap;
 window.fitKumaMapBounds = fitKumaMapBounds;
 window.resetKumaFilters = resetKumaFilters;
