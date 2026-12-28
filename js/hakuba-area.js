@@ -25,6 +25,7 @@ const HAKUBA47_REF = {
 
 const KUMA_CATEGORIES = [
   { id: 'all',    icon: '🗺', labelJa: 'すべて',           labelEn: 'All',           color: '#142436', soft: '#EEF3F9' },
+  { id: 'rental', icon: '🎿', labelJa: 'スキーレンタル',   labelEn: 'Ski Rentals',   color: '#4F46E5', soft: '#EEF2FF' },
   { id: 'dining', icon: '🍽', labelJa: '飲食店・カフェ',   labelEn: 'Dining & Cafes', color: '#EA580C', soft: '#FFF3EC' },
   { id: 'shop',   icon: '🏪', labelJa: 'コンビニ・買出し', labelEn: 'Shops & Marts', color: '#0284C7', soft: '#EBF7FF' },
   { id: 'onsen',  icon: '♨',  labelJa: '温泉',             labelEn: 'Onsen',         color: '#0D9488', soft: '#EBFAF8' },
@@ -532,6 +533,113 @@ const KUMA_POIS = [
     familyTipJa: '1996年創業・評価4.9★の老舗ペットホテル。自宅兼店舗で夜間も24時間見守り＆朝夕散歩付き、さらに猫ちゃんの宿泊にも対応する貴重な存在！安曇野IC〜白馬間の行き帰りに預けやすい立地です（1年以内のワクチン証明書必須）。',
     familyTipEn: 'Established 1996 (4.9★) family-run pet hotel with 24-hour live-in overnight care, daily walks, and rare cat boarding alongside dogs. Convenient along the Azumino IC–Hakuba route (vaccine certificate required).',
     mapQuery: 'ペットショップチャイム 長野県大町市常盤6918-20'
+  },
+
+  /* ---- RENTAL: Ski & Snowboard Rental Shops ---- */
+  {
+    id: 'woody-misorano',
+    cat: 'rental',
+    lat: 36.683969, lng: 137.847488,
+    distKm: 0.4, walkMin: 5, driveMin: 1,
+    walkable: true, trending: true, restday: false, takeout: false,
+    nameJa: 'ウッディレンタル みそら野店（Woody Rentals）',
+    nameEn: 'Woody Rentals Misorano (Nearest · 4.9★)',
+    areaJa: 'みそら野（ホテルカルチャード目の前）', areaEn: 'Misorano (Front of Hotel Cultured)',
+    badgeJa: '徒歩5分・25-26新店舗・キッズ小物無料', badgeEn: '5m Walk · New · Free Kids Gear',
+    hoursJa: '7:00〜18:00（更衣室・駐車場・荷物預かりあり）', hoursEn: '7:00–18:00 (Changing room, parking & luggage storage)',
+    familyTipJa: 'KUMAと同じみそら野828番地に25-26シーズン新オープン（評価4.9★）！徒歩約5分＆朝7時開店で出発前にサッと借りられ、キッズは小物類が無料付属・ウェアは80cm〜対応。八方・八方ゴンドラ・栂池店での途中交換や別店舗返却もOKです。',
+    familyTipEn: 'Opened for the 25-26 season right in Misorano (~5 min walk from KUMA, 4.9★)! Opens at 7:00 AM with free kid accessories and outerwear from 80cm+. Supports mid-trip gear swaps and drop-off at other Woody branches (Happo/Tsugaike).',
+    mapQuery: 'ウッディレンタルみそら野店 長野県白馬村北城828-110'
+  },
+  {
+    id: 'spicy-echoland',
+    cat: 'rental',
+    lat: 36.692159, lng: 137.845047,
+    distKm: 1.3, walkMin: 18, driveMin: 3,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'スパイシー レンタルサービス エコーランド店（SPICY）',
+    nameEn: 'SPICY Rentals Echoland',
+    areaJa: 'エコーランド通り（北城3020-118）', areaEn: 'Echoland Main Street',
+    badgeJa: '老舗・白馬5店舗で相互交換＆返却OK', badgeEn: '5 Branches · Swap & Return Anywhere',
+    hoursJa: '8:00〜17:00（WEB予約＆当日ウォークイン対応）', hoursEn: '8:00–17:00 (Online booking & walk-ins welcome)',
+    familyTipJa: '1984年創業の白馬定番レンタルショップ。エコーランド中心にありKUMAから車3分。エコーランド・和田野・八方ラウンジ・岩岳・栂池の直営5店舗どこでも無料でギア交換や返却ができるので、日替わりでゲレンデを回るファミリーに最適です。',
+    familyTipEn: 'Trusted Hakuba rental icon since 1984, just a 3 min drive in Echoland. Freely swap or return gear across all 5 SPICY locations (Echoland, Wadano, Happo Lounge, Iwatake, Tsugaike) as your family explores different resorts.',
+    mapQuery: 'スパイシーレンタルサービス エコーランド店 長野県白馬村北城3020-118'
+  },
+  {
+    id: 'hakuba47-rental',
+    cat: 'rental',
+    lat: 36.685150, lng: 137.828750,
+    distKm: 2.0, walkMin: 30, driveMin: 5,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'Hakuba47 公式レンタルショップ（ベースセンター）',
+    nameEn: 'Hakuba47 Official Rental Shop (Base Center)',
+    areaJa: 'Hakuba47 ベースセンター内', areaEn: 'Inside Hakuba47 Base Center',
+    badgeJa: 'ゴンドラ目の前・サイズ交換最速', badgeEn: 'Slopeside · Instant Size Swaps',
+    hoursJa: '7:45〜17:00（返却は16:30まで）', hoursEn: '7:45–17:00 (Returns by 16:30)',
+    familyTipJa: 'ゴンドラ Line 8 乗り場のすぐ横にある公式レンタル。車にスキー板を積まずに手ぶらでゲレンデへ行けて、小学生の「ブーツが痛い」「板の長さを変えたい」にも滑走の合間にすぐ対応してもらえる安心感が抜群です。',
+    familyTipEn: 'Steps from Gondola Line 8—no need to load skis into your car. Ideal with elementary kids because boot adjustments or size swaps take minutes right at the base.',
+    mapQuery: 'Hakuba47 ウィンタースポーツパーク レンタル 長野県白馬村神城24196-47'
+  },
+  {
+    id: 'rhythm-happo',
+    cat: 'rental',
+    lat: 36.701226, lng: 137.843149,
+    distKm: 2.3, walkMin: 33, driveMin: 5,
+    walkable: false, trending: true, restday: false, takeout: false,
+    nameJa: 'Rhythm Happo, Hakuba（リズムジャパン 八方店）',
+    nameEn: 'Rhythm Happo, Hakuba (4.9★ · Open till 20:00)',
+    areaJa: '八方中心（北城5090・The Happo隣）', areaEn: 'Central Happo (Hokujo 5090)',
+    badgeJa: '評価4.9★・前日13時受取＆無制限交換', badgeEn: '4.9★ · Day-Before Pickup & Swaps',
+    hoursJa: '8:00〜20:00（事前予約は前日13:00〜受取可・翌日10:00返却）', hoursEn: '8:00–20:00 (Day-before pickup from 13:00; return by 10:00 next day)',
+    familyTipJa: '白馬トップクラスの評価（4.9★）を誇る大型ショップ。夜20時まで営業し、事前予約なら前日13時から優先受取できるため、翌朝スムーズに初滑走へ！スキー⇔スノボ無制限交換＆48時間前までキャンセル無料で最新ブランドも充実（隣にRhythm Summit併設）。',
+    familyTipEn: 'Top-rated (4.9★) flagship hub open until 8:00 PM. Pre-booked families can pick up gear from 1:00 PM the day before (return by 10:00 AM next day), enjoy unlimited ski/board swaps, and browse Rhythm Summit retail next door.',
+    mapQuery: 'Rhythm Happo Hakuba 長野県白馬村北城5090'
+  },
+  {
+    id: 'goryu-rentals',
+    cat: 'rental',
+    lat: 36.663080, lng: 137.836450,
+    distKm: 2.4, walkMin: 35, driveMin: 5,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'GORYU RENTALS（白馬五竜 エスカルプラザ 2F）',
+    nameEn: 'Goryu Rentals (Hakuba Goryu Escal Plaza 2F)',
+    areaJa: '白馬五竜 エスカルプラザ2F', areaEn: 'Hakuba Goryu Escal Plaza 2F',
+    badgeJa: 'ゲレンデ30歩・温泉と同じ建物', badgeEn: '30 Steps to Snow · Same Bldg as Onsen',
+    hoursJa: '8:00〜17:00目安（返却は16:30まで・シーズン変動あり）', hoursEn: '8:00–17:00 approx. (Returns by 16:30; seasonal)',
+    familyTipJa: '「白銀の世界へ30歩」のゲレンデ直結大型公式レンタル。五竜とおみゲレンデやナイター、地下の日帰り温泉「竜神の湯」、フードコートがすべて同じ建物内で完結するため、子ども連れでも移動疲れが最小限で済みます。',
+    familyTipEn: 'Official slopeside rental hub just 30 steps from the snow inside Escal Plaza—combining rentals, Toomi base slopes, food court, and Ryujin-no-Yu hot spring under one roof.',
+    mapQuery: 'GORYU RENTALS 白馬五竜エスカルプラザ 長野県白馬村神城22184-10'
+  },
+  {
+    id: 'central-snowsports-happo',
+    cat: 'rental',
+    lat: 36.701403, lng: 137.838391,
+    distKm: 2.5, walkMin: 36, driveMin: 6,
+    walkable: false, trending: false, restday: false, takeout: false,
+    nameJa: 'Central Snowsports Hakuba（セントラルスノースポーツ 八方店）',
+    nameEn: 'Central Snowsports Hakuba (Happo · Free Shuttle)',
+    areaJa: '八方ゴンドラ徒歩1分（北城4256）', areaEn: '100m from Happo Gondola',
+    badgeJa: '宿泊先無料送迎・夜20時まで営業', badgeEn: 'Free Lodging Shuttle · Till 20:00',
+    hoursJa: '8:00〜20:00（エコーランド店・和田野店あり）', hoursEn: '8:00–20:00 (Also Echoland & Wadano branches)',
+    familyTipJa: '八方ゴンドラ「アダム」から約100m（評価4.4★）。宿泊先〜店舗間の無料ゲストシャトル送迎が充実しており、子連れ＋大荷物でもドアツードアで丁寧にブーツフィッティングを受けられます。エコーランド通りにも系列店あり。',
+    familyTipEn: 'Just 100m from Happo Gondola (4.4★) with a complimentary door-to-door guest shuttle between your chalet and the shop—making family boot fittings effortless. Also has an Echoland Main St. branch.',
+    mapQuery: 'Central Snowsports Hakuba Happo 長野県白馬村北城4256'
+  },
+  {
+    id: 'spicy-iwatake',
+    cat: 'rental',
+    lat: 36.717100, lng: 137.858780,
+    distKm: 4.0, walkMin: 56, driveMin: 8,
+    walkable: false, trending: false, restday: true, takeout: false,
+    nameJa: 'スパイシー 岩岳ゴンドラ店（SPICY Iwatake）',
+    nameEn: 'SPICY Rentals Iwatake Gondola',
+    areaJa: '白馬岩岳 ゴンドラ山麓駅1F横', areaEn: 'Hakuba Iwatake Gondola Base 1F',
+    badgeJa: '岩岳ゴンドラ直結・他店舗返却OK', badgeEn: 'Iwatake Gondola Base · Multi-Store',
+    hoursJa: '8:00〜17:00', hoursEn: '8:00–17:00',
+    familyTipJa: '白馬岩岳マウンテンリゾートのゴンドラ山麓駅横にあり、借りてそのまま山頂エリアへ直行可能。SPICYエコーランド店で借りたギアの途中交換や返却にも対応しているため、岩岳での滑走・雪遊びの日に便利です。',
+    familyTipEn: 'Located right beside the Iwatake Gondola base station. Supports gear swaps and returns for equipment rented at SPICY Echoland—super convenient on Iwatake ski or snow-play days.',
+    mapQuery: 'スパイシーレンタルサービス岩岳ゴンドラ店 長野県白馬村北城12056'
   }
 ];
 
@@ -1812,7 +1920,7 @@ function renderKumaDetailPanel() {
   const poi = KUMA_POIS.find(p => p.id === kumaAreaState.selectedId);
   if (!poi) {
     const walkCount = KUMA_POIS.filter(p => p.walkable).length;
-    const trendCount = KUMA_POIS.filter(p => p.trending).length;
+    const rentalCount = KUMA_POIS.filter(p => p.cat === 'rental').length;
     const onsenCount = KUMA_POIS.filter(p => p.cat === 'onsen').length;
     const petCount = KUMA_POIS.filter(p => p.cat === 'pet').length;
     panel.innerHTML = `
@@ -1828,9 +1936,9 @@ function renderKumaDetailPanel() {
           <strong>${walkCount}</strong>
           <span>${t('徒歩圏スポット', 'Walkable')}</span>
         </button>
-        <button type="button" class="kuma-stat-pill" onclick="setKumaScenario('trending')">
-          <strong>${trendCount}</strong>
-          <span>${t('話題・注目', 'Trending')}</span>
+        <button type="button" class="kuma-stat-pill" onclick="setKumaCategory('rental')">
+          <strong>${rentalCount}</strong>
+          <span>${t('スキーレンタル', 'Ski Rentals')}</span>
         </button>
         <button type="button" class="kuma-stat-pill" onclick="setKumaCategory('onsen')">
           <strong>${onsenCount}</strong>
@@ -1858,7 +1966,9 @@ function renderKumaDetailPanel() {
 
   const tipHeading = poi.cat === 'pet'
     ? t('🐾 ペット連れ・お預かりのポイント', '🐾 Pet Boarding & Care Notes')
-    : t('👨‍👩‍👧‍👦 小学生ファミリーのおすすめポイント', '👨‍👩‍👧‍👦 Why Elementary Families Love It');
+    : poi.cat === 'rental'
+      ? t('🎿 スキーレンタル＆ファミリー利用のポイント', '🎿 Ski Rental & Family Fitting Tips')
+      : t('👨‍👩‍👧‍👦 小学生ファミリーのおすすめポイント', '👨‍👩‍👧‍👦 Why Elementary Families Love It');
 
   panel.innerHTML = `
     <div class="kuma-detail-head">
