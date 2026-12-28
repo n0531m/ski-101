@@ -25,7 +25,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#142436" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
   <script>window.process = { env: { NODE_ENV: 'production' } };</script>
   <script type="importmap">
     {
@@ -1559,6 +1559,17 @@
         <div class="kuma-scenario-bar" id="kumaScenarioBar" role="group" aria-label="Quick family presets"></div>
 
         <div class="stage kuma-map-stage" id="kumaMapStage">
+          <svg class="kuma-svg-defs" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="kumaWinterTerrainFilter" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="
+                  0.70  1.00 -0.20  0  0.12
+                  0.14  1.24  0.04  0  0.16
+                 -0.14  1.28  0.54  0  0.21
+                  0     0     0     1  0" />
+              </filter>
+            </defs>
+          </svg>
           <div class="kuma-map-toolbar">
             <div class="kuma-map-legend">
               <span class="kuma-legend-dot kuma-legend-home"></span>
@@ -1571,6 +1582,8 @@
                 <button type="button" class="kuma-tool-btn" id="kumaTileHybrid" onclick="setKumaMapTile('hybrid')" data-ja="航空写真" data-en="Satellite">航空写真</button>
                 <button type="button" class="kuma-tool-btn" id="kumaTileTerrain" onclick="setKumaMapTile('terrain')" data-ja="地形図" data-en="Topo">地形図</button>
               </div>
+              <button type="button" class="kuma-tool-btn kuma-winter-btn active" id="kumaWinterBtn" onclick="toggleKumaWinter3d()" aria-pressed="true" data-ja="❄ 冬景色" data-en="❄ Winter" hidden>❄ 冬景色</button>
+              <button type="button" class="kuma-tool-btn kuma-ski-view-btn" id="kumaSkiViewBtn" onclick="flyKumaSkiPanorama()" data-ja="⛷ ゲレンデ眺望" data-en="⛷ Ski View" hidden>⛷ ゲレンデ眺望</button>
               <button type="button" class="kuma-tool-btn" id="kumaRotateBtn" onclick="rotateKumaMap()" data-ja="↻ 回転" data-en="↻ Rotate">↻ 回転</button>
               <button type="button" class="kuma-tool-btn" id="kumaTiltBtn" onclick="toggleKumaTilt()" data-ja="📐 チルト" data-en="📐 Tilt">📐 チルト</button>
               <button type="button" class="kuma-tool-btn" onclick="centerKumaMap()" data-ja="🏠 KUMA" data-en="🏠 KUMA">🏠 KUMA</button>
@@ -1584,7 +1597,10 @@
             <div class="kuma-map-canvas-wrap">
               <div id="kumaMapAlert" class="kuma-map-alert" role="alert" hidden></div>
               <div id="kumaGoogleMap" class="kuma-google-map" role="region" aria-label="Interactive Google Vector Map around KUMA in Hakuba"></div>
-              <div id="kumaGoogleMap3d" class="kuma-google-map kuma-google-map-3d" role="region" aria-label="Interactive Google 3D Terrain Map around KUMA in Hakuba" hidden></div>
+              <div id="kumaGoogleMap3d" class="kuma-google-map kuma-google-map-3d is-winter-3d" role="region" aria-label="Interactive Google 3D Terrain Map around KUMA in Hakuba" hidden>
+                <div id="kuma3dMapHost" class="kuma-3d-host"></div>
+                <canvas id="kuma3dSnowCanvas" class="kuma-3d-snow" aria-hidden="true"></canvas>
+              </div>
             </div>
             <aside class="kuma-detail-panel" id="kumaDetailPanel" aria-live="polite"></aside>
           </div>
@@ -1741,11 +1757,11 @@
     </nav>
   </footer>
 
-  <script src="js/core.js?v=20"></script>
-  <script src="js/physics.js?v=20"></script>
-  <script src="js/prep-safety.js?v=20"></script>
-  <script src="js/hakuba.js?v=20"></script>
-  <script type="module" src="js/hakuba-area.js?v=20"></script>
-  <script src="js/annotator.js?v=20"></script>
+  <script src="js/core.js?v=21"></script>
+  <script src="js/physics.js?v=21"></script>
+  <script src="js/prep-safety.js?v=21"></script>
+  <script src="js/hakuba.js?v=21"></script>
+  <script type="module" src="js/hakuba-area.js?v=21"></script>
+  <script src="js/annotator.js?v=21"></script>
 </body>
 </html>

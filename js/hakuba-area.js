@@ -545,14 +545,140 @@ const MAPS_CONFIG_ENDPOINT = (
 const VALID_MAP_TYPES = new Set(['roadmap', '3d', 'hybrid', 'terrain']);
 const DEFAULT_VECTOR_HEADING = 325;
 const DEFAULT_VECTOR_TILT = 45;
-const DEFAULT_3D_HEADING = -45;
-const DEFAULT_3D_TILT = 62;
+const DEFAULT_3D_HEADING = -65;
+const DEFAULT_3D_TILT = 65;
+
+// Verified Hakuba Valley ski gondolas & mountain ridge links for 3D Winter Ski Mode
+const HAKUBA_SKI_GONDOLAS = [
+  {
+    id: 'gondola-hakuba47',
+    strokeColor: '#0284C7',
+    outerColor: '#FFFFFF',
+    strokeWidth: 6,
+    path: [
+      { lat: 36.684998, lng: 137.828432, altitude: 22 }, // Hakuba47 Base (820m)
+      { lat: 36.674939, lng: 137.816152, altitude: 28 }  // Hakuba47 Alpine Hub (1,180m)
+    ]
+  },
+  {
+    id: 'gondola-goryu',
+    strokeColor: '#0284C7',
+    outerColor: '#FFFFFF',
+    strokeWidth: 6,
+    path: [
+      { lat: 36.662929, lng: 137.836666, altitude: 22 }, // Goryu Escal Plaza (840m)
+      { lat: 36.661991, lng: 137.817053, altitude: 30 }  // Goryu Alps Daira (1,515m)
+    ]
+  },
+  {
+    id: 'link-47-goryu',
+    strokeColor: '#38BDF8',
+    outerColor: '#FFFFFF',
+    strokeWidth: 4,
+    path: [
+      { lat: 36.674939, lng: 137.816152, altitude: 24 }, // Hakuba47 Alpine Hub
+      { lat: 36.661991, lng: 137.817053, altitude: 26 }  // Goryu Alps Daira ridge connector
+    ]
+  },
+  {
+    id: 'gondola-happo',
+    strokeColor: '#0369A1',
+    outerColor: '#FFFFFF',
+    strokeWidth: 6,
+    path: [
+      { lat: 36.702344, lng: 137.836567, altitude: 22 }, // Happo Gondola "Adam" Base (770m)
+      { lat: 36.698320, lng: 137.806178, altitude: 30 }  // Usagidaira Terrace (1,400m)
+    ]
+  },
+  {
+    id: 'gondola-iwatake',
+    strokeColor: '#0284C7',
+    outerColor: '#FFFFFF',
+    strokeWidth: 5,
+    path: [
+      { lat: 36.716982, lng: 137.858583, altitude: 22 }, // Iwatake Base (750m)
+      { lat: 36.729841, lng: 137.838107, altitude: 28 }  // Hakuba Mountain Harbor (1,289m)
+    ]
+  }
+];
+
+const HAKUBA_SKI_PEAKS = [
+  {
+    id: 'peak-hakuba47',
+    lat: 36.674939,
+    lng: 137.816152,
+    elevM: 1180,
+    glyph: '🚡',
+    labelJa: 'Hakuba47 山上 1,180m',
+    labelEn: 'Hakuba47 Top 1,180m',
+    nameJa: 'Hakuba47 ゴンドラ山上拠点（Line-8）',
+    nameEn: 'Hakuba47 Gondola Alpine Hub (Line-8)',
+    areaJa: 'Hakuba47 ウィンタースポーツパーク · 標高 1,180m',
+    areaEn: 'Hakuba47 Winter Sports Park · Elev. 1,180m',
+    descJa: 'ゴンドラ Line-8 で一気に上がれる山上ハブ。初心者向け R-5・R-6 や最長 3.6km の林間 R-7、五竜アルプス平への連絡コースの起点になります。',
+    descEn: 'Alpine hub reached directly via Gondola Line-8. Starting point for beginner runs R-5/R-6, the 3.6km forest run R-7, and the ridge link to Able Hakuba Goryu.',
+    hasCh08: true,
+    mapQuery: 'Hakuba47 ウィンタースポーツパーク'
+  },
+  {
+    id: 'peak-goryu',
+    lat: 36.661991,
+    lng: 137.817053,
+    elevM: 1515,
+    glyph: '🏔',
+    labelJa: '五竜アルプス平 1,515m',
+    labelEn: 'Goryu Alps Daira 1,515m',
+    nameJa: 'エイブル白馬五竜 アルプス平（標高 1,515m）',
+    nameEn: 'Able Hakuba Goryu Alps Daira (1,515m)',
+    areaJa: '白馬五竜テレキャビン山頂 · 標高 1,515m',
+    areaEn: 'Goryu Telecabin Summit · Elev. 1,515m',
+    descJa: '白馬五竜テレキャビン山頂駅。北アルプスの大パノラマが広がり、上部ゲレンデから Hakuba47 側へ滑り込めます（15時前の戻り時間に注意）。',
+    descEn: 'Top of the Goryu Telecabin with panoramic Northern Alps views and direct ridge access to Hakuba47 (plan your return before 15:00).',
+    hasCh08: true,
+    mapQuery: '白馬五竜アルプス平'
+  },
+  {
+    id: 'peak-happo',
+    lat: 36.698320,
+    lng: 137.806178,
+    elevM: 1400,
+    glyph: '⛷',
+    labelJa: '八方うさぎ平 1,400m',
+    labelEn: 'Happo Usagidaira 1,400m',
+    nameJa: '白馬八方尾根 うさぎ平テラス（標高 1,400m）',
+    nameEn: 'Hakuba Happo-One Usagidaira Terrace (1,400m)',
+    areaJa: '八方ゴンドラ「アダム」山頂 · 標高 1,400m',
+    areaEn: 'Happo Gondola "Adam" Top · Elev. 1,400m',
+    descJa: '長野五輪の舞台・八方尾根のメイン山上テラス。ゴンドラ「アダム」で8分、晴れれば白馬三山と妙高連山まで一望できます。',
+    descEn: 'Main alpine terrace of Olympic resort Happo-One, 8 minutes up via Gondola "Adam", with sweeping views of the Hakuba Sanzan peaks.',
+    hasCh08: false,
+    mapQuery: 'うさぎ平テラス 白馬八方尾根'
+  },
+  {
+    id: 'peak-iwatake',
+    lat: 36.729841,
+    lng: 137.838107,
+    elevM: 1289,
+    glyph: '🏔',
+    labelJa: '岩岳山頂 1,289m',
+    labelEn: 'Iwatake Summit 1,289m',
+    nameJa: '白馬岩岳 HAKUBA MOUNTAIN HARBOR（標高 1,289m）',
+    nameEn: 'Hakuba Iwatake Mountain Harbor (1,289m)',
+    areaJa: '白馬岩岳ゴンドラ山頂 · 標高 1,289m',
+    areaEn: 'Iwatake Gondola Summit · Elev. 1,289m',
+    descJa: '360°の独立峰パノラマと絶景テラス、ファミリー向け雪遊び「IWATAKE WHITE PARK」がある山頂エリア。スキーなしでもゴンドラ観光が楽しめます。',
+    descEn: '360° summit panorama with the famous Mountain Harbor terrace and IWATAKE WHITE PARK snow play zone—accessible even for non-skiers.',
+    hasCh08: false,
+    mapQuery: 'HAKUBA MOUNTAIN HARBOR 白馬岩岳'
+  }
+];
 
 const kumaAreaState = {
   category: 'all',
   scenario: 'none',
   selectedId: 'home',
   mapTypeId: 'roadmap', // 'roadmap' (Vector) | '3d' (Photorealistic 3D Terrain) | 'hybrid' | 'terrain'
+  winter3d: true,
   map: null,
   libs: null,
   markers: {},
@@ -563,6 +689,7 @@ const kumaAreaState = {
   map3d: null,
   libs3d: null,
   markers3d: [],
+  skiPolylines3d: [],
   routeLine3d: null,
   initializing3d: false,
   isFullscreen: false,
@@ -573,6 +700,187 @@ const kumaAreaState = {
   configPromise: null,
   authError: null
 };
+
+// Lightweight drifting snowfall overlay for Winter 3D mode
+const kuma3dSnowState = {
+  rafId: null,
+  flakes: [],
+  resizeObserver: null,
+  width: 0,
+  height: 0
+};
+
+function prefersReducedMotion() {
+  return typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function resizeKuma3dSnowCanvas() {
+  const canvas = document.getElementById('kuma3dSnowCanvas');
+  if (!canvas) return false;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return false;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const nextW = Math.round(rect.width);
+  const nextH = Math.round(rect.height);
+  if (kuma3dSnowState.width !== nextW || kuma3dSnowState.height !== nextH) {
+    kuma3dSnowState.width = nextW;
+    kuma3dSnowState.height = nextH;
+    canvas.width = Math.round(nextW * dpr);
+    canvas.height = Math.round(nextH * dpr);
+    const ctx = canvas.getContext('2d');
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetCount = Math.min(95, Math.max(48, Math.round((nextW * nextH) / 9500)));
+    kuma3dSnowState.flakes = Array.from({ length: targetCount }, () => ({
+      x: Math.random() * nextW,
+      y: Math.random() * nextH,
+      r: 1.1 + Math.random() * 2.1,
+      vy: 0.45 + Math.random() * 0.95,
+      vx: -0.25 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.25 + Math.random() * 0.45,
+      alpha: 0.42 + Math.random() * 0.46
+    }));
+  }
+  return true;
+}
+
+function stopKuma3dSnow() {
+  if (kuma3dSnowState.rafId !== null) {
+    cancelAnimationFrame(kuma3dSnowState.rafId);
+    kuma3dSnowState.rafId = null;
+  }
+  const canvas = document.getElementById('kuma3dSnowCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, kuma3dSnowState.width || canvas.width, kuma3dSnowState.height || canvas.height);
+  }
+}
+
+function startKuma3dSnow() {
+  const shouldRun = kumaAreaState.mapTypeId === '3d' &&
+    kumaAreaState.winter3d &&
+    !document.hidden &&
+    !prefersReducedMotion();
+  if (!shouldRun) {
+    stopKuma3dSnow();
+    return;
+  }
+
+  const canvas = document.getElementById('kuma3dSnowCanvas');
+  if (!canvas) return;
+  if (!kuma3dSnowState.resizeObserver && typeof ResizeObserver === 'function') {
+    kuma3dSnowState.resizeObserver = new ResizeObserver(() => {
+      if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.winter3d) {
+        resizeKuma3dSnowCanvas();
+      }
+    });
+    kuma3dSnowState.resizeObserver.observe(canvas);
+  }
+
+  resizeKuma3dSnowCanvas();
+  if (kuma3dSnowState.rafId !== null) return;
+
+  const tick = (now) => {
+    if (kumaAreaState.mapTypeId !== '3d' || !kumaAreaState.winter3d || document.hidden) {
+      kuma3dSnowState.rafId = null;
+      return;
+    }
+    if (!kuma3dSnowState.width || !kuma3dSnowState.height) {
+      resizeKuma3dSnowCanvas();
+    }
+    const ctx = canvas.getContext('2d');
+    const w = kuma3dSnowState.width;
+    const h = kuma3dSnowState.height;
+    if (ctx && w > 0 && h > 0) {
+      ctx.clearRect(0, 0, w, h);
+      const tSec = now * 0.001;
+      for (const f of kuma3dSnowState.flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(tSec * 1.1 + f.phase) * f.sway;
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x < -8) f.x = w + 6;
+        else if (f.x > w + 8) f.x = -6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+    }
+    kuma3dSnowState.rafId = requestAnimationFrame(tick);
+  };
+  kuma3dSnowState.rafId = requestAnimationFrame(tick);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopKuma3dSnow();
+  else startKuma3dSnow();
+});
+
+function syncKumaWinterUi() {
+  const is3d = kumaAreaState.mapTypeId === '3d';
+  const winterOn = kumaAreaState.winter3d;
+  const el3d = document.getElementById('kumaGoogleMap3d');
+  const winterBtn = document.getElementById('kumaWinterBtn');
+  const skiViewBtn = document.getElementById('kumaSkiViewBtn');
+
+  if (el3d) {
+    el3d.classList.toggle('is-winter-3d', winterOn);
+  }
+  if (winterBtn) {
+    winterBtn.hidden = !is3d;
+    winterBtn.classList.toggle('active', winterOn);
+    winterBtn.setAttribute('aria-pressed', String(winterOn));
+    winterBtn.textContent = winterOn
+      ? t('❄ 冬景色 ON', '❄ Winter ON')
+      : t('☀ 自然色', '☀ Natural');
+  }
+  if (skiViewBtn) {
+    skiViewBtn.hidden = !is3d;
+    skiViewBtn.textContent = t('⛷ ゲレンデ眺望', '⛷ Ski View');
+  }
+
+  if (is3d && winterOn) {
+    requestAnimationFrame(() => startKuma3dSnow());
+  } else {
+    stopKuma3dSnow();
+  }
+}
+
+function toggleKumaWinter3d() {
+  kumaAreaState.winter3d = !kumaAreaState.winter3d;
+  syncKumaWinterUi();
+}
+
+async function flyKumaSkiPanorama() {
+  if (kumaAreaState.mapTypeId !== '3d') {
+    await setKumaMapTile('3d');
+  } else if (!kumaAreaState.map3d) {
+    await ensureKuma3dMap();
+  }
+  const m3 = kumaAreaState.map3d;
+  if (!m3) return;
+  const endCamera = {
+    center: { lat: 36.6805, lng: 137.8260, altitude: 1050 },
+    range: 5400,
+    tilt: 68,
+    heading: -70
+  };
+  if (typeof m3.flyCameraTo === 'function') {
+    m3.flyCameraTo({ endCamera, durationMillis: 1100 });
+  } else {
+    m3.center = endCamera.center;
+    m3.range = endCamera.range;
+    m3.tilt = endCamera.tilt;
+    m3.heading = endCamera.heading;
+  }
+}
 
 function getNativeFullscreenEl() {
   return document.fullscreenElement || document.webkitFullscreenElement || null;
@@ -611,6 +919,9 @@ function syncKumaFullscreenUi() {
     requestAnimationFrame(() => {
       window.google.maps.event.trigger(kumaAreaState.map, 'resize');
     });
+  }
+  if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.winter3d) {
+    requestAnimationFrame(() => resizeKuma3dSnowCanvas());
   }
 }
 
@@ -710,6 +1021,8 @@ function syncKumaTileButtons() {
   const el3d = document.getElementById('kumaGoogleMap3d');
   if (el2d) el2d.hidden = is3d;
   if (el3d) el3d.hidden = !is3d;
+
+  syncKumaWinterUi();
 }
 
 async function setKumaMapTile(kind) {
@@ -748,7 +1061,7 @@ function rotateKumaMap() {
       m3.flyCameraTo({
         endCamera: {
           center,
-          range: m3.range || 3200,
+          range: m3.range || 3800,
           tilt: Number.isFinite(m3.tilt) ? m3.tilt : DEFAULT_3D_TILT,
           heading: nextHeading
         },
@@ -778,13 +1091,13 @@ function toggleKumaTilt() {
   if (kumaAreaState.mapTypeId === '3d' && kumaAreaState.map3d) {
     const m3 = kumaAreaState.map3d;
     const curTilt = Number.isFinite(m3.tilt) ? m3.tilt : DEFAULT_3D_TILT;
-    const nextTilt = curTilt > 55 ? 35 : 67.5;
+    const nextTilt = curTilt > 55 ? 35 : 68;
     const center = m3.center || { lat: KUMA_HOME.lat, lng: KUMA_HOME.lng, altitude: 740 };
     if (typeof m3.flyCameraTo === 'function') {
       m3.flyCameraTo({
         endCamera: {
           center,
-          range: m3.range || 3200,
+          range: m3.range || 3800,
           tilt: nextTilt,
           heading: Number.isFinite(m3.heading) ? m3.heading : DEFAULT_3D_HEADING
         },
@@ -960,8 +1273,8 @@ function fetchMapsConfig() {
 
 async function ensureKuma3dMap() {
   if (kumaAreaState.map3d || kumaAreaState.initializing3d || kumaAreaState.authError) return;
-  const container = document.getElementById('kumaGoogleMap3d');
-  if (!container) return;
+  const host = document.getElementById('kuma3dMapHost') || document.getElementById('kumaGoogleMap3d');
+  if (!host) return;
 
   if (!kumaAreaState.initialized) {
     await initKumaGoogleMap();
@@ -984,8 +1297,8 @@ async function ensureKuma3dMap() {
     const { PinElement } = markerLib;
 
     const map3d = new Map3DElement({
-      center: { lat: 36.6875, lng: 137.8485, altitude: 740 },
-      range: 3400,
+      center: { lat: 36.6835, lng: 137.8425, altitude: 820 },
+      range: 3900,
       tilt: DEFAULT_3D_TILT,
       heading: DEFAULT_3D_HEADING,
       mode: MapMode?.HYBRID || 'HYBRID',
@@ -993,7 +1306,7 @@ async function ensureKuma3dMap() {
     });
     map3d.setAttribute('internal-usage-attribution-ids', 'gmp_git_agentskills_v1');
 
-    container.replaceChildren(map3d);
+    host.replaceChildren(map3d);
     kumaAreaState.map3d = map3d;
     kumaAreaState.libs3d = {
       Map3DElement,
@@ -1004,6 +1317,7 @@ async function ensureKuma3dMap() {
       PinElement
     };
     renderKuma3dOverlays();
+    syncKumaWinterUi();
   } catch (err) {
     console.error('[hakuba-area] 3D Terrain Map init failed:', err);
     kumaAreaState.mapTypeId = 'roadmap';
@@ -1024,6 +1338,8 @@ function renderKuma3dOverlays() {
   // Clear previous 3D overlays
   kumaAreaState.markers3d.forEach(el => el.remove());
   kumaAreaState.markers3d = [];
+  kumaAreaState.skiPolylines3d.forEach(el => el.remove());
+  kumaAreaState.skiPolylines3d = [];
   if (kumaAreaState.routeLine3d) {
     kumaAreaState.routeLine3d.remove();
     kumaAreaState.routeLine3d = null;
@@ -1049,6 +1365,39 @@ function renderKuma3dOverlays() {
     map3d.append(m);
     kumaAreaState.markers3d.push(m);
   };
+
+  // 3D Ski Gondola cables & alpine ridge links
+  if (Polyline3DElement) {
+    HAKUBA_SKI_GONDOLAS.forEach(line => {
+      const poly = new Polyline3DElement({
+        path: line.path,
+        altitudeMode: relMode,
+        strokeColor: line.strokeColor,
+        strokeWidth: line.strokeWidth,
+        outerColor: line.outerColor,
+        outerWidth: 0.4,
+        drawsOccludedSegments: true
+      });
+      map3d.append(poly);
+      kumaAreaState.skiPolylines3d.push(poly);
+    });
+  }
+
+  // Clickable 3D Ski Summit Landmarks
+  HAKUBA_SKI_PEAKS.forEach(peak => {
+    const isSel = kumaAreaState.selectedId === peak.id;
+    add3dPin({
+      id: peak.id,
+      lat: peak.lat,
+      lng: peak.lng,
+      label: t(peak.labelJa, peak.labelEn),
+      title: t(peak.nameJa, peak.nameEn),
+      bg: '#0369A1',
+      glyphText: peak.glyph,
+      isSel,
+      alt: isSel ? 58 : 34
+    });
+  });
 
   // KUMA home 3D pin
   add3dPin({
@@ -1125,14 +1474,14 @@ function renderKuma3dOverlays() {
   }
 }
 
-function fly3dCameraTo(lat, lng, range = 2200, tilt = DEFAULT_3D_TILT) {
+function fly3dCameraTo(lat, lng, range = 2200, tilt = DEFAULT_3D_TILT, altitude = null, heading = null) {
   const m3 = kumaAreaState.map3d;
   if (!m3) return;
   const endCamera = {
-    center: { lat, lng, altitude: approxGroundAlt(lat, lng) },
+    center: { lat, lng, altitude: Number.isFinite(altitude) ? altitude : approxGroundAlt(lat, lng) },
     range,
     tilt,
-    heading: Number.isFinite(m3.heading) ? m3.heading : DEFAULT_3D_HEADING
+    heading: Number.isFinite(heading) ? heading : (Number.isFinite(m3.heading) ? m3.heading : DEFAULT_3D_HEADING)
   };
   if (typeof m3.flyCameraTo === 'function') {
     m3.flyCameraTo({ endCamera, durationMillis: 850 });
@@ -1140,14 +1489,20 @@ function fly3dCameraTo(lat, lng, range = 2200, tilt = DEFAULT_3D_TILT) {
     m3.center = endCamera.center;
     m3.range = endCamera.range;
     m3.tilt = endCamera.tilt;
+    m3.heading = endCamera.heading;
   }
 }
 
 function sync3dCameraToSelection() {
   if (!kumaAreaState.map3d) return;
   const id = kumaAreaState.selectedId;
+  const peak = HAKUBA_SKI_PEAKS.find(p => p.id === id);
+  if (peak) {
+    fly3dCameraTo(peak.lat, peak.lng, 2300, 67, peak.elevM, -65);
+    return;
+  }
   if (id === 'home') {
-    fly3dCameraTo(KUMA_HOME.lat, KUMA_HOME.lng, 2200, DEFAULT_3D_TILT);
+    fly3dCameraTo(KUMA_HOME.lat, KUMA_HOME.lng, 2400, DEFAULT_3D_TILT);
   } else if (id === 'ref-hakuba47') {
     fly3dCameraTo((KUMA_HOME.lat + HAKUBA47_REF.lat) / 2, (KUMA_HOME.lng + HAKUBA47_REF.lng) / 2, 4200, 65);
   } else {
@@ -1420,6 +1775,24 @@ function renderKumaDetailPanel() {
     return;
   }
 
+  const skiPeak = HAKUBA_SKI_PEAKS.find(p => p.id === kumaAreaState.selectedId);
+  if (skiPeak) {
+    panel.innerHTML = `
+      <div class="kuma-detail-head">
+        <span class="kuma-detail-cat" style="background:#E0F2FE;color:#0369A1;border-color:#7DD3FC;">${skiPeak.glyph} ${t('スキー山頂・ゴンドラ', 'Ski Summit & Gondola')}</span>
+        <span class="kuma-detail-dist">${t(`標高 ${skiPeak.elevM.toLocaleString()}m`, `Elev. ${skiPeak.elevM.toLocaleString()}m`)}</span>
+      </div>
+      <h3 class="kuma-detail-title">${t(skiPeak.nameJa, skiPeak.nameEn)}</h3>
+      <p class="kuma-detail-area">🏔 ${t(skiPeak.areaJa, skiPeak.areaEn)}</p>
+      <p class="kuma-detail-desc">${t(skiPeak.descJa, skiPeak.descEn)}</p>
+      <div class="kuma-detail-actions">
+        ${skiPeak.hasCh08 ? `<button type="button" class="kuma-action-primary" onclick="selectChapter('ch08')">${t('⛷ 白馬47攻略＆ライブカメラへ →', '⛷ Open Hakuba47 Route & Cams →')}</button>` : ''}
+        <a class="${skiPeak.hasCh08 ? 'kuma-action-secondary' : 'kuma-action-primary'}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(skiPeak.mapQuery)}" target="_blank" rel="noopener noreferrer">${t('Google Maps で確認 ↗', 'View on Google Maps ↗')}</a>
+      </div>
+    `;
+    return;
+  }
+
   const poi = KUMA_POIS.find(p => p.id === kumaAreaState.selectedId);
   if (!poi) {
     const walkCount = KUMA_POIS.filter(p => p.walkable).length;
@@ -1596,11 +1969,17 @@ function selectKumaSpot(id, opts = {}) {
           { lat: HAKUBA47_REF.lat, lng: HAKUBA47_REF.lng }
         ], 15);
       } else {
-        const poi = KUMA_POIS.find(p => p.id === id);
-        if (poi) {
-          const targetZoom = poi.walkable ? 16 : (poi.distKm > 10 ? 13 : Math.max(map.getZoom() || 14, 14));
-          map.panTo({ lat: poi.lat, lng: poi.lng });
-          map.setZoom(targetZoom);
+        const peak = HAKUBA_SKI_PEAKS.find(p => p.id === id);
+        if (peak) {
+          map.panTo({ lat: peak.lat, lng: peak.lng });
+          map.setZoom(14);
+        } else {
+          const poi = KUMA_POIS.find(p => p.id === id);
+          if (poi) {
+            const targetZoom = poi.walkable ? 16 : (poi.distKm > 10 ? 13 : Math.max(map.getZoom() || 14, 14));
+            map.panTo({ lat: poi.lat, lng: poi.lng });
+            map.setZoom(targetZoom);
+          }
         }
       }
     }
@@ -1698,6 +2077,8 @@ window.selectKumaSpot = selectKumaSpot;
 window.setKumaMapTile = setKumaMapTile;
 window.rotateKumaMap = rotateKumaMap;
 window.toggleKumaTilt = toggleKumaTilt;
+window.toggleKumaWinter3d = toggleKumaWinter3d;
+window.flyKumaSkiPanorama = flyKumaSkiPanorama;
 window.toggleKumaFullscreen = toggleKumaFullscreen;
 window.toggleKumaFsPanel = toggleKumaFsPanel;
 window.centerKumaMap = centerKumaMap;
