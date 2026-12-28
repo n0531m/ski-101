@@ -25,7 +25,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#142436" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <script>window.process = { env: { NODE_ENV: 'production' } };</script>
   <script type="importmap">
     {
@@ -36,6 +36,17 @@
   </script>
 </head>
 <body>
+  <svg class="kuma-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="kumaWinterTerrainFilter" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0.70  1.00 -0.20  0  0.12
+          0.14  1.24  0.04  0  0.16
+         -0.14  1.28  0.54  0  0.21
+          0     0     0     1  0" />
+      </filter>
+    </defs>
+  </svg>
   <canvas id="bgSnowCanvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="header-inner">
@@ -1559,17 +1570,6 @@
         <div class="kuma-scenario-bar" id="kumaScenarioBar" role="group" aria-label="Quick family presets"></div>
 
         <div class="stage kuma-map-stage" id="kumaMapStage">
-          <svg class="kuma-svg-defs" aria-hidden="true" focusable="false">
-            <defs>
-              <filter id="kumaWinterTerrainFilter" color-interpolation-filters="sRGB">
-                <feColorMatrix type="matrix" values="
-                  0.70  1.00 -0.20  0  0.12
-                  0.14  1.24  0.04  0  0.16
-                 -0.14  1.28  0.54  0  0.21
-                  0     0     0     1  0" />
-              </filter>
-            </defs>
-          </svg>
           <div class="kuma-map-toolbar">
             <div class="kuma-map-legend">
               <span class="kuma-legend-dot kuma-legend-home"></span>
@@ -1757,11 +1757,11 @@
     </nav>
   </footer>
 
-  <script src="js/core.js?v=21"></script>
-  <script src="js/physics.js?v=21"></script>
-  <script src="js/prep-safety.js?v=21"></script>
-  <script src="js/hakuba.js?v=21"></script>
-  <script type="module" src="js/hakuba-area.js?v=21"></script>
-  <script src="js/annotator.js?v=21"></script>
+  <script src="js/core.js?v=22"></script>
+  <script src="js/physics.js?v=22"></script>
+  <script src="js/prep-safety.js?v=22"></script>
+  <script src="js/hakuba.js?v=22"></script>
+  <script type="module" src="js/hakuba-area.js?v=22"></script>
+  <script src="js/annotator.js?v=22"></script>
 </body>
 </html>

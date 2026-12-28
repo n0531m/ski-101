@@ -2780,9 +2780,13 @@ section.chapter.chapter-active {
 }
 
 .kuma-svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
   overflow: hidden;
   pointer-events: none;
 }
@@ -2826,6 +2830,23 @@ section.chapter.chapter-active {
 
 body.kuma-fs-lock {
   overflow: hidden;
+}
+
+body.kuma-fs-lock #ch08b.chapter {
+  content-visibility: visible !important;
+  contain: none !important;
+}
+
+body.kuma-fs-lock .workspace-scroll,
+body.kuma-fs-lock .workspace-scroll > .container {
+  z-index: 9998 !important;
+}
+
+body.kuma-fs-lock .site-header,
+body.kuma-fs-lock .nav-bars-dock,
+body.kuma-fs-lock .bottom-dock {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .kuma-map-stage.is-fullscreen,

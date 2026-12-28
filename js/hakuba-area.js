@@ -942,6 +942,8 @@ async function toggleKumaFullscreen() {
   if (nativeEl === stage || kumaAreaState.isFullscreen) {
     kumaAreaState.isFullscreen = false;
     kumaAreaState.fsPanelOpen = false;
+    kumaAreaState.usedNativeFullscreen = false;
+    kumaAreaState.nativeFullscreenEnteredAt = 0;
     if (nativeEl === stage) {
       try {
         if (document.exitFullscreen) await document.exitFullscreen();
@@ -955,6 +957,8 @@ async function toggleKumaFullscreen() {
   }
 
   kumaAreaState.isFullscreen = true;
+  kumaAreaState.usedNativeFullscreen = false;
+  kumaAreaState.nativeFullscreenEnteredAt = 0;
   syncKumaFullscreenUi();
 
   try {
@@ -962,6 +966,10 @@ async function toggleKumaFullscreen() {
       await stage.requestFullscreen();
     } else if (stage.webkitRequestFullscreen) {
       stage.webkitRequestFullscreen();
+    }
+    if (getNativeFullscreenEl() === stage) {
+      kumaAreaState.usedNativeFullscreen = true;
+      kumaAreaState.nativeFullscreenEnteredAt = Date.now();
     }
   } catch {
     // Keep CSS viewport fullscreen fallback active (e.g., iOS Safari or restricted iframe)
@@ -974,11 +982,18 @@ function handleFullscreenChange() {
   const nativeEl = getNativeFullscreenEl();
   if (nativeEl === stage) {
     kumaAreaState.isFullscreen = true;
+    kumaAreaState.usedNativeFullscreen = true;
+    kumaAreaState.nativeFullscreenEnteredAt = Date.now();
     syncKumaFullscreenUi();
-  } else if (!nativeEl && kumaAreaState.isFullscreen && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
-    kumaAreaState.isFullscreen = false;
-    kumaAreaState.fsPanelOpen = false;
-    syncKumaFullscreenUi();
+  } else if (!nativeEl && kumaAreaState.isFullscreen) {
+    const heldNative = kumaAreaState.usedNativeFullscreen &&
+      (Date.now() - (kumaAreaState.nativeFullscreenEnteredAt || 0) > 400);
+    kumaAreaState.usedNativeFullscreen = false;
+    if (heldNative) {
+      kumaAreaState.isFullscreen = false;
+      kumaAreaState.fsPanelOpen = false;
+      syncKumaFullscreenUi();
+    }
   }
 }
 
@@ -988,6 +1003,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && kumaAreaState.isFullscreen && !getNativeFullscreenEl()) {
     kumaAreaState.isFullscreen = false;
     kumaAreaState.fsPanelOpen = false;
+    kumaAreaState.usedNativeFullscreen = false;
     syncKumaFullscreenUi();
   }
 });
