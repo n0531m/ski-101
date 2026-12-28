@@ -679,6 +679,7 @@ const kumaAreaState = {
   selectedId: 'home',
   mapTypeId: 'roadmap', // 'roadmap' (Vector) | '3d' (Photorealistic 3D Terrain) | 'hybrid' | 'terrain'
   winter3d: true,
+  winterOverlays: null,
   map: null,
   libs: null,
   markers: {},
@@ -823,6 +824,80 @@ document.addEventListener('visibilitychange', () => {
   else startKuma3dSnow();
 });
 
+function createKumaWinterOverlays() {
+  if (kumaAreaState.winterOverlays) return kumaAreaState.winterOverlays;
+  const ImageMapTypeCtor = kumaAreaState.libs?.ImageMapType || window.google?.maps?.ImageMapType;
+  const SizeCtor = kumaAreaState.libs?.Size || window.google?.maps?.Size;
+  if (!ImageMapTypeCtor || !SizeCtor) return null;
+
+  const tileSize = new SizeCtor(256, 256);
+
+  // GSI Japan Hillshade (陰影起伏図) — free Japanese Gov open data, zoom 2..16
+  const gsiHillshade = new ImageMapTypeCtor({
+    name: 'GSI Snow Relief',
+    tileSize,
+    minZoom: 2,
+    maxZoom: 16,
+    opacity: 0.62,
+    getTileUrl(coord, zoom) {
+      if (zoom < 2 || zoom > 16) return null;
+      const limit = 1 << zoom;
+      if (coord.y < 0 || coord.y >= limit) return null;
+      const x = ((coord.x % limit) + limit) % limit;
+      return `https://cyberjapandata.gsi.go.jp/xyz/hillshademap/${zoom}/${x}/${coord.y}.png`;
+    }
+  });
+
+  // OpenSnowMap Pistes & Lifts — free transparent ski runs overlay, zoom 9..18
+  const openSnowPistes = new ImageMapTypeCtor({
+    name: 'OpenSnowMap Pistes',
+    tileSize,
+    minZoom: 9,
+    maxZoom: 18,
+    opacity: 0.92,
+    getTileUrl(coord, zoom) {
+      if (zoom < 9 || zoom > 18) return null;
+      const limit = 1 << zoom;
+      if (coord.y < 0 || coord.y >= limit) return null;
+      const x = ((coord.x % limit) + limit) % limit;
+      return `https://tiles.opensnowmap.org/pistes/${zoom}/${x}/${coord.y}.png`;
+    }
+  });
+
+  kumaAreaState.winterOverlays = { gsiHillshade, openSnowPistes };
+  return kumaAreaState.winterOverlays;
+}
+
+function syncKuma2dWinterOverlays() {
+  const map = kumaAreaState.map;
+  const attrEl = document.getElementById('kumaTileAttribution');
+  const is2dWinter = kumaAreaState.winter3d && kumaAreaState.mapTypeId !== '3d' && !kumaAreaState.authError;
+
+  if (attrEl) {
+    if (is2dWinter && map) {
+      attrEl.innerHTML = t(
+        '❄ 雪山陰影：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a> · コース：<a href="https://www.opensnowmap.org/" target="_blank" rel="noopener noreferrer">OpenSnowMap</a> (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OSM</a>)',
+        '❄ Snow Relief: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">GSI Japan</a> · Pistes: <a href="https://www.opensnowmap.org/" target="_blank" rel="noopener noreferrer">OpenSnowMap</a> (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OSM</a>)'
+      );
+      attrEl.hidden = false;
+    } else {
+      attrEl.hidden = true;
+    }
+  }
+
+  if (!map || !map.overlayMapTypes) return;
+  map.overlayMapTypes.clear();
+
+  if (!is2dWinter) return;
+  const overlays = createKumaWinterOverlays();
+  if (!overlays) return;
+
+  const hillOpacity = kumaAreaState.mapTypeId === 'hybrid' ? 0.50 : 0.62;
+  overlays.gsiHillshade.setOpacity?.(hillOpacity);
+  map.overlayMapTypes.push(overlays.gsiHillshade);
+  map.overlayMapTypes.push(overlays.openSnowPistes);
+}
+
 function syncKumaWinterUi() {
   const is3d = kumaAreaState.mapTypeId === '3d';
   const winterOn = kumaAreaState.winter3d;
@@ -834,7 +909,7 @@ function syncKumaWinterUi() {
     el3d.classList.toggle('is-winter-3d', winterOn);
   }
   if (winterBtn) {
-    winterBtn.hidden = !is3d;
+    winterBtn.hidden = false;
     winterBtn.classList.toggle('active', winterOn);
     winterBtn.setAttribute('aria-pressed', String(winterOn));
     winterBtn.textContent = winterOn
@@ -845,6 +920,8 @@ function syncKumaWinterUi() {
     skiViewBtn.hidden = !is3d;
     skiViewBtn.textContent = t('⛷ ゲレンデ眺望', '⛷ Ski View');
   }
+
+  syncKuma2dWinterOverlays();
 
   if (is3d && winterOn) {
     requestAnimationFrame(() => startKuma3dSnow());
@@ -1568,9 +1645,9 @@ async function initKumaGoogleMap() {
       importLibrary('core')
     ]);
 
-    const { Map, Circle, Polyline, RenderingType } = mapsLib;
+    const { Map, Circle, Polyline, RenderingType, ImageMapType } = mapsLib;
     const { AdvancedMarkerElement, PinElement } = markerLib;
-    const { LatLngBounds } = coreLib;
+    const { LatLngBounds, Size } = coreLib;
 
     const map = new Map(el, {
       center: { lat: 36.6885, lng: 137.8485 },
@@ -1595,7 +1672,7 @@ async function initKumaGoogleMap() {
     map.setHeadingInteractionEnabled?.(true);
 
     kumaAreaState.map = map;
-    kumaAreaState.libs = { Map, Circle, Polyline, RenderingType, AdvancedMarkerElement, PinElement, LatLngBounds };
+    kumaAreaState.libs = { Map, Circle, Polyline, RenderingType, ImageMapType, AdvancedMarkerElement, PinElement, LatLngBounds, Size };
     syncKumaTileButtons();
 
     // Distance rings around KUMA (500m walkable, 2000m ~5 min drive)

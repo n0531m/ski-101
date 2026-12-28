@@ -3016,6 +3016,43 @@ body.kuma-fs-lock .bottom-dock {
   min-height: inherit;
 }
 
+.kuma-tile-attribution {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 12;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  max-width: calc(100% - 20px);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(186, 230, 253, 0.9);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  font-size: 11px;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.3;
+  pointer-events: auto;
+}
+
+.kuma-tile-attribution[hidden] {
+  display: none;
+}
+
+.kuma-tile-attribution a {
+  color: #0369A1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kuma-tile-attribution a:hover {
+  color: #0284C7;
+}
+
 .stage .kuma-google-map svg {
   width: auto;
   height: auto;
