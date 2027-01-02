@@ -941,6 +941,15 @@ function syncKumaWinterUi() {
   if (el3d) {
     el3d.classList.toggle('is-winter-3d', winterOn);
   }
+  if (kumaAreaState.map3d) {
+    const MapMode = kumaAreaState.libs3d?.MapMode;
+    const desiredMode = winterOn
+      ? (MapMode?.SATELLITE || 'SATELLITE')
+      : (MapMode?.HYBRID || 'HYBRID');
+    if (kumaAreaState.map3d.mode !== desiredMode) {
+      kumaAreaState.map3d.mode = desiredMode;
+    }
+  }
   if (winterBtn) {
     winterBtn.hidden = !is3d;
     winterBtn.classList.toggle('active', winterOn);
@@ -1413,10 +1422,12 @@ async function ensureKuma3dMap() {
     ]);
     const {
       Map3DElement,
+      MarkerInteractiveElement,
       Marker3DInteractiveElement,
       Polyline3DElement,
       MapMode,
-      AltitudeMode
+      AltitudeMode,
+      CollisionBehavior
     } = maps3dLib;
     const { PinElement } = markerLib;
 
@@ -1425,7 +1436,9 @@ async function ensureKuma3dMap() {
       range: 3900,
       tilt: DEFAULT_3D_TILT,
       heading: DEFAULT_3D_HEADING,
-      mode: MapMode?.HYBRID || 'HYBRID',
+      mode: kumaAreaState.winter3d
+        ? (MapMode?.SATELLITE || 'SATELLITE')
+        : (MapMode?.HYBRID || 'HYBRID'),
       gestureHandling: 'COOPERATIVE'
     });
     map3d.setAttribute('internal-usage-attribution-ids', 'gmp_git_agentskills_v1');
@@ -1434,10 +1447,12 @@ async function ensureKuma3dMap() {
     kumaAreaState.map3d = map3d;
     kumaAreaState.libs3d = {
       Map3DElement,
+      MarkerInteractiveElement,
       Marker3DInteractiveElement,
       Polyline3DElement,
       MapMode,
       AltitudeMode,
+      CollisionBehavior,
       PinElement
     };
     renderKuma3dOverlays();
@@ -1451,13 +1466,59 @@ async function ensureKuma3dMap() {
   }
 }
 
+function build3dMarkerNode({ label, bg, glyphText, isSel, kind }) {
+  const wrap = document.createElement('div');
+  const cls = ['kuma-3d-pin'];
+  if (isSel) cls.push('is-selected');
+  if (kind === 'home') cls.push('is-home');
+  else if (kind === 'peak') cls.push('is-peak');
+  else if (kind === 'ref') cls.push('is-ref');
+  wrap.className = cls.join(' ');
+  wrap.style.setProperty('--pin-color', bg);
+
+  const pill = document.createElement('span');
+  pill.className = 'kuma-3d-pin-pill';
+
+  const badge = document.createElement('span');
+  badge.className = 'kuma-3d-pin-badge';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.textContent = glyphText;
+
+  const text = document.createElement('span');
+  text.className = 'kuma-3d-pin-label';
+  text.textContent = label;
+
+  pill.append(badge, text);
+
+  const stem = document.createElement('span');
+  stem.className = 'kuma-3d-pin-stem';
+  stem.setAttribute('aria-hidden', 'true');
+
+  const dot = document.createElement('span');
+  dot.className = 'kuma-3d-pin-dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  wrap.append(pill, stem, dot);
+  return wrap;
+}
+
 function renderKuma3dOverlays() {
   const map3d = kumaAreaState.map3d;
   const libs3d = kumaAreaState.libs3d;
   if (!map3d || !libs3d) return;
 
-  const { Marker3DInteractiveElement, Polyline3DElement, AltitudeMode, PinElement } = libs3d;
+  const {
+    MarkerInteractiveElement,
+    Marker3DInteractiveElement,
+    Polyline3DElement,
+    AltitudeMode,
+    CollisionBehavior,
+    PinElement
+  } = libs3d;
   const relMode = AltitudeMode?.RELATIVE_TO_GROUND || 'RELATIVE_TO_GROUND';
+  const reqHideOpt = CollisionBehavior?.REQUIRED_AND_HIDES_OPTIONAL || 'REQUIRED_AND_HIDES_OPTIONAL';
+  const reqOnly = CollisionBehavior?.REQUIRED || 'REQUIRED';
+  const optHideLow = CollisionBehavior?.OPTIONAL_AND_HIDES_LOWER_PRIORITY || 'OPTIONAL_AND_HIDES_LOWER_PRIORITY';
 
   // Clear previous 3D overlays
   kumaAreaState.markers3d.forEach(el => el.remove());
@@ -1469,25 +1530,69 @@ function renderKuma3dOverlays() {
     kumaAreaState.routeLine3d = null;
   }
 
-  const add3dPin = ({ id, lat, lng, label, title, bg, glyphText, isSel, alt }) => {
-    const pin = new PinElement({
-      background: bg,
-      borderColor: '#FFFFFF',
-      glyphColor: '#FFFFFF',
-      glyphText,
-      scale: isSel ? 1.35 : 1.05
-    });
-    const m = new Marker3DInteractiveElement({
-      position: { lat, lng, altitude: alt },
-      altitudeMode: relMode,
-      extruded: true,
-      label,
-      title
-    });
-    m.append(pin);
-    m.addEventListener('gmp-click', () => selectKumaSpot(id, { pan: true }));
-    map3d.append(m);
-    kumaAreaState.markers3d.push(m);
+  const list = getFilteredKumaPois();
+  const isCompactFilter = list.length <= 10;
+
+  const add3dPin = ({
+    id,
+    lat,
+    lng,
+    label,
+    title,
+    bg,
+    glyphText,
+    isSel,
+    alt,
+    fallbackAlt,
+    kind,
+    collisionBehavior,
+    collisionPriority,
+    zIndex
+  }) => {
+    if (MarkerInteractiveElement) {
+      const opts = {
+        position: { lat, lng, altitude: alt },
+        altitudeMode: relMode,
+        anchorLeft: '-50%',
+        anchorTop: '-100%',
+        collisionBehavior,
+        title
+      };
+      if (Number.isFinite(collisionPriority)) {
+        opts.collisionPriority = collisionPriority;
+      }
+      const m = new MarkerInteractiveElement(opts);
+      m.style.zIndex = String(zIndex || 200);
+      m.append(build3dMarkerNode({ label, bg, glyphText, isSel, kind }));
+      m.addEventListener('gmp-click', () => selectKumaSpot(id, { pan: true }));
+      map3d.append(m);
+      kumaAreaState.markers3d.push(m);
+    } else {
+      const pin = new PinElement({
+        background: bg,
+        borderColor: '#FFFFFF',
+        glyphColor: '#FFFFFF',
+        glyphText,
+        scale: isSel ? 1.35 : 1.05
+      });
+      const opts = {
+        position: { lat, lng, altitude: fallbackAlt },
+        altitudeMode: relMode,
+        extruded: true,
+        label,
+        title,
+        collisionBehavior,
+        zIndex
+      };
+      if (Number.isFinite(collisionPriority)) {
+        opts.collisionPriority = collisionPriority;
+      }
+      const m = new Marker3DInteractiveElement(opts);
+      m.append(pin);
+      m.addEventListener('gmp-click', () => selectKumaSpot(id, { pan: true }));
+      map3d.append(m);
+      kumaAreaState.markers3d.push(m);
+    }
   };
 
   // 3D Ski Gondola cables & alpine ridge links
@@ -1519,11 +1624,17 @@ function renderKuma3dOverlays() {
       bg: '#0369A1',
       glyphText: peak.glyph,
       isSel,
-      alt: isSel ? 58 : 34
+      alt: 8,
+      fallbackAlt: isSel ? 58 : 34,
+      kind: 'peak',
+      collisionBehavior: isSel ? reqHideOpt : optHideLow,
+      collisionPriority: isSel ? undefined : 600,
+      zIndex: isSel ? 1000 : 600
     });
   });
 
   // KUMA home 3D pin
+  const isHomeSel = kumaAreaState.selectedId === 'home';
   add3dPin({
     id: 'home',
     lat: KUMA_HOME.lat,
@@ -1532,11 +1643,16 @@ function renderKuma3dOverlays() {
     title: t(KUMA_HOME.nameJa, KUMA_HOME.nameEn),
     bg: '#6D28D9',
     glyphText: '🏠',
-    isSel: kumaAreaState.selectedId === 'home',
-    alt: 45
+    isSel: isHomeSel,
+    alt: 4,
+    fallbackAlt: 45,
+    kind: 'home',
+    collisionBehavior: reqHideOpt,
+    zIndex: isHomeSel ? 1000 : 950
   });
 
   // Hakuba47 reference 3D pin
+  const isRefSel = kumaAreaState.selectedId === 'ref-hakuba47';
   add3dPin({
     id: 'ref-hakuba47',
     lat: HAKUBA47_REF.lat,
@@ -1545,16 +1661,22 @@ function renderKuma3dOverlays() {
     title: t(HAKUBA47_REF.nameJa, HAKUBA47_REF.nameEn),
     bg: '#142436',
     glyphText: '⛷',
-    isSel: kumaAreaState.selectedId === 'ref-hakuba47',
-    alt: 40
+    isSel: isRefSel,
+    alt: 4,
+    fallbackAlt: 40,
+    kind: 'ref',
+    collisionBehavior: isRefSel ? reqHideOpt : optHideLow,
+    collisionPriority: isRefSel ? undefined : 700,
+    zIndex: isRefSel ? 1000 : 700
   });
 
   // Filtered POI 3D pins
-  const list = getFilteredKumaPois();
-  list.forEach(poi => {
+  list.forEach((poi, idx) => {
     const cat = getKumaCat(poi.cat);
     const isSel = kumaAreaState.selectedId === poi.id;
     const shortName = t(poi.nameJa, poi.nameEn).split('（')[0].split('(')[0].trim();
+    const basePriority = poi.walkable ? 500 : (poi.trending ? 420 : 320);
+    const baseZ = poi.walkable ? 450 : (poi.trending ? 380 : 300);
     add3dPin({
       id: poi.id,
       lat: poi.lat,
@@ -1564,7 +1686,12 @@ function renderKuma3dOverlays() {
       bg: cat.color,
       glyphText: cat.icon,
       isSel,
-      alt: isSel ? 50 : 24
+      alt: 4,
+      fallbackAlt: isSel ? 50 : 24,
+      kind: 'poi',
+      collisionBehavior: isSel ? reqHideOpt : (isCompactFilter ? reqOnly : optHideLow),
+      collisionPriority: (isSel || isCompactFilter) ? undefined : basePriority - idx,
+      zIndex: isSel ? 1000 : (isCompactFilter ? 420 - idx : baseZ - idx)
     });
   });
 
@@ -2043,7 +2170,8 @@ function fitPointsWithMaxZoom(points, maxZoom) {
     const latSpanM = (maxLat - minLat) * 111000;
     const lngSpanM = (maxLng - minLng) * 89000;
     const span = Math.max(latSpanM, lngSpanM, 800);
-    const range = Math.min(48000, Math.max(1800, span * 2.1));
+    const minRange = kumaAreaState.scenario === 'walk' ? 950 : 1400;
+    const range = Math.min(48000, Math.max(minRange, span * 1.9));
     fly3dCameraTo(centerLat, centerLng, range, range > 15000 ? 52 : DEFAULT_3D_TILT);
     return;
   }
