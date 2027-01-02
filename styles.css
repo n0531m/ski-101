@@ -3026,15 +3026,18 @@ body.kuma-fs-lock .bottom-dock {
   align-items: center;
   cursor: pointer;
   user-select: none;
-  transform-origin: bottom center;
   transition: transform 0.16s ease;
+}
+
+.kuma-google-map-3d.is-winter-3d .kuma-3d-pin {
+  filter: url(#kumaWinterPinPrecomp);
 }
 
 .kuma-3d-pin-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px 3px 4px;
+  padding: 3px 10px 3px 4px;
   border-radius: 999px;
   background: rgba(8, 18, 34, 0.94);
   color: #FFFFFF;
@@ -3058,15 +3061,18 @@ body.kuma-fs-lock .bottom-dock {
 
 .kuma-3d-pin-label {
   font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
   color: #FFFFFF;
   white-space: nowrap;
-  max-width: 190px;
+  max-width: 196px;
   overflow: hidden;
   text-overflow: ellipsis;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
 }
 
 .kuma-3d-pin-stem {
@@ -3094,13 +3100,21 @@ body.kuma-fs-lock .bottom-dock {
   background: rgba(8, 34, 58, 0.93);
 }
 
-.kuma-3d-pin.is-selected {
-  transform: scale(1.1);
-}
-
 .kuma-3d-pin.is-selected .kuma-3d-pin-pill {
+  padding: 4px 11px 4px 5px;
   border: 2px solid #FFFFFF;
   box-shadow: 0 0 0 2.5px var(--pin-color, #6D28D9), 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.kuma-3d-pin.is-selected .kuma-3d-pin-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+.kuma-3d-pin.is-selected .kuma-3d-pin-label {
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .kuma-3d-pin.is-selected .kuma-3d-pin-stem {
@@ -3108,11 +3122,16 @@ body.kuma-fs-lock .bottom-dock {
 }
 
 .kuma-3d-pin:hover {
-  transform: translateY(-2px) scale(1.05);
+  transform: translateY(-2px);
 }
 
-.kuma-3d-pin.is-selected:hover {
-  transform: translateY(-2px) scale(1.12);
+.kuma-3d-pin:hover .kuma-3d-pin-pill {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.kuma-3d-pin.is-selected:hover .kuma-3d-pin-pill {
+  box-shadow: 0 0 0 3px var(--pin-color, #6D28D9), 0 8px 20px rgba(0, 0, 0, 0.6);
 }
 
 @media (forced-colors: active) {
@@ -3136,10 +3155,6 @@ body.kuma-fs-lock .bottom-dock {
   }
   .kuma-3d-pin:hover {
     transform: none;
-  }
-  .kuma-3d-pin.is-selected,
-  .kuma-3d-pin.is-selected:hover {
-    transform: scale(1.1);
   }
 }
 
